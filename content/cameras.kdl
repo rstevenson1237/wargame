@@ -1,2 +1,5 @@
-// The camera behind the walker. Camera collision pulls it in front of anything solid.
-third-person-camera "follow" look="look" zoom="zoom" distance=6 height=1.5 pitch=22 min-distance=3 max-distance=10 lag=0.12
+// The general's eye over the field: pan with WASD or the arrows, turn with Q and E, zoom with the wheel.
+strategy-camera "field" move="pan" zoom="zoom" turn="turn" fov=50 distance=112 min-distance=18 max-distance=160 pitch=56 pan-speed=0.75 zoom-step=6 {
+    bounds-min -60 -60
+    bounds-max 60 60
+}

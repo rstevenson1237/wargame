@@ -1,2 +1,2 @@
-// The game's settings: its title, the level the flow starts, the tick rate and the language.
-game title="Wargame" start-level="start" profile="smooth" tick-rate=60 language="en"
+// The game's settings: its title, the map the flow starts on, the tick rate and the language.
+game title="Wargame" start-level="meadow" profile="smooth" tick-rate=30 language="en"

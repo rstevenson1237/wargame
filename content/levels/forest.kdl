@@ -1,0 +1,47 @@
+// A forest clearing: woods on every side and in the middle, slow going and cover from shot.
+level "forest" {
+    environment background="#9fb8a8" {
+        fog "#9fb8a8" near=110 far=250
+        ambient "#a8b8b0" intensity=1.2
+        sun "#fff0d0" intensity=1.2 {
+            direction -0.3 -1 0.4
+        }
+    }
+    generate "terrain" seed=57 size=150 cells=100 height=4 feature=40 octaves=3 roughness=0.5 {
+        colors low="#4f6e3c" high="#7f8a56"
+    }
+    spawn "woods" {
+        at 0 0 0
+        woodland radius=9
+    }
+    generate "scatter" seed=31 prefab="tree" density=7 spacing=2.5 radius=9
+    spawn "woods" {
+        at -38 0 -8
+        woodland radius=11
+    }
+    generate "scatter" seed=32 prefab="pine" density=7 spacing=2.5 radius=11 {
+        at -38 0 -8
+    }
+    spawn "woods" {
+        at 38 0 8
+        woodland radius=11
+    }
+    generate "scatter" seed=33 prefab="pine" density=7 spacing=2.5 radius=11 {
+        at 38 0 8
+    }
+    spawn "woods" {
+        at -20 0 30
+        woodland radius=6
+    }
+    generate "scatter" seed=34 prefab="tree" density=7 spacing=2.5 radius=6 {
+        at -20 0 30
+    }
+    spawn "woods" {
+        at 22 0 -30
+        woodland radius=6
+    }
+    generate "scatter" seed=35 prefab="tree" density=7 spacing=2.5 radius=6 {
+        at 22 0 -30
+    }
+    generate "scatter" seed=36 prefab="pine" density=0.25 spacing=6 radius=75 clear=62
+}

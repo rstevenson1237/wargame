@@ -295,23 +295,26 @@ Written `camera-shake "<id>"`.
 |---|---|---|---|---|
 | `trauma` | a number | 0.4 | config | property |
 
-### `physics-settings`
+### `kit`
 
-Written `physics-settings "<id>"`.
-
-| Name | Type | Default | Kind | Written as |
-|---|---|---|---|---|
-| `gravity` | 3 numbers | 0 -9.81 0 | config | child node |
-| `skin` | a number | 0.02 | config | property |
-| `solver-iterations` | a whole number | 4 | config | property |
-
-### `physics-layer`
-
-Written `physics-layer "<id>"`.
+Written `kit "<id>"`.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `ignores` | a list of the id of a physics-layer | (empty) | config | child node |
+| `cell` | a number | 2 | config | property |
+| `height` | a number | 3 | config | property |
+| `wall` | a number | 0.4 | config | property |
+| `floor` | a number | 0.2 | config | property |
+| `door-width` | a number | 1 | config | property |
+| `door-height` | a number | 2.1 | config | property |
+| `double-width` | a number | 0 | config | property |
+| `door-hinge` | a number | 0 | config | property |
+| `model` | the id of a model | "" | config | property |
+| `pieces` | a list of text | ["floor","wall","post","doorway","door","arch","ceiling"] | config | child node |
+| `colors` | a child node | (see fields) | config | child node |
+| `colors › floor` | a colour written "#rrggbb" | "#6d6a64" | config | property |
+| `colors › wall` | a colour written "#rrggbb" | "#4a4640" | config | property |
+| `colors › door` | a colour written "#rrggbb" | "#5a3d24" | config | property |
 
 ### `input-context`
 
@@ -450,6 +453,196 @@ Written `flow "<id>"`.
 | `sound-accept` | text | "" | config | property |
 | `sound-back` | text | "" | config | property |
 
+### `particles`
+
+Written `particles "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `count` | a whole number | 16 | config | property |
+| `max` | a whole number | 1024 | config | property |
+| `life` | a number | 0.6 | config | property |
+| `life-spread` | a number | 0.25 | config | property |
+| `speed` | a number | 3 | config | property |
+| `speed-spread` | a number | 0.3 | config | property |
+| `direction` | 3 numbers | 0 1 0 | config | child node |
+| `spread` | an angle in degrees | 45 | config | property |
+| `radius` | a number | 0 | config | property |
+| `gravity` | a number | -9.8 | config | property |
+| `size` | a number | 0.1 | config | property |
+| `size-end` | a number | 0.02 | config | property |
+| `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `color-end` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `opacity` | a number | 1 | config | property |
+| `blend` | one of "add", "normal" | "add" | config | property |
+
+### `effect`
+
+Written `effect "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `particles` | the id of a particles | "" | config | property |
+| `sprite` | the id of a sprite | "" | config | property |
+| `anchor` | text | "" | config | property |
+| `offset` | 3 numbers | 0 0 0 | config | child node |
+| `loop` | #true or #false | #false | config | property |
+| `every` | a number | 0 | config | property |
+| `scale` | a number | 1 | config | property |
+
+### `cue`
+
+Written `cue "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `bus` | one of "effects", "music", "interface" | "effects" | config | property |
+| `volume` | a number | 1 | config | property |
+| `spatial` | #true or #false | #false | config | property |
+| `near` | a number | 1 | config | property |
+| `far` | a number | 30 | config | property |
+| `voices` | a whole number | 4 | config | property |
+| `caption` | the id of a text | "" | config | property |
+| `synth` | a list of a child node | (empty) | config | one `synth` child node per item |
+| `synth › wave` | one of "sine", "square", "triangle", "saw", "noise" | "sine" | config | property |
+| `synth › pitch` | a number | 440 | config | property |
+| `synth › slide` | a number | 0 | config | property |
+| `synth › delay` | a number | 0 | config | property |
+| `synth › attack` | a number | 0.01 | config | property |
+| `synth › hold` | a number | 0 | config | property |
+| `synth › decay` | a number | 0.2 | config | property |
+| `synth › volume` | a number | 1 | config | property |
+| `synth › cutoff` | a number | 0 | config | property |
+| `synth › vibrato` | a number | 0 | config | property |
+| `synth › vibrato-rate` | a number | 6 | config | property |
+| `synth › repeat` | a whole number | 1 | config | property |
+| `synth › gap` | a number | 0 | config | property |
+| `vary` | a child node | (see fields) | config | child node |
+| `vary › pitch` | a number | 0 | config | property |
+| `vary › volume` | a number | 0 | config | property |
+
+### `music`
+
+Written `music "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | the id of a cue | "" | config | property |
+| `file` | text | "" | config | property |
+| `volume` | a number | 1 | config | property |
+| `loop` | #true or #false | #true | config | property |
+| `fade` | a number | 1.5 | config | property |
+
+### `audio-settings`
+
+Written `audio-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `voices` | a whole number | 24 | config | property |
+| `sample-rate` | a whole number | 44100 | config | property |
+| `caption-time` | a number | 2.5 | config | property |
+
+### `unit-type`
+
+Written `unit-type "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `name` | text | "" | config | property |
+| `blurb` | text | "" | config | property |
+| `era` | text | "" | config | property |
+| `order` | a whole number | 0 | config | property |
+| `prefab` | the id of a prefab | "" | config | property |
+| `icon` | the id of a prefab | "" | config | property |
+| `men` | a whole number | 16 | config | property |
+| `columns` | a whole number | 8 | config | property |
+| `spacing` | a number | 1.2 | config | property |
+| `radius` | a number | 0.35 | config | property |
+| `hp` | a number | 10 | config | property |
+| `armour` | a number | 0 | config | property |
+| `melee` | a number | 2 | config | property |
+| `reach` | a number | 1 | config | property |
+| `swing` | a number | 1 | config | property |
+| `ranged` | a number | 0 | config | property |
+| `range` | a number | 0 | config | property |
+| `min-range` | a number | 0 | config | property |
+| `reload` | a number | 2 | config | property |
+| `accuracy` | a number | 0.5 | config | property |
+| `splash` | a number | 0 | config | property |
+| `shot` | one of "none", "arrow", "bullet", "ball", "shell" | "none" | config | property |
+| `shot-speed` | a number | 40 | config | property |
+| `lobbed` | #true or #false | #false | config | property |
+| `piercing` | a number | 0 | config | property |
+| `anti-cavalry` | a number | 1 | config | property |
+| `charge` | a number | 1 | config | property |
+| `speed` | a number | 2 | config | property |
+| `morale` | a number | 60 | config | property |
+| `discipline` | a number | 0.5 | config | property |
+| `fearsome` | a number | 0 | config | property |
+| `cavalry` | #true or #false | #false | config | property |
+| `vehicle` | #true or #false | #false | config | property |
+| `fire-effect` | text | "" | config | property |
+| `impact-effect` | text | "" | config | property |
+| `fire-sound` | text | "" | config | property |
+| `impact-sound` | text | "" | config | property |
+| `strike-sound` | text | "" | config | property |
+| `cost` | a whole number | 100 | config | property |
+
+### `leader`
+
+Written `leader "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `name` | text | "" | config | property |
+| `title` | text | "" | config | property |
+| `blurb` | text | "" | config | property |
+| `order` | a whole number | 0 | config | property |
+| `prefab` | the id of a prefab | "" | config | property |
+| `retinue` | the id of a unit-type | "" | config | property |
+| `aura` | a number | 20 | config | property |
+| `morale` | a number | 0 | config | property |
+| `rally` | a number | 0 | config | property |
+| `melee` | a number | 1 | config | property |
+| `reload` | a number | 1 | config | property |
+| `speed` | a number | 1 | config | property |
+| `accuracy` | a number | 0 | config | property |
+| `loss` | a number | 25 | config | property |
+| `doctrine` | one of "steady", "aggressive", "flanking" | "steady" | config | property |
+
+### `rules`
+
+Written `rules "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `budget` | a whole number | 1500 | config | property |
+| `regiments` | a whole number | 10 | config | property |
+| `half` | a number | 50 | config | property |
+| `zone-front` | a number | 14 | config | property |
+| `zone-back` | a number | 46 | config | property |
+| `blue` | a colour written "#rrggbb" | "#2f6fd6" | config | property |
+| `red` | a colour written "#rrggbb" | "#c8392b" | config | property |
+| `time-limit` | a number | 300 | config | property |
+| `loss-shock` | a number | 140 | config | property |
+| `rout-shock` | a number | 12 | config | property |
+| `rout-radius` | a number | 22 | config | property |
+| `recover` | a number | 1.5 | config | property |
+| `flank` | a number | 1.25 | config | property |
+| `rear` | a number | 1.6 | config | property |
+| `rear-shock` | a number | 0.6 | config | property |
+| `rally-at` | a number | 35 | config | property |
+| `brace` | a number | 0.6 | config | property |
+| `charge-shock` | a number | 1 | config | property |
+| `run-up` | a number | 1.2 | config | property |
+| `woods-speed` | a number | 0.6 | config | property |
+| `woods-cover` | a number | 0.55 | config | property |
+| `height-aim` | a number | 0.015 | config | property |
+| `steady-wait` | a number | 35 | config | property |
+| `engage` | a number | 9 | config | property |
+| `slope-step` | a number | 1.5 | config | property |
+
 ## Components
 
 ### `transform` (Transform)
@@ -556,62 +749,144 @@ No fields.
 
 No fields.
 
-### `rigid-body` (RigidBody)
+### `terrain` (Terrain)
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `type` | one of "dynamic", "kinematic", "fixed" | "dynamic" | config | property, or argument 1 |
-| `mass` | a number | 0 | config | property |
-| `gravity-scale` | a number | 1 | config | property |
-| `linear-damping` | a number | 0 | config | property |
-| `angular-damping` | a number | 0.05 | config | property |
-| `ccd` | #true or #false | #false | config | property |
-| `lock-rotation` | #true or #false | #false | config | property |
-| `can-sleep` | #true or #false | #true | config | property |
-| `velocity` | 3 numbers | 0 0 0 | state | child node |
-| `spin` | 3 numbers | 0 0 0 | state | child node |
+| `key` | text | "" | config | property |
+| `size` | a number | 64 | config | property |
+| `cells` | a whole number | 64 | config | property |
+| `low` | a colour written "#rrggbb" | "#4b6b3a" | config | property |
+| `high` | a colour written "#rrggbb" | "#9a8f6a" | config | property |
 
-### `collider` (Collider)
+### `dungeon-map` (DungeonMap)
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `shape` | one of "auto", "box", "sphere", "capsule", "cylinder", "cone" | "auto" | config | property, or argument 1 |
-| `size` | 3 numbers | 1 1 1 | config | child node |
-| `offset` | 3 numbers | 0 0 0 | config | child node |
-| `layer` | the id of a physics-layer | "" | config | property |
-| `sensor` | #true or #false | #false | config | property |
-| `friction` | a number | 0.5 | config | property |
-| `restitution` | a number | 0 | config | property |
-| `density` | a number | 1 | config | property |
-| `events` | #true or #false | #false | config | property |
+| `key` | text | "" | config | property |
+| `cols` | a whole number | 40 | config | property |
+| `rows` | a whole number | 30 | config | property |
+| `cell` | a number | 2 | config | property |
+| `wall-height` | a number | 3 | config | property |
+| `floor` | a colour written "#rrggbb" | "#6d6a64" | config | property |
+| `wall` | a colour written "#rrggbb" | "#3b3936" | config | property |
+| `kit` | the id of a kit | "" | config | property |
+| `seed` | a whole number | 0 | config | property |
+| `ceiling` | #true or #false | #false | config | property |
+| `nav-cell` | a number | 0.4 | config | property |
 
-### `character-body` (CharacterBody)
-
-| Name | Type | Default | Kind | Written as |
-|---|---|---|---|---|
-| `radius` | a number | 0.3 | config | property |
-| `height` | a number | 1.8 | config | property |
-| `step-height` | a number | 0.3 | config | property |
-| `max-slope` | an angle in degrees | 45 | config | property |
-| `jump-speed` | a number | 5 | config | property |
-| `gravity-scale` | a number | 1 | config | property |
-| `air-control` | a number | 1 | config | property |
-| `push` | a number | 0 | config | property |
-| `layer` | the id of a physics-layer | "" | config | property |
-| `move` | 3 numbers | 0 0 0 | state | child node |
-| `jump` | #true or #false | #false | state | property |
-| `velocity` | 3 numbers | 0 0 0 | state | child node |
-| `grounded` | #true or #false | #false | state | property |
-
-### `walker` (Walker)
+### `kit-piece` (KitPiece)
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `speed` | a number | 1 | config | property |
-| `player` | a whole number | 0 | config | property |
-| `dir-x` | a number | 0 | state | property |
-| `dir-z` | a number | 0 | state | property |
-| `walked` | a number | 0 | state | property |
+| `kit` | the id of a kit | "" | config | property, or argument 1 |
+| `piece` | text | "door" | config | property, or argument 2 |
+
+### `ground` (Ground)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `key` | text | "" | config | property |
+| `tiles` | a list of a child node | (empty) | config | one `tile` child node per item |
+| `tile › class` | text | "" | config | property, or argument 1 |
+| `tile › sprite` | text | "" | config | property |
+| `tile › color` | a colour written "#rrggbb" or #null | #null | config | property |
+| `outside` | a colour written "#rrggbb" | "#3a5e7a" | config | property |
+
+### `effects` (Effects)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `on` | a list of a child node | (empty) | config | one `on` child node per item |
+| `on › event` | text | "" | config | property, or argument 1 |
+| `on › effect` | the id of a effect | "" | config | property, or argument 2 |
+| `on › field` | text | "" | config | property |
+| `on › at` | text | "" | config | property |
+| `always` | a list of the id of a effect | (empty) | config | one `always` child node per item |
+
+### `sound-on` (SoundOn)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `event` | text | "" | config | property, or argument 1 |
+| `cue` | the id of a cue | "" | config | property |
+
+### `regiment` (Regiment)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `team` | a whole number | 0 | state | property |
+| `type` | text | "" | state | property |
+| `leader` | text | "" | state | property |
+| `status` | one of "block", "advancing", "holding", "engaged", "routing", "destroyed" | "block" | state | property |
+| `deploy-x` | a number | 0 | state | property |
+| `deploy-z` | a number | 0 | state | property |
+| `ax` | a number | 0 | state | property |
+| `az` | a number | 0 | state | property |
+| `facing` | a number | 0 | state | property |
+| `cx` | a number | 0 | state | property |
+| `cz` | a number | 0 | state | property |
+| `men` | a whole number | 0 | state | property |
+| `alive` | a whole number | 0 | state | property |
+| `morale` | a number | 0 | state | property |
+| `target` | an entity's name | (none) | state | property |
+| `inspired` | #true or #false | #false | state | property |
+| `rallied` | #true or #false | #false | state | property |
+| `quiet` | a number | 0 | state | property |
+| `kills` | a whole number | 0 | state | property |
+| `losses` | a whole number | 0 | state | property |
+| `fled` | a whole number | 0 | state | property |
+| `shots` | a whole number | 0 | state | property |
+| `hits` | a whole number | 0 | state | property |
+| `damage` | a number | 0 | state | property |
+| `broke-at` | a number | -1 | state | property |
+
+### `soldier` (Soldier)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `regiment` | an entity's name | (none) | state | property |
+| `team` | a whole number | 0 | state | property |
+| `type` | text | "" | state | property |
+| `slot` | a whole number | 0 | state | property |
+| `hp` | a number | 1 | state | property |
+| `wait` | a number | 0 | state | property |
+| `target` | an entity's name | (none) | state | property |
+| `look` | a whole number | 0 | state | property |
+| `run` | a number | 0 | state | property |
+| `routing` | #true or #false | #false | state | property |
+
+### `shell` (Shell)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `team` | a whole number | 0 | state | property |
+| `type` | text | "" | state | property |
+| `regiment` | an entity's name | (none) | state | property |
+| `target` | an entity's name | (none) | state | property |
+| `hit` | #true or #false | #false | state | property |
+| `from-x` | a number | 0 | state | property |
+| `from-y` | a number | 0 | state | property |
+| `from-z` | a number | 0 | state | property |
+| `to-x` | a number | 0 | state | property |
+| `to-y` | a number | 0 | state | property |
+| `to-z` | a number | 0 | state | property |
+| `flown` | a number | 0 | state | property |
+| `time` | a number | 1 | state | property |
+| `arc` | a number | 0 | state | property |
+| `bonus` | a number | 1 | state | property |
+
+### `fallen` (Fallen)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `team` | a whole number | 0 | state | property |
+
+### `woodland` (Woodland)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `radius` | a number | 8 | config | property |
 
 ## Level blocks
 
@@ -629,7 +904,83 @@ No fields.
 
 Written `generate "<name>" …` in a level. Phase E7 runs them.
 
-None registered.
+### `terrain`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seed` | a whole number or #null | #null | config | property |
+| `size` | a number | 64 | config | property |
+| `cells` | a whole number | 64 | config | property |
+| `height` | a number | 6 | config | property |
+| `feature` | a number | 24 | config | property |
+| `octaves` | a whole number | 4 | config | property |
+| `roughness` | a number | 0.5 | config | property |
+| `flat` | a number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `colors` | a child node | (see fields) | config | child node |
+| `colors › low` | a colour written "#rrggbb" | "#4b6b3a" | config | property |
+| `colors › high` | a colour written "#rrggbb" | "#9a8f6a" | config | property |
+
+### `scatter`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seed` | a whole number or #null | #null | config | property |
+| `prefab` | the id of a prefab | "" | config | property |
+| `density` | a number | 1 | config | property |
+| `spacing` | a number | 2 | config | property |
+| `radius` | a number | 20 | config | property |
+| `clear` | a number | 0 | config | property |
+| `max-slope` | an angle in degrees | 90 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `turn` | #true or #false | #true | config | property |
+
+### `dungeon`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seed` | a whole number or #null | #null | config | property |
+| `cols` | a whole number | 40 | config | property |
+| `rows` | a whole number | 30 | config | property |
+| `rooms` | a whole number | 8 | config | property |
+| `min-size` | a whole number | 3 | config | property |
+| `max-size` | a whole number | 8 | config | property |
+| `caves` | a number | 0.15 | config | property |
+| `round` | a number | 0.1 | config | property |
+| `loops` | a number | 0.25 | config | property |
+| `doors` | a number | 0.6 | config | property |
+| `corridor-width` | a whole number | 1 | config | property |
+| `spacing` | a whole number | 2 | config | property |
+| `cell` | a number | 2 | config | property |
+| `wall-height` | a number | 3 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `colors` | a child node | (see fields) | config | child node |
+| `colors › floor` | a colour written "#rrggbb" | "#6d6a64" | config | property |
+| `colors › wall` | a colour written "#rrggbb" | "#3b3936" | config | property |
+| `map` | the path of a data file | (none) | config | property |
+| `kit` | the id of a kit | "" | config | property |
+| `door-prefab` | the id of a prefab | "kit-door" | config | property |
+| `locked-prefab` | the id of a prefab | "kit-door-locked" | config | property |
+| `ceiling` | #true or #false | #false | config | property |
+| `nav-cell` | a number | 0.4 | config | property |
+| `symbols` | a list of a child node | (empty) | config | one `symbol` child node per item |
+| `symbol › kind` | text | "" | config | property, or argument 1 |
+| `symbol › prefab` | the id of a prefab | "" | config | property |
+
+### `terrain-map`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `map` | the path of a data file | (none) | config | property |
+| `cell` | a number | 2 | config | property |
+| `height` | a number | 10 | config | property |
+| `detail` | a whole number | 1 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `outside` | a colour written "#rrggbb" | "#3a5e7a" | config | property |
+| `tiles` | a list of a child node | (empty) | config | one `tile` child node per item |
+| `tile › class` | text | "" | config | property, or argument 1 |
+| `tile › sprite` | text | "" | config | property |
+| `tile › color` | a colour written "#rrggbb" or #null | #null | config | property |
 
 ## Events
 
@@ -642,28 +993,76 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `level` | text | "" | config | property |
 | `from` | text | "" | config | property |
 
-### `collision`
+### `effect-requested`
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `a` | an entity's name | (none) | state | property |
-| `b` | an entity's name | (none) | state | property |
-| `started` | #true or #false | #false | config | property |
-
-### `trigger`
-
-| Name | Type | Default | Kind | Written as |
-|---|---|---|---|---|
-| `sensor` | an entity's name | (none) | state | property |
-| `other` | an entity's name | (none) | state | property |
-| `entered` | #true or #false | #false | config | property |
-
-### `landed`
-
-| Name | Type | Default | Kind | Written as |
-|---|---|---|---|---|
+| `effect` | text | "" | config | property |
 | `entity` | an entity's name | (none) | state | property |
-| `speed` | a number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `sound-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | text | "" | config | property |
+| `entity` | an entity's name | (none) | state | property |
+
+### `music-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `track` | text | "" | config | property |
+| `fade` | a number | -1 | config | property |
+
+### `battle-begun`
+
+No fields.
+
+### `routed`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `regiment` | an entity's name | (none) | state | property |
+| `team` | a whole number | 0 | config | property |
+| `type` | text | "" | config | property |
+
+### `rallied`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `regiment` | an entity's name | (none) | state | property |
+| `team` | a whole number | 0 | config | property |
+| `type` | text | "" | config | property |
+
+### `destroyed`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `regiment` | an entity's name | (none) | state | property |
+| `team` | a whole number | 0 | config | property |
+| `type` | text | "" | config | property |
+
+### `leader-fell`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `team` | a whole number | 0 | config | property |
+| `leader` | text | "" | config | property |
+
+### `battle-over`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `winner` | a whole number | -1 | config | property |
+| `reason` | text | "" | config | property |
+
+### `refused`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `team` | a whole number | 0 | config | property |
+| `reason` | text | "" | config | property |
 
 ## Actions
 
@@ -735,3 +1134,31 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 |---|---|---|---|---|
 | `level` | the id of a level | "" | config | property, or argument 1 |
 | `at` | text | "" | config | property |
+
+### `spawn-effect`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `effect` | the id of a effect | "" | config | property, or argument 1 |
+| `entity` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `play-sound`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | the id of a cue | "" | config | property, or argument 1 |
+| `entity` | an entity's name | (none) | state | property |
+
+### `play-music`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `track` | the id of a music | "" | config | property, or argument 1 |
+| `fade` | a number | -1 | config | property |
+
+### `stop-music`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fade` | a number | -1 | config | property |

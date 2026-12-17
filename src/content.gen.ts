@@ -7,7 +7,6 @@ export const content = loadContent(data as CompiledContent);
 
 export const Actions = {
   "back": "back",
-  "jump": "jump",
   "pause": "pause",
   "ui-accept": "ui-accept",
   "ui-down": "ui-down",
@@ -18,13 +17,13 @@ export const Actions = {
 export type ActionId = keyof typeof Actions;
 
 export const Axes = {
+  "turn": "turn",
   "zoom": "zoom",
 } as const;
 export type AxisId = keyof typeof Axes;
 
 export const Axis2s = {
-  "look": "look",
-  "move": "move",
+  "pan": "pan",
 } as const;
 export type Axis2Id = keyof typeof Axis2s;
 
@@ -44,11 +43,34 @@ export const CameraShakes = {
 } as const;
 export type CameraShakeId = keyof typeof CameraShakes;
 
+export const Cues = {
+  "blast": "blast",
+  "bow": "bow",
+  "break": "break",
+  "cannon": "cannon",
+  "clash": "clash",
+  "fanfare": "fanfare",
+  "horn": "horn",
+  "musket": "musket",
+  "rifle": "rifle",
+  "thud": "thud",
+} as const;
+export type CueId = keyof typeof Cues;
+
 export const Displays = {
   "pixel": "pixel",
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
+
+export const Effects = {
+  "blast": "blast",
+  "cannon-smoke": "cannon-smoke",
+  "flash": "flash",
+  "puff": "puff",
+  "smoke": "smoke",
+} as const;
+export type EffectId = keyof typeof Effects;
 
 export const Flows = {
   "default": "default",
@@ -71,18 +93,56 @@ export const Languages = {
 } as const;
 export type LanguageId = keyof typeof Languages;
 
+export const Leaders = {
+  "iron": "iron",
+  "khan": "khan",
+  "marshal": "marshal",
+  "strategos": "strategos",
+  "warlord": "warlord",
+} as const;
+export type LeaderId = keyof typeof Leaders;
+
 export const Levels = {
-  "start": "start",
+  "forest": "forest",
+  "meadow": "meadow",
+  "ridge": "ridge",
+  "valley": "valley",
 } as const;
 export type LevelId = keyof typeof Levels;
 
+export const Particles = {
+  "big-smoke": "big-smoke",
+  "blast": "blast",
+  "flash": "flash",
+  "puff": "puff",
+  "smoke": "smoke",
+} as const;
+export type ParticlesId = keyof typeof Particles;
+
 export const Prefabs = {
-  "crate": "crate",
-  "edge": "edge",
-  "ground": "ground",
-  "ledge": "ledge",
-  "pillar": "pillar",
-  "walker": "walker",
+  "archer": "archer",
+  "banner": "banner",
+  "block": "block",
+  "cannon": "cannon",
+  "general": "general",
+  "guard": "guard",
+  "hoplite": "hoplite",
+  "hussar": "hussar",
+  "knight": "knight",
+  "legionary": "legionary",
+  "musketeer": "musketeer",
+  "pikeman": "pikeman",
+  "pine": "pine",
+  "rifleman": "rifleman",
+  "rock": "rock",
+  "shot-arrow": "shot-arrow",
+  "shot-ball": "shot-ball",
+  "shot-bullet": "shot-bullet",
+  "shot-none": "shot-none",
+  "shot-shell": "shot-shell",
+  "tank": "tank",
+  "tree": "tree",
+  "woods": "woods",
 } as const;
 export type PrefabId = keyof typeof Prefabs;
 
@@ -97,6 +157,11 @@ export const RenderSettings = {
   "default": "default",
 } as const;
 export type RenderSettingsId = keyof typeof RenderSettings;
+
+export const Rules = {
+  "default": "default",
+} as const;
+export type RulesId = keyof typeof Rules;
 
 export const Screens = {
   "controls": "controls",
@@ -114,40 +179,165 @@ export const Settings = {
 } as const;
 export type SettingId = keyof typeof Settings;
 
+export const StrategyCameras = {
+  "field": "field",
+} as const;
+export type StrategyCameraId = keyof typeof StrategyCameras;
+
 export const Themes = {
   "default": "default",
 } as const;
 export type ThemeId = keyof typeof Themes;
 
-export const ThirdPersonCameras = {
-  "follow": "follow",
+export const UnitTypes = {
+  "archers": "archers",
+  "cannon": "cannon",
+  "hoplites": "hoplites",
+  "hussars": "hussars",
+  "knights": "knights",
+  "legionaries": "legionaries",
+  "musketeers": "musketeers",
+  "pikemen": "pikemen",
+  "retinue": "retinue",
+  "riflemen": "riflemen",
+  "tanks": "tanks",
 } as const;
-export type ThirdPersonCameraId = keyof typeof ThirdPersonCameras;
+export type UnitTypeId = keyof typeof UnitTypes;
 
 export const Texts = {
-  "action-jump": "action-jump",
-  "action-move": "action-move",
+  "action-pan": "action-pan",
   "action-pause": "action-pause",
+  "action-turn": "action-turn",
+  "action-zoom": "action-zoom",
+  "blurb-archers": "blurb-archers",
+  "blurb-cannon": "blurb-cannon",
+  "blurb-hoplites": "blurb-hoplites",
+  "blurb-hussars": "blurb-hussars",
+  "blurb-iron": "blurb-iron",
+  "blurb-khan": "blurb-khan",
+  "blurb-knights": "blurb-knights",
+  "blurb-legionaries": "blurb-legionaries",
+  "blurb-marshal": "blurb-marshal",
+  "blurb-musketeers": "blurb-musketeers",
+  "blurb-pikemen": "blurb-pikemen",
+  "blurb-retinue": "blurb-retinue",
+  "blurb-riflemen": "blurb-riflemen",
+  "blurb-strategos": "blurb-strategos",
+  "blurb-tanks": "blurb-tanks",
+  "blurb-warlord": "blurb-warlord",
   "common-back": "common-back",
   "controls-reset": "controls-reset",
   "controls-title": "controls-title",
   "controls-waiting": "controls-waiting",
-  "hud-distance": "hud-distance",
+  "era-ancient": "era-ancient",
+  "era-any": "era-any",
+  "era-medieval": "era-medieval",
+  "era-modern": "era-modern",
+  "era-napoleonic": "era-napoleonic",
+  "era-renaissance": "era-renaissance",
+  "fate-advancing": "fate-advancing",
+  "fate-block": "fate-block",
+  "fate-destroyed": "fate-destroyed",
+  "fate-engaged": "fate-engaged",
+  "fate-holding": "fate-holding",
+  "fate-routing": "fate-routing",
+  "hud-hint": "hud-hint",
+  "hud-speed": "hud-speed",
+  "hud-time": "hud-time",
+  "leader-iron": "leader-iron",
+  "leader-khan": "leader-khan",
+  "leader-marshal": "leader-marshal",
+  "leader-strategos": "leader-strategos",
+  "leader-warlord": "leader-warlord",
   "loading-title": "loading-title",
+  "log-begun": "log-begun",
+  "log-destroyed": "log-destroyed",
+  "log-draw": "log-draw",
+  "log-leader": "log-leader",
+  "log-over": "log-over",
+  "log-rallied": "log-rallied",
+  "log-routed": "log-routed",
   "main-controls": "main-controls",
   "main-play": "main-play",
   "main-settings": "main-settings",
   "main-story": "main-story",
   "main-title": "main-title",
+  "map-forest": "map-forest",
+  "map-meadow": "map-meadow",
+  "map-ridge": "map-ridge",
+  "map-valley": "map-valley",
+  "muster-clear": "muster-clear",
+  "muster-cost": "muster-cost",
+  "muster-count": "muster-count",
+  "muster-help": "muster-help",
+  "muster-leader": "muster-leader",
+  "muster-map": "muster-map",
+  "muster-men": "muster-men",
+  "muster-need": "muster-need",
+  "muster-points": "muster-points",
+  "muster-random": "muster-random",
+  "muster-start": "muster-start",
+  "muster-title": "muster-title",
+  "muster-units": "muster-units",
   "pause-quit": "pause-quit",
   "pause-resume": "pause-resume",
   "pause-title": "pause-title",
   "quality-high": "quality-high",
   "quality-low": "quality-low",
   "quality-medium": "quality-medium",
+  "refused-budget": "refused-budget",
+  "refused-count": "refused-count",
+  "refused-overlap": "refused-overlap",
+  "refused-started": "refused-started",
+  "refused-unknown": "refused-unknown",
+  "refused-zone": "refused-zone",
+  "result-best": "result-best",
+  "result-fate": "result-fate",
+  "result-fled": "result-fled",
+  "result-hits": "result-hits",
+  "result-kills": "result-kills",
+  "result-left": "result-left",
+  "result-lost": "result-lost",
+  "result-men": "result-men",
+  "result-new": "result-new",
+  "result-regiment": "result-regiment",
+  "result-rematch": "result-rematch",
+  "result-rout": "result-rout",
+  "result-shots": "result-shots",
+  "result-time": "result-time",
+  "result-title-0": "result-title-0",
+  "result-title-1": "result-title-1",
+  "result-title-2": "result-title-2",
+  "result-total": "result-total",
+  "result-view": "result-view",
   "setting-quality": "setting-quality",
   "setting-reduced-motion": "setting-reduced-motion",
   "setting-scale": "setting-scale",
   "settings-title": "settings-title",
+  "side-0": "side-0",
+  "side-1": "side-1",
+  "stat-armour": "stat-armour",
+  "stat-hp": "stat-hp",
+  "stat-melee": "stat-melee",
+  "stat-morale": "stat-morale",
+  "stat-range": "stat-range",
+  "stat-ranged": "stat-ranged",
+  "stat-speed": "stat-speed",
+  "title-iron": "title-iron",
+  "title-khan": "title-khan",
+  "title-marshal": "title-marshal",
+  "title-strategos": "title-strategos",
+  "title-warlord": "title-warlord",
+  "unit-archers": "unit-archers",
+  "unit-cannon": "unit-cannon",
+  "unit-hoplites": "unit-hoplites",
+  "unit-hussars": "unit-hussars",
+  "unit-knights": "unit-knights",
+  "unit-legionaries": "unit-legionaries",
+  "unit-musketeers": "unit-musketeers",
+  "unit-pikemen": "unit-pikemen",
+  "unit-retinue": "unit-retinue",
+  "unit-riflemen": "unit-riflemen",
+  "unit-tanks": "unit-tanks",
 } as const;
 export type TextId = keyof typeof Texts;

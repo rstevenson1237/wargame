@@ -1,4 +1,3 @@
-// What shows over play. The page fills `distance` each frame with ui.values.set.
-hud "play" {
-    item "label" text="hud-distance" anchor="top-left"
-}
+// What the engine draws over play: nothing. The game's own HUD (muster panel, battle bar, results) is HTML from the
+// page, src/page/.
+hud "play"

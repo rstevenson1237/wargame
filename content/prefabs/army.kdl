@@ -1,0 +1,456 @@
+// Soldiers, blocks, banners and shots: plain shapes, drawn in batches. The root shape of each soldier takes its
+// side's colour when it is made; its children (shields, spears, horses' heads) keep the colours written here.
+// Shapes stand on their origin; a child's `transform` is relative to the soldier.
+
+// The block a regiment musters as. Its size and colour are set when it is placed.
+prefab "block" {
+    shape "box" color="#808080" {
+        size 4 0.6 4
+    }
+}
+
+// A regiment's banner, carried over the middle of its men. It goes when the regiment breaks.
+prefab "banner" {
+    shape "box" color="#808080" cast-shadow=#false {
+        size 1.1 0.7 0.06
+    }
+    transform {
+        position 0.55 3.4 0
+    }
+    child "pole" {
+        shape "cylinder" color="#e6dcc4" cast-shadow=#false {
+            size 0.08 4.1 0.08
+        }
+        transform {
+            position -0.55 -3.4 0
+        }
+    }
+    child "finial" {
+        shape "sphere" color="#e8c050" cast-shadow=#false {
+            size 0.22 0.22 0.22
+        }
+        transform {
+            position -0.55 0.7 0
+        }
+    }
+}
+
+prefab "hoplite" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.5 1.45 0.5
+    }
+    child "helmet" {
+        shape "cone" color="#c89a3c" batch=#true cast-shadow=#false {
+            size 0.42 0.45 0.42
+        }
+        transform {
+            position 0 1.35 0
+        }
+    }
+    child "shield" {
+        shape "cylinder" color="#c89a3c" batch=#true cast-shadow=#false {
+            size 0.8 0.08 0.8
+        }
+        transform {
+            position 0 0.85 0.27
+            rotation 90 0 0
+        }
+    }
+    child "spear" {
+        shape "cylinder" color="#8a6a40" batch=#true cast-shadow=#false {
+            size 0.06 2.7 0.06
+        }
+        transform {
+            position 0.3 0.1 0.1
+        }
+    }
+}
+
+prefab "legionary" {
+    shape "box" color="#808080" batch=#true {
+        size 0.52 1.45 0.42
+    }
+    child "helmet" {
+        shape "sphere" color="#a8a8b0" batch=#true cast-shadow=#false {
+            size 0.36 0.36 0.36
+        }
+        transform {
+            position 0 1.4 0
+        }
+    }
+    child "crest" {
+        shape "box" color="#b02020" batch=#true cast-shadow=#false {
+            size 0.06 0.16 0.34
+        }
+        transform {
+            position 0 1.7 0
+        }
+    }
+    child "shield" {
+        shape "box" color="#b08d3a" batch=#true cast-shadow=#false {
+            size 0.7 1.0 0.08
+        }
+        transform {
+            position 0 0.3 0.28
+        }
+    }
+}
+
+prefab "pikeman" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.48 1.45 0.48
+    }
+    child "helmet" {
+        shape "sphere" color="#b8bcc4" batch=#true cast-shadow=#false {
+            size 0.4 0.3 0.4
+        }
+        transform {
+            position 0 1.38 0
+        }
+    }
+    child "pike" {
+        shape "cylinder" color="#7a5a34" batch=#true cast-shadow=#false {
+            size 0.05 4.6 0.05
+        }
+        transform {
+            position 0.26 0.9 -0.4
+            rotation 30 0 0
+        }
+    }
+}
+
+prefab "archer" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.44 1.4 0.44
+    }
+    child "hood" {
+        shape "cone" color="#4d6b34" batch=#true cast-shadow=#false {
+            size 0.44 0.5 0.44
+        }
+        transform {
+            position 0 1.32 0
+        }
+    }
+    child "bow" {
+        shape "box" color="#6a4a2a" batch=#true cast-shadow=#false {
+            size 0.05 1.5 0.05
+        }
+        transform {
+            position -0.3 0.3 0.12
+        }
+    }
+}
+
+prefab "musketeer" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.46 1.45 0.46
+    }
+    child "belts" {
+        shape "box" color="#ece6d6" batch=#true cast-shadow=#false {
+            size 0.48 0.12 0.48
+        }
+        transform {
+            position 0 0.95 0
+        }
+    }
+    child "hat" {
+        shape "cylinder" color="#1e1e24" batch=#true cast-shadow=#false {
+            size 0.36 0.42 0.36
+        }
+        transform {
+            position 0 1.42 0
+        }
+    }
+    child "musket" {
+        shape "cylinder" color="#3a3026" batch=#true cast-shadow=#false {
+            size 0.05 1.5 0.05
+        }
+        transform {
+            position 0.27 0.35 0.08
+        }
+    }
+}
+
+prefab "rifleman" {
+    shape "capsule" color="#808080" batch=#true {
+        size 0.46 1.45 0.46
+    }
+    child "helmet" {
+        shape "sphere" color="#5a6444" batch=#true cast-shadow=#false {
+            size 0.46 0.3 0.46
+        }
+        transform {
+            position 0 1.32 0
+        }
+    }
+    child "rifle" {
+        shape "box" color="#2c2a26" batch=#true cast-shadow=#false {
+            size 0.06 0.06 1.1
+        }
+        transform {
+            position 0.22 0.85 0.3
+        }
+    }
+}
+
+prefab "knight" {
+    shape "box" color="#808080" batch=#true {
+        size 0.75 1.05 1.9
+    }
+    child "head" {
+        shape "box" color="#5a4030" batch=#true cast-shadow=#false {
+            size 0.32 0.5 0.62
+        }
+        transform {
+            position 0 0.95 1.0
+        }
+    }
+    child "rider" {
+        shape "cylinder" color="#c0c4cc" batch=#true {
+            size 0.46 0.95 0.46
+        }
+        transform {
+            position 0 1.05 -0.15
+        }
+    }
+    child "helm" {
+        shape "box" color="#c0c4cc" batch=#true cast-shadow=#false {
+            size 0.34 0.4 0.34
+        }
+        transform {
+            position 0 2.0 -0.15
+        }
+    }
+    child "lance" {
+        shape "cylinder" color="#d8c8a0" batch=#true cast-shadow=#false {
+            size 0.07 3.2 0.07
+        }
+        transform {
+            position 0.32 1.3 -0.6
+            rotation 75 0 0
+        }
+    }
+}
+
+prefab "hussar" {
+    shape "box" color="#808080" batch=#true {
+        size 0.62 0.95 1.75
+    }
+    child "head" {
+        shape "box" color="#3c2a1e" batch=#true cast-shadow=#false {
+            size 0.3 0.48 0.58
+        }
+        transform {
+            position 0 0.85 0.92
+        }
+    }
+    child "rider" {
+        shape "cylinder" color="#2a2e48" batch=#true {
+            size 0.42 0.9 0.42
+        }
+        transform {
+            position 0 0.95 -0.1
+        }
+    }
+    child "busby" {
+        shape "cylinder" color="#141414" batch=#true cast-shadow=#false {
+            size 0.32 0.5 0.32
+        }
+        transform {
+            position 0 1.85 -0.1
+        }
+    }
+    child "sabre" {
+        shape "box" color="#dcdce4" batch=#true cast-shadow=#false {
+            size 0.04 0.9 0.06
+        }
+        transform {
+            position 0.3 1.3 0.1
+            rotation 30 0 0
+        }
+    }
+}
+
+prefab "cannon" {
+    shape "box" color="#808080" batch=#true {
+        size 0.9 0.45 1.5
+    }
+    child "barrel" {
+        shape "cylinder" color="#2a2a2e" batch=#true {
+            size 0.32 1.9 0.32
+        }
+        transform {
+            position 0 0.55 -0.4
+            rotation 80 0 0
+        }
+    }
+    child "wheel-left" {
+        shape "cylinder" color="#6a4a2a" batch=#true {
+            size 1.0 0.12 1.0
+        }
+        transform {
+            position -0.45 0.5 0
+            rotation 0 0 90
+        }
+    }
+    child "wheel-right" {
+        shape "cylinder" color="#6a4a2a" batch=#true {
+            size 1.0 0.12 1.0
+        }
+        transform {
+            position 0.57 0.5 0
+            rotation 0 0 90
+        }
+    }
+    child "gunner" {
+        shape "cylinder" color="#2a2e48" batch=#true {
+            size 0.42 1.4 0.42
+        }
+        transform {
+            position 0.9 0 -0.9
+        }
+    }
+}
+
+prefab "tank" {
+    shape "box" color="#808080" batch=#true {
+        size 2.2 0.95 3.8
+    }
+    child "tread-left" {
+        shape "box" color="#26262a" batch=#true {
+            size 0.55 0.75 4.0
+        }
+        transform {
+            position -1.2 0 0
+        }
+    }
+    child "tread-right" {
+        shape "box" color="#26262a" batch=#true {
+            size 0.55 0.75 4.0
+        }
+        transform {
+            position 1.2 0 0
+        }
+    }
+    child "turret" {
+        shape "box" color="#4a5040" batch=#true {
+            size 1.4 0.65 1.7
+        }
+        transform {
+            position 0 0.95 -0.2
+        }
+    }
+    child "gun" {
+        shape "cylinder" color="#2c2c2c" batch=#true {
+            size 0.16 2.4 0.16
+        }
+        transform {
+            position 0 1.28 0.5
+            rotation 90 0 0
+        }
+    }
+}
+
+prefab "guard" {
+    shape "box" color="#808080" batch=#true {
+        size 0.75 1.05 1.9
+    }
+    child "head" {
+        shape "box" color="#e8e0d0" batch=#true cast-shadow=#false {
+            size 0.32 0.5 0.62
+        }
+        transform {
+            position 0 0.95 1.0
+        }
+    }
+    child "rider" {
+        shape "cylinder" color="#d4b04a" batch=#true {
+            size 0.46 0.95 0.46
+        }
+        transform {
+            position 0 1.05 -0.15
+        }
+    }
+    child "plume" {
+        shape "cone" color="#f0f0f0" batch=#true cast-shadow=#false {
+            size 0.3 0.6 0.3
+        }
+        transform {
+            position 0 2.0 -0.15
+        }
+    }
+}
+
+// The leader: a gilded rider on a white horse under a great standard.
+prefab "general" {
+    shape "box" color="#808080" batch=#true {
+        size 0.8 1.1 2.0
+    }
+    child "head" {
+        shape "box" color="#f2eee6" batch=#true cast-shadow=#false {
+            size 0.34 0.52 0.66
+        }
+        transform {
+            position 0 1.0 1.05
+        }
+    }
+    child "rider" {
+        shape "cylinder" color="#e8c050" batch=#true {
+            size 0.5 1.0 0.5
+        }
+        transform {
+            position 0 1.1 -0.15
+        }
+    }
+    child "hat" {
+        shape "cone" color="#1a1a1a" batch=#true cast-shadow=#false {
+            size 0.5 0.4 0.5
+        }
+        transform {
+            position 0 2.1 -0.15
+        }
+    }
+    child "staff" {
+        shape "cylinder" color="#e6dcc4" batch=#true cast-shadow=#false {
+            size 0.08 5.2 0.08
+        }
+        transform {
+            position -0.45 0.6 -0.5
+        }
+    }
+    child "standard" {
+        shape "box" color="#e8c050" batch=#true cast-shadow=#false {
+            size 1.4 0.9 0.06
+        }
+        transform {
+            position -1.15 4.8 -0.5
+        }
+    }
+}
+
+// Shots in flight. Each is turned along its path as it flies.
+prefab "shot-arrow" {
+    shape "box" color="#efe4c4" batch=#true cast-shadow=#false {
+        size 0.05 0.05 0.9
+    }
+}
+prefab "shot-bullet" {
+    shape "box" color="#fff2a8" batch=#true cast-shadow=#false {
+        size 0.06 0.06 1.6
+    }
+}
+prefab "shot-ball" {
+    shape "sphere" color="#1c1c1c" batch=#true {
+        size 0.34 0.34 0.34
+    }
+}
+prefab "shot-shell" {
+    shape "box" color="#ffd070" batch=#true cast-shadow=#false {
+        size 0.14 0.14 0.7
+    }
+}
+prefab "shot-none" {
+    shape "sphere" color="#ffffff" batch=#true {
+        size 0.1 0.1 0.1
+    }
+}

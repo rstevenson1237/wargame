@@ -1,21 +1,33 @@
-// The page: starts the engine with the game's plugins, boots the menus and reports to checks through a test hook.
+// The page: starts the engine with the game's plugins, the muster panel, the battle HUD and the camera, boots the
+// menus and reports to checks through a test hook.
 //
 // Address options: `?debug=1` shows the frame budget and the replay panel. `?loop=manual` stops the clock so a check
-// steps the game itself through `__engineTest.step`; menus are then off unless `&menus=1`.
+// steps the game itself through `__engineTest.step`; menus are then off unless `&menus=1`. `?map=` picks the map.
+// `?armies=random` fills both sides at random on load (the default when menus are on).
 
-import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
-import { findByName, type CompiledContent, reloadContent } from 'display-engine/content';
+import './page/style.css';
+import { ENGINE_VERSION } from 'display-engine/core';
+import { type CompiledContent, LevelKind, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { budgetOverlay, replayPanel } from 'display-engine/debug';
 import { createEngine, type ClientPlugin, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
-import { CharacterBody, physicsPlugin } from 'display-engine/physics';
 import { uiPlugin } from 'display-engine/ui';
-import { artgenPlugin } from 'display-engine/artgen';
-import { controlsPlugin } from './controls.ts';
+import { procgenPlugin } from 'display-engine/procgen';
+import { effectsPlugin } from 'display-engine/effects';
+import { heightAt } from 'display-engine/procgen/gen';
+import { audioPlugin } from 'display-engine/audio';
+import { Vector3 } from 'three';
 import { content } from './content.gen.ts';
-import { HEADLESS } from './headless.ts';
-import { game, Walker } from './sim/game.ts';
+import { HEADLESS, SEED } from './headless.ts';
+import { game } from './sim/game.ts';
+import { Battle, Regiment, Soldier } from './sim/components.ts';
+import { armyCost, regimentCount } from './sim/muster.ts';
+import { strengthOf } from './sim/battle.ts';
+import { musterPanel } from './page/muster.ts';
+import { battleHud } from './page/hud.ts';
+import { readArmy, sendArmy, type Army } from './page/armies.ts';
+import { groundPoint } from './page/picking.ts';
 
 /** What browser checks read (see CLAUDE.md, "Checks"). */
 interface TestHook {
@@ -23,6 +35,10 @@ interface TestHook {
   error?: string;
   info: Record<string, unknown>;
   step?(ticks: number, alpha?: number): void;
+  /** CSS pixels on the canvas for a ground point, or null when it is off screen. */
+  screenOf?(x: number, z: number): { x: number; y: number } | null;
+  /** The ground under a canvas point. */
+  groundOf?(x: number, y: number): { x: number; z: number } | null;
   warnings: string[];
 }
 const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [] };
@@ -31,27 +47,68 @@ const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warning
 const params = new URLSearchParams(location.search);
 const manual = params.get('loop') === 'manual';
 const menus = params.get('menus') === null ? !manual : params.get('menus') === '1';
+const MAPS = ['meadow', 'ridge', 'forest', 'valley'].filter((m) => content.has(LevelKind, m));
+const firstMap = params.get('map') ?? content.game.startLevel!;
+const randomStart = params.get('armies') === null ? menus : params.get('armies') === 'random';
 
 const input = inputPlugin();
 const ui = uiPlugin({ input });
-const controls = controlsPlugin(input);
 const budgets = budgetOverlay();
 const panel = replayPanel({ game: HEADLESS.id });
+const effects = effectsPlugin();
+const audio = audioPlugin({ ui });
 
-/** Puts the camera behind the player whenever a level load makes a new one, and fills the HUD. Reads the world only. */
-let following: Entity = 0;
-const follow: ClientPlugin = {
-  name: 'follow',
+/** The armies to set on the next map loaded: for rematches and map changes. */
+let pending: [Army, Army] | undefined;
+/** The armies as they stood when the last battle began. */
+let lastArmies: [Army, Army] | undefined;
+let firstLoad = true;
+let engineRef: Engine | undefined;
+
+const muster = musterPanel({
+  ui,
+  maps: MAPS,
+  loadMap(map, armies) {
+    pending = armies;
+    void ui.play(map);
+  },
+  begun(armies) { lastArmies = armies; },
+});
+
+const hud = battleHud({
+  ui,
+  rematch() {
+    pending = lastArmies;
+    void ui.restart();
+  },
+  newBattle() {
+    const e = engineRef!;
+    pending = [{ leader: readArmy(e.world, 0).leader, blocks: [] }, { leader: readArmy(e.world, 1).leader, blocks: [] }];
+    void ui.restart();
+  },
+});
+
+/** Points the field camera at the map on each new level, and sets the armies waiting for it. Reads the world only. */
+const field: ClientPlugin = {
+  name: 'field',
   client: (engine: Engine) => ({
-    frameStart() {
-      const player = findByName(engine.world, 'player');
-      if (player === following) return;
-      following = player;
-      if (player !== 0) controls.start();
-    },
-    frameEnd() {
-      const walker = following === 0 ? undefined : engine.world.get(following, Walker);
-      ui.values.set('distance', Math.floor(walker?.walked ?? 0));
+    levelLoaded() {
+      engine.cameras.use('field', { blend: 0 });
+      // The muster panel covers the left of the screen: look a little to its right.
+      engine.cameras.focusOn(new Vector3(-14, 0, 0));
+      const armies = pending;
+      pending = undefined;
+      if (armies !== undefined) {
+        sendArmy(engine, 0, armies[0]);
+        sendArmy(engine, 1, armies[1]);
+      } else if (firstLoad && randomStart) {
+        muster.randomise();
+      } else {
+        // A fresh map with no armies: each side still gets a leader.
+        sendArmy(engine, 0, { leader: 'strategos', blocks: [] });
+        sendArmy(engine, 1, { leader: 'warlord', blocks: [] });
+      }
+      firstLoad = false;
     },
   }),
 };
@@ -60,48 +117,65 @@ const r = (n: number): number => Math.round(n * 1000) / 1000;
 
 function report(engine: Engine): void {
   const world = engine.world;
-  const player = findByName(world, 'player');
-  const at = player === 0 ? undefined : world.get(player, Transform)!.position;
+  const battle = world.resource(Battle);
+  const regiments: Record<string, unknown>[] = [];
+  for (const e of world.query(Regiment)) {
+    const g = world.get(e, Regiment)!;
+    regiments.push({ entity: e, team: g.team, type: g.type, leader: g.leader, status: g.status, alive: g.alive, morale: r(g.morale), kills: g.kills });
+  }
   hook.info = {
     engine: ENGINE_VERSION,
     level: engine.level,
     tick: world.tick,
     paused: engine.paused,
-    ui: { state: ui.state },
-    player: at === undefined ? null : {
-      at: [r(at.x), r(at.y), r(at.z)],
-      grounded: world.get(player, CharacterBody)?.grounded ?? null,
-      walked: r(world.get(player, Walker)?.walked ?? 0),
-    },
+    ui: { state: ui.state, screens: [...ui.screens] },
+    battle: { ...battle },
+    blue: { cost: armyCost(world, 0), regiments: regimentCount(world, 0), strength: r(strengthOf(world, 0)) },
+    red: { cost: armyCost(world, 1), regiments: regimentCount(world, 1), strength: r(strengthOf(world, 1)) },
+    soldiers: world.query(Soldier).size,
+    regiments,
+    muster: { side: muster.side, picked: muster.picked },
+    log: [...hud.log],
+    results: hud.resultsOpen,
+    camera: { active: engine.cameras.active, at: engine.view.position.toArray().map(r), focus: engine.cameras.state?.focus.toArray().map(r) ?? null },
     stats: engine.stats(),
+    effects: effects.stats(),
+    audio: audio.stats(),
     budget: budgets.state ?? null,
   };
 }
 
 async function start(): Promise<void> {
   if (manual) document.querySelector<HTMLElement>('#view')!.classList.add('fixed');
-  const physics = await physicsPlugin();
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    // Order matters: input before what reads it, values for the HUD before the ui.
-    plugins: [scenePlugin, budgets, panel, physics, game, input, follow, controls, ui, artgenPlugin()],
-    seed: HEADLESS.seed,
+    // Order matters: input before what reads it; the game's panels before the ui.
+    plugins: [scenePlugin, budgets, panel, procgenPlugin(), effects, audio, game, input, field, muster, hud, ui],
+    seed: SEED,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
     warn: (m) => { hook.warnings.push(m); console.warn(m); },
   });
+  engineRef = engine;
 
   if (menus) {
-    await ui.boot();
+    await ui.boot({ play: firstMap });
   } else {
-    await engine.loadLevel();
-    await ui.play();
+    await ui.play(firstMap);
   }
 
   hook.step = (ticks, alpha = 0) => {
     engine.advance(ticks, alpha);
     report(engine);
+  };
+  hook.screenOf = (x, z) => {
+    const p = engine.screenPoint(new Vector3(x, heightAt(engine.world, x, z) ?? 0, z));
+    return p.z < -1 || p.z > 1 ? null : { x: r(p.x), y: r(p.y) };
+  };
+  hook.groundOf = (x, y) => {
+    const g = groundPoint(engine, x, y);
+    return g === null ? null : { x: r(g.x), z: r(g.z) };
   };
   // Saving a KDL file sends the new content to the running game.
   if (import.meta.hot) {

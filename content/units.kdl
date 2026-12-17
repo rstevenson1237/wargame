@@ -1,0 +1,35 @@
+// The regiments a side can buy, from every age. Damage is per blow or shot; armour is taken off each hit, but a hit
+// always does at least 15% of its damage. `piercing` is the share of armour a weapon ignores.
+
+// Ancient spearmen behind round shields. Slow, steady, and deadly to horses.
+unit-type "hoplites" name="unit-hoplites" blurb="blurb-hoplites" era="era-ancient" order=1 prefab="hoplite" men=20 columns=10 spacing=1.1 radius=0.3 hp=12 armour=3 melee=3 reach=1.6 swing=1.1 speed=2.1 morale=70 discipline=0.7 anti-cavalry=2.5 strike-sound="clash" cost=120
+
+// Roman heavy infantry: short swords, big shields, iron discipline.
+unit-type "legionaries" name="unit-legionaries" blurb="blurb-legionaries" era="era-ancient" order=2 prefab="legionary" men=20 columns=10 spacing=1.1 radius=0.3 hp=13 armour=4 melee=4.2 reach=0.9 swing=0.9 speed=2.3 morale=75 discipline=0.85 strike-sound="clash" cost=150
+
+// Renaissance pike blocks: a hedge of points no horse will face.
+unit-type "pikemen" name="unit-pikemen" blurb="blurb-pikemen" era="era-renaissance" order=3 prefab="pikeman" men=24 columns=8 spacing=1.0 radius=0.3 hp=9 armour=1 melee=2.6 reach=2.6 swing=1.2 speed=1.9 morale=65 discipline=0.6 anti-cavalry=3.5 strike-sound="clash" cost=120
+
+// Longbowmen: long range and a steady rain of arrows, but soft if caught.
+unit-type "archers" name="unit-archers" blurb="blurb-archers" era="era-medieval" order=4 prefab="archer" men=16 columns=8 spacing=1.2 radius=0.3 hp=8 armour=0 melee=1.5 reach=0.9 swing=1.2 ranged=3 range=48 min-range=4 reload=2.6 accuracy=0.55 shot="arrow" shot-speed=32 lobbed=#true speed=2.5 morale=45 discipline=0.4 fire-sound="bow" strike-sound="thud" cost=110
+
+// Armoured knights on barded horses. The charge is everything.
+unit-type "knights" name="unit-knights" blurb="blurb-knights" era="era-medieval" order=5 prefab="knight" men=10 columns=5 spacing=1.8 radius=0.55 hp=22 armour=4 melee=5 reach=1.4 swing=1.2 charge=2.6 speed=6 morale=75 discipline=0.6 cavalry=#true strike-sound="clash" cost=200
+
+// Napoleonic light cavalry: fast, keen to ride down shooters and the broken.
+unit-type "hussars" name="unit-hussars" blurb="blurb-hussars" era="era-napoleonic" order=6 prefab="hussar" men=12 columns=6 spacing=1.7 radius=0.5 hp=14 armour=1 melee=3.5 reach=1.3 swing=1 charge=1.9 speed=8 morale=60 discipline=0.45 cavalry=#true strike-sound="clash" cost=140
+
+// Line infantry with muskets and bayonets: slow volleys that hit hard and pierce armour.
+unit-type "musketeers" name="unit-musketeers" blurb="blurb-musketeers" era="era-napoleonic" order=7 prefab="musketeer" men=20 columns=10 spacing=1.1 radius=0.3 hp=9 armour=0 melee=2.4 reach=1.4 swing=1.1 ranged=8 range=36 min-range=2 reload=6 accuracy=0.4 shot="bullet" shot-speed=140 piercing=0.7 speed=2.2 morale=60 discipline=0.65 fire-effect="smoke" impact-effect="puff" fire-sound="musket" strike-sound="clash" cost=150
+
+// Field guns: slow to move and reload, but each ball ploughs through a crowd.
+unit-type "cannon" name="unit-cannon" blurb="blurb-cannon" era="era-napoleonic" order=8 prefab="cannon" men=3 columns=3 spacing=4 radius=0.8 hp=30 armour=2 melee=1 reach=1 swing=1.5 ranged=14 range=85 min-range=8 reload=7 accuracy=0.36 splash=2.8 shot="ball" shot-speed=60 lobbed=#true piercing=0.8 speed=1.2 morale=50 discipline=0.5 vehicle=#true fire-effect="cannon-smoke" impact-effect="blast" fire-sound="cannon" impact-sound="blast" strike-sound="thud" cost=180
+
+// Modern riflemen: accurate, quick to reload, and they know to keep their distance.
+unit-type "riflemen" name="unit-riflemen" blurb="blurb-riflemen" era="era-modern" order=9 prefab="rifleman" men=12 columns=6 spacing=1.6 radius=0.3 hp=10 armour=0 melee=2 reach=1.3 swing=1 ranged=7 range=55 min-range=2 reload=2.4 accuracy=0.42 shot="bullet" shot-speed=200 piercing=0.9 speed=2.7 morale=55 discipline=0.6 fire-effect="flash" impact-effect="puff" fire-sound="rifle" strike-sound="thud" cost=210
+
+// Tanks: nearly proof against swords and arrows, and terrifying to anyone who has never seen one.
+unit-type "tanks" name="unit-tanks" blurb="blurb-tanks" era="era-modern" order=10 prefab="tank" men=2 columns=2 spacing=5 radius=1.4 hp=140 armour=10 melee=6 reach=1.2 swing=1.5 ranged=32 range=70 min-range=3 reload=5 accuracy=0.6 splash=3.2 shot="shell" shot-speed=120 piercing=1 speed=3.6 morale=90 discipline=0.9 fearsome=4 vehicle=#true fire-effect="cannon-smoke" impact-effect="blast" fire-sound="cannon" impact-sound="blast" strike-sound="thud" cost=450
+
+// A leader's mounted retinue. Not for sale: each side's leader brings one.
+unit-type "retinue" name="unit-retinue" blurb="blurb-retinue" era="era-any" order=99 prefab="guard" men=5 columns=5 spacing=1.8 radius=0.5 hp=24 armour=3 melee=4 reach=1.3 swing=1.1 charge=1.6 speed=6 morale=90 discipline=0.9 cavalry=#true strike-sound="clash" cost=0

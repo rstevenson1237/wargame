@@ -26,8 +26,9 @@ screen "settings" title="settings-title" {
 }
 
 screen "controls" title="controls-title" {
-    item "binding" text="action-move" target="move"
-    item "binding" text="action-jump" target="jump"
+    item "binding" text="action-pan" target="pan"
+    item "binding" text="action-turn" target="turn"
+    item "binding" text="action-zoom" target="zoom"
     item "binding" text="action-pause" target="pause"
     item "button" text="controls-reset" do="reset-bindings"
     item "button" text="common-back" do="back"
