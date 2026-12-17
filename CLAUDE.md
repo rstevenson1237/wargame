@@ -26,7 +26,7 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 - Angles in `src/sim/`: use `sameSin`, `sameCos`, `sameAtan2`, `sameHypot`, `setYaw` and the other `same*` helpers from
   `display-engine/core`, never `Math.sin`, `Math.atan2`, `**` or three.js angle methods. They round differently in Node
   and the browser, and replays would differ.
-- The page (`src/main.ts`, `src/controls.ts`) turns input into commands; it never changes the world itself.
+- The page (`src/main.ts`, `src/page/`) turns input into commands; it never changes the world itself.
 - No binary asset is committed without a recipe that regenerates it. Music files are the one exception.
 - A missing asset shows a placeholder and a warning. It never stops the game.
 
@@ -37,6 +37,7 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `content/` | Levels, prefabs, input, cameras, menus, text and the frame budget, in KDL |
 | `src/sim/` | The game's components, commands and systems |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
+| `src/page/` | The muster panel, the battle HUD and results, mouse picking |
 | `src/content.gen.*`, `content-reference.md`, `art.gen/` | Generated. Rebuild with `npm run content:build` or `npm run art:sync` |
 | `node_modules/display-engine/docs/reference/` | Every engine entry point: what it exports, with signatures and doc comments |
 | `node_modules/display-engine/docs/content-reference.md` | Every engine KDL record and component; this game's own are in `content-reference.md` |

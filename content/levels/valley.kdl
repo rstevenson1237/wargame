@@ -1,0 +1,15 @@
+// The basin: a level floor in the middle and rising ground round the edges, with nowhere to hide.
+level "valley" {
+    environment background="#d8c8a8" {
+        fog "#d8c8a8" near=140 far=300
+        ambient "#c8bca8" intensity=1.25
+        sun "#ffe0b0" intensity=1.3 {
+            direction -0.6 -0.8 -0.2
+        }
+    }
+    generate "terrain" seed=73 size=150 cells=100 height=10 feature=40 octaves=3 roughness=0.45 flat=34 {
+        colors low="#8a9050" high="#b49a68"
+    }
+    generate "scatter" seed=41 prefab="rock" density=0.2 spacing=5 radius=72 clear=40
+    generate "scatter" seed=42 prefab="pine" density=0.3 spacing=5 radius=75 clear=58
+}

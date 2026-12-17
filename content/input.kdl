@@ -1,17 +1,15 @@
-// Controls. `play` is active while walking; `menu` blocks play while a menu shows. The flow record names the menu actions.
+// Controls. `play` is active on the field; `menu` blocks play while a menu shows. The flow record names the menu
+// actions. The mouse (placing blocks) is read by the page itself.
 
-input-context "play" active=#true pointer-lock=#true
+input-context "play" active=#true
 
-axis2 "move" context="play" {
+axis2 "pan" context="play" {
     keys "KeyW" "KeyS" "KeyA" "KeyD"
     pad "LeftStick"
 }
-action "jump" context="play" {
-    keys "Space"
-    pad "A"
-}
-axis2 "look" context="play" mouse="move" {
-    pad "RightStick"
+axis "turn" context="play" {
+    keys "KeyE" "KeyQ"
+    pad "RightStickX"
 }
 axis "zoom" context="play" mouse="wheel" scale=0.01 {
     keys "Equal" "Minus"

@@ -1,0 +1,28 @@
+// Rolling meadows: gentle slopes, two copses either side of the middle.
+level "meadow" {
+    environment background="#a9c4dc" {
+        fog "#a9c4dc" near=130 far=280
+        ambient "#b4bccc" intensity=1.25
+        sun "#fff2d8" intensity=1.25 {
+            direction -0.45 -1 -0.3
+        }
+    }
+    generate "terrain" seed=7 size=150 cells=100 height=5 feature=45 octaves=3 roughness=0.45 {
+        colors low="#5f7d45" high="#a3a070"
+    }
+    spawn "woods" {
+        at -30 0 -2
+        woodland radius=9
+    }
+    generate "scatter" seed=11 prefab="tree" density=7 spacing=2.6 radius=9 {
+        at -30 0 -2
+    }
+    spawn "woods" {
+        at 32 0 4
+        woodland radius=7
+    }
+    generate "scatter" seed=12 prefab="tree" density=7 spacing=2.6 radius=7 {
+        at 32 0 4
+    }
+    generate "scatter" seed=13 prefab="rock" density=0.05 spacing=6 radius=60 clear=0
+}

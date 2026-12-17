@@ -1,0 +1,144 @@
+// The game's components, resource, commands and events. Everything a system writes is `.state()`, so saves and the
+// replay hash hold it: regiments and soldiers are made by code, not by level files.
+
+import { defineCommand, defineComponent, defineEvent, defineResource, t } from 'display-engine/core';
+
+/** The two sides. Blue deploys in the south (+z) and faces north; red deploys in the north and faces south. */
+export const TEAMS = ['blue', 'red'] as const;
+
+/**
+ * A regiment. Before battle it is a block on the map; once the battle begins its men are `Soldier` entities and the
+ * regiment entity carries the banner at their centre and its orders, morale and score.
+ */
+export const Regiment = defineComponent('Regiment', {
+  team: t.int(0).state(),
+  type: t.str('').state(),
+  /** The leader's id for a leader's retinue, else empty. */
+  leader: t.str('').state(),
+  status: t.oneOf('block', 'advancing', 'holding', 'engaged', 'routing', 'destroyed').state(),
+  /** Where the block stood, for rematches. */
+  deployX: t.num(0).state(),
+  deployZ: t.num(0).state(),
+  /** The formation's anchor: the point the men keep their places around, and the way it faces (yaw, radians). */
+  ax: t.num(0).state(),
+  az: t.num(0).state(),
+  facing: t.num(0).state(),
+  /** The middle of the men still fighting, and how many are. */
+  cx: t.num(0).state(),
+  cz: t.num(0).state(),
+  men: t.int(0).state(),
+  alive: t.int(0).state(),
+  morale: t.num(0).state(),
+  /** The enemy regiment it marches on. */
+  target: t.entity().state(),
+  /** Inside its own leader's aura this tick. */
+  inspired: t.bool(false).state(),
+  /** True once it has rallied: a regiment rallies once. */
+  rallied: t.bool(false).state(),
+  /** Seconds since its last loss. */
+  quiet: t.num(0).state(),
+  /** Score. */
+  kills: t.int(0).state(),
+  losses: t.int(0).state(),
+  fled: t.int(0).state(),
+  shots: t.int(0).state(),
+  hits: t.int(0).state(),
+  damage: t.num(0).state(),
+  /** Seconds into the battle when it broke, or -1. */
+  brokeAt: t.num(-1).state(),
+});
+
+/** One man, horse, gun or tank of a regiment. */
+export const Soldier = defineComponent('Soldier', {
+  regiment: t.entity().state(),
+  team: t.int(0).state(),
+  type: t.str('').state(),
+  /** Place in the formation, from the front left. */
+  slot: t.int(0).state(),
+  hp: t.num(1).state(),
+  /** Seconds until the next blow or shot. */
+  wait: t.num(0).state(),
+  target: t.entity().state(),
+  /** Ticks until it looks for a new target. */
+  look: t.int(0).state(),
+  /** Seconds it has run at speed: a long enough run makes the next blow a charge. */
+  run: t.num(0).state(),
+  routing: t.bool(false).state(),
+});
+
+/** A shot in flight: decided when fired, drawn as it flies, and applied where it lands. */
+export const Shell = defineComponent('Shell', {
+  team: t.int(0).state(),
+  type: t.str('').state(),
+  regiment: t.entity().state(),
+  target: t.entity().state(),
+  hit: t.bool(false).state(),
+  fromX: t.num(0).state(),
+  fromY: t.num(0).state(),
+  fromZ: t.num(0).state(),
+  toX: t.num(0).state(),
+  toY: t.num(0).state(),
+  toZ: t.num(0).state(),
+  /** Seconds in flight so far, of `time`, and the top of its arc above the straight line. */
+  flown: t.num(0).state(),
+  time: t.num(1).state(),
+  arc: t.num(0).state(),
+  /** Multiplier from a flank or rear shot, decided when fired. */
+  bonus: t.num(1).state(),
+});
+
+/** A fallen soldier: it lies where it fell for the rest of the battle. */
+export const Fallen = defineComponent('Fallen', {
+  team: t.int(0).state(),
+});
+
+/** Woods: slow going and cover from shots, within `radius` metres. Trees are scattered over it for the look. */
+export const Woodland = defineComponent('Woodland', {
+  radius: t.num(8),
+});
+
+/** The battle as a whole. */
+export const Battle = defineResource('Battle', {
+  phase: t.oneOf('muster', 'battle', 'over').state(),
+  /** The leader each side chose. */
+  blueLeader: t.str('').state(),
+  redLeader: t.str('').state(),
+  /** Seconds since the battle began. */
+  time: t.num(0).state(),
+  /** 0 blue, 1 red, 2 a draw, -1 none yet. */
+  winner: t.int(-1).state(),
+  /** Why it ended: `rout`, `time`. */
+  reason: t.str('').state(),
+  /** Sim steps per tick: 1, 2 or 4. */
+  speed: t.int(1).state(),
+  /** Whether each side's leader has fallen. */
+  blueLeaderFell: t.bool(false).state(),
+  redLeaderFell: t.bool(false).state(),
+});
+
+// Commands. Both players share one keyboard and mouse, so each muster command names its side.
+
+/** Place a block of `type` for `team` with its centre at (x, z). Refused outside the zone, over budget or overlapping. */
+export const Deploy = defineCommand('deploy', { team: t.int(0), type: t.str(''), x: t.num(0), z: t.num(0) });
+/** Move a block to (x, z), on the same terms. */
+export const MoveBlock = defineCommand('move-block', { regiment: t.entity(), x: t.num(0), z: t.num(0) });
+export const RemoveBlock = defineCommand('remove-block', { regiment: t.entity() });
+/** Choose a side's leader; their retinue's block goes at (x, z), or at the back of the zone when both are 0. */
+export const ChooseLeader = defineCommand('choose-leader', { team: t.int(0), leader: t.str(''), x: t.num(0), z: t.num(0) });
+/** Take every block of a side off the map. */
+export const ClearArmy = defineCommand('clear-army', { team: t.int(0) });
+/** Start the battle. */
+export const Begin = defineCommand('begin', {});
+/** Sim steps per tick, 1 to 4. */
+export const SetSpeed = defineCommand('set-speed', { speed: t.int(1) });
+
+// Events, for the page: the battle log, sounds and the results screen.
+
+export const BattleBegun = defineEvent('battle-begun', {});
+export const Routed = defineEvent('routed', { regiment: t.entity(), team: t.int(0), type: t.str('') });
+export const Rallied = defineEvent('rallied', { regiment: t.entity(), team: t.int(0), type: t.str('') });
+export const Destroyed = defineEvent('destroyed', { regiment: t.entity(), team: t.int(0), type: t.str('') });
+export const LeaderFell = defineEvent('leader-fell', { team: t.int(0), leader: t.str('') });
+export const BattleOver = defineEvent('battle-over', { winner: t.int(-1), reason: t.str('') });
+/** A muster command that was refused, and why (a text id). */
+export const Refused = defineEvent('refused', { team: t.int(0), reason: t.str('') });

@@ -1,0 +1,8 @@
+// The leaders. Each brings a retinue to the field and an aura over the regiments near them; if they fall, the whole
+// army loses heart. Bonuses apply only inside the aura.
+
+leader "strategos" name="leader-strategos" title="title-strategos" blurb="blurb-strategos" order=1 prefab="general" retinue="retinue" aura=26 morale=18 rally=3 accuracy=0.06 loss=22 doctrine="steady"
+leader "warlord" name="leader-warlord" title="title-warlord" blurb="blurb-warlord" order=2 prefab="general" retinue="retinue" aura=18 morale=8 rally=1 melee=1.3 speed=1.12 loss=30 doctrine="aggressive"
+leader "marshal" name="leader-marshal" title="title-marshal" blurb="blurb-marshal" order=3 prefab="general" retinue="retinue" aura=24 morale=10 rally=2 reload=0.75 accuracy=0.08 loss=25 doctrine="steady"
+leader "khan" name="leader-khan" title="title-khan" blurb="blurb-khan" order=4 prefab="general" retinue="retinue" aura=22 morale=8 rally=2 melee=1.1 speed=1.25 loss=25 doctrine="flanking"
+leader "iron" name="leader-iron" title="title-iron" blurb="blurb-iron" order=5 prefab="general" retinue="retinue" aura=20 morale=30 rally=5 loss=35 doctrine="steady"

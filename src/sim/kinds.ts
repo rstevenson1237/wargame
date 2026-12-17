@@ -1,0 +1,137 @@
+// The game's content kinds: unit types, leaders and the battle rules. Every tuning number lives in KDL records of
+// these kinds (content/units.kdl, content/leaders.kdl, content/rules.kdl); the systems only read them.
+
+import { defineKind, t } from 'display-engine/core';
+
+/** A kind of regiment: how many men it has, how they look, fight, move and hold their nerve, and what it costs. */
+export const UnitType = defineKind('unit-type', {
+  /** Text ids for the muster panel. */
+  name: t.str(''),
+  blurb: t.str(''),
+  era: t.str(''),
+  /** Where it sorts in the muster panel. */
+  order: t.int(0),
+  /** The prefab of one soldier, and of the mark on top of the block before battle. */
+  prefab: t.ref('prefab', ''),
+  icon: t.ref('prefab', ''),
+  men: t.int(16),
+  columns: t.int(8),
+  /** Metres between soldiers in formation. */
+  spacing: t.num(1.2),
+  /** How far a soldier's body reaches, for spacing in a crowd. */
+  radius: t.num(0.35),
+  hp: t.num(10),
+  armour: t.num(0),
+  /** Damage of one melee blow, how far it reaches, and seconds between blows. */
+  melee: t.num(2),
+  reach: t.num(1),
+  swing: t.num(1),
+  /** Damage of one shot, from `min-range` to `range` metres, every `reload` seconds. */
+  ranged: t.num(0),
+  range: t.num(0),
+  minRange: t.num(0),
+  reload: t.num(2),
+  /** Chance to hit at point blank. It falls with distance. */
+  accuracy: t.num(0.5),
+  /** Metres around the point of impact that a shot also hurts. */
+  splash: t.num(0),
+  /** How a shot looks and flies. Lobbed shots fly over friends. */
+  shot: t.oneOf('none', 'arrow', 'bullet', 'ball', 'shell'),
+  shotSpeed: t.num(40),
+  lobbed: t.bool(false),
+  /** Share of the target's armour a hit ignores. */
+  piercing: t.num(0),
+  /** Damage multiplier against cavalry. Above 1, the unit also braces against a cavalry charge. */
+  antiCavalry: t.num(1),
+  /** Damage multiplier of the first blow after a run-up. */
+  charge: t.num(1),
+  speed: t.num(2),
+  morale: t.num(60),
+  /** From 0 to 1: how little losses shake the regiment. */
+  discipline: t.num(0.5),
+  /** Morale a second it takes from enemy regiments close by. */
+  fearsome: t.num(0),
+  cavalry: t.bool(false),
+  vehicle: t.bool(false),
+  /** Effects (content/effects.kdl) played when it fires, and where its shot lands. */
+  fireEffect: t.str(''),
+  impactEffect: t.str(''),
+  /** Sounds (content/audio.kdl) of a shot, of where it lands, and of a melee blow. */
+  fireSound: t.str(''),
+  impactSound: t.str(''),
+  strikeSound: t.str(''),
+  cost: t.int(100),
+});
+
+/** A leader: their own retinue on the field, an aura that lifts nearby regiments, and a way of fighting. */
+export const Leader = defineKind('leader', {
+  name: t.str(''),
+  title: t.str(''),
+  blurb: t.str(''),
+  order: t.int(0),
+  /** The leader's own figure; the rest of the retinue are `retinue` soldiers. */
+  prefab: t.ref('prefab', ''),
+  retinue: t.ref('unit-type', ''),
+  /** Metres from the leader that the aura reaches. */
+  aura: t.num(20),
+  /** Added to morale, and morale regained a second, inside the aura. */
+  morale: t.num(0),
+  rally: t.num(0),
+  /** Multipliers inside the aura. */
+  melee: t.num(1),
+  reload: t.num(1),
+  speed: t.num(1),
+  /** Added to the chance to hit inside the aura. */
+  accuracy: t.num(0),
+  /** Morale every regiment of the army loses when the leader falls. */
+  loss: t.num(25),
+  /** How the army fights: hold for the enemy, go straight in, or send the horse round the flanks. */
+  doctrine: t.oneOf('steady', 'aggressive', 'flanking'),
+});
+
+/** The battle rules. The game reads the record `default`. */
+export const Rules = defineKind('rules', {
+  /** Points each army may spend, and the most regiments it may field. */
+  budget: t.int(1500),
+  regiments: t.int(10),
+  /** Half the battlefield's side, in metres: the playing area is a square from -half to half. */
+  half: t.num(50),
+  /** Each deployment zone runs from `zone-front` metres off the centre line to `zone-back`. */
+  zoneFront: t.num(14),
+  zoneBack: t.num(46),
+  /** Block colours of the two sides, and the colour of their soldiers. */
+  blue: t.color('#2f6fd6'),
+  red: t.color('#c8392b'),
+  /** Seconds before a battle is called on the strength left. */
+  timeLimit: t.num(300),
+  /** Morale lost when a regiment loses all its men, spread over each man lost. */
+  lossShock: t.num(140),
+  /** Morale lost when a friendly regiment close by breaks, and how close counts. */
+  routShock: t.num(12),
+  routRadius: t.num(22),
+  /** Morale regained a second while not under attack. */
+  recover: t.num(1.5),
+  /** Extra damage from the side and from behind, and the morale a blow from behind costs. */
+  flank: t.num(1.25),
+  rear: t.num(1.6),
+  rearShock: t.num(0.6),
+  /** Morale at which a routing regiment rallies, if its leader is close and no enemy is. */
+  rallyAt: t.num(35),
+  /** Share of a braced spearman's blow, times its anti-cavalry, that a charging horseman takes. */
+  brace: t.num(0.6),
+  /** Morale a charging blow takes from its target's regiment, times the charge multiplier. */
+  chargeShock: t.num(1),
+  /** Seconds a cavalry soldier must run before its blow counts as a charge. */
+  runUp: t.num(1.2),
+  /** Woods: speed multiplier and the chance a shot into them still hits. */
+  woodsSpeed: t.num(0.6),
+  woodsCover: t.num(0.55),
+  /** Chance to hit, per metre the shooter stands above the target. */
+  heightAim: t.num(0.015),
+  /** Seconds a steady army holds its foot before advancing anyway. */
+  steadyWait: t.num(35),
+  /** Metres from an enemy at which a regiment's men break formation to fight. */
+  engage: t.num(9),
+  /** Metres of terrain that one cell of the generated map covers: for slope. */
+  slopeStep: t.num(1.5),
+});
