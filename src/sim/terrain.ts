@@ -120,6 +120,22 @@ function distanceField(mask: Uint8Array, n: number, step: number, inside: boolea
   return d;
 }
 
+/**
+ * artgen's map for a spec, remembered for the last few specs: every sim in one process (Node tests, a rematch) that
+ * loads the same field gets the same map without making it again. The map is only read, never changed.
+ */
+const maps = new Map<string, ReturnType<typeof generateMap>>();
+function mapOf(spec: Parameters<typeof generateMap>[0]): ReturnType<typeof generateMap> {
+  const key = JSON.stringify(spec);
+  let map = maps.get(key);
+  if (map === undefined) {
+    map = generateMap(spec);
+    if (maps.size >= 8) maps.delete(maps.keys().next().value!);
+    maps.set(key, map);
+  }
+  return map;
+}
+
 const ground = t.oneOf(...GROUND_TYPES);
 const point = t.list(t.struct({ x: t.num(0), z: t.num(0) }, { args: ['x', 'z'] }), { each: 'point' });
 
@@ -196,7 +212,7 @@ export const BattlefieldGen = defineGenerator('battlefield', {
         feature: Math.max(1, s.feature / unit),
       },
     });
-    const map = generateMap(spec);
+    const map = mapOf(spec);
     const swap = new Map<number, number>();
     for (const w of s.swaps) swap.set(G[w.from], G[w.to]);
     const ARTGEN: Record<string, GroundTypeId> = {
