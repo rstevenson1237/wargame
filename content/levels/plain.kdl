@@ -7,10 +7,32 @@ level "plain" {
             direction -0.45 -1 -0.3
         }
     }
-    generate "battlefield" seed=101 size=340 cells=170 height=5 feature=70 octaves=3 roughness=0.45 {
-        colors low="#5f7d45" high="#a3a070"
+    generate "battlefield" seed=101 size=340 cells=170 biome="temperate" height=5 relief=0.3 roughness=0.35 moisture=0.55 feature=90 farmland=0.6 plot=30 {
+        swap "forest" "meadow"
+        swap "desert" "field"
         hill -60 0 radius=45 height=4
         hill 70 -10 radius=50 height=5
+        paint "forest" -138 -40 radius=18
+        paint "forest" -130 60 radius=16
+        paint "forest" 135 35 radius=18
+        paint "forest" 128 -70 radius=15
+        paint "forest" 40 65 radius=9
+        paint "forest" -45 -70 radius=10
+        // A mill pond by the village.
+        paint "water" -28 -14 radius=10 depth=1.4
+        // The village crossroads.
+        road width=4 {
+            point -172 6
+            point -95 15
+            point 0 0
+            point 100 -12
+            point 172 -4
+        }
+        road width=4 {
+            point 10 -172
+            point 0 0
+            point -6 172
+        }
     }
     spawn "town" {
         at 0 0 0

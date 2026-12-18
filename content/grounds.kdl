@@ -1,0 +1,87 @@
+// The grounds of a generated battlefield (src/sim/terrain.ts makes them; `groundTypeAt` names the one at a point)
+// and the biomes that colour them. `slow` is the share of their pace men keep on the ground, `cover` the share of
+// shots that still hit them there: open ground is 1 and 1.
+
+ground "grass" name="ground-grass" color="#6a9a43" slow=1 cover=1
+ground "meadow" name="ground-meadow" color="#8bb256" slow=1 cover=1
+ground "field" name="ground-field" color="#d4bf62" slow=0.95 cover=0.9
+ground "scrub" name="ground-scrub" color="#84984c" slow=0.85 cover=0.85 horse=0.9
+ground "forest" name="ground-forest" color="#3e6c34" slow=0.6 cover=0.55 horse=0.8 wheels=0.6 hides=#true
+ground "marsh" name="ground-marsh" color="#5e7d5a" slow=0.45 cover=1 horse=0.7 wheels=0.5
+ground "sand" name="ground-sand" color="#dcc690" slow=0.8 cover=1 wheels=0.7
+ground "desert" name="ground-desert" color="#cba56a" slow=0.9 cover=1
+ground "rock" name="ground-rock" color="#8b8781" slow=0.7 cover=0.8 horse=0.6 wheels=0.4
+ground "snow" name="ground-snow" color="#eef2f5" slow=0.7 cover=1 wheels=0.8
+ground "road" name="ground-road" color="#a68e68" slow=1.15 cover=1
+ground "ford" name="ground-ford" color="#7aa7b4" slow=0.5 cover=1 wheels=0.8
+ground "water" name="ground-water" color="#3f7fa0" slow=0.35 cover=1 horse=0.8 wheels=0
+ground "deep" name="ground-deep" color="#24557a" slow=0 cover=1
+ground "ice" name="ground-ice" color="#d3e6ee" slow=0.8 cover=1
+
+// Green summer country: the grounds' own colours.
+biome "temperate"
+
+// Late summer farmland: ripe wheat, cut hay, and grass gone a little gold.
+biome "harvest" lift=0.1 {
+    tint "grass" "#77a046"
+    tint "meadow" "#a0b75c"
+    tint "field" "#dcc25e"
+}
+
+// October: browning grass and woods turning.
+biome "autumn" lift=0.1 {
+    tint "grass" "#7f9a4a"
+    tint "meadow" "#9aa95a"
+    tint "field" "#b9a05e"
+    tint "scrub" "#949150"
+    tint "forest" "#8a6a2e"
+}
+
+// Dry hills round the Mediterranean: olive scrub, pale stone, sunburnt grass.
+biome "arid" lift=0.14 {
+    tint "grass" "#a1ad66"
+    tint "meadow" "#b6b877"
+    tint "scrub" "#87924f"
+    tint "desert" "#c9b27c"
+    tint "rock" "#c0b29a"
+    tint "forest" "#5c6e3c"
+}
+
+// Sand sea and gravel plain: water is the rare green of an oasis.
+biome "desert" shallow="#4fa3a0" deep="#2a6d78" lift=0.08 {
+    tint "grass" "#8fa257"
+    tint "desert" "#dac79a"
+    tint "sand" "#e9dbaf"
+    tint "scrub" "#a9a56e"
+    tint "rock" "#a89f92"
+    tint "road" "#c6b08a"
+}
+
+// Moor and mountain: heather, bracken and grey stone.
+biome "highland" shallow="#4d7f93" deep="#1d4561" lift=0.16 {
+    tint "grass" "#6c8f4c"
+    tint "meadow" "#84985a"
+    tint "scrub" "#7f8a64"
+    tint "rock" "#8a8984"
+    tint "forest" "#2f553a"
+}
+
+// Fen and water meadow: rich green, reed beds and pools.
+biome "wetland" shallow="#4f8a8a" deep="#24525e" clarity=0.2 {
+    tint "grass" "#5f9147"
+    tint "meadow" "#79a552"
+    tint "marsh" "#6b8a70"
+    tint "scrub" "#7c8f4f"
+}
+
+// Snow over everything, dark pines and grey ice.
+biome "winter" shallow="#6a93a8" deep="#2c5470" lift=0.04 speckle=0.03 {
+    tint "grass" "#e6ecef"
+    tint "meadow" "#dfe7eb"
+    tint "field" "#d8dfe2"
+    tint "scrub" "#c9d2d2"
+    tint "forest" "#2c4a3a"
+    tint "rock" "#7d8087"
+    tint "road" "#a29a8e"
+    tint "marsh" "#b9c6c4"
+}

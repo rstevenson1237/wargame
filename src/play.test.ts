@@ -7,7 +7,13 @@ import { heightAt } from 'display-engine/procgen/gen';
 import { headlessGame } from './headless.ts';
 import { Battle, Begin, ChooseLeader, Deploy, Fallen, Refused, Regiment, Soldier } from './sim/components.ts';
 import { armyCost, regimentCount, rulesOf } from './sim/muster.ts';
-import { ArmyList, UnitType } from './sim/kinds.ts';
+import { ArmyList, Battlefield, UnitType } from './sim/kinds.ts';
+import { content } from './content.gen.ts';
+import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
+import { canSee, groundOf, insideBox, wallCover } from './sim/ground.ts';
+import { fieldMusic } from './sim/music.ts';
+import { Transform } from 'display-engine/core';
+import { deployProblem, unitOf } from './sim/muster.ts';
 
 type Army = [type: string, x: number, z: number][];
 
@@ -121,6 +127,42 @@ describe('grand fields', () => {
     expect(heightAt(sim.world, 0, -48)! - heightAt(sim.world, 0, 0)!).toBeGreaterThan(8);
   });
 
+  it('lay water and grounds: the Clain is deep, the Roman road fords it, the field is dry', () => {
+    const sim = headlessGame('tours');
+    sim.tick(1);
+    expect(waterDepthAt(sim.world, -80, 140)).toBeGreaterThan(1.2);
+    expect(groundTypeAt(sim.world, -80, 140)).toBe('deep');
+    const ford = waterDepthAt(sim.world, 4, 146);
+    expect(ford).toBeGreaterThan(0.1);
+    expect(ford).toBeLessThan(0.6);
+    expect(groundTypeAt(sim.world, 4, 146)).toBe('ford');
+    expect(groundTypeAt(sim.world, -2, 40)).toBe('road');
+    expect(groundTypeAt(sim.world, -125, -62)).toBe('forest');
+    expect(waterDepthAt(sim.world, 60, 30)).toBe(0);
+    expect(groundTypeAt(sim.world, 999, 0)).toBe('');
+    expect(groundKindOf(sim.world, 'forest').hides).toBe(true);
+    expect(groundKindOf(sim.world, '').slow).toBe(1);
+  });
+
+  it('keep every deployment zone on dry ground, on every map', () => {
+    for (const field of content.ids(Battlefield)) {
+      const sim = headlessGame(field);
+      sim.tick(1);
+      const rules = rulesOf(sim.world, field);
+      let wet = 0, all = 0;
+      for (let x = -rules.half; x <= rules.half; x += 4) {
+        for (let z = rules.zoneFront; z <= rules.zoneBack; z += 4) {
+          for (const side of [z, -z]) {
+            all++;
+            if (waterDepthAt(sim.world, x, side) > 0.9) wet++;
+          }
+        }
+      }
+      expect({ field, wet: wet / all < 0.03 }).toEqual({ field, wet: true });
+      expect(groundTypeAt(sim.world, 0, 0)).not.toBe('');
+    }
+  }, 60_000);
+
   for (const field of ['tours', 'hastings', 'waterloo', 'gettysburg']) {
     it(`set every regiment of the historic armies at ${field}`, () => {
       const sim = headlessGame(field);
@@ -144,6 +186,23 @@ describe('grand fields', () => {
     expect(battle.winner).toBeGreaterThanOrEqual(0);
     expect(['break', 'rout']).toContain(battle.reason);
   }, 60_000);
+});
+
+describe('the music', () => {
+  it('plays the latest age on the field: plain for swords and bows, drums and volleys for muskets, engines for tanks', () => {
+    const sim = headlessGame();
+    sim.tick(1);
+    expect(fieldMusic(sim.world, 'muster')).toBe('muster');
+    muster(sim, [['hoplites', -14, 22], ['archers', 14, 26]], [['knights', -14, 26]]);
+    expect(fieldMusic(sim.world, 'battle')).toBe('battle');
+    sim.send(Deploy, { team: 1, type: 'musketeers', x: 20, z: -24 });
+    sim.tick(1);
+    expect(fieldMusic(sim.world, 'battle')).toBe('battle-powder');
+    expect(fieldMusic(sim.world, 'over')).toBe('over');
+    sim.send(Deploy, { team: 0, type: 'tanks', x: 30, z: 30 });
+    sim.tick(1);
+    expect(fieldMusic(sim.world, 'muster')).toBe('muster-modern');
+  });
 });
 
 describe('new troop types', () => {
@@ -175,4 +234,173 @@ describe('new troop types', () => {
       expect(kills, type).toBeGreaterThan(0);
     }
   }, 120_000);
+});
+
+describe('ground and buildings', () => {
+  /** Every living soldier: where it stands and how wide it is. */
+  function bodies(sim: Sim): { x: number; z: number; r: number; team: number }[] {
+    const out = [];
+    for (const e of sim.world.query(Soldier, Transform)) {
+      const s = sim.world.get(e, Soldier)!;
+      if (s.hp <= 0) continue;
+      const p = sim.world.get(e, Transform)!.position;
+      out.push({ x: p.x, z: p.z, r: unitOf(sim.world, s.type).radius, team: s.team });
+    }
+    return out;
+  }
+
+  it('keeps every body apart, friend or foe, through a whole battle', () => {
+    const sim = headlessGame();
+    muster(sim, LINE, [['pikemen', -14, 22], ['riflemen', 0, 26], ['hussars', 26, 26], ['cannon', 0, 38], ['hoplites', 14, 22]]);
+    sim.send(Begin, {});
+    let worst = Infinity, checks = 0;
+    for (let i = 0; i < 30 * 200 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      if (i % 15 !== 0) continue;
+      const list = bodies(sim);
+      for (let a = 0; a < list.length; a++) {
+        for (let b = a + 1; b < list.length; b++) {
+          const p = list[a]!, q = list[b]!;
+          const d = Math.hypot(p.x - q.x, p.z - q.z);
+          if (d < 3) { worst = Math.min(worst, d / (p.r + q.r)); checks++; }
+        }
+      }
+    }
+    expect(checks).toBeGreaterThan(1000);
+    // Two bodies in a press may touch, never stand in each other.
+    expect(worst).toBeGreaterThan(0.85);
+  }, 60_000);
+
+  it('makes buildings solid: men march round a row of houses, never through it', () => {
+    const sim = headlessGame('proving-works');
+    sim.tick(1);
+    muster(sim, [['hoplites', -2, 28]], [['knights', -2, 28]]);
+    sim.send(Begin, {});
+    const map = groundOf(sim.world);
+    let inside = 0, round = false;
+    for (let i = 0; i < 30 * 90 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      for (const b of bodies(sim)) {
+        if (insideBox(map, b.x, b.z, 0)) inside++;
+        // The houses stand from x -19 to 17 along z 0: the way round is the gap on the right.
+        if (b.team === 1 && Math.abs(b.z) < 3 && b.x > 17) round = true;
+      }
+    }
+    expect(inside).toBe(0);
+    expect(round).toBe(true);
+    expect(sim.world.query(Fallen).size).toBeGreaterThan(5);
+  }, 60_000);
+
+  it('crosses a river only at the ford', () => {
+    const sim = headlessGame('proving-river');
+    sim.tick(1);
+    muster(sim, [['hoplites', -30, 28]], [['hoplites', -30, 28]], ['strategos', 'warlord']);
+    sim.send(Begin, {});
+    const rules = rulesOf(sim.world);
+    let deepest = 0, wrongPlace = 0, crossed = false;
+    for (let i = 0; i < 30 * 120 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      for (const b of bodies(sim)) {
+        deepest = Math.max(deepest, waterDepthAt(sim.world, b.x, b.z));
+        // The river runs along z 0; its ford is at x 30.
+        if (Math.abs(b.z) < 2 && Math.abs(b.x - 30) > 10) wrongPlace++;
+        if (b.team === 1 && b.z > 6) crossed = true;
+      }
+    }
+    expect(wrongPlace).toBe(0);
+    expect(deepest).toBeLessThan(rules.fordDepth + 0.1);
+    expect(crossed).toBe(true);
+    expect(sim.world.query(Fallen).size).toBeGreaterThan(5);
+  }, 60_000);
+
+  it('never lets a man stand deeper than he can wade, even at a steep river bank', () => {
+    const sim = headlessGame('crossing');
+    sim.tick(1);
+    muster(sim, [['hoplites', -14, 22], ['legionaries', 0, 22], ['knights', -28, 26], ['cannon', 0, 40]],
+      [['hoplites', 14, 22], ['legionaries', 0, 22], ['hussars', 28, 26], ['cannon', 0, 40]]);
+    sim.send(Begin, {});
+    const rules = rulesOf(sim.world);
+    let deepest = 0;
+    for (let i = 0; i < 30 * 150 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      if (i % 3 !== 0) continue;
+      for (const b of bodies(sim)) deepest = Math.max(deepest, waterDepthAt(sim.world, b.x, b.z));
+    }
+    expect(deepest).toBeLessThanOrEqual(rules.fordDepth);
+  }, 60_000);
+
+  it('sends shooters to high ground to shoot from, and waiting foot to the nearest rise', () => {
+    const sim = headlessGame('ridge');
+    sim.tick(1);
+    const map = groundOf(sim.world);
+    muster(sim, [['archers', 14, 30], ['musketeers', 28, 26], ['crossbowmen', -30, 30], ['hoplites', -14, 22]],
+      [['archers', 14, 30], ['musketeers', 28, 26], ['crossbowmen', -30, 30], ['hoplites', -14, 22]]);
+    sim.send(Begin, {});
+    let rise = 0, n = 0;
+    for (let i = 0; i < 30 * 60 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      if (i % 10 !== 0) continue;
+      for (const e of sim.world.query(Regiment)) {
+        const r = sim.world.get(e, Regiment)!;
+        const t = r.target === 0 ? undefined : sim.world.get(r.target, Regiment);
+        if (t === undefined || r.status !== 'holding' || r.leader !== '') continue;
+        rise += map.heightAt(r.cx, r.cz) - map.heightAt(t.cx, t.cz);
+        n++;
+      }
+    }
+    // Both armies want the high ground, so they cannot both stand above the other; on average they stand above
+    // the regiments they face rather than below (the straight approach gave about a tenth of a metre below).
+    expect(n).toBeGreaterThan(50);
+    expect(rise / n).toBeGreaterThan(0.5);
+  }, 60_000);
+
+  it('hides men behind a crest or a house, and shelters them behind a low wall', () => {
+    const sim = headlessGame('proving-works');
+    sim.tick(1);
+    const map = groundOf(sim.world);
+    const rules = rulesOf(sim.world);
+    const see = (ax: number, az: number, bx: number, bz: number): boolean =>
+      canSee(map, rules, ax, map.heightAt(ax, az) + rules.eye, az, bx, map.heightAt(bx, bz) + rules.mark, bz);
+    // Over the ridge on the left, through the row of houses in the middle, and across open grass on the right.
+    expect(see(-60, 20, -60, -20)).toBe(false);
+    expect(see(0, 10, 0, -10)).toBe(false);
+    expect(see(40, 20, 40, -20)).toBe(true);
+    // From the ridge's crest, both sides are in sight.
+    expect(see(-60, 0, -60, 25)).toBe(true);
+    // The field wall runs along z 18: a man just behind it is sheltered from in front, not from behind, and not
+    // when he stands well back from it.
+    expect(wallCover(map, -32, -10, -32, 19.2, rules.wallReach)).toBeLessThan(1);
+    expect(wallCover(map, -32, 40, -32, 19.2, rules.wallReach)).toBe(1);
+    expect(wallCover(map, -32, -10, -32, 30, rules.wallReach)).toBe(1);
+  });
+
+  it('sends shooters with no one in sight forward until they find someone', () => {
+    const sim = headlessGame('proving-works');
+    sim.tick(1);
+    muster(sim, [['musketeers', -2, 17]], [['musketeers', -2, 17]]);
+    sim.send(Begin, {});
+    sim.tick(30 * 2);
+    let shots = 0;
+    for (const e of sim.world.query(Regiment)) shots += sim.world.get(e, Regiment)!.shots;
+    expect(shots).toBe(0);
+    let advanced = false;
+    for (let i = 0; i < 30 * 60 && shots === 0; i++) {
+      sim.tick(1);
+      for (const e of sim.world.query(Regiment)) {
+        const r = sim.world.get(e, Regiment)!;
+        if (r.leader === '' && r.status === 'advancing') advanced = true;
+        shots += r.shots;
+      }
+    }
+    expect(advanced).toBe(true);
+    expect(shots).toBeGreaterThan(0);
+  }, 60_000);
+
+  it('refuses a block set on a building', () => {
+    const sim = headlessGame('waterloo');
+    sim.tick(1);
+    // Hougoumont's house.
+    expect(deployProblem(sim.world, 1, 'cannon', -91, -40)).toBe('refused-blocked');
+    expect(deployProblem(sim.world, 1, 'cannon', -86, -42)).toBe('');
+  });
 });

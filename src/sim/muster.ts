@@ -10,6 +10,7 @@ import {
   Battle, ChooseLeader, ClearArmy, Deploy, Grounded, MoveBlock, Refused, Regiment, RemoveBlock,
 } from './components.ts';
 import { Battlefield, Leader, Rules, UnitType } from './kinds.ts';
+import { forgetGround, groundOf, insideBox, mobilityOf } from './ground.ts';
 
 export type RulesData = ReturnType<typeof rulesOf>;
 export type UnitData = ReturnType<typeof unitOf>;
@@ -120,6 +121,9 @@ export function deployProblem(
   const f = footprint(u);
   const zone = zoneOf(rules, team);
   if (Math.abs(x) + f.w / 2 > rules.half || z - f.d / 2 < zone.min || z + f.d / 2 > zone.max) return 'refused-zone';
+  // The middle of the block must be ground its men can stand on: not a building, a cliff or deep water.
+  const ground = groundOf(world);
+  if (!ground.standable(mobilityOf(u), x, z) || insideBox(ground, x, z, 0.5)) return 'refused-blocked';
   const gap = 0.6;
   const clash = (o: Rect): boolean => Math.abs(o.x - x) * 2 < o.w + f.w + gap && Math.abs(o.z - z) * 2 < o.d + f.d + gap;
   for (const e of world.query(Regiment, Transform)) {
@@ -182,6 +186,7 @@ export const musterSystem = defineSystem({
     const battle = world.resource(Battle);
     // A map loaded afresh starts a new muster.
     for (const ev of world.events(LevelLoaded)) {
+      forgetGround(world);
       for (const e of world.query(Grounded, Transform)) {
         const p = world.get(e, Transform)!.position;
         p.y = groundY(world, p.x, p.z) - world.get(e, Grounded)!.sink;

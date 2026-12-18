@@ -131,7 +131,7 @@ army "waterloo-allies" field="waterloo" team=1 name="army-allies" leader="strate
     regiment "light-infantry" -50 -28
     regiment "light-infantry" 60 -28
     regiment "light-infantry" 126 -30
-    regiment "cannon" -90.0 -40
+    regiment "cannon" -86.0 -42
     regiment "cannon" -30.0 -40
     regiment "cannon" 30.0 -40
     regiment "cannon" 90.0 -40
@@ -193,7 +193,7 @@ army "gettysburg-union" field="gettysburg" team=0 name="army-union" leader="stra
     regiment "sharpshooters" 100.0 48
     regiment "sharpshooters" 120.0 48
     regiment "troopers" -130.0 86
-    regiment "troopers" 130.0 86
+    regiment "troopers" 134.0 86
 }
 
 // Lee's army: the guns in front for the bombardment, then the divisions of Pickett's charge.

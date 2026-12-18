@@ -1,50 +1,233 @@
-// The battle's sounds, made from synthesised layers: weapons, the clash of melee, a horn to begin and a fanfare
-// for the victor. Shots are placed in the world, so the near fighting is loudest.
+// The battle's sounds, made from synthesised layers. The aim is a field heard from the general's hill: dull reports
+// that roll away in echoes, a far-off clamour of steel and voices, wind, drums and horns, never bright beeps.
+//
+// How the layers are used:
+// - Noise is the body of nearly everything. A noise layer's `pitch` sets its grain (it changes value 32 times a
+//   period) and `cutoff` muffles it; low pitch with low cutoff is a rumble, higher pitch a crack or a hiss.
+// - Echoes are later, quieter, more muffled copies of a sound (a `delay` with a lower `cutoff`), so reports carry.
+// - Shots are placed in the world. `near` is about the camera's usual height, so a battle seen whole is heard whole;
+//   the fighting under the camera is loudest and the far flank fades.
+// - Music tracks loop. A layer that lasts the whole loop is the bed; every other layer ends inside the loop. Whole
+//   loop tones use frequencies that fit the loop a whole number of times, so the loop has no seam.
 
-cue "bow" bus="effects" volume=0.18 spatial=#true near=6 far=90 voices=5 {
-    synth wave="triangle" pitch=180 slide=-90 attack=0.002 decay=0.12
-    synth wave="noise" pitch=2400 attack=0.001 decay=0.05 cutoff=4000 volume=0.4
+// The mixer: a grand battle has many reports ringing at once, and a voice cut short ends a sound abruptly, so allow
+// more than the engine's 24. Every sound here is muffled, so 24 kHz is plenty, and it halves the time a long music
+// loop takes to make the first time it plays.
+audio-settings "default" voices=40 sample-rate=24000
+
+// ---------------------------------------------------------------------------------------------------------------
+// Missiles and firearms
+
+// The bowstring's soft thrum and the hiss of the arrow leaving.
+cue "bow" bus="effects" volume=0.09 spatial=#true near=30 far=260 voices=4 {
+    synth wave="noise" pitch=55 slide=-25 attack=0.006 decay=0.2 cutoff=1500
+    synth wave="sine" pitch=118 slide=-26 attack=0.003 decay=0.16 volume=0.35
     vary pitch=0.15 volume=0.3
 }
-cue "musket" bus="effects" volume=0.42 spatial=#true near=8 far=120 voices=8 {
-    synth wave="noise" pitch=700 slide=-400 attack=0.002 decay=0.4 cutoff=1700
-    synth wave="square" pitch=70 slide=-30 attack=0.002 decay=0.12 cutoff=400 volume=0.5
+// A musket: a dry crack, the body of the report, and its echo off the far side of the field.
+cue "musket" bus="effects" volume=0.1 spatial=#true near=40 far=420 voices=5 {
+    synth wave="noise" pitch=110 slide=-70 attack=0.002 decay=0.22 cutoff=1500
+    synth wave="noise" pitch=28 attack=0.003 decay=0.6 cutoff=320 volume=0.8
+    synth wave="sine" pitch=62 slide=-26 attack=0.003 decay=0.3 volume=0.4
+    synth wave="noise" pitch=22 delay=0.42 attack=0.05 decay=0.95 cutoff=240 volume=0.3
     vary pitch=0.12 volume=0.25
 }
-cue "rifle" bus="effects" volume=0.3 spatial=#true near=8 far=120 voices=6 {
-    synth wave="noise" pitch=1100 slide=-700 attack=0.001 decay=0.12 cutoff=3400
+// A rifle: sharper and shorter than a musket, with a thinner echo.
+cue "rifle" bus="effects" volume=0.1 spatial=#true near=40 far=420 voices=5 {
+    synth wave="noise" pitch=170 slide=-110 attack=0.001 decay=0.12 cutoff=2400
+    synth wave="noise" pitch=32 attack=0.002 decay=0.35 cutoff=380 volume=0.6
+    synth wave="noise" pitch=22 delay=0.34 attack=0.04 decay=0.7 cutoff=280 volume=0.25
     vary pitch=0.15 volume=0.2
 }
-cue "cannon" bus="effects" volume=0.8 spatial=#true near=12 far=200 voices=4 {
-    synth wave="noise" pitch=300 slide=-200 attack=0.004 decay=1.3 cutoff=420
-    synth wave="sine" pitch=55 slide=-25 attack=0.003 decay=0.7 volume=0.9
+// A gun: a deep boom that rolls round the field like thunder.
+cue "cannon" bus="effects" volume=0.26 spatial=#true near=50 far=650 voices=4 {
+    synth wave="noise" pitch=38 slide=-12 attack=0.004 decay=1.6 cutoff=260
+    synth wave="sine" pitch=48 slide=-20 attack=0.003 decay=1.0 volume=0.9
+    synth wave="noise" pitch=110 attack=0.002 decay=0.14 cutoff=900 volume=0.35
+    synth wave="noise" pitch=18 delay=0.6 attack=0.2 decay=2.2 cutoff=160 volume=0.45
+    synth wave="noise" pitch=16 delay=1.5 attack=0.3 decay=2.0 cutoff=130 volume=0.25
     vary pitch=0.1 volume=0.15
 }
-cue "blast" bus="effects" volume=0.55 spatial=#true near=10 far=180 voices=4 {
-    synth wave="noise" pitch=500 slide=-350 attack=0.003 decay=0.7 cutoff=700
+// A shell or ball landing: the burst, thrown earth, and a rumble after.
+cue "blast" bus="effects" volume=0.25 spatial=#true near=45 far=550 voices=4 {
+    synth wave="noise" pitch=48 slide=-20 attack=0.003 decay=1.0 cutoff=420
+    synth wave="sine" pitch=40 slide=-15 attack=0.003 decay=0.6 volume=0.7
+    synth wave="noise" pitch=140 delay=0.05 attack=0.01 decay=0.3 cutoff=1700 volume=0.22
+    synth wave="noise" pitch=18 delay=0.5 attack=0.1 decay=1.4 cutoff=170 volume=0.3
     vary pitch=0.15 volume=0.2
 }
-cue "clash" bus="effects" volume=0.14 spatial=#true near=5 far=70 voices=6 {
-    synth wave="square" pitch=1300 slide=200 attack=0.001 decay=0.05 cutoff=5000
-    synth wave="noise" pitch=3000 attack=0.001 decay=0.04 cutoff=6000 volume=0.5
-    vary pitch=0.3 volume=0.4
+
+// ---------------------------------------------------------------------------------------------------------------
+// Melee
+
+// Steel on steel and on shields: a short blunt knock with a brief ring, not a bell.
+cue "clash" bus="effects" volume=0.07 spatial=#true near=25 far=300 voices=6 {
+    synth wave="noise" pitch=20 attack=0.001 decay=0.08 cutoff=380 volume=0.8
+    synth wave="noise" pitch=85 attack=0.001 decay=0.05 cutoff=2000 volume=0.5
+    synth wave="sine" pitch=1870 attack=0.001 decay=0.07 volume=0.14
+    synth wave="sine" pitch=2730 attack=0.001 decay=0.05 volume=0.08
+    vary pitch=0.25 volume=0.4
 }
-cue "thud" bus="effects" volume=0.2 spatial=#true near=5 far=70 voices=4 {
-    synth wave="noise" pitch=200 attack=0.002 decay=0.1 cutoff=500
+// A blow on flesh, wood or earth.
+cue "thud" bus="effects" volume=0.1 spatial=#true near=25 far=260 voices=4 {
+    synth wave="noise" pitch=17 attack=0.002 decay=0.15 cutoff=280
+    synth wave="sine" pitch=85 slide=-40 attack=0.002 decay=0.1 volume=0.45
     vary pitch=0.3 volume=0.3
 }
-cue "horn" bus="effects" volume=0.4 voices=1 {
-    synth wave="saw" pitch=196 attack=0.08 hold=0.5 decay=0.35 cutoff=1400
-    synth wave="saw" pitch=294 delay=0.75 attack=0.08 hold=0.9 decay=0.6 cutoff=1400
-    synth wave="saw" pitch=147 attack=0.1 hold=1.4 decay=0.6 cutoff=900 volume=0.5
+
+// ---------------------------------------------------------------------------------------------------------------
+// Calls
+
+// The battle begins: a deep war horn, two calls, the second a fourth higher, with drums under the second.
+cue "horn" bus="effects" volume=0.36 voices=1 {
+    synth wave="saw" pitch=98 attack=0.45 hold=1.4 decay=1.1 cutoff=560 vibrato=0.006 vibrato-rate=4.5
+    synth wave="saw" pitch=98.7 attack=0.5 hold=1.4 decay=1.1 cutoff=480 volume=0.6
+    synth wave="sine" pitch=49 attack=0.45 hold=1.4 decay=1.1 volume=0.5
+    synth wave="saw" pitch=98 delay=0.5 attack=0.5 hold=1.4 decay=1.4 cutoff=300 volume=0.22
+    synth wave="saw" pitch=130.8 delay=3.2 attack=0.4 hold=1.8 decay=1.6 cutoff=600 vibrato=0.007 vibrato-rate=4.5
+    synth wave="saw" pitch=131.6 delay=3.2 attack=0.45 hold=1.8 decay=1.6 cutoff=500 volume=0.6
+    synth wave="sine" pitch=65.4 delay=3.2 attack=0.4 hold=1.8 decay=1.6 volume=0.5
+    synth wave="saw" pitch=130.8 delay=3.7 attack=0.5 hold=1.8 decay=2.0 cutoff=320 volume=0.22
+    synth wave="sine" pitch=62 slide=-22 delay=3.2 attack=0.005 decay=0.5 volume=0.7 repeat=4 gap=0.45
+    synth wave="noise" pitch=12 delay=3.2 attack=0.002 decay=0.3 cutoff=170 volume=0.6 repeat=4 gap=0.65
 }
-cue "fanfare" bus="effects" volume=0.4 voices=1 {
-    synth wave="square" pitch=392 attack=0.01 hold=0.12 decay=0.1 cutoff=2400
-    synth wave="square" pitch=523 delay=0.2 attack=0.01 hold=0.12 decay=0.1 cutoff=2400
-    synth wave="square" pitch=659 delay=0.4 attack=0.01 hold=0.12 decay=0.1 cutoff=2400
-    synth wave="square" pitch=784 delay=0.6 attack=0.01 hold=0.7 decay=0.6 cutoff=2400
-    synth wave="triangle" pitch=196 delay=0.6 attack=0.01 hold=0.7 decay=0.6 volume=0.6
+// The battle is won: a brass call rising to a held chord, a timpani stroke under it, and the chord's echo.
+cue "fanfare" bus="effects" volume=0.32 voices=1 {
+    synth wave="saw" pitch=196 attack=0.06 hold=0.25 decay=0.2 cutoff=1000 vibrato=0.004
+    synth wave="saw" pitch=261.6 delay=0.45 attack=0.06 hold=0.25 decay=0.2 cutoff=1000 vibrato=0.004
+    synth wave="saw" pitch=329.6 delay=0.9 attack=0.06 hold=0.2 decay=0.2 cutoff=1000 vibrato=0.004
+    synth wave="saw" pitch=392 delay=1.35 attack=0.12 hold=1.6 decay=1.4 cutoff=1200 vibrato=0.008 vibrato-rate=5
+    synth wave="saw" pitch=293.7 delay=1.35 attack=0.14 hold=1.6 decay=1.4 cutoff=1000 vibrato=0.006 vibrato-rate=5 volume=0.7
+    synth wave="saw" pitch=196 delay=1.35 attack=0.16 hold=1.6 decay=1.4 cutoff=800 volume=0.7
+    synth wave="sine" pitch=98 slide=-10 delay=1.35 attack=0.004 decay=1.1 volume=0.8
+    synth wave="noise" pitch=14 delay=1.35 attack=0.003 decay=0.5 cutoff=200 volume=0.6
+    synth wave="saw" pitch=392 delay=1.9 attack=0.4 hold=1.2 decay=2.0 cutoff=450 volume=0.2
 }
-cue "break" bus="effects" volume=0.3 voices=2 {
-    synth wave="saw" pitch=330 slide=-180 attack=0.02 decay=0.6 cutoff=1200
+// A regiment breaks: a falling horn and a far-off cry.
+cue "break" bus="effects" volume=0.24 voices=2 {
+    synth wave="saw" pitch=220 slide=-70 attack=0.15 hold=0.3 decay=0.9 cutoff=700 vibrato=0.01 vibrato-rate=5 volume=0.7
+    synth wave="saw" pitch=165 slide=-50 attack=0.18 hold=0.3 decay=0.9 cutoff=600 volume=0.5
+    synth wave="saw" pitch=220 slide=-70 delay=0.5 attack=0.2 hold=0.3 decay=1.1 cutoff=380 volume=0.2
+    synth wave="noise" pitch=30 attack=0.3 hold=0.2 decay=1.2 cutoff=900 volume=0.2
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// The field's music: one track for each phase of a battle, named after it (`muster`, `battle`, `over`). The page
+// plays the track of the phase the battle is in. Each loops every 24 seconds.
+
+// Before the battle: wind over open ground, a low drone that slowly swells and fades, a drum beating far off.
+cue "field-muster" bus="music" volume=0.5 voices=1 {
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=520 volume=0.55 vibrato=0.35 vibrato-rate=0.125
+    synth wave="noise" pitch=60 delay=1 attack=3 hold=1 decay=4 cutoff=1100 volume=0.35 vibrato=0.3 vibrato-rate=0.5
+    synth wave="noise" pitch=55 delay=9 attack=2.5 hold=1.5 decay=4 cutoff=1000 volume=0.3 vibrato=0.3 vibrato-rate=0.5
+    synth wave="noise" pitch=65 delay=16 attack=3 hold=1 decay=4 cutoff=1200 volume=0.3 vibrato=0.3 vibrato-rate=0.5
+    synth wave="sine" pitch=55 attack=0.001 hold=23.998 decay=0.001 volume=0.32
+    synth wave="sine" pitch=55.25 attack=0.001 hold=23.998 decay=0.001 volume=0.28
+    synth wave="sine" pitch=82.5 attack=0.001 hold=23.998 decay=0.001 volume=0.12
+    synth wave="triangle" pitch=110 attack=0.001 hold=23.998 decay=0.001 cutoff=300 volume=0.1
+    synth wave="sine" pitch=62 slide=-22 delay=1 attack=0.005 decay=0.5 volume=0.45 repeat=8 gap=2.495
+    synth wave="noise" pitch=12 delay=1 attack=0.002 decay=0.3 cutoff=160 volume=0.45 repeat=8 gap=2.698
+}
+// The battle: the low roar of thousands, swelling and falling, war drums, wind, and a dark drone.
+cue "field-battle" bus="music" volume=0.46 voices=1 {
+    synth wave="noise" pitch=15 attack=0.001 hold=23.998 decay=0.001 cutoff=180 volume=0.75
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=480 volume=0.3 vibrato=0.35 vibrato-rate=0.125
+    synth wave="noise" pitch=25 delay=0.5 attack=4 hold=2 decay=5 cutoff=850 volume=0.4
+    synth wave="noise" pitch=28 delay=12 attack=4 hold=2 decay=5 cutoff=800 volume=0.35
+    synth wave="noise" pitch=60 delay=6 attack=3 hold=1 decay=4 cutoff=1100 volume=0.22 vibrato=0.3 vibrato-rate=0.5
+    synth wave="sine" pitch=73.5 attack=0.001 hold=23.998 decay=0.001 volume=0.26
+    synth wave="sine" pitch=73.75 attack=0.001 hold=23.998 decay=0.001 volume=0.22
+    synth wave="triangle" pitch=110 attack=0.001 hold=23.998 decay=0.001 cutoff=260 volume=0.12
+    synth wave="triangle" pitch=87.5 delay=4 attack=6 hold=4 decay=8 cutoff=300 volume=0.16
+    synth wave="sine" pitch=58 slide=-20 delay=1 attack=0.005 decay=0.45 volume=0.55 repeat=12 gap=1.545
+    synth wave="noise" pitch=12 delay=1 attack=0.002 decay=0.25 cutoff=170 volume=0.5 repeat=12 gap=1.748
+    synth wave="sine" pitch=66 slide=-22 delay=1.5 attack=0.005 decay=0.35 volume=0.3 repeat=11 gap=1.645
+}
+// After the battle: wind, a quiet drone, and a lone horn's lament with its echo.
+cue "field-over" bus="music" volume=0.5 voices=1 {
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=520 volume=0.55 vibrato=0.35 vibrato-rate=0.125
+    synth wave="noise" pitch=60 delay=12 attack=3 hold=1.5 decay=5 cutoff=1100 volume=0.3 vibrato=0.3 vibrato-rate=0.5
+    synth wave="sine" pitch=55 attack=0.001 hold=23.998 decay=0.001 volume=0.28
+    synth wave="sine" pitch=82.5 attack=0.001 hold=23.998 decay=0.001 volume=0.16
+    synth wave="saw" pitch=110 delay=3 attack=0.6 hold=1.5 decay=2 cutoff=450 vibrato=0.008 vibrato-rate=4.5 volume=0.4
+    synth wave="saw" pitch=98 delay=7 attack=0.5 hold=2 decay=3 cutoff=420 vibrato=0.008 vibrato-rate=4.5 volume=0.4
+    synth wave="saw" pitch=110 delay=3.6 attack=0.8 hold=1.5 decay=2.5 cutoff=260 volume=0.14
+    synth wave="saw" pitch=98 delay=7.6 attack=0.8 hold=2 decay=3.5 cutoff=240 volume=0.14
+}
+
+// The gunpowder age (Napoleonic and rifle armies): ragged volleys rolling across the field, guns booming and
+// echoing, a far-off drum cadence, over the same roar and drone.
+cue "field-muster-powder" bus="music" volume=0.5 voices=1 {
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=520 volume=0.55 vibrato=0.35 vibrato-rate=0.125
+    synth wave="noise" pitch=60 delay=5 attack=3 hold=1 decay=4 cutoff=1100 volume=0.3 vibrato=0.3 vibrato-rate=0.5
+    synth wave="sine" pitch=49 attack=0.001 hold=23.998 decay=0.001 volume=0.3
+    synth wave="sine" pitch=49.25 attack=0.001 hold=23.998 decay=0.001 volume=0.26
+    synth wave="triangle" pitch=73.5 attack=0.001 hold=23.998 decay=0.001 cutoff=280 volume=0.1
+    synth wave="sine" pitch=62 slide=-22 delay=1 attack=0.005 decay=0.5 volume=0.4 repeat=9 gap=2.3
+    synth wave="noise" pitch=70 delay=2.2 attack=0.002 decay=0.08 cutoff=700 volume=0.16 repeat=9 gap=2.3
+    synth wave="noise" pitch=70 delay=2.5 attack=0.002 decay=0.08 cutoff=650 volume=0.12 repeat=9 gap=2.3
+    synth wave="sine" pitch=46 slide=-20 delay=13 attack=0.005 decay=1.6 volume=0.35
+    synth wave="noise" pitch=9 delay=13 attack=0.004 decay=1.4 cutoff=130 volume=0.4
+}
+cue "field-battle-powder" bus="music" volume=0.46 voices=1 {
+    synth wave="noise" pitch=15 attack=0.001 hold=23.998 decay=0.001 cutoff=180 volume=0.65
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=480 volume=0.3 vibrato=0.35 vibrato-rate=0.125
+    synth wave="sine" pitch=49 attack=0.001 hold=23.998 decay=0.001 volume=0.24
+    synth wave="sine" pitch=49.25 attack=0.001 hold=23.998 decay=0.001 volume=0.2
+    synth wave="triangle" pitch=73.5 delay=4 attack=6 hold=4 decay=8 cutoff=280 volume=0.14
+    synth wave="noise" pitch=90 delay=2 attack=0.002 decay=0.12 cutoff=700 volume=0.2 repeat=14 gap=0.137
+    synth wave="noise" pitch=40 delay=2.4 attack=0.004 decay=0.3 cutoff=300 volume=0.16 repeat=14 gap=0.137
+    synth wave="noise" pitch=90 delay=11 attack=0.002 decay=0.12 cutoff=650 volume=0.16 repeat=10 gap=0.173
+    synth wave="noise" pitch=40 delay=11.4 attack=0.004 decay=0.3 cutoff=280 volume=0.13 repeat=10 gap=0.173
+    synth wave="noise" pitch=90 delay=17 attack=0.002 decay=0.12 cutoff=600 volume=0.13 repeat=12 gap=0.151
+    synth wave="sine" pitch=50 slide=-25 delay=2.5 attack=0.005 decay=1.4 volume=0.5 repeat=3 gap=6.5
+    synth wave="noise" pitch=10 delay=2.5 attack=0.004 decay=1.2 cutoff=150 volume=0.5 repeat=3 gap=6.5
+    synth wave="noise" pitch=10 delay=3.2 attack=0.02 decay=1.4 cutoff=90 volume=0.25 repeat=3 gap=6.5
+    synth wave="noise" pitch=70 delay=0.75 attack=0.002 decay=0.08 cutoff=600 volume=0.1 repeat=14 gap=1.55
+}
+
+// The modern age (rifles, machine guns and tanks): no drums, only the rumble of engines, far artillery rolling in
+// echoes, and short bursts of fire in the distance.
+cue "field-muster-modern" bus="music" volume=0.5 voices=1 {
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=520 volume=0.55 vibrato=0.35 vibrato-rate=0.125
+    synth wave="saw" pitch=41.25 attack=0.001 hold=23.998 decay=0.001 cutoff=120 volume=0.16 vibrato=0.01 vibrato-rate=0.25
+    synth wave="sine" pitch=55 attack=0.001 hold=23.998 decay=0.001 volume=0.26
+    synth wave="sine" pitch=55.25 attack=0.001 hold=23.998 decay=0.001 volume=0.22
+    synth wave="noise" pitch=60 delay=8 attack=3 hold=1 decay=4 cutoff=1000 volume=0.3 vibrato=0.3 vibrato-rate=0.5
+    synth wave="sine" pitch=40 slide=-18 delay=4 attack=0.006 decay=2.2 volume=0.4
+    synth wave="noise" pitch=9 delay=4 attack=0.004 decay=1.8 cutoff=120 volume=0.4
+    synth wave="sine" pitch=38 slide=-16 delay=17 attack=0.006 decay=2.2 volume=0.3
+    synth wave="noise" pitch=9 delay=17.6 attack=0.02 decay=2 cutoff=90 volume=0.3
+}
+cue "field-battle-modern" bus="music" volume=0.46 voices=1 {
+    synth wave="noise" pitch=12 attack=0.001 hold=23.998 decay=0.001 cutoff=140 volume=0.7
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=480 volume=0.28 vibrato=0.35 vibrato-rate=0.125
+    synth wave="saw" pitch=41.25 attack=0.001 hold=23.998 decay=0.001 cutoff=140 volume=0.2 vibrato=0.01 vibrato-rate=0.25
+    synth wave="sine" pitch=55 attack=0.001 hold=23.998 decay=0.001 volume=0.24
+    synth wave="sine" pitch=55.25 attack=0.001 hold=23.998 decay=0.001 volume=0.2
+    synth wave="triangle" pitch=87.5 delay=4 attack=6 hold=4 decay=8 cutoff=300 volume=0.14
+    synth wave="sine" pitch=42 slide=-20 delay=1 attack=0.005 decay=2.2 volume=0.55 repeat=4 gap=4.4
+    synth wave="noise" pitch=9 delay=1 attack=0.004 decay=1.8 cutoff=120 volume=0.5 repeat=4 gap=4.4
+    synth wave="noise" pitch=9 delay=1.6 attack=0.02 decay=2 cutoff=90 volume=0.25 repeat=4 gap=4.4
+    synth wave="noise" pitch=120 delay=6.3 attack=0.002 decay=0.05 cutoff=500 volume=0.12 repeat=12 gap=0.09
+    synth wave="noise" pitch=120 delay=15.7 attack=0.002 decay=0.05 cutoff=450 volume=0.1 repeat=9 gap=0.09
+    synth wave="noise" pitch=120 delay=19.1 attack=0.002 decay=0.05 cutoff=400 volume=0.08 repeat=15 gap=0.09
+}
+
+// Which music an army's era hears: an era with an `ambience` plays `<phase>-<ambience>` where that track exists,
+// otherwise the plain track of the phase. The field plays the latest era (highest `order`) among the regiments on it.
+era "era-any" order=0
+era "era-ancient" order=1
+era "era-medieval" order=2
+era "era-renaissance" order=3
+era "era-napoleonic" order=4 ambience="powder"
+era "era-rifle" order=5 ambience="powder"
+era "era-modern" order=6 ambience="modern"
+
+music "muster" cue="field-muster" volume=0.5 fade=3
+music "battle" cue="field-battle" volume=0.45 fade=4
+music "over" cue="field-over" volume=0.5 fade=5
+music "muster-powder" cue="field-muster-powder" volume=0.5 fade=3
+music "battle-powder" cue="field-battle-powder" volume=0.45 fade=4
+music "muster-modern" cue="field-muster-modern" volume=0.5 fade=3
+music "battle-modern" cue="field-battle-modern" volume=0.45 fade=4

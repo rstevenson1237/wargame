@@ -142,6 +142,58 @@ export const Rules = defineKind('rules', {
   engage: t.num(9),
   /** Metres of terrain that one cell of the generated map covers: for slope. */
   slopeStep: t.num(1.5),
+  /** Metres across one cell of the ground the pathfinder reads. */
+  cell: t.num(2),
+  /** Rise per metre of a slope no one can climb, and of one horse and guns cannot. */
+  cliff: t.num(1.1),
+  steep: t.num(0.7),
+  /** How much dearer the pathfinder counts ground for each metre of rise per metre. */
+  slopeCost: t.num(2),
+  /** Metres of water a man can wade; guns stop at three quarters of it. */
+  fordDepth: t.num(0.9),
+  /** Buildings and walls up to this tall (metres) are seen and shot over. */
+  sightHeight: t.num(2.4),
+  /** Metres of deep woods that block sight. */
+  woodSight: t.num(10),
+  /** Heights of a soldier's eye, a horseman's or a gunner's on a tank, and of the mark shot at. */
+  eye: t.num(1.6),
+  eyeMounted: t.num(2.4),
+  mark: t.num(1.2),
+  /** Metres behind a low wall in which a man shelters behind it, and the share of a blow across it that lands. */
+  wallReach: t.num(2.5),
+  wallMelee: t.num(0.7),
+  /** Extra range per metre a shooter stands above its target, up to `height-range-most`. */
+  heightRange: t.num(0.02),
+  heightRangeMost: t.num(0.3),
+  /** Chance to hit, times this, for a lobbed shot at an enemy the shooter cannot see. */
+  blindFire: t.num(0.5),
+  /** Seconds a regiment of shooters waits with too few men who can see an enemy before moving up, and the share of
+   * its men that must see one for it to halt. */
+  blindWait: t.num(3),
+  sightShare: t.num(0.4),
+  /** Metres below its target at which a charge loses its weight, uphill. */
+  uphillCharge: t.num(1.5),
+  /** Seconds between a regiment's looks for its way round obstacles. */
+  replan: t.num(1),
+  /** Choosing ground to stand on: worth per metre above the enemy (up to 8), per share of shots the ground's cover
+   * stops, and cost per metre walked to it. Seconds between looks, and how far a regiment waiting for the enemy
+   * moves from where it was set to stand on better ground. */
+  postHeight: t.num(1),
+  postCover: t.num(12),
+  postWalk: t.num(0.12),
+  repost: t.num(4),
+  postReach: t.num(8),
+});
+
+/**
+ * An age of war (a unit type's `era`): its place in time, and the music its battles have. See `music` in
+ * content/audio.kdl.
+ */
+export const Era = defineKind('era', {
+  /** Later ages have higher numbers: a field with armies of two ages hears the later one. */
+  order: t.int(0),
+  /** The music tracks' suffix, `<phase>-<ambience>`; empty for the plain tracks. */
+  ambience: t.str(''),
 });
 
 /** A map the players can fight on: its level has the same id. */
@@ -166,4 +218,38 @@ export const ArmyList = defineKind('army', {
   leaderX: t.num(0),
   leaderZ: t.num(0),
   regiments: t.list(t.struct({ type: t.ref('unit-type', ''), x: t.num(0), z: t.num(0) }, { args: ['type', 'x', 'z'] }), { each: 'regiment' }),
+});
+
+/**
+ * A kind of ground on a generated battlefield (`groundTypeAt` in terrain.ts names one): how it looks, and what it
+ * does to men crossing or fighting on it. `slow` is the share of their pace men keep on it, `cover` the share of
+ * shots that still hit them there; open ground is 1 and 1.
+ */
+export const GroundType = defineKind('ground', {
+  /** Text id of its name, for the HUD and the map legend. */
+  name: t.str(''),
+  color: t.color('#5e8a3a'),
+  slow: t.num(1),
+  cover: t.num(1),
+  /** Further shares of pace for horsemen, and for guns and machines, on top of `slow`. */
+  horse: t.num(1),
+  wheels: t.num(1),
+  /** Whether it blocks sight, as a forest does. */
+  hides: t.bool(false),
+});
+
+/**
+ * The look of a battlefield: colours that stand in for the grounds' own on maps of this biome, and the water's.
+ * The ground's shape and which grounds it has are the level's `generate "battlefield"` settings.
+ */
+export const Biome = defineKind('biome', {
+  /** Water's colour where it is shallow and where it is deep, and how much of the bed shows through it. */
+  shallow: t.color('#4f8fa8'),
+  deep: t.color('#1f4f73'),
+  clarity: t.num(0.25),
+  /** How much lighter the high ground is drawn, and how much each facet's colour may vary, from 0 to 1. */
+  lift: t.num(0.12),
+  speckle: t.num(0.06),
+  /** Colours for some grounds on this biome's maps: `tint "grass" "#9aa86a"`. */
+  tints: t.list(t.struct({ ground: t.str(''), color: t.color('#5e8a3a') }, { args: ['ground', 'color'] }), { each: 'tint' }),
 });

@@ -22,6 +22,9 @@ screen "settings" title="settings-title" {
     item "setting" target="quality"
     item "setting" target="interface-scale"
     item "setting" target="reduced-motion"
+    item "setting" target="volume-master"
+    item "setting" target="volume-effects"
+    item "setting" target="volume-music"
     item "button" text="common-back" do="back"
 }
 

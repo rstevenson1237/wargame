@@ -28,6 +28,11 @@ export const Armies = {
 } as const;
 export type ArmyId = keyof typeof Armies;
 
+export const AudioSettings = {
+  "default": "default",
+} as const;
+export type AudioSettingsId = keyof typeof AudioSettings;
+
 export const Axes = {
   "turn": "turn",
   "zoom": "zoom",
@@ -40,10 +45,16 @@ export const Axis2s = {
 export type Axis2Id = keyof typeof Axis2s;
 
 export const Battlefields = {
+  "crossing": "crossing",
+  "desert": "desert",
+  "dunes": "dunes",
+  "fen": "fen",
   "forest": "forest",
+  "frost": "frost",
   "gettysburg": "gettysburg",
   "hastings": "hastings",
   "meadow": "meadow",
+  "pass": "pass",
   "plain": "plain",
   "ridge": "ridge",
   "tours": "tours",
@@ -51,6 +62,18 @@ export const Battlefields = {
   "waterloo": "waterloo",
 } as const;
 export type BattlefieldId = keyof typeof Battlefields;
+
+export const Biomes = {
+  "arid": "arid",
+  "autumn": "autumn",
+  "desert": "desert",
+  "harvest": "harvest",
+  "highland": "highland",
+  "temperate": "temperate",
+  "wetland": "wetland",
+  "winter": "winter",
+} as const;
+export type BiomeId = keyof typeof Biomes;
 
 export const Budgets = {
   "default": "default",
@@ -75,6 +98,13 @@ export const Cues = {
   "cannon": "cannon",
   "clash": "clash",
   "fanfare": "fanfare",
+  "field-battle": "field-battle",
+  "field-battle-modern": "field-battle-modern",
+  "field-battle-powder": "field-battle-powder",
+  "field-muster": "field-muster",
+  "field-muster-modern": "field-muster-modern",
+  "field-muster-powder": "field-muster-powder",
+  "field-over": "field-over",
   "horn": "horn",
   "musket": "musket",
   "rifle": "rifle",
@@ -97,10 +127,40 @@ export const Effects = {
 } as const;
 export type EffectId = keyof typeof Effects;
 
+export const Eras = {
+  "era-ancient": "era-ancient",
+  "era-any": "era-any",
+  "era-medieval": "era-medieval",
+  "era-modern": "era-modern",
+  "era-napoleonic": "era-napoleonic",
+  "era-renaissance": "era-renaissance",
+  "era-rifle": "era-rifle",
+} as const;
+export type EraId = keyof typeof Eras;
+
 export const Flows = {
   "default": "default",
 } as const;
 export type FlowId = keyof typeof Flows;
+
+export const Grounds = {
+  "deep": "deep",
+  "desert": "desert",
+  "field": "field",
+  "ford": "ford",
+  "forest": "forest",
+  "grass": "grass",
+  "ice": "ice",
+  "marsh": "marsh",
+  "meadow": "meadow",
+  "road": "road",
+  "rock": "rock",
+  "sand": "sand",
+  "scrub": "scrub",
+  "snow": "snow",
+  "water": "water",
+} as const;
+export type GroundId = keyof typeof Grounds;
 
 export const Huds = {
   "play": "play",
@@ -128,17 +188,36 @@ export const Leaders = {
 export type LeaderId = keyof typeof Leaders;
 
 export const Levels = {
+  "crossing": "crossing",
+  "desert": "desert",
+  "dunes": "dunes",
+  "fen": "fen",
   "forest": "forest",
+  "frost": "frost",
   "gettysburg": "gettysburg",
   "hastings": "hastings",
   "meadow": "meadow",
+  "pass": "pass",
   "plain": "plain",
+  "proving-river": "proving-river",
+  "proving-works": "proving-works",
   "ridge": "ridge",
   "tours": "tours",
   "valley": "valley",
   "waterloo": "waterloo",
 } as const;
 export type LevelId = keyof typeof Levels;
+
+export const Musics = {
+  "battle": "battle",
+  "battle-modern": "battle-modern",
+  "battle-powder": "battle-powder",
+  "muster": "muster",
+  "muster-modern": "muster-modern",
+  "muster-powder": "muster-powder",
+  "over": "over",
+} as const;
+export type MusicId = keyof typeof Musics;
 
 export const Particles = {
   "big-smoke": "big-smoke",
@@ -230,6 +309,9 @@ export const Settings = {
   "interface-scale": "interface-scale",
   "quality": "quality",
   "reduced-motion": "reduced-motion",
+  "volume-effects": "volume-effects",
+  "volume-master": "volume-master",
+  "volume-music": "volume-music",
 } as const;
 export type SettingId = keyof typeof Settings;
 
@@ -338,15 +420,43 @@ export const Texts = {
   "fate-holding": "fate-holding",
   "fate-routing": "fate-routing",
   "fate-withdrawing": "fate-withdrawing",
+  "field-crossing": "field-crossing",
+  "field-desert": "field-desert",
+  "field-dunes": "field-dunes",
+  "field-fen": "field-fen",
   "field-forest": "field-forest",
+  "field-frost": "field-frost",
   "field-gettysburg": "field-gettysburg",
   "field-hastings": "field-hastings",
   "field-meadow": "field-meadow",
+  "field-pass": "field-pass",
   "field-plain": "field-plain",
   "field-ridge": "field-ridge",
   "field-tours": "field-tours",
   "field-valley": "field-valley",
   "field-waterloo": "field-waterloo",
+  "ground-deep": "ground-deep",
+  "ground-desert": "ground-desert",
+  "ground-field": "ground-field",
+  "ground-ford": "ground-ford",
+  "ground-forest": "ground-forest",
+  "ground-grass": "ground-grass",
+  "ground-ice": "ground-ice",
+  "ground-info-building": "ground-info-building",
+  "ground-info-cover": "ground-info-cover",
+  "ground-info-hides": "ground-info-hides",
+  "ground-info-impassable": "ground-info-impassable",
+  "ground-info-pace": "ground-info-pace",
+  "ground-info-steep": "ground-info-steep",
+  "ground-info-wall": "ground-info-wall",
+  "ground-marsh": "ground-marsh",
+  "ground-meadow": "ground-meadow",
+  "ground-road": "ground-road",
+  "ground-rock": "ground-rock",
+  "ground-sand": "ground-sand",
+  "ground-scrub": "ground-scrub",
+  "ground-snow": "ground-snow",
+  "ground-water": "ground-water",
   "hud-hint": "hud-hint",
   "hud-speed": "hud-speed",
   "hud-time": "hud-time",
@@ -368,10 +478,16 @@ export const Texts = {
   "main-settings": "main-settings",
   "main-story": "main-story",
   "main-title": "main-title",
+  "map-crossing": "map-crossing",
+  "map-desert": "map-desert",
+  "map-dunes": "map-dunes",
+  "map-fen": "map-fen",
   "map-forest": "map-forest",
+  "map-frost": "map-frost",
   "map-gettysburg": "map-gettysburg",
   "map-hastings": "map-hastings",
   "map-meadow": "map-meadow",
+  "map-pass": "map-pass",
   "map-plain": "map-plain",
   "map-ridge": "map-ridge",
   "map-tours": "map-tours",
@@ -398,6 +514,7 @@ export const Texts = {
   "quality-high": "quality-high",
   "quality-low": "quality-low",
   "quality-medium": "quality-medium",
+  "refused-blocked": "refused-blocked",
   "refused-budget": "refused-budget",
   "refused-count": "refused-count",
   "refused-overlap": "refused-overlap",
@@ -427,6 +544,9 @@ export const Texts = {
   "setting-quality": "setting-quality",
   "setting-reduced-motion": "setting-reduced-motion",
   "setting-scale": "setting-scale",
+  "setting-volume-effects": "setting-volume-effects",
+  "setting-volume-master": "setting-volume-master",
+  "setting-volume-music": "setting-volume-music",
   "settings-title": "settings-title",
   "side-0": "side-0",
   "side-1": "side-1",

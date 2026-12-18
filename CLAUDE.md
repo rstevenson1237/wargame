@@ -35,11 +35,14 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | Path | What it is |
 |---|---|
 | `content/` | Levels, prefabs, input, cameras, menus, text and the frame budget, in KDL |
-| `src/sim/` | The game's components, commands and systems; `terrain.ts` is the `battlefield` generator (hills, ridges) |
+| `src/sim/` | The game's components, commands and systems; `terrain.ts` is the `battlefield` generator (artgen's terrain map, then hills, ridges, rivers, fords, roads) and `groundTypeAt`/`waterDepthAt` |
+| `src/sim/ground.ts` | The ground as the battle sees it: solid buildings and walls (`obstacle`), the pathfinder's cost grids for foot, horse and guns, line of sight, wall cover |
+| `content/levels/proving-*.kdl` | Proving grounds for the tests (a river with a ford; houses, a wall and a ridge); not maps in the muster panel |
 | `src/gen.worker.ts` | The generator worker: the engine's generators plus `battlefield` |
+| `content/grounds.kdl` | The ground types (colour, slow, cover) and the biomes that tint them |
 | `content/battlefields.kdl`, `content/armies.kdl` | Which levels are maps (rules, camera, blurb), and the historic armies |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
-| `src/page/` | The muster panel, the battle HUD and results, mouse picking |
+| `src/page/` | The muster panel, the battle HUD and results, mouse picking; `ground-view.ts` draws the battlefield and its water |
 | `src/content.gen.*`, `content-reference.md`, `art.gen/` | Generated. Rebuild with `npm run content:build` or `npm run art:sync` |
 | `node_modules/display-engine/docs/reference/` | Every engine entry point: what it exports, with signatures and doc comments |
 | `node_modules/display-engine/docs/content-reference.md` | Every engine KDL record and component; this game's own are in `content-reference.md` |

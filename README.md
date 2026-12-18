@@ -21,7 +21,7 @@ regiment's kills, losses and accuracy.
 - **Results.** Rematch with the same armies, start a new battle, or look over the field.
 
 Both sides start with a random army: press Clear to build your own. Add `?map=ridge` to start on another map
-(meadow, ridge, forest, valley, plain, tours, hastings, waterloo, gettysburg). Historic fields open with their
+(meadow, ridge, forest, valley, crossing, dunes, pass, fen, frost, plain, desert, tours, hastings, waterloo, gettysburg). Historic fields open with their
 historic armies; add `&armies=random` for random ones.
 The design is in `docs/PLAN.md`.
 
