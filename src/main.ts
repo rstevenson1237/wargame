@@ -29,6 +29,7 @@ import { musterPanel } from './page/muster.ts';
 import { battleHud } from './page/hud.ts';
 import { readArmy, sendArmy, type Army } from './page/armies.ts';
 import { groundPoint } from './page/picking.ts';
+import { soundscape } from './page/soundscape.ts';
 
 /** What browser checks read (see CLAUDE.md, "Checks"). */
 interface TestHook {
@@ -163,8 +164,9 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    // Order matters: input before what reads it; the game's panels before the ui; audio after the ui, for its volume.
-    plugins: [scenePlugin, budgets, panel, procgen, effects, game, input, field, muster, hud, ui, audio],
+    // Order matters: input before what reads it; the game's panels before the ui; audio after the ui, for its volume;
+    // the soundscape after the audio it plays through.
+    plugins: [scenePlugin, budgets, panel, procgen, effects, game, input, field, muster, hud, ui, audio, soundscape(audio)],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,

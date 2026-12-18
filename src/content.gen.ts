@@ -28,6 +28,11 @@ export const Armies = {
 } as const;
 export type ArmyId = keyof typeof Armies;
 
+export const AudioSettings = {
+  "default": "default",
+} as const;
+export type AudioSettingsId = keyof typeof AudioSettings;
+
 export const Axes = {
   "turn": "turn",
   "zoom": "zoom",
@@ -75,6 +80,9 @@ export const Cues = {
   "cannon": "cannon",
   "clash": "clash",
   "fanfare": "fanfare",
+  "field-battle": "field-battle",
+  "field-muster": "field-muster",
+  "field-over": "field-over",
   "horn": "horn",
   "musket": "musket",
   "rifle": "rifle",
@@ -139,6 +147,13 @@ export const Levels = {
   "waterloo": "waterloo",
 } as const;
 export type LevelId = keyof typeof Levels;
+
+export const Musics = {
+  "battle": "battle",
+  "muster": "muster",
+  "over": "over",
+} as const;
+export type MusicId = keyof typeof Musics;
 
 export const Particles = {
   "big-smoke": "big-smoke",
@@ -230,6 +245,9 @@ export const Settings = {
   "interface-scale": "interface-scale",
   "quality": "quality",
   "reduced-motion": "reduced-motion",
+  "volume-effects": "volume-effects",
+  "volume-master": "volume-master",
+  "volume-music": "volume-music",
 } as const;
 export type SettingId = keyof typeof Settings;
 
@@ -427,6 +445,9 @@ export const Texts = {
   "setting-quality": "setting-quality",
   "setting-reduced-motion": "setting-reduced-motion",
   "setting-scale": "setting-scale",
+  "setting-volume-effects": "setting-volume-effects",
+  "setting-volume-master": "setting-volume-master",
+  "setting-volume-music": "setting-volume-music",
   "settings-title": "settings-title",
   "side-0": "side-0",
   "side-1": "side-1",
