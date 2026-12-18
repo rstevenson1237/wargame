@@ -107,7 +107,7 @@ level "gettysburg" {
     }
     spawn "orchard" {
         at 70 0 -8
-        woodland radius=12 cover=0.75 slow=0.85
+        woodland radius=12 cover=0.75 slow=0.85 hides=#false
     }
     generate "scatter" seed=141 prefab="fruit-tree" density=4 spacing=4 radius=12 {
         at 70 0 -8

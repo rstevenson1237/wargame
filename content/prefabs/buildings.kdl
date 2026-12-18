@@ -1,6 +1,7 @@
 // Buildings: farms, houses, a church and stone walls, built from boxes. Each stands on the ground where the level
 // puts it (`grounded`), and those that give cover carry a `woodland` circle: shots into it hit less often and men in
-// it move slowly. Box shapes stand on their origin; roofs are square boxes turned 45 degrees.
+// it move slowly. Every wall box is an `obstacle`: nobody walks through it, a tall one blocks sight and shot, and a
+// low one (a field or courtyard wall) shelters the men behind it. Box shapes stand on their origin; roofs are square boxes turned 45 degrees.
 // A roof box of side b turned 45 degrees has its middle 0.354 b above and beside its pivot, so the pivot sits that far
 // below the eaves and that far to the other side of the ridge line.
 
@@ -8,6 +9,7 @@
 prefab "house" {
     grounded
     child "house-walls" {
+        obstacle
         shape "box" color="#e6dcc6" batch=#true {
             size 6 3.5 4.5
         }
@@ -29,8 +31,9 @@ prefab "house" {
 // A walled farm: house, barn and courtyard. Strong cover, as at Hougoumont and La Haye Sainte.
 prefab "farm" {
     grounded
-    woodland radius=10 cover=0.35 slow=0.5
+    woodland radius=10 cover=0.35 slow=0.5 hides=#false
     child "house-walls" {
+        obstacle
         shape "box" color="#e6dcc6" batch=#true {
             size 8 3.6999999999999997 5
         }
@@ -48,6 +51,7 @@ prefab "farm" {
         }
     }
     child "barn-walls" {
+        obstacle
         shape "box" color="#7a5233" batch=#true {
             size 5.5 4.3 9
         }
@@ -65,6 +69,7 @@ prefab "farm" {
         }
     }
     child "wall-n" {
+        obstacle cover=0.5
         shape "box" color="#9a948a" batch=#true {
             size 16 2 0.5
         }
@@ -73,6 +78,7 @@ prefab "farm" {
         }
     }
     child "wall-s" {
+        obstacle cover=0.5
         shape "box" color="#9a948a" batch=#true {
             size 16 2 0.5
         }
@@ -81,6 +87,7 @@ prefab "farm" {
         }
     }
     child "wall-w" {
+        obstacle cover=0.5
         shape "box" color="#9a948a" batch=#true {
             size 0.5 2 16
         }
@@ -89,6 +96,7 @@ prefab "farm" {
         }
     }
     child "gate-e" {
+        obstacle cover=0.5
         shape "box" color="#9a948a" batch=#true {
             size 0.5 2 5
         }
@@ -102,6 +110,7 @@ prefab "farm" {
 prefab "church" {
     grounded
     child "nave-walls" {
+        obstacle
         shape "box" color="#9a948a" batch=#true {
             size 6 5.3 12
         }
@@ -119,6 +128,7 @@ prefab "church" {
         }
     }
     child "tower" {
+        obstacle
         shape "box" color="#9a948a" batch=#true {
             size 3.4 11 3.4
         }
@@ -139,8 +149,9 @@ prefab "church" {
 // A small town: houses round a square. Cover for anyone who holds it.
 prefab "town" {
     grounded
-    woodland radius=17 cover=0.4 slow=0.6
+    woodland radius=17 cover=0.4 slow=0.6 hides=#false
     child "house0-walls" {
+        obstacle
         shape "box" color="#e6dcc6" batch=#true {
             size 6 3.3 4.5
         }
@@ -158,6 +169,7 @@ prefab "town" {
         }
     }
     child "house1-walls" {
+        obstacle
         shape "box" color="#d9cba8" batch=#true {
             size 7 4.1 4.5
         }
@@ -175,6 +187,7 @@ prefab "town" {
         }
     }
     child "house2-walls" {
+        obstacle
         shape "box" color="#e6dcc6" batch=#true {
             size 8 3.3 4.5
         }
@@ -192,6 +205,7 @@ prefab "town" {
         }
     }
     child "house3-walls" {
+        obstacle
         shape "box" color="#d9cba8" batch=#true {
             size 4.5 4.1 6
         }
@@ -209,6 +223,7 @@ prefab "town" {
         }
     }
     child "house4-walls" {
+        obstacle
         shape "box" color="#e6dcc6" batch=#true {
             size 4.5 3.3 7
         }
@@ -226,6 +241,7 @@ prefab "town" {
         }
     }
     child "house5-walls" {
+        obstacle
         shape "box" color="#d9cba8" batch=#true {
             size 4.5 4.1 8
         }
@@ -243,6 +259,7 @@ prefab "town" {
         }
     }
     child "house6-walls" {
+        obstacle
         shape "box" color="#e6dcc6" batch=#true {
             size 6 3.3 4.5
         }
@@ -260,6 +277,7 @@ prefab "town" {
         }
     }
     child "house7-walls" {
+        obstacle
         shape "box" color="#d9cba8" batch=#true {
             size 7 4.1 4.5
         }
@@ -281,8 +299,9 @@ prefab "town" {
 // A field wall, waist high: cover for men who line it.
 prefab "stone-wall" {
     grounded
-    woodland radius=8 cover=0.5 slow=0.8
+    woodland radius=8 cover=0.5 slow=0.8 hides=#false
     child "stones" {
+        obstacle cover=0.5
         shape "box" color="#9a948a" batch=#true {
             size 14 1.1 0.7
         }
@@ -294,7 +313,7 @@ prefab "stone-wall" {
 
 // An orchard: rows of fruit trees with light cover. The level scatters the trees over it.
 prefab "orchard" {
-    woodland radius=12 cover=0.75 slow=0.85
+    woodland radius=12 cover=0.75 slow=0.85 hides=#false
 }
 
 // A fruit tree: short, round and pale.

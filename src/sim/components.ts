@@ -46,6 +46,13 @@ export const Regiment = defineComponent('Regiment', {
   damage: t.num(0).state(),
   /** Seconds into the battle when it broke, or -1. */
   brokeAt: t.num(-1).state(),
+  /** The next point on its way round buildings, woods and water to where it is going, and seconds until it looks
+   * for the way again. */
+  wx: t.num(0).state(),
+  wz: t.num(0).state(),
+  replan: t.num(0).state(),
+  /** Seconds its shooters have had no enemy in sight: long enough, and it moves up to find one. */
+  blind: t.num(0).state(),
 });
 
 /** One man, horse, gun or tank of a regiment. */
@@ -64,6 +71,10 @@ export const Soldier = defineComponent('Soldier', {
   /** Seconds it has run at speed: a long enough run makes the next blow a charge. */
   run: t.num(0).state(),
   routing: t.bool(false).state(),
+  /** A detour round a wall or a building: the point it walks to instead, for `detour` more seconds. */
+  wx: t.num(0).state(),
+  wz: t.num(0).state(),
+  detour: t.num(0).state(),
 });
 
 /** A shot in flight: decided when fired, drawn as it flies, and applied where it lands. */
@@ -100,6 +111,18 @@ export const Woodland = defineComponent('Woodland', {
   radius: t.num(8),
   cover: t.num(0.55),
   slow: t.num(0.6),
+  /** Deep enough to hide what is in it: sight through more than the rules' `wood-sight` metres of it is blocked.
+   * Farms, towns and orchards set this off; their buildings hide men instead. */
+  hides: t.bool(true),
+});
+
+/**
+ * A solid box: a building's wall or a field wall, on a `shape "box"`. Nobody walks through it. A tall one blocks
+ * sight and shot; a low one (no taller than the rules' `sight-height`) is seen and shot over and shelters the men
+ * behind it, who are hit only `cover` as often and fight better against men coming over it.
+ */
+export const Obstacle = defineComponent('Obstacle', {
+  cover: t.num(0.5),
 });
 
 /** Stands on the ground: a level's buildings and walls are set to the terrain's height when the level loads. */

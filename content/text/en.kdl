@@ -168,6 +168,7 @@ language "en" {
     text "refused-budget" "Not enough points."
     text "refused-zone" "Place it inside your deployment zone."
     text "refused-overlap" "Too close to another block."
+    text "refused-blocked" "Blocks cannot stand on buildings, cliffs or deep water."
 
     // The battle.
     text "hud-time" "{time}"

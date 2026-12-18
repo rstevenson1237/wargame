@@ -18,6 +18,9 @@ import {
 import {
   dropChildren, facingOf, footprint, groundY, leaderOf, rulesOf, unitOf, type LeaderData, type RulesData, type UnitData,
 } from './muster.ts';
+import {
+  canSee, forgetGround, groundOf, mobilityOf, pushOutOfBoxes, wallCover, type Footing, type GroundMap,
+} from './ground.ts';
 
 type RegimentData = NonNullable<ReturnType<typeof regimentOf>>;
 type SoldierData = NonNullable<ReturnType<typeof soldierOf>>;
@@ -31,7 +34,10 @@ export const BattleCache = defineResource('BattleCache', () => ({
   tally: new Map<Entity, { sx: number; sz: number; fighting: number; all: number }>(),
   /** Each regiment's living men, so a shooter can look over its target regiment without searching the field. */
   members: new Map<Entity, Entity[]>(),
-  woods: [] as { x: number; z: number; r2: number; cover: number; slow: number }[],
+  /** Every living soldier where it stands after moving, for keeping bodies apart. */
+  bodies: new SpatialHash(1.5),
+  /** Regiments with a shooter that had an enemy in sight this step. */
+  sighted: new Set<Entity>(),
 }));
 
 /** A formation place, from the front left, as an offset from the anchor of a block facing `facing`. */
@@ -71,6 +77,9 @@ function begin(world: World): void {
   const battle = world.resource(Battle);
   const rules = rulesOf(world);
   const at = { x: 0, z: 0 };
+  // The ground is built afresh, now the terrain and buildings have surely settled.
+  forgetGround(world);
+  const map = groundOf(world);
   for (const e of world.query(Regiment, Transform)) {
     const r = world.get(e, Regiment)!;
     if (r.status !== 'block') continue;
@@ -81,14 +90,16 @@ function begin(world: World): void {
     r.men = r.alive = u.men;
     r.morale = u.morale;
     r.status = 'holding';
-    r.cx = r.ax = r.deployX;
-    r.cz = r.az = r.deployZ;
+    r.cx = r.ax = r.wx = r.deployX;
+    r.cz = r.az = r.wz = r.deployZ;
     r.facing = facingOf(r.team);
     const worth = u.cost > 0 ? u.cost : RETINUE_WORTH * u.men;
     if (r.team === 0) battle.blueStart += worth; else battle.redStart += worth;
     for (let slot = 0; slot < u.men; slot++) {
       slotOffset(u, slot, r.facing, at);
-      const x = r.ax + at.x, z = r.az + at.z;
+      // A place that falls in a building is moved out to its wall.
+      pushOutOfBoxes(map, r.ax + at.x, r.az + at.z, u.radius, way);
+      const x = way.x, z = way.z;
       const prefab = slot === 0 && r.leader !== '' ? leaderOf(world, r.leader).prefab : u.prefab;
       world.instantiate(prefab,
         Transform.with({ position: new Vector3(x, groundY(world, x, z), z), rotation: setYaw(new Quaternion(), r.facing) }),
@@ -127,16 +138,7 @@ function tally(world: World): void {
   }
 }
 
-const OPEN = { cover: 1, slow: 1 };
-
-/** The cover at (x, z): the share of shots that still hit there, and the pace men keep. Open ground is 1 and 1. */
-function coverAt(world: World, x: number, z: number): { cover: number; slow: number } {
-  for (const w of world.resource(BattleCache).woods) {
-    const dx = x - w.x, dz = z - w.z;
-    if (dx * dx + dz * dz <= w.r2) return w;
-  }
-  return OPEN;
-}
+const footing: Footing = { slow: 1, cover: 1 };
 
 function shake(world: World, r: RegimentData, amount: number): void {
   r.morale -= amount * (1 - unitOf(world, r.type).discipline * 0.6);
@@ -294,6 +296,11 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         gx = f.cx - (dx / d) * u.range * 0.8;
         gz = f.cz - (dz / d) * u.range * 0.8;
         r.status = 'advancing';
+      } else if (!u.lobbed && r.blind > rules.blindWait && d > contact) {
+        // In range but nobody in sight (behind a crest, a wood or a town): move up until there is.
+        gx = f.cx - (dx / d) * u.range * 0.4;
+        gz = f.cz - (dz / d) * u.range * 0.4;
+        r.status = 'advancing';
       } else {
         r.status = d < contact && u.melee > 0 ? 'engaged' : 'holding';
         gx = r.cx; gz = r.cz;
@@ -324,9 +331,21 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       const most = 0.6 * dt;
       r.facing = wrapAngle(r.facing + clamp(turn, -most, most));
     }
-    // The anchor moves toward its goal at the regiment's pace, but never far ahead of its men.
-    const speed = u.speed * (r.inspired ? leader!.speed : 1) * coverAt(world, r.ax, r.az).slow * 0.9;
-    const mx = gx - r.ax, mz = gz - r.az;
+    if (r.status !== 'holding') r.blind = 0;
+    // The way there: straight when nothing stands between, otherwise round the buildings, woods, water and slopes,
+    // looked for again every so often and whenever the last point on it is reached.
+    const map = groundOf(world);
+    const m = mobilityOf(u);
+    r.replan -= dt;
+    if (map.clearLine(m, r.ax, r.az, gx, gz)) {
+      r.wx = gx; r.wz = gz; r.replan = 0;
+    } else if (r.replan <= 0 || (r.replan < rules.replan * 0.75 && sameHypot(r.wx - r.ax, r.wz - r.az) < 0.5)) {
+      r.replan = rules.replan;
+      if (map.nextStep(m, r.ax, r.az, gx, gz, way, WAY_SEARCH)) { r.wx = way.x; r.wz = way.z; } else { r.wx = r.ax; r.wz = r.az; }
+    }
+    // The anchor moves along the way at the regiment's pace, but never far ahead of its men.
+    const speed = u.speed * (r.inspired ? leader!.speed : 1) * map.footing(m, r.ax, r.az, footing).slow * 0.9;
+    const mx = r.wx - r.ax, mz = r.wz - r.az;
     const md = sameHypot(mx, mz);
     if (md > 0.01) {
       const step = Math.min(md, speed * dt);
@@ -343,6 +362,9 @@ function regiments(world: World, dt: number, rules: RulesData): void {
 // Damage.
 
 const q = new Quaternion();
+const way = { x: 0, z: 0 };
+/** Cells searched for a regiment's way: enough to cross a grand field round a town. */
+const WAY_SEARCH = 8000;
 
 function fall(world: World, e: Entity, s: SoldierData, u: UnitData): void {
   s.hp = 0;
@@ -409,6 +431,10 @@ function strike(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity,
   let dmg = u.melee * (leader?.melee ?? 1);
   if (tu.cavalry) dmg *= u.antiCavalry;
   const bonus = flankBonus(world, tr, a.x, a.z, b.x, b.z, rules);
+  const map = groundOf(world);
+  // Charging uphill, or over a wall, the horse arrive blown and broken up: no charge.
+  const sheltered = wallCover(map, a.x, a.z, b.x, b.z, rules.wallReach) < 1;
+  if (u.cavalry && s.run >= rules.runUp && (b.y - a.y > rules.uphillCharge || sheltered)) s.run = 0;
   if (u.cavalry && s.run >= rules.runUp) {
     s.run = 0;
     if (tu.antiCavalry > 1 && bonus === 1 && tr.status !== 'routing') {
@@ -421,6 +447,8 @@ function strike(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity,
     }
   }
   dmg *= bonus * (1 + clamp((a.y - b.y) * 0.08, -0.2, 0.2));
+  // A man behind a wall is hard to reach over it.
+  if (sheltered) dmg *= rules.wallMelee;
   // One blow in four is heard: enough for the din of a melee without drowning everything else.
   if (u.strikeSound !== '' && world.random() < 0.25) world.emit(SoundRequested, { cue: u.strikeSound, entity: e });
   hurt(world, t, dmg, u.piercing, s.regiment, rules);
@@ -439,8 +467,15 @@ function fire(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity, d
   const tr = world.get(ts.regiment, Regiment)!;
   const leader = r.inspired ? leaderFor(world, s.team) : undefined;
   const a = world.get(e, Transform)!.position, b = world.get(t, Transform)!.position;
+  const map = groundOf(world);
+  // A flat shot needs its mark in sight: if it has gone behind a crest or a house, look for another.
+  if (!u.lobbed && !seen(world, map, rules, u, a, tu, b)) { s.look = 0; return; }
   let chance = u.accuracy * (1 - 0.55 * d / Math.max(1, u.range)) + rules.heightAim * (a.y - b.y) + (leader?.accuracy ?? 0);
-  chance *= coverAt(world, b.x, b.z).cover * (1 - tu.dodge);
+  chance *= map.footing(mobilityOf(tu), b.x, b.z, footing).cover * (1 - tu.dodge);
+  // Flat shots are stopped by a wall in front of the target; lobbed ones drop behind it, but fly blind when the
+  // shooter cannot see where they fall.
+  if (!u.lobbed) chance *= wallCover(map, a.x, a.z, b.x, b.z, rules.wallReach);
+  else if (!seen(world, map, rules, u, a, tu, b)) chance *= rules.blindFire;
   const hit = world.random() < clamp(chance, 0.03, 0.95);
   let toX = b.x, toZ = b.z;
   if (!hit) {
@@ -462,9 +497,23 @@ function fire(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity, d
   if (u.fireSound !== '') world.emit(SoundRequested, { cue: u.fireSound, entity: e });
 }
 
-/** The nearest enemy worth fighting within `radius`, preferring men of the regiment's own target. */
-function findTarget(world: World, e: Entity, s: SoldierData, radius: number, x: number, z: number, prefer: Entity): Entity {
+/** True when a soldier of `u` standing at `a` can see one of `tu` standing at `b`. */
+function seen(world: World, map: GroundMap, rules: RulesData, u: UnitData, a: Vector3, tu: UnitData, b: Vector3): boolean {
+  const eye = a.y + (u.cavalry || u.vehicle ? rules.eyeMounted : rules.eye);
+  const mark = b.y + (tu.cavalry || tu.vehicle ? rules.eyeMounted : rules.mark);
+  return canSee(map, rules, a.x, eye, a.z, b.x, mark, b.z);
+}
+
+/**
+ * The nearest enemy worth fighting within `radius`, preferring men of the regiment's own target. A shooter (`u`
+ * given) wants one it can see: a flat shot takes no other, and a lobbed one takes an unseen man only when no one is
+ * in sight.
+ */
+function findTarget(world: World, e: Entity, s: SoldierData, radius: number, x: number, z: number, prefer: Entity, u?: UnitData): Entity {
   const cache = world.resource(BattleCache);
+  const map = u === undefined ? undefined : groundOf(world);
+  const rules = u === undefined ? undefined : rulesOf(world);
+  const me = world.get(e, Transform)!.position;
   let best = 0, bestScore = Infinity;
   const consider = (o: Entity, d2: number): void => {
     const os = world.get(o, Soldier);
@@ -472,7 +521,13 @@ function findTarget(world: World, e: Entity, s: SoldierData, radius: number, x: 
     let score = d2;
     if (os.regiment === prefer) score *= 0.5;
     if (os.routing) score *= 2;
-    if (score < bestScore) { bestScore = score; best = o; }
+    if (score >= bestScore) return;
+    if (u !== undefined && !seen(world, map!, rules!, u, me, unitOf(world, os.type), world.get(o, Transform)!.position)) {
+      if (!u.lobbed) return;
+      score *= 3;
+      if (score >= bestScore) return;
+    }
+    bestScore = score; best = o;
   };
   // Over a long reach, searching the whole circle is slow on a grand field. Look over the target regiment's men
   // first; then only close by, for anyone nearer than the best of them.
@@ -501,6 +556,8 @@ const FAR_SEARCH = 40;
 
 function soldiers(world: World, dt: number, rules: RulesData): void {
   const cache = world.resource(BattleCache);
+  const map = groundOf(world);
+  cache.sighted.clear();
   for (const e of world.query(Soldier, Transform).entities()) {
     const s = world.get(e, Soldier)!;
     if (s.hp <= 0) continue;
@@ -526,8 +583,8 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
       const engaged = r.status === 'engaged' || r.leader !== '';
       if (--s.look <= 0 || world.get(s.target, Soldier) === undefined || world.get(s.target, Soldier)!.hp <= 0) {
         s.look = 8 + (s.slot % 5);
-        const radius = u.ranged > 0 ? Math.max(u.range, 6) : engaged ? 16 : 4.5;
-        s.target = findTarget(world, e, s, radius, p.x, p.z, r.target);
+        const radius = u.ranged > 0 ? Math.max(u.range * (1 + rules.heightRangeMost), 6) : engaged ? 16 : 4.5;
+        s.target = findTarget(world, e, s, radius, p.x, p.z, r.target, u.ranged > 0 ? u : undefined);
       }
       const ts = world.get(s.target, Soldier);
       if (ts !== undefined && ts.hp > 0) {
@@ -536,7 +593,10 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
         const d = sameHypot(dx, dz);
         const tu = unitOf(world, ts.type);
         const reach = u.reach + u.radius + tu.radius;
-        const canShoot = u.ranged > 0 && d <= u.range && d >= u.minRange;
+        // Higher ground carries a shot further.
+        const range = u.range * (1 + clamp((p.y - tp.y) * rules.heightRange, 0, rules.heightRangeMost));
+        const canShoot = u.ranged > 0 && d <= range && d >= u.minRange;
+        if (canShoot) cache.sighted.add(s.regiment);
         if (u.melee > 0 && d <= reach && r.status !== 'withdrawing') {
           move = false;
           face = sameAtan2(dx, dz);
@@ -569,7 +629,21 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
       }
     }
 
-    // Move: toward the goal, slowed by woods and slopes, pushed apart from anyone too close.
+    // Move: toward the goal, round any wall or building in the way, slowed by the ground and slopes. Bodies are kept
+    // apart afterwards, in `separate`.
+    const m = mobilityOf(u);
+    if (move) {
+      if (s.detour > 0) {
+        s.detour -= dt;
+        if (map.clearLine(m, p.x, p.z, gx, gz)) s.detour = 0; else { gx = s.wx; gz = s.wz; }
+      } else if (sameHypot(gx - p.x, gz - p.z) > 1 && map.open(m, gx, gz) && !map.clearLine(m, p.x, p.z, gx, gz)) {
+        // A place right against a wall is walked to straight; one beyond it, round it. A failed search is not
+        // tried again for a second.
+        if (!map.nextStep(m, p.x, p.z, gx, gz, way, DETOUR_SEARCH)) { way.x = gx; way.z = gz; }
+        s.wx = way.x; s.wz = way.z; s.detour = 1;
+        gx = way.x; gz = way.z;
+      }
+    }
     let vx = 0, vz = 0;
     if (move) {
       const mx = gx - p.x, mz = gz - p.z;
@@ -580,35 +654,91 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
         vz = (mz / md) * pace;
       }
     }
-    const room = u.radius * 2 + 0.15;
-    const push = (o: Entity, d2: number, ox: number, oz: number): void => {
-      if (o === e || d2 < 1e-6) return;
-      const os = world.get(o, Soldier);
-      if (os === undefined || os.hp <= 0) return;
-      const need = room / 2 + unitOf(world, os.type).radius + 0.1;
-      if (d2 >= need * need) return;
-      const d = sameHypot(p.x - ox, p.z - oz);
-      const k = ((need - d) / need) * 3;
-      vx += ((p.x - ox) / d) * k;
-      vz += ((p.z - oz) / d) * k;
-    };
-    cache.hashes[0]!.near(p.x, p.z, 2.6, push);
-    cache.hashes[1]!.near(p.x, p.z, 2.6, push);
     let pace = sameHypot(vx, vz);
     if (pace > 0.01) {
-      const slow = coverAt(world, p.x, p.z).slow;
-      const ground = slow >= 1 ? 1 : u.cavalry ? slow * 0.75 : u.vehicle ? Math.max(slow, 0.8) : slow;
+      const ground = map.footing(m, p.x, p.z, footing).slow;
       const ahead = groundY(world, p.x + (vx / pace) * rules.slopeStep, p.z + (vz / pace) * rules.slopeStep) - p.y;
       const slope = 1 - clamp(ahead / rules.slopeStep, 0, 0.6);
       const most = speed * 1.2 * ground * slope;
       if (pace > most) { vx *= most / pace; vz *= most / pace; pace = most; }
       let nx = p.x + vx * dt, nz = p.z + vz * dt;
       if (!s.routing) { nx = clamp(nx, -rules.half - 2, rules.half + 2); nz = clamp(nz, -rules.depth - 2, rules.depth + 2); }
+      // Deep water and cliffs: slide along the edge if one way is open, else stay.
+      if (!map.standable(m, nx, nz)) {
+        if (map.standable(m, nx, p.z)) nz = p.z; else if (map.standable(m, p.x, nz)) nx = p.x; else { nx = p.x; nz = p.z; }
+      }
+      pushOutOfBoxes(map, nx, nz, u.radius, way);
+      nx = way.x; nz = way.z;
       p.set(nx, groundY(world, nx, nz), nz);
       if (Number.isNaN(face) && pace > 0.3) face = sameAtan2(vx, vz);
     }
     s.run = pace >= u.speed * 0.6 ? s.run + dt : Math.max(0, s.run - dt * 2);
     if (!Number.isNaN(face)) setYaw(at.rotation, face);
+  }
+  // Shooters with no one in sight count the seconds, and move up when it has been long enough.
+  for (const e of world.query(Regiment).entities()) {
+    const r = world.get(e, Regiment)!;
+    if (r.status !== 'holding' || unitOf(world, r.type).ranged <= 0) continue;
+    r.blind = cache.sighted.has(e) ? 0 : r.blind + dt;
+  }
+}
+
+/** Cells searched for a soldier's detour round one building or wall. */
+const DETOUR_SEARCH = 600;
+
+/** The widest body on the field (a tank), and the room each body keeps clear round it. */
+const LARGEST = 1.5;
+const GAP = 0.05;
+
+/** Body weights for shoving: a horse moves a man more than he moves it, and nobody shoves a gun or a tank. */
+const weightOf = (u: UnitData): number => (u.vehicle ? 8 : u.cavalry ? 3 : 1);
+
+/**
+ * Keeps bodies apart: no two soldiers, friend or foe, stand in each other. Each pair that overlaps is pushed apart
+ * along the line between them, the lighter one further; nobody is pushed into a wall, deep water or a cliff.
+ */
+function separate(world: World): void {
+  const cache = world.resource(BattleCache);
+  const map = groundOf(world);
+  const bodies = cache.bodies;
+  bodies.clear();
+  const list = world.query(Soldier, Transform).entities();
+  for (const e of list) {
+    if (world.get(e, Soldier)!.hp <= 0) continue;
+    const p = world.get(e, Transform)!.position;
+    bodies.insert(e, p.x, p.z);
+  }
+  const moved = new Set<Entity>();
+  for (const e of list) {
+    const s = world.get(e, Soldier)!;
+    if (s.hp <= 0) continue;
+    const u = unitOf(world, s.type);
+    const p = world.get(e, Transform)!.position;
+    const wa = weightOf(u), ma = mobilityOf(u);
+    bodies.near(p.x, p.z, u.radius + LARGEST + GAP, (o) => {
+      if (o <= e) return;
+      const os = world.get(o, Soldier);
+      if (os === undefined || os.hp <= 0) return;
+      const ou = unitOf(world, os.type);
+      const q2 = world.get(o, Transform)!.position;
+      const need = u.radius + ou.radius + GAP;
+      let dx = p.x - q2.x, dz = p.z - q2.z;
+      let d = sameHypot(dx, dz);
+      if (d >= need) return;
+      if (d < 1e-4) { dx = e < o ? 1 : -1; dz = 0; d = 1; }
+      const over = Math.min(need - (d < 1e-4 ? 0 : d), 0.3);
+      const wb = weightOf(ou);
+      const ka = over * wb / (wa + wb), kb = over * wa / (wa + wb);
+      const ax = p.x + (dx / d) * ka, az = p.z + (dz / d) * ka;
+      const bx = q2.x - (dx / d) * kb, bz = q2.z - (dz / d) * kb;
+      if (map.standable(ma, ax, az)) { p.x = ax; p.z = az; moved.add(e); }
+      if (map.standable(mobilityOf(ou), bx, bz)) { q2.x = bx; q2.z = bz; moved.add(o); }
+    });
+  }
+  for (const e of moved) {
+    const p = world.get(e, Transform)!.position;
+    pushOutOfBoxes(map, p.x, p.z, unitOf(world, world.get(e, Soldier)!.type).radius, way);
+    p.set(way.x, groundY(world, way.x, way.z), way.z);
   }
 }
 
@@ -730,19 +860,13 @@ export const battleSystem = defineSystem({
     }
     if (battle.phase === 'muster') return;
     const rules = rulesOf(world);
-    const cache = world.resource(BattleCache);
-    cache.woods.length = 0;
-    for (const e of world.query(Woodland, Transform)) {
-      const p = world.get(e, Transform)!.position;
-      const w = world.get(e, Woodland)!;
-      cache.woods.push({ x: p.x, z: p.z, r2: w.radius * w.radius, cover: w.cover, slow: w.slow });
-    }
     for (let i = 0; i < battle.speed; i++) {
       const dt = world.dt;
       if (battle.phase === 'battle') battle.time += dt;
       tally(world);
       regiments(world, dt, rules);
       soldiers(world, dt, rules);
+      separate(world);
       shells(world, dt, rules);
       victory(world, rules);
     }

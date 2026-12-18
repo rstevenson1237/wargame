@@ -25,7 +25,7 @@ level "waterloo" {
     }
     spawn "orchard" {
         at -106 0 -30
-        woodland radius=9 cover=0.75 slow=0.85
+        woodland radius=9 cover=0.75 slow=0.85 hides=#false
     }
     generate "scatter" seed=127 prefab="fruit-tree" density=4 spacing=4 radius=9 {
         at -106 0 -30
@@ -35,7 +35,7 @@ level "waterloo" {
     }
     spawn "orchard" {
         at -8 0 -26
-        woodland radius=7 cover=0.75 slow=0.85
+        woodland radius=7 cover=0.75 slow=0.85 hides=#false
     }
     generate "scatter" seed=128 prefab="fruit-tree" density=4 spacing=4 radius=7 {
         at -8 0 -26

@@ -142,6 +142,37 @@ export const Rules = defineKind('rules', {
   engage: t.num(9),
   /** Metres of terrain that one cell of the generated map covers: for slope. */
   slopeStep: t.num(1.5),
+  /** Metres across one cell of the ground the pathfinder reads. */
+  cell: t.num(2),
+  /** Rise per metre of a slope no one can climb, and of one horse and guns cannot. */
+  cliff: t.num(1.1),
+  steep: t.num(0.7),
+  /** How much dearer the pathfinder counts ground for each metre of rise per metre. */
+  slopeCost: t.num(2),
+  /** Metres of water a man can wade; guns stop at six tenths of it. */
+  fordDepth: t.num(0.9),
+  /** Buildings and walls up to this tall (metres) are seen and shot over. */
+  sightHeight: t.num(2.4),
+  /** Metres of deep woods that block sight. */
+  woodSight: t.num(10),
+  /** Heights of a soldier's eye, a horseman's or a gunner's on a tank, and of the mark shot at. */
+  eye: t.num(1.6),
+  eyeMounted: t.num(2.4),
+  mark: t.num(1.2),
+  /** Metres behind a low wall in which a man shelters behind it, and the share of a blow across it that lands. */
+  wallReach: t.num(2.5),
+  wallMelee: t.num(0.7),
+  /** Extra range per metre a shooter stands above its target, up to `height-range-most`. */
+  heightRange: t.num(0.02),
+  heightRangeMost: t.num(0.3),
+  /** Chance to hit, times this, for a lobbed shot at an enemy the shooter cannot see. */
+  blindFire: t.num(0.5),
+  /** Seconds a regiment of shooters waits with no enemy in sight before moving up. */
+  blindWait: t.num(3),
+  /** Metres below its target at which a charge loses its weight, uphill. */
+  uphillCharge: t.num(1.5),
+  /** Seconds between a regiment's looks for its way round obstacles. */
+  replan: t.num(1),
 });
 
 /** A map the players can fight on: its level has the same id. */

@@ -644,6 +644,24 @@ Written `rules "<id>"`.
 | `steady-wait` | a number | 35 | config | property |
 | `engage` | a number | 9 | config | property |
 | `slope-step` | a number | 1.5 | config | property |
+| `cell` | a number | 2 | config | property |
+| `cliff` | a number | 1.1 | config | property |
+| `steep` | a number | 0.7 | config | property |
+| `slope-cost` | a number | 2 | config | property |
+| `ford-depth` | a number | 0.9 | config | property |
+| `sight-height` | a number | 2.4 | config | property |
+| `wood-sight` | a number | 10 | config | property |
+| `eye` | a number | 1.6 | config | property |
+| `eye-mounted` | a number | 2.4 | config | property |
+| `mark` | a number | 1.2 | config | property |
+| `wall-reach` | a number | 2.5 | config | property |
+| `wall-melee` | a number | 0.7 | config | property |
+| `height-range` | a number | 0.02 | config | property |
+| `height-range-most` | a number | 0.3 | config | property |
+| `blind-fire` | a number | 0.5 | config | property |
+| `blind-wait` | a number | 3 | config | property |
+| `uphill-charge` | a number | 1.5 | config | property |
+| `replan` | a number | 1 | config | property |
 
 ### `battlefield`
 
@@ -871,6 +889,10 @@ No fields.
 | `hits` | a whole number | 0 | state | property |
 | `damage` | a number | 0 | state | property |
 | `broke-at` | a number | -1 | state | property |
+| `wx` | a number | 0 | state | property |
+| `wz` | a number | 0 | state | property |
+| `replan` | a number | 0 | state | property |
+| `blind` | a number | 0 | state | property |
 
 ### `soldier` (Soldier)
 
@@ -886,6 +908,9 @@ No fields.
 | `look` | a whole number | 0 | state | property |
 | `run` | a number | 0 | state | property |
 | `routing` | #true or #false | #false | state | property |
+| `wx` | a number | 0 | state | property |
+| `wz` | a number | 0 | state | property |
+| `detour` | a number | 0 | state | property |
 
 ### `shell` (Shell)
 
@@ -920,12 +945,19 @@ No fields.
 | `radius` | a number | 8 | config | property |
 | `cover` | a number | 0.55 | config | property |
 | `slow` | a number | 0.6 | config | property |
+| `hides` | #true or #false | #true | config | property |
 
 ### `grounded` (Grounded)
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `sink` | a number | 0.3 | config | property |
+
+### `obstacle` (Obstacle)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cover` | a number | 0.5 | config | property |
 
 ## Level blocks
 

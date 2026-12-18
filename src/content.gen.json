@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "dfca1e450931b808",
+  "hash": "bdafe5d16daaf2cb",
   "kinds": {
     "action": {
       "back": {
@@ -2606,6 +2606,7 @@
               },
               "Woodland": {
                 "cover": 0.75,
+                "hides": false,
                 "radius": 12,
                 "slow": 0.85
               }
@@ -4161,6 +4162,7 @@
               },
               "Woodland": {
                 "cover": 0.75,
+                "hides": false,
                 "radius": 9,
                 "slow": 0.85
               }
@@ -4200,6 +4202,7 @@
               },
               "Woodland": {
                 "cover": 0.75,
+                "hides": false,
                 "radius": 7,
                 "slow": 0.85
               }
@@ -4714,6 +4717,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 10130570,
@@ -4767,6 +4771,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 10130570,
@@ -5393,6 +5398,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 15129798,
@@ -5446,6 +5452,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 8016435,
@@ -5499,6 +5506,9 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {
+                "cover": 0.5
+              },
               "Shape": {
                 "batch": true,
                 "color": 10130570,
@@ -5522,6 +5532,9 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {
+                "cover": 0.5
+              },
               "Shape": {
                 "batch": true,
                 "color": 10130570,
@@ -5545,6 +5558,9 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {
+                "cover": 0.5
+              },
               "Shape": {
                 "batch": true,
                 "color": 10130570,
@@ -5568,6 +5584,9 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {
+                "cover": 0.5
+              },
               "Shape": {
                 "batch": true,
                 "color": 10130570,
@@ -5593,6 +5612,7 @@
           "Grounded": {},
           "Woodland": {
             "cover": 0.35,
+            "hides": false,
             "radius": 10,
             "slow": 0.5
           }
@@ -6271,6 +6291,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 15129798,
@@ -7447,6 +7468,7 @@
         "components": {
           "Woodland": {
             "cover": 0.75,
+            "hides": false,
             "radius": 12,
             "slow": 0.85
           }
@@ -8262,6 +8284,9 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {
+                "cover": 0.5
+              },
               "Shape": {
                 "batch": true,
                 "color": 10130570,
@@ -8287,6 +8312,7 @@
           "Grounded": {},
           "Woodland": {
             "cover": 0.5,
+            "hides": false,
             "radius": 8,
             "slow": 0.8
           }
@@ -8411,6 +8437,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 15129798,
@@ -8464,6 +8491,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 14273448,
@@ -8517,6 +8545,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 15129798,
@@ -8570,6 +8599,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 14273448,
@@ -8623,6 +8653,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 15129798,
@@ -8676,6 +8707,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 14273448,
@@ -8729,6 +8761,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 15129798,
@@ -8782,6 +8815,7 @@
           {
             "children": [],
             "components": {
+              "Obstacle": {},
               "Shape": {
                 "batch": true,
                 "color": 14273448,
@@ -8837,6 +8871,7 @@
           "Grounded": {},
           "Woodland": {
             "cover": 0.4,
+            "hides": false,
             "radius": 17,
             "slow": 0.6
           }
@@ -9092,56 +9127,92 @@
     },
     "rules": {
       "default": {
+        "blindFire": 0.5,
+        "blindWait": 3,
         "blue": 3108822,
         "brace": 0.6,
         "breakAt": 0,
         "budget": 1500,
+        "cell": 2,
         "chargeShock": 1,
+        "cliff": 1.1,
         "depth": 50,
         "engage": 9,
+        "eye": 1.6,
+        "eyeMounted": 2.4,
         "flank": 1.25,
+        "fordDepth": 0.9,
         "half": 50,
         "heightAim": 0.015,
+        "heightRange": 0.02,
+        "heightRangeMost": 0.3,
         "lossShock": 120,
+        "mark": 1.2,
         "rallyAt": 35,
         "rear": 1.6,
         "rearShock": 0.6,
         "recover": 1.5,
         "red": 13121835,
         "regiments": 10,
+        "replan": 1,
         "routRadius": 22,
         "routShock": 12,
         "runUp": 1.2,
+        "sightHeight": 2.4,
+        "slopeCost": 2,
         "slopeStep": 1.5,
         "steadyWait": 35,
+        "steep": 0.7,
         "timeLimit": 300,
+        "uphillCharge": 1.5,
+        "wallMelee": 0.7,
+        "wallReach": 2.5,
+        "woodSight": 10,
         "zoneBack": 46,
         "zoneFront": 14
       },
       "grand": {
+        "blindFire": 0.5,
+        "blindWait": 3,
         "blue": 3108822,
         "brace": 0.6,
         "breakAt": 0.2,
         "budget": 4500,
+        "cell": 2,
         "chargeShock": 1,
+        "cliff": 1.1,
         "depth": 110,
         "engage": 9,
+        "eye": 1.6,
+        "eyeMounted": 2.4,
         "flank": 1.25,
+        "fordDepth": 0.9,
         "half": 150,
         "heightAim": 0.015,
+        "heightRange": 0.02,
+        "heightRangeMost": 0.3,
         "lossShock": 120,
+        "mark": 1.2,
         "rallyAt": 35,
         "rear": 1.6,
         "rearShock": 0.6,
         "recover": 1.5,
         "red": 13121835,
         "regiments": 30,
+        "replan": 1,
         "routRadius": 26,
         "routShock": 12,
         "runUp": 1.2,
+        "sightHeight": 2.4,
+        "slopeCost": 2,
         "slopeStep": 2,
         "steadyWait": 60,
+        "steep": 0.7,
         "timeLimit": 720,
+        "uphillCharge": 1.5,
+        "wallMelee": 0.7,
+        "wallReach": 2.5,
+        "woodSight": 10,
         "zoneBack": 102,
         "zoneFront": 26
       }
@@ -10640,6 +10711,7 @@
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
+      "refused-blocked": "Blocks cannot stand on buildings, cliffs or deep water.",
       "refused-budget": "Not enough points.",
       "refused-count": "Too many regiments.",
       "refused-overlap": "Too close to another block.",

@@ -398,6 +398,7 @@ export const Texts = {
   "quality-high": "quality-high",
   "quality-low": "quality-low",
   "quality-medium": "quality-medium",
+  "refused-blocked": "refused-blocked",
   "refused-budget": "refused-budget",
   "refused-count": "refused-count",
   "refused-overlap": "refused-overlap",
