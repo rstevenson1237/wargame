@@ -10,6 +10,7 @@
 import { Matrix4 } from 'three';
 import { defineResource, Transform, worldTransform, type World } from 'display-engine/core';
 import { Shape } from 'display-engine/scene';
+import { Grounds } from 'display-engine/procgen/gen';
 import { Obstacle, Woodland } from './components.ts';
 import { groundY, rulesOf, type RulesData, type UnitData } from './muster.ts';
 
@@ -319,7 +320,7 @@ export function woodSlow(m: Mobility, slow: number): number {
 }
 
 /** Rebuilt for each map, never saved. */
-export const GroundCache = defineResource('GroundCache', () => ({ map: undefined as GroundMap | undefined }));
+export const GroundCache = defineResource('GroundCache', () => ({ map: undefined as GroundMap | undefined, terrain: undefined as unknown }));
 
 /** Forget the ground, so the next ask rebuilds it: on a new level, and when a battle begins. */
 export function forgetGround(world: World): void {
@@ -329,8 +330,19 @@ export function forgetGround(world: World): void {
 /** The ground of the map now loaded, built on first ask. */
 export function groundOf(world: World): GroundMap {
   const cache = world.resource(GroundCache);
-  if (cache.map === undefined) cache.map = buildGround(world, rulesOf(world));
+  // In the browser the terrain is made in a worker and arrives a few frames after the level: build again when it does.
+  const terrain = terrainOf(world);
+  if (cache.map === undefined || cache.terrain !== terrain) {
+    cache.map = buildGround(world, rulesOf(world));
+    cache.terrain = terrain;
+  }
   return cache.map;
+}
+
+/** The terrain the heights come from now, or undefined before it is made. */
+function terrainOf(world: World): unknown {
+  for (const g of world.resource(Grounds).values()) return g.result;
+  return undefined;
 }
 
 const m4 = new Matrix4();
