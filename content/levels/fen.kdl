@@ -1,0 +1,41 @@
+// The fen: wet ground, pools and reed beds either side of a causeway; mud swallows a charge.
+level "fen" {
+    environment background="#b4c2c0" {
+        fog "#b4c2c0" near=90 far=240
+        ambient "#b0bcbc" intensity=1.2
+        sun "#f4ecd8" intensity=1.1 {
+            direction -0.3 -1 0.3
+        }
+    }
+    generate "battlefield" seed=231 size=150 cells=100 biome="wetland" height=2 relief=0.15 roughness=0.4 moisture=0.9 feature=30 map-cell=2.5 valley=6 {
+        swap "forest" "marsh"
+        swap "desert" "meadow"
+        paint "marsh" -30 0 radius=20
+        paint "marsh" 30 -4 radius=18
+        paint "water" -40 -6 radius=7 depth=1
+        paint "water" 22 6 radius=6 depth=1
+        paint "water" 56 -10 radius=8 depth=1.4
+        paint "forest" -58 30 radius=10
+        paint "forest" 58 -32 radius=10
+        // The causeway across the middle.
+        road width=4 {
+            point -4 -76
+            point 0 0
+            point 4 76
+        }
+    }
+    spawn "woods" {
+        at -58 0 30
+        woodland radius=10
+    }
+    generate "scatter" seed=232 prefab="tree" density=6 spacing=2.6 radius=10 {
+        at -58 0 30
+    }
+    spawn "woods" {
+        at 58 0 -32
+        woodland radius=10
+    }
+    generate "scatter" seed=233 prefab="tree" density=6 spacing=2.6 radius=10 {
+        at 58 0 -32
+    }
+}

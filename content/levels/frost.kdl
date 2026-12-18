@@ -1,0 +1,48 @@
+// The frozen lake: snow on every slope and a sheet of ice between the lines that bears men, slowly.
+level "frost" {
+    environment background="#d4dee6" {
+        fog "#d4dee6" near=110 far=280
+        ambient "#c8d0dc" intensity=1.35
+        sun "#f0f4ff" intensity=1.15 {
+            direction -0.4 -0.8 -0.4
+        }
+    }
+    generate "battlefield" seed=241 size=150 cells=100 biome="winter" height=7 relief=0.4 roughness=0.45 moisture=0.5 feature=40 map-cell=2.5 {
+        swap "grass" "snow"
+        swap "meadow" "snow"
+        swap "scrub" "snow"
+        swap "desert" "snow"
+        swap "sand" "snow"
+        swap "marsh" "ice"
+        swap "water" "ice"
+        swap "deep" "ice"
+        swap "forest" "snow"
+        hill 0 0 radius=40 height=-4 flat=0.5
+        paint "ice" 4 0 radius=24
+        paint "forest" -44 -24 radius=10
+        paint "forest" 46 22 radius=10
+        // A stream feeding the lake, still running.
+        river width=4 depth=0.6 {
+            point 76 -30
+            point 40 -14
+            point 24 -6
+        }
+    }
+    spawn "woods" {
+        at -44 0 -24
+        woodland radius=10
+    }
+    generate "scatter" seed=242 prefab="pine" density=7 spacing=2.5 radius=10 {
+        at -44 0 -24
+    }
+    spawn "woods" {
+        at 46 0 22
+        woodland radius=10
+    }
+    generate "scatter" seed=243 prefab="pine" density=7 spacing=2.5 radius=10 {
+        at 46 0 22
+    }
+    spawn "house" {
+        at -30 0 52
+    }
+}

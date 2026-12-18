@@ -6,11 +6,17 @@ battlefield "meadow" name="map-meadow" blurb="field-meadow" order=1 rules="defau
 battlefield "ridge" name="map-ridge" blurb="field-ridge" order=2 rules="default" camera="field"
 battlefield "forest" name="map-forest" blurb="field-forest" order=3 rules="default" camera="field"
 battlefield "valley" name="map-valley" blurb="field-valley" order=4 rules="default" camera="field"
+battlefield "crossing" name="map-crossing" blurb="field-crossing" order=5 rules="default" camera="field"
+battlefield "dunes" name="map-dunes" blurb="field-dunes" order=6 rules="default" camera="field"
+battlefield "pass" name="map-pass" blurb="field-pass" order=7 rules="default" camera="field"
+battlefield "fen" name="map-fen" blurb="field-fen" order=8 rules="default" camera="field"
+battlefield "frost" name="map-frost" blurb="field-frost" order=9 rules="default" camera="field"
 
 // Grand fields: three hundred metres across, thirty regiments a side. The historic ones have their armies in
 // content/armies.kdl.
-battlefield "plain" name="map-plain" blurb="field-plain" order=5 rules="grand" camera="grand"
-battlefield "tours" name="map-tours" blurb="field-tours" order=6 rules="grand" camera="grand"
-battlefield "hastings" name="map-hastings" blurb="field-hastings" order=7 rules="grand" camera="grand"
-battlefield "waterloo" name="map-waterloo" blurb="field-waterloo" order=8 rules="grand" camera="grand"
-battlefield "gettysburg" name="map-gettysburg" blurb="field-gettysburg" order=9 rules="grand" camera="grand"
+battlefield "plain" name="map-plain" blurb="field-plain" order=10 rules="grand" camera="grand"
+battlefield "tours" name="map-tours" blurb="field-tours" order=11 rules="grand" camera="grand"
+battlefield "hastings" name="map-hastings" blurb="field-hastings" order=12 rules="grand" camera="grand"
+battlefield "waterloo" name="map-waterloo" blurb="field-waterloo" order=13 rules="grand" camera="grand"
+battlefield "gettysburg" name="map-gettysburg" blurb="field-gettysburg" order=14 rules="grand" camera="grand"
+battlefield "desert" name="map-desert" blurb="field-desert" order=15 rules="grand" camera="grand"
