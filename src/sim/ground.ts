@@ -429,10 +429,12 @@ function buildGround(world: World, rules: RulesData): GroundMap {
     const ox = el[12]!, oz = el[14]!;
     const hu = Math.sqrt(axx * axx + axz * axz), hv = Math.sqrt(azx * azx + azz * azz);
     if (hu < 1e-6 || hv < 1e-6) continue;
-    const top = el[13]! + el[5]! * sy;
+    // Measured from the ground under it, not from where the box stands: in the browser the terrain may arrive after
+    // the buildings were set on it.
+    const tall = el[5]! * sy;
     const box: Box = {
       x: ox, z: oz, ux: axx / hu, uz: axz / hu, hu, vx: azx / hv, vz: azz / hv, hv,
-      top, low: top - groundY(world, ox, oz) <= rules.sightHeight, cover: ob.cover,
+      top: groundY(world, ox, oz) + tall, low: tall <= rules.sightHeight, cover: ob.cover,
     };
     const index = map.boxes.length;
     map.boxes.push(box);

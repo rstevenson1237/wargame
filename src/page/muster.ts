@@ -17,6 +17,7 @@ import { Deploy } from '../sim/components.ts';
 import { blockAt, groundPoint } from './picking.ts';
 import { historicArmy, historicName, randomArmy, readArmy, rescaleArmy, sendArmy, type Army } from './armies.ts';
 import { el, hexColor } from './dom.ts';
+import { groundReadout } from './ground-info.ts';
 
 export interface MusterOptions {
   ui: UiPlugin;
@@ -87,6 +88,8 @@ export function musterPanel(options: MusterOptions): Muster {
   const help = el('p', 'wg-help');
   const startButton = el('button', 'wg-start');
   const toast = el('div', 'wg-toast');
+  /** What the ground under the mouse does to the men on it. */
+  const groundLine = el('div', 'wg-ground-line');
   const scroll = el('div', 'wg-scroll');
   scroll.append(leaderHead, leaders, leaderInfo, budget, budgetBar, unitHead, eras, units, help);
   root.append(head, mapInfo, tabs, actions, scroll, startButton);
@@ -345,9 +348,12 @@ export function musterPanel(options: MusterOptions): Muster {
   }
 
   function onMove(ev: MouseEvent): void {
-    if (!mustering()) { ghost.visible = false; return; }
+    if (!mustering()) { ghost.visible = false; groundLine.classList.remove('wg-show'); return; }
     const g = pointerGround(ev);
     const world = engine!.world;
+    const line = g === null ? '' : groundReadout(world, g.x, g.z, text);
+    groundLine.textContent = line;
+    groundLine.classList.toggle('wg-show', line !== '');
     if (g === null) { ghost.visible = false; return; }
     let type = picked, x = round(g.x), z = round(g.z), moving: Entity = 0, team = teamAt(g.z), leader = false;
     if (dragging !== 0) {
@@ -399,7 +405,7 @@ export function musterPanel(options: MusterOptions): Muster {
     historic: () => setHistoric(),
     client(e) {
       engine = e;
-      document.body.append(root, toast, unitInfo);
+      document.body.append(root, toast, unitInfo, groundLine);
       const canvas = e.canvas;
       canvas.addEventListener('mousedown', onDown);
       window.addEventListener('mousemove', onMove);
@@ -418,7 +424,7 @@ export function musterPanel(options: MusterOptions): Muster {
             shown = on;
             root.classList.toggle('wg-show', on);
             showScene(on);
-            if (!on) { ghost.visible = false; canvas.style.cursor = 'default'; unitInfo.classList.remove('wg-show'); }
+            if (!on) { ghost.visible = false; canvas.style.cursor = 'default'; unitInfo.classList.remove('wg-show'); groundLine.classList.remove('wg-show'); }
           }
           if (on) refresh();
         },
@@ -430,6 +436,7 @@ export function musterPanel(options: MusterOptions): Muster {
           canvas.removeEventListener('contextmenu', noMenu);
           root.remove();
           toast.remove();
+          groundLine.remove();
           unitInfo.remove();
         },
       };

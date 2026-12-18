@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "2a20107971f11e8f",
+  "hash": "8dd265d57029470c",
   "kinds": {
     "action": {
       "back": {
@@ -13917,6 +13917,13 @@
       "ground-forest": "Forest",
       "ground-grass": "Grass",
       "ground-ice": "Ice",
+      "ground-info-building": "Building: no way through, and it blocks sight and shot",
+      "ground-info-cover": "{cover}% of shots stopped",
+      "ground-info-hides": "hides men from sight",
+      "ground-info-impassable": "no way through",
+      "ground-info-pace": "pace: foot {foot}%, horse {horse}%, guns {guns}%",
+      "ground-info-steep": "too steep for horse and guns",
+      "ground-info-wall": "Wall: no way through, and men behind it are sheltered",
       "ground-marsh": "Marsh",
       "ground-meadow": "Meadow",
       "ground-road": "Road",

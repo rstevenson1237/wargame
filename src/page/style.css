@@ -9,7 +9,7 @@
   --wg-serif: Georgia, 'Times New Roman', serif;
 }
 
-.wg-muster, .wg-battlebar, .wg-log, .wg-results, .wg-reopen, .wg-toast {
+.wg-muster, .wg-battlebar, .wg-log, .wg-results, .wg-reopen, .wg-toast, .wg-ground-line {
   position: fixed;
   z-index: 20;
   font-family: system-ui, sans-serif;
@@ -100,6 +100,14 @@
   opacity: 0; transition: opacity 0.3s; pointer-events: none;
 }
 .wg-toast.wg-show { opacity: 1; }
+
+/* The ground under the mouse, while mustering. */
+.wg-ground-line {
+  display: block; left: 50%; bottom: 8px; transform: translateX(-50%);
+  background: var(--wg-panel); padding: 5px 12px; border-radius: 6px; font-size: 13px;
+  border: 1px solid #3a3f48; opacity: 0; pointer-events: none; white-space: nowrap;
+}
+.wg-ground-line.wg-show { opacity: 1; }
 
 .wg-battlebar {
   top: 10px; left: 50%; transform: translateX(-50%);
