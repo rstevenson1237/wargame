@@ -36,6 +36,8 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 |---|---|
 | `content/` | Levels, prefabs, input, cameras, menus, text and the frame budget, in KDL |
 | `src/sim/` | The game's components, commands and systems; `terrain.ts` is the `battlefield` generator (artgen's terrain map, then hills, ridges, rivers, fords, roads) and `groundTypeAt`/`waterDepthAt` |
+| `src/sim/ground.ts` | The ground as the battle sees it: solid buildings and walls (`obstacle`), the pathfinder's cost grids for foot, horse and guns, line of sight, wall cover |
+| `content/levels/proving-*.kdl` | Proving grounds for the tests (a river with a ford; houses, a wall and a ridge); not maps in the muster panel |
 | `src/gen.worker.ts` | The generator worker: the engine's generators plus `battlefield` |
 | `content/grounds.kdl` | The ground types (colour, slow, cover) and the biomes that tint them |
 | `content/battlefields.kdl`, `content/armies.kdl` | Which levels are maps (rules, camera, blurb), and the historic armies |

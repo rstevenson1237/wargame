@@ -13,7 +13,7 @@ import { EffectRequested } from 'display-engine/effects/sim';
 import { SoundRequested } from 'display-engine/audio';
 import {
   Battle, BattleBegun, BattleOver, Begin, Destroyed, Fallen, LeaderFell, Rallied, Regiment, Routed, SetSpeed, Shell,
-  Soldier, Woodland,
+  Soldier,
 } from './components.ts';
 import {
   dropChildren, facingOf, footprint, groundY, leaderOf, rulesOf, unitOf, type LeaderData, type RulesData, type UnitData,

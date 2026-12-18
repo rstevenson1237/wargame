@@ -59,7 +59,6 @@ export class GroundMap {
   /** The boxes that touch each cell, by index into `boxes`. */
   readonly boxCells: (number[] | undefined)[];
   readonly woods: Wood[] = [];
-  readonly key: string;
   // A* scratch, reused by every search.
   #g: Float32Array;
   #seen: Uint32Array;
@@ -70,8 +69,8 @@ export class GroundMap {
   #boxStamp: Uint32Array = new Uint32Array(0);
   #boxMark = 0;
 
-  constructor(x0: number, z0: number, cell: number, w: number, d: number, key: string) {
-    this.x0 = x0; this.z0 = z0; this.cell = cell; this.w = w; this.d = d; this.key = key;
+  constructor(x0: number, z0: number, cell: number, w: number, d: number) {
+    this.x0 = x0; this.z0 = z0; this.cell = cell; this.w = w; this.d = d;
     const n = w * d;
     this.height = new Float32Array(n);
     this.cost = [new Float32Array(n), new Float32Array(n), new Float32Array(n)];
@@ -199,8 +198,7 @@ export class GroundMap {
     seen[start] = stamp; g[start] = 0; from[start] = -1;
     push(start, h(start));
     let best = start, bestH = h(start), found = false, searched = 0;
-    // Sealed cells: a second stamp space, kept as stamp + 0.5 by marking `from` with a sentinel is awkward, so a
-    // closed cell is one whose g is negative.
+    // A cell is closed once taken from the heap: its g is then stored negated, less one.
     while (size > 0 && searched < budget && size < heap.length - 8) {
       const i = pop();
       if (g[i]! < 0) continue;
@@ -352,7 +350,7 @@ function buildGround(world: World, rules: RulesData): GroundMap {
   const margin = 10;
   const w = Math.ceil((rules.half * 2 + margin * 2) / cell);
   const d = Math.ceil((rules.depth * 2 + margin * 2) / cell);
-  const map = new GroundMap(-rules.half - margin, -rules.depth - margin, cell, w, d, '');
+  const map = new GroundMap(-rules.half - margin, -rules.depth - margin, cell, w, d);
   const n = w * d;
 
   // Heights first: slopes come from them.
