@@ -7,8 +7,9 @@ level "valley" {
             direction -0.6 -0.8 -0.2
         }
     }
-    generate "terrain" seed=73 size=150 cells=100 height=10 feature=40 octaves=3 roughness=0.45 flat=34 {
-        colors low="#8a9050" high="#b49a68"
+    generate "battlefield" seed=73 size=150 cells=100 biome="arid" height=10 relief=0.45 roughness=0.45 moisture=0.35 feature=40 map-cell=2.5 {
+        swap "forest" "scrub"
+        hill 0 0 radius=55 height=-7 flat=0.55
     }
     generate "scatter" seed=41 prefab="rock" density=0.2 spacing=5 radius=72 clear=40
     generate "scatter" seed=42 prefab="pine" density=0.3 spacing=5 radius=75 clear=58

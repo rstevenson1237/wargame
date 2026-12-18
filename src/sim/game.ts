@@ -6,20 +6,20 @@ import {
   Battle, BattleBegun, BattleOver, Begin, ChooseLeader, ClearArmy, Deploy, Destroyed, Fallen, LeaderFell, MoveBlock,
   Rallied, Refused, Regiment, RemoveBlock, Routed, SetSpeed, Shell, Soldier, Woodland, Grounded, Obstacle,
 } from './components.ts';
-import { ArmyList, Battlefield, Leader, Rules, UnitType } from './kinds.ts';
+import { ArmyList, Battlefield, Biome, GroundType, Leader, Rules, UnitType } from './kinds.ts';
 import { musterSystem } from './muster.ts';
 import { BattleCache, battleSystem } from './battle.ts';
-import { BattlefieldGen } from './terrain.ts';
+import { Battleground, BattlefieldGen } from './terrain.ts';
 import { GroundCache } from './ground.ts';
 
 export const game: Plugin = {
   name: 'game',
   requires: ['scene', 'effects', 'audio'],
-  components: [Regiment, Soldier, Shell, Fallen, Woodland, Grounded, Obstacle],
+  components: [Regiment, Soldier, Shell, Fallen, Woodland, Grounded, Obstacle, Battleground],
   resources: [Battle, BattleCache, GroundCache],
   commands: [Deploy, MoveBlock, RemoveBlock, ChooseLeader, ClearArmy, Begin, SetSpeed],
   events: [BattleBegun, Routed, Rallied, Destroyed, LeaderFell, BattleOver, Refused],
-  kinds: [UnitType, Leader, Rules, Battlefield, ArmyList],
+  kinds: [UnitType, Leader, Rules, Battlefield, ArmyList, GroundType, Biome],
   generators: [BattlefieldGen],
   systems: [musterSystem, battleSystem],
 };

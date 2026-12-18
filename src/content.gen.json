@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "bdafe5d16daaf2cb",
+  "hash": "42df525223f4639c",
   "kinds": {
     "action": {
       "back": {
@@ -313,7 +313,7 @@
           },
           {
             "type": "troopers",
-            "x": 130,
+            "x": 134,
             "z": 86
           }
         ],
@@ -923,8 +923,8 @@
           },
           {
             "type": "cannon",
-            "x": -90,
-            "z": -40
+            "x": -86,
+            "z": -42
           },
           {
             "type": "cannon",
@@ -1105,6 +1105,13 @@
         "team": 0
       }
     },
+    "audio-settings": {
+      "default": {
+        "captionTime": 2.5,
+        "sampleRate": 24000,
+        "voices": 40
+      }
+    },
     "axis": {
       "turn": {
         "context": "play",
@@ -1213,6 +1220,219 @@
         "rules": "grand"
       }
     },
+    "biome": {
+      "arid": {
+        "clarity": 0.25,
+        "deep": 2051955,
+        "lift": 0.14,
+        "shallow": 5214120,
+        "speckle": 0.06,
+        "tints": [
+          {
+            "color": 10595686,
+            "ground": "grass"
+          },
+          {
+            "color": 11974775,
+            "ground": "meadow"
+          },
+          {
+            "color": 8884815,
+            "ground": "scrub"
+          },
+          {
+            "color": 13218428,
+            "ground": "desert"
+          },
+          {
+            "color": 12628634,
+            "ground": "rock"
+          },
+          {
+            "color": 6057532,
+            "ground": "forest"
+          }
+        ]
+      },
+      "autumn": {
+        "clarity": 0.25,
+        "deep": 2051955,
+        "lift": 0.1,
+        "shallow": 5214120,
+        "speckle": 0.06,
+        "tints": [
+          {
+            "color": 8362570,
+            "ground": "grass"
+          },
+          {
+            "color": 10135898,
+            "ground": "meadow"
+          },
+          {
+            "color": 12165214,
+            "ground": "field"
+          },
+          {
+            "color": 9736528,
+            "ground": "scrub"
+          },
+          {
+            "color": 9071150,
+            "ground": "forest"
+          }
+        ]
+      },
+      "desert": {
+        "clarity": 0.25,
+        "deep": 2780536,
+        "lift": 0.08,
+        "shallow": 5219232,
+        "speckle": 0.06,
+        "tints": [
+          {
+            "color": 9411150,
+            "ground": "grass"
+          },
+          {
+            "color": 11575393,
+            "ground": "scrub"
+          },
+          {
+            "color": 11045480,
+            "ground": "rock"
+          },
+          {
+            "color": 12296826,
+            "ground": "road"
+          }
+        ]
+      },
+      "harvest": {
+        "clarity": 0.25,
+        "deep": 2051955,
+        "lift": 0.1,
+        "shallow": 5214120,
+        "speckle": 0.06,
+        "tints": [
+          {
+            "color": 7839814,
+            "ground": "grass"
+          },
+          {
+            "color": 10532700,
+            "ground": "meadow"
+          },
+          {
+            "color": 14467678,
+            "ground": "field"
+          }
+        ]
+      },
+      "highland": {
+        "clarity": 0.25,
+        "deep": 1918305,
+        "lift": 0.16,
+        "shallow": 5078931,
+        "speckle": 0.06,
+        "tints": [
+          {
+            "color": 7114572,
+            "ground": "grass"
+          },
+          {
+            "color": 8689754,
+            "ground": "meadow"
+          },
+          {
+            "color": 8748160,
+            "ground": "scrub"
+          },
+          {
+            "color": 8750208,
+            "ground": "rock"
+          },
+          {
+            "color": 3102010,
+            "ground": "forest"
+          }
+        ]
+      },
+      "temperate": {
+        "clarity": 0.25,
+        "deep": 2051955,
+        "lift": 0.12,
+        "shallow": 5214120,
+        "speckle": 0.06,
+        "tints": []
+      },
+      "wetland": {
+        "clarity": 0.2,
+        "deep": 2380382,
+        "lift": 0.12,
+        "shallow": 5212810,
+        "speckle": 0.06,
+        "tints": [
+          {
+            "color": 6263111,
+            "ground": "grass"
+          },
+          {
+            "color": 7972178,
+            "ground": "meadow"
+          },
+          {
+            "color": 6389586,
+            "ground": "marsh"
+          },
+          {
+            "color": 8163151,
+            "ground": "scrub"
+          }
+        ]
+      },
+      "winter": {
+        "clarity": 0.25,
+        "deep": 2905200,
+        "lift": 0.04,
+        "shallow": 6984616,
+        "speckle": 0.03,
+        "tints": [
+          {
+            "color": 15133935,
+            "ground": "grass"
+          },
+          {
+            "color": 14673899,
+            "ground": "meadow"
+          },
+          {
+            "color": 14213090,
+            "ground": "field"
+          },
+          {
+            "color": 13226706,
+            "ground": "scrub"
+          },
+          {
+            "color": 2902586,
+            "ground": "forest"
+          },
+          {
+            "color": 8224903,
+            "ground": "rock"
+          },
+          {
+            "color": 10656398,
+            "ground": "road"
+          },
+          {
+            "color": 12175044,
+            "ground": "marsh"
+          }
+        ]
+      }
+    },
     "budget": {
       "default": {
         "calls": 80,
@@ -1243,16 +1463,42 @@
       "blast": {
         "bus": "effects",
         "caption": "",
-        "far": 180,
-        "near": 10,
+        "far": 550,
+        "near": 45,
         "spatial": true,
         "synth": [
           {
             "attack": 0.003,
-            "cutoff": 700,
-            "decay": 0.7,
-            "pitch": 500,
-            "slide": -350,
+            "cutoff": 420,
+            "decay": 1,
+            "pitch": 48,
+            "slide": -20,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.003,
+            "decay": 0.6,
+            "pitch": 40,
+            "slide": -15,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.01,
+            "cutoff": 1700,
+            "decay": 0.3,
+            "delay": 0.05,
+            "pitch": 140,
+            "volume": 0.22,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.1,
+            "cutoff": 170,
+            "decay": 1.4,
+            "delay": 0.5,
+            "pitch": 18,
+            "volume": 0.3,
             "wave": "noise"
           }
         ],
@@ -1261,37 +1507,38 @@
           "volume": 0.2
         },
         "voices": 4,
-        "volume": 0.55
+        "volume": 0.25
       },
       "bow": {
         "bus": "effects",
         "caption": "",
-        "far": 90,
-        "near": 6,
+        "far": 260,
+        "near": 30,
         "spatial": true,
         "synth": [
           {
-            "attack": 0.002,
-            "decay": 0.12,
-            "pitch": 180,
-            "slide": -90,
-            "wave": "triangle"
+            "attack": 0.006,
+            "cutoff": 1500,
+            "decay": 0.2,
+            "pitch": 55,
+            "slide": -25,
+            "wave": "noise"
           },
           {
-            "attack": 0.001,
-            "cutoff": 4000,
-            "decay": 0.05,
-            "pitch": 2400,
-            "volume": 0.4,
-            "wave": "noise"
+            "attack": 0.003,
+            "decay": 0.16,
+            "pitch": 118,
+            "slide": -26,
+            "volume": 0.35,
+            "wave": "sine"
           }
         ],
         "vary": {
           "pitch": 0.15,
           "volume": 0.3
         },
-        "voices": 5,
-        "volume": 0.18
+        "voices": 4,
+        "volume": 0.09
       },
       "break": {
         "bus": "effects",
@@ -1301,12 +1548,46 @@
         "spatial": false,
         "synth": [
           {
-            "attack": 0.02,
-            "cutoff": 1200,
-            "decay": 0.6,
-            "pitch": 330,
-            "slide": -180,
+            "attack": 0.15,
+            "cutoff": 700,
+            "decay": 0.9,
+            "hold": 0.3,
+            "pitch": 220,
+            "slide": -70,
+            "vibrato": 0.01,
+            "vibratoRate": 5,
+            "volume": 0.7,
             "wave": "saw"
+          },
+          {
+            "attack": 0.18,
+            "cutoff": 600,
+            "decay": 0.9,
+            "hold": 0.3,
+            "pitch": 165,
+            "slide": -50,
+            "volume": 0.5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.2,
+            "cutoff": 380,
+            "decay": 1.1,
+            "delay": 0.5,
+            "hold": 0.3,
+            "pitch": 220,
+            "slide": -70,
+            "volume": 0.2,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.3,
+            "cutoff": 900,
+            "decay": 1.2,
+            "hold": 0.2,
+            "pitch": 30,
+            "volume": 0.2,
+            "wave": "noise"
           }
         ],
         "vary": {
@@ -1314,30 +1595,56 @@
           "volume": 0
         },
         "voices": 2,
-        "volume": 0.3
+        "volume": 0.24
       },
       "cannon": {
         "bus": "effects",
         "caption": "",
-        "far": 200,
-        "near": 12,
+        "far": 650,
+        "near": 50,
         "spatial": true,
         "synth": [
           {
             "attack": 0.004,
-            "cutoff": 420,
-            "decay": 1.3,
-            "pitch": 300,
-            "slide": -200,
+            "cutoff": 260,
+            "decay": 1.6,
+            "pitch": 38,
+            "slide": -12,
             "wave": "noise"
           },
           {
             "attack": 0.003,
-            "decay": 0.7,
-            "pitch": 55,
-            "slide": -25,
+            "decay": 1,
+            "pitch": 48,
+            "slide": -20,
             "volume": 0.9,
             "wave": "sine"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 900,
+            "decay": 0.14,
+            "pitch": 110,
+            "volume": 0.35,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.2,
+            "cutoff": 160,
+            "decay": 2.2,
+            "delay": 0.6,
+            "pitch": 18,
+            "volume": 0.45,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.3,
+            "cutoff": 130,
+            "decay": 2,
+            "delay": 1.5,
+            "pitch": 16,
+            "volume": 0.25,
+            "wave": "noise"
           }
         ],
         "vary": {
@@ -1345,38 +1652,52 @@
           "volume": 0.15
         },
         "voices": 4,
-        "volume": 0.8
+        "volume": 0.26
       },
       "clash": {
         "bus": "effects",
         "caption": "",
-        "far": 70,
-        "near": 5,
+        "far": 300,
+        "near": 25,
         "spatial": true,
         "synth": [
           {
             "attack": 0.001,
-            "cutoff": 5000,
-            "decay": 0.05,
-            "pitch": 1300,
-            "slide": 200,
-            "wave": "square"
+            "cutoff": 380,
+            "decay": 0.08,
+            "pitch": 20,
+            "volume": 0.8,
+            "wave": "noise"
           },
           {
             "attack": 0.001,
-            "cutoff": 6000,
-            "decay": 0.04,
-            "pitch": 3000,
+            "cutoff": 2000,
+            "decay": 0.05,
+            "pitch": 85,
             "volume": 0.5,
             "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.07,
+            "pitch": 1870,
+            "volume": 0.14,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.05,
+            "pitch": 2730,
+            "volume": 0.08,
+            "wave": "sine"
           }
         ],
         "vary": {
-          "pitch": 0.3,
+          "pitch": 0.25,
           "volume": 0.4
         },
         "voices": 6,
-        "volume": 0.14
+        "volume": 0.07
       },
       "fanfare": {
         "bus": "effects",
@@ -1386,48 +1707,94 @@
         "spatial": false,
         "synth": [
           {
-            "attack": 0.01,
-            "cutoff": 2400,
-            "decay": 0.1,
-            "hold": 0.12,
-            "pitch": 392,
-            "wave": "square"
-          },
-          {
-            "attack": 0.01,
-            "cutoff": 2400,
-            "decay": 0.1,
-            "delay": 0.2,
-            "hold": 0.12,
-            "pitch": 523,
-            "wave": "square"
-          },
-          {
-            "attack": 0.01,
-            "cutoff": 2400,
-            "decay": 0.1,
-            "delay": 0.4,
-            "hold": 0.12,
-            "pitch": 659,
-            "wave": "square"
-          },
-          {
-            "attack": 0.01,
-            "cutoff": 2400,
-            "decay": 0.6,
-            "delay": 0.6,
-            "hold": 0.7,
-            "pitch": 784,
-            "wave": "square"
-          },
-          {
-            "attack": 0.01,
-            "decay": 0.6,
-            "delay": 0.6,
-            "hold": 0.7,
+            "attack": 0.06,
+            "cutoff": 1000,
+            "decay": 0.2,
+            "hold": 0.25,
             "pitch": 196,
+            "vibrato": 0.004,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.06,
+            "cutoff": 1000,
+            "decay": 0.2,
+            "delay": 0.45,
+            "hold": 0.25,
+            "pitch": 261.6,
+            "vibrato": 0.004,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.06,
+            "cutoff": 1000,
+            "decay": 0.2,
+            "delay": 0.9,
+            "hold": 0.2,
+            "pitch": 329.6,
+            "vibrato": 0.004,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.12,
+            "cutoff": 1200,
+            "decay": 1.4,
+            "delay": 1.35,
+            "hold": 1.6,
+            "pitch": 392,
+            "vibrato": 0.008,
+            "vibratoRate": 5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.14,
+            "cutoff": 1000,
+            "decay": 1.4,
+            "delay": 1.35,
+            "hold": 1.6,
+            "pitch": 293.7,
+            "vibrato": 0.006,
+            "vibratoRate": 5,
+            "volume": 0.7,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.16,
+            "cutoff": 800,
+            "decay": 1.4,
+            "delay": 1.35,
+            "hold": 1.6,
+            "pitch": 196,
+            "volume": 0.7,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.004,
+            "decay": 1.1,
+            "delay": 1.35,
+            "pitch": 98,
+            "slide": -10,
+            "volume": 0.8,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.003,
+            "cutoff": 200,
+            "decay": 0.5,
+            "delay": 1.35,
+            "pitch": 14,
             "volume": 0.6,
-            "wave": "triangle"
+            "wave": "noise"
+          },
+          {
+            "attack": 0.4,
+            "cutoff": 450,
+            "decay": 2,
+            "delay": 1.9,
+            "hold": 1.2,
+            "pitch": 392,
+            "volume": 0.2,
+            "wave": "saw"
           }
         ],
         "vary": {
@@ -1435,7 +1802,357 @@
           "volume": 0
         },
         "voices": 1,
-        "volume": 0.4
+        "volume": 0.32
+      },
+      "field-battle": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.001,
+            "cutoff": 180,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 15,
+            "volume": 0.75,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "cutoff": 480,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 40,
+            "vibrato": 0.35,
+            "vibratoRate": 0.125,
+            "volume": 0.3,
+            "wave": "noise"
+          },
+          {
+            "attack": 4,
+            "cutoff": 850,
+            "decay": 5,
+            "delay": 0.5,
+            "hold": 2,
+            "pitch": 25,
+            "volume": 0.4,
+            "wave": "noise"
+          },
+          {
+            "attack": 4,
+            "cutoff": 800,
+            "decay": 5,
+            "delay": 12,
+            "hold": 2,
+            "pitch": 28,
+            "volume": 0.35,
+            "wave": "noise"
+          },
+          {
+            "attack": 3,
+            "cutoff": 1100,
+            "decay": 4,
+            "delay": 6,
+            "hold": 1,
+            "pitch": 60,
+            "vibrato": 0.3,
+            "vibratoRate": 0.5,
+            "volume": 0.22,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 73.5,
+            "volume": 0.26,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 73.75,
+            "volume": 0.22,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "cutoff": 260,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 110,
+            "volume": 0.12,
+            "wave": "triangle"
+          },
+          {
+            "attack": 6,
+            "cutoff": 300,
+            "decay": 8,
+            "delay": 4,
+            "hold": 4,
+            "pitch": 87.5,
+            "volume": 0.16,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.45,
+            "delay": 1,
+            "gap": 1.545,
+            "pitch": 58,
+            "repeat": 12,
+            "slide": -20,
+            "volume": 0.55,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 170,
+            "decay": 0.25,
+            "delay": 1,
+            "gap": 1.748,
+            "pitch": 12,
+            "repeat": 12,
+            "volume": 0.5,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.35,
+            "delay": 1.5,
+            "gap": 1.645,
+            "pitch": 66,
+            "repeat": 11,
+            "slide": -22,
+            "volume": 0.3,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.46
+      },
+      "field-muster": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.001,
+            "cutoff": 520,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 40,
+            "vibrato": 0.35,
+            "vibratoRate": 0.125,
+            "volume": 0.55,
+            "wave": "noise"
+          },
+          {
+            "attack": 3,
+            "cutoff": 1100,
+            "decay": 4,
+            "delay": 1,
+            "hold": 1,
+            "pitch": 60,
+            "vibrato": 0.3,
+            "vibratoRate": 0.5,
+            "volume": 0.35,
+            "wave": "noise"
+          },
+          {
+            "attack": 2.5,
+            "cutoff": 1000,
+            "decay": 4,
+            "delay": 9,
+            "hold": 1.5,
+            "pitch": 55,
+            "vibrato": 0.3,
+            "vibratoRate": 0.5,
+            "volume": 0.3,
+            "wave": "noise"
+          },
+          {
+            "attack": 3,
+            "cutoff": 1200,
+            "decay": 4,
+            "delay": 16,
+            "hold": 1,
+            "pitch": 65,
+            "vibrato": 0.3,
+            "vibratoRate": 0.5,
+            "volume": 0.3,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 55,
+            "volume": 0.32,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 55.25,
+            "volume": 0.28,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 82.5,
+            "volume": 0.12,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "cutoff": 300,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 110,
+            "volume": 0.1,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.5,
+            "delay": 1,
+            "gap": 2.495,
+            "pitch": 62,
+            "repeat": 8,
+            "slide": -22,
+            "volume": 0.45,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 160,
+            "decay": 0.3,
+            "delay": 1,
+            "gap": 2.698,
+            "pitch": 12,
+            "repeat": 8,
+            "volume": 0.45,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "field-over": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.001,
+            "cutoff": 520,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 40,
+            "vibrato": 0.35,
+            "vibratoRate": 0.125,
+            "volume": 0.55,
+            "wave": "noise"
+          },
+          {
+            "attack": 3,
+            "cutoff": 1100,
+            "decay": 5,
+            "delay": 12,
+            "hold": 1.5,
+            "pitch": 60,
+            "vibrato": 0.3,
+            "vibratoRate": 0.5,
+            "volume": 0.3,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 55,
+            "volume": 0.28,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 82.5,
+            "volume": 0.16,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.6,
+            "cutoff": 450,
+            "decay": 2,
+            "delay": 3,
+            "hold": 1.5,
+            "pitch": 110,
+            "vibrato": 0.008,
+            "vibratoRate": 4.5,
+            "volume": 0.4,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.5,
+            "cutoff": 420,
+            "decay": 3,
+            "delay": 7,
+            "hold": 2,
+            "pitch": 98,
+            "vibrato": 0.008,
+            "vibratoRate": 4.5,
+            "volume": 0.4,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.8,
+            "cutoff": 260,
+            "decay": 2.5,
+            "delay": 3.6,
+            "hold": 1.5,
+            "pitch": 110,
+            "volume": 0.14,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.8,
+            "cutoff": 240,
+            "decay": 3.5,
+            "delay": 7.6,
+            "hold": 2,
+            "pitch": 98,
+            "volume": 0.14,
+            "wave": "saw"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
       },
       "horn": {
         "bus": "effects",
@@ -1445,30 +2162,103 @@
         "spatial": false,
         "synth": [
           {
-            "attack": 0.08,
-            "cutoff": 1400,
-            "decay": 0.35,
-            "hold": 0.5,
-            "pitch": 196,
-            "wave": "saw"
-          },
-          {
-            "attack": 0.08,
-            "cutoff": 1400,
-            "decay": 0.6,
-            "delay": 0.75,
-            "hold": 0.9,
-            "pitch": 294,
-            "wave": "saw"
-          },
-          {
-            "attack": 0.1,
-            "cutoff": 900,
-            "decay": 0.6,
+            "attack": 0.45,
+            "cutoff": 560,
+            "decay": 1.1,
             "hold": 1.4,
-            "pitch": 147,
-            "volume": 0.5,
+            "pitch": 98,
+            "vibrato": 0.006,
+            "vibratoRate": 4.5,
             "wave": "saw"
+          },
+          {
+            "attack": 0.5,
+            "cutoff": 480,
+            "decay": 1.1,
+            "hold": 1.4,
+            "pitch": 98.7,
+            "volume": 0.6,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.45,
+            "decay": 1.1,
+            "hold": 1.4,
+            "pitch": 49,
+            "volume": 0.5,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.5,
+            "cutoff": 300,
+            "decay": 1.4,
+            "delay": 0.5,
+            "hold": 1.4,
+            "pitch": 98,
+            "volume": 0.22,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.4,
+            "cutoff": 600,
+            "decay": 1.6,
+            "delay": 3.2,
+            "hold": 1.8,
+            "pitch": 130.8,
+            "vibrato": 0.007,
+            "vibratoRate": 4.5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.45,
+            "cutoff": 500,
+            "decay": 1.6,
+            "delay": 3.2,
+            "hold": 1.8,
+            "pitch": 131.6,
+            "volume": 0.6,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.4,
+            "decay": 1.6,
+            "delay": 3.2,
+            "hold": 1.8,
+            "pitch": 65.4,
+            "volume": 0.5,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.5,
+            "cutoff": 320,
+            "decay": 2,
+            "delay": 3.7,
+            "hold": 1.8,
+            "pitch": 130.8,
+            "volume": 0.22,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.5,
+            "delay": 3.2,
+            "gap": 0.45,
+            "pitch": 62,
+            "repeat": 4,
+            "slide": -22,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 170,
+            "decay": 0.3,
+            "delay": 3.2,
+            "gap": 0.65,
+            "pitch": 12,
+            "repeat": 4,
+            "volume": 0.6,
+            "wave": "noise"
           }
         ],
         "vary": {
@@ -1476,53 +2266,86 @@
           "volume": 0
         },
         "voices": 1,
-        "volume": 0.4
+        "volume": 0.36
       },
       "musket": {
         "bus": "effects",
         "caption": "",
-        "far": 120,
-        "near": 8,
+        "far": 420,
+        "near": 40,
         "spatial": true,
         "synth": [
           {
             "attack": 0.002,
-            "cutoff": 1700,
-            "decay": 0.4,
-            "pitch": 700,
-            "slide": -400,
+            "cutoff": 1500,
+            "decay": 0.22,
+            "pitch": 110,
+            "slide": -70,
             "wave": "noise"
           },
           {
-            "attack": 0.002,
-            "cutoff": 400,
-            "decay": 0.12,
-            "pitch": 70,
-            "slide": -30,
-            "volume": 0.5,
-            "wave": "square"
+            "attack": 0.003,
+            "cutoff": 320,
+            "decay": 0.6,
+            "pitch": 28,
+            "volume": 0.8,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.003,
+            "decay": 0.3,
+            "pitch": 62,
+            "slide": -26,
+            "volume": 0.4,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.05,
+            "cutoff": 240,
+            "decay": 0.95,
+            "delay": 0.42,
+            "pitch": 22,
+            "volume": 0.3,
+            "wave": "noise"
           }
         ],
         "vary": {
           "pitch": 0.12,
           "volume": 0.25
         },
-        "voices": 8,
-        "volume": 0.42
+        "voices": 5,
+        "volume": 0.1
       },
       "rifle": {
         "bus": "effects",
         "caption": "",
-        "far": 120,
-        "near": 8,
+        "far": 420,
+        "near": 40,
         "spatial": true,
         "synth": [
           {
             "attack": 0.001,
-            "cutoff": 3400,
+            "cutoff": 2400,
             "decay": 0.12,
-            "pitch": 1100,
-            "slide": -700,
+            "pitch": 170,
+            "slide": -110,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 380,
+            "decay": 0.35,
+            "pitch": 32,
+            "volume": 0.6,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.04,
+            "cutoff": 280,
+            "decay": 0.7,
+            "delay": 0.34,
+            "pitch": 22,
+            "volume": 0.25,
             "wave": "noise"
           }
         ],
@@ -1530,22 +2353,30 @@
           "pitch": 0.15,
           "volume": 0.2
         },
-        "voices": 6,
-        "volume": 0.3
+        "voices": 5,
+        "volume": 0.1
       },
       "thud": {
         "bus": "effects",
         "caption": "",
-        "far": 70,
-        "near": 5,
+        "far": 260,
+        "near": 25,
         "spatial": true,
         "synth": [
           {
             "attack": 0.002,
-            "cutoff": 500,
-            "decay": 0.1,
-            "pitch": 200,
+            "cutoff": 280,
+            "decay": 0.15,
+            "pitch": 17,
             "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 85,
+            "slide": -40,
+            "volume": 0.45,
+            "wave": "sine"
           }
         ],
         "vary": {
@@ -1553,7 +2384,7 @@
           "volume": 0.3
         },
         "voices": 4,
-        "volume": 0.2
+        "volume": 0.1
       }
     },
     "display": {
@@ -1664,6 +2495,143 @@
         "startLevel": "meadow",
         "tickRate": 30,
         "title": "Wargame"
+      }
+    },
+    "ground": {
+      "deep": {
+        "color": 2381178,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-deep",
+        "slow": 0,
+        "wheels": 1
+      },
+      "desert": {
+        "color": 13346154,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-desert",
+        "slow": 0.9,
+        "wheels": 1
+      },
+      "field": {
+        "color": 13942626,
+        "cover": 0.9,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-field",
+        "slow": 0.95,
+        "wheels": 1
+      },
+      "ford": {
+        "color": 8038324,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-ford",
+        "slow": 0.5,
+        "wheels": 0.8
+      },
+      "forest": {
+        "color": 4090932,
+        "cover": 0.55,
+        "hides": true,
+        "horse": 0.8,
+        "name": "ground-forest",
+        "slow": 0.6,
+        "wheels": 0.6
+      },
+      "grass": {
+        "color": 6986307,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-grass",
+        "slow": 1,
+        "wheels": 1
+      },
+      "ice": {
+        "color": 13887214,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-ice",
+        "slow": 0.8,
+        "wheels": 1
+      },
+      "marsh": {
+        "color": 6192474,
+        "cover": 1,
+        "hides": false,
+        "horse": 0.7,
+        "name": "ground-marsh",
+        "slow": 0.45,
+        "wheels": 0.5
+      },
+      "meadow": {
+        "color": 9155158,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-meadow",
+        "slow": 1,
+        "wheels": 1
+      },
+      "road": {
+        "color": 10915432,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-road",
+        "slow": 1.15,
+        "wheels": 1
+      },
+      "rock": {
+        "color": 9144193,
+        "cover": 0.8,
+        "hides": false,
+        "horse": 0.6,
+        "name": "ground-rock",
+        "slow": 0.7,
+        "wheels": 0.4
+      },
+      "sand": {
+        "color": 14468752,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-sand",
+        "slow": 0.8,
+        "wheels": 0.7
+      },
+      "scrub": {
+        "color": 8689740,
+        "cover": 0.85,
+        "hides": false,
+        "horse": 0.9,
+        "name": "ground-scrub",
+        "slow": 0.85,
+        "wheels": 1
+      },
+      "snow": {
+        "color": 15659765,
+        "cover": 1,
+        "hides": false,
+        "horse": 1,
+        "name": "ground-snow",
+        "slow": 0.7,
+        "wheels": 0.8
+      },
+      "water": {
+        "color": 4161440,
+        "cover": 1,
+        "hides": false,
+        "horse": 0.8,
+        "name": "ground-water",
+        "slow": 0.35,
+        "wheels": 0
       }
     },
     "hud": {
@@ -1801,19 +2769,84 @@
         },
         "generate": [
           {
-            "generator": "terrain",
+            "generator": "battlefield",
             "settings": {
+              "biome": "temperate",
               "cells": 100,
-              "colors": {
-                "high": 8358486,
-                "low": 5205564
-              },
               "feature": 40,
               "height": 4,
-              "octaves": 3,
+              "mapCell": 2.5,
+              "moisture": 0.7,
+              "paints": [
+                {
+                  "ground": "forest",
+                  "radius": 9,
+                  "x": 0,
+                  "z": 0
+                },
+                {
+                  "ground": "forest",
+                  "radius": 11,
+                  "x": -38,
+                  "z": -8
+                },
+                {
+                  "ground": "forest",
+                  "radius": 11,
+                  "x": 38,
+                  "z": 8
+                },
+                {
+                  "ground": "forest",
+                  "radius": 6,
+                  "x": -20,
+                  "z": 30
+                },
+                {
+                  "ground": "forest",
+                  "radius": 6,
+                  "x": 22,
+                  "z": -30
+                }
+              ],
+              "relief": 0.3,
               "roughness": 0.5,
               "seed": 57,
-              "size": 150
+              "size": 150,
+              "streams": [
+                {
+                  "depth": 0.4,
+                  "points": [
+                    {
+                      "x": -76,
+                      "z": -20
+                    },
+                    {
+                      "x": -30,
+                      "z": -18
+                    },
+                    {
+                      "x": 10,
+                      "z": -8
+                    },
+                    {
+                      "x": 76,
+                      "z": 4
+                    }
+                  ],
+                  "width": 3
+                }
+              ],
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "scrub"
+                },
+                {
+                  "from": "desert",
+                  "to": "meadow"
+                }
+              ]
             }
           },
           {
@@ -2031,12 +3064,10 @@
           {
             "generator": "battlefield",
             "settings": {
+              "biome": "harvest",
               "cells": 170,
-              "colors": {
-                "high": 11576948,
-                "low": 6586942
-              },
-              "feature": 60,
+              "farmland": 0.7,
+              "feature": 80,
               "height": 3,
               "hills": [
                 {
@@ -2059,7 +3090,47 @@
                   "z": 82
                 }
               ],
-              "octaves": 3,
+              "moisture": 0.5,
+              "paints": [
+                {
+                  "ground": "forest",
+                  "radius": 18,
+                  "x": -60,
+                  "z": -66
+                },
+                {
+                  "ground": "forest",
+                  "radius": 20,
+                  "x": 0,
+                  "z": -70
+                },
+                {
+                  "ground": "forest",
+                  "radius": 18,
+                  "x": 65,
+                  "z": -68
+                },
+                {
+                  "ground": "forest",
+                  "radius": 16,
+                  "x": 125,
+                  "z": -60
+                },
+                {
+                  "ground": "forest",
+                  "radius": 20,
+                  "x": 140,
+                  "z": 82
+                },
+                {
+                  "ground": "rock",
+                  "radius": 12,
+                  "x": 104,
+                  "z": 70
+                }
+              ],
+              "plot": 34,
+              "relief": 0.25,
               "ridges": [
                 {
                   "flat": 0.2,
@@ -2080,9 +3151,91 @@
                   "z2": -62
                 }
               ],
-              "roughness": 0.45,
+              "roads": [
+                {
+                  "points": [
+                    {
+                      "x": 172,
+                      "z": -24
+                    },
+                    {
+                      "x": 60,
+                      "z": -14
+                    },
+                    {
+                      "x": -10,
+                      "z": -2
+                    },
+                    {
+                      "x": -172,
+                      "z": 40
+                    }
+                  ],
+                  "width": 4
+                },
+                {
+                  "points": [
+                    {
+                      "x": -150,
+                      "z": 100
+                    },
+                    {
+                      "x": -40,
+                      "z": 76
+                    },
+                    {
+                      "x": 60,
+                      "z": 82
+                    },
+                    {
+                      "x": 172,
+                      "z": 100
+                    }
+                  ],
+                  "width": 3
+                }
+              ],
+              "roughness": 0.35,
               "seed": 133,
-              "size": 340
+              "size": 340,
+              "streams": [
+                {
+                  "depth": 0.4,
+                  "points": [
+                    {
+                      "x": 70,
+                      "z": -10
+                    },
+                    {
+                      "x": 92,
+                      "z": 30
+                    },
+                    {
+                      "x": 100,
+                      "z": 70
+                    },
+                    {
+                      "x": 96,
+                      "z": 172
+                    }
+                  ],
+                  "width": 3
+                }
+              ],
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "meadow"
+                },
+                {
+                  "from": "desert",
+                  "to": "field"
+                },
+                {
+                  "from": "sand",
+                  "to": "meadow"
+                }
+              ]
             }
           },
           {
@@ -2698,12 +3851,10 @@
           {
             "generator": "battlefield",
             "settings": {
+              "biome": "autumn",
               "cells": 170,
-              "colors": {
-                "high": 10787956,
-                "low": 5928512
-              },
-              "feature": 60,
+              "farmland": 0.15,
+              "feature": 70,
               "height": 3,
               "hills": [
                 {
@@ -2725,7 +3876,52 @@
                   "z": 8
                 }
               ],
-              "octaves": 3,
+              "moisture": 0.6,
+              "paints": [
+                {
+                  "ground": "forest",
+                  "radius": 28,
+                  "x": -120,
+                  "z": -55
+                },
+                {
+                  "ground": "forest",
+                  "radius": 26,
+                  "x": 120,
+                  "z": -50
+                },
+                {
+                  "ground": "forest",
+                  "radius": 24,
+                  "x": 0,
+                  "z": -102
+                },
+                {
+                  "ground": "forest",
+                  "radius": 18,
+                  "x": -130,
+                  "z": 60
+                },
+                {
+                  "ground": "forest",
+                  "radius": 18,
+                  "x": 130,
+                  "z": 70
+                },
+                {
+                  "ground": "marsh",
+                  "radius": 22,
+                  "x": -40,
+                  "z": 8
+                },
+                {
+                  "ground": "marsh",
+                  "radius": 18,
+                  "x": 64,
+                  "z": 10
+                }
+              ],
+              "relief": 0.25,
               "ridges": [
                 {
                   "flat": 0.3,
@@ -2737,9 +3933,70 @@
                   "z2": -48
                 }
               ],
-              "roughness": 0.45,
+              "roads": [
+                {
+                  "points": [
+                    {
+                      "x": 6,
+                      "z": -172
+                    },
+                    {
+                      "x": 2,
+                      "z": -60
+                    },
+                    {
+                      "x": 0,
+                      "z": 0
+                    },
+                    {
+                      "x": -4,
+                      "z": 172
+                    }
+                  ],
+                  "width": 4
+                }
+              ],
+              "roughness": 0.4,
               "seed": 118,
-              "size": 340
+              "size": 340,
+              "streams": [
+                {
+                  "depth": 0.6,
+                  "points": [
+                    {
+                      "x": -172,
+                      "z": 22
+                    },
+                    {
+                      "x": -60,
+                      "z": 10
+                    },
+                    {
+                      "x": 0,
+                      "z": 4
+                    },
+                    {
+                      "x": 64,
+                      "z": 12
+                    },
+                    {
+                      "x": 172,
+                      "z": 2
+                    }
+                  ],
+                  "width": 4
+                }
+              ],
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "scrub"
+                },
+                {
+                  "from": "desert",
+                  "to": "scrub"
+                }
+              ]
             }
           },
           {
@@ -2976,19 +4233,70 @@
         },
         "generate": [
           {
-            "generator": "terrain",
+            "generator": "battlefield",
             "settings": {
+              "biome": "temperate",
               "cells": 100,
-              "colors": {
-                "high": 10723440,
-                "low": 6257989
-              },
+              "farmland": 0.55,
               "feature": 45,
               "height": 5,
-              "octaves": 3,
-              "roughness": 0.45,
+              "mapCell": 2.5,
+              "moisture": 0.55,
+              "paints": [
+                {
+                  "ground": "forest",
+                  "radius": 9,
+                  "x": -30,
+                  "z": -2
+                },
+                {
+                  "ground": "forest",
+                  "radius": 7,
+                  "x": 32,
+                  "z": 4
+                },
+                {
+                  "depth": 1.4,
+                  "ground": "water",
+                  "radius": 9,
+                  "x": -62,
+                  "z": -4
+                }
+              ],
+              "plot": 16,
+              "relief": 0.35,
+              "roads": [
+                {
+                  "points": [
+                    {
+                      "x": -4,
+                      "z": -76
+                    },
+                    {
+                      "x": 4,
+                      "z": 0
+                    },
+                    {
+                      "x": -2,
+                      "z": 76
+                    }
+                  ],
+                  "width": 3
+                }
+              ],
+              "roughness": 0.4,
               "seed": 7,
-              "size": 150
+              "size": 150,
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "meadow"
+                },
+                {
+                  "from": "desert",
+                  "to": "field"
+                }
+              ]
             }
           },
           {
@@ -3106,12 +4414,10 @@
           {
             "generator": "battlefield",
             "settings": {
+              "biome": "temperate",
               "cells": 170,
-              "colors": {
-                "high": 10723440,
-                "low": 6257989
-              },
-              "feature": 70,
+              "farmland": 0.6,
+              "feature": 90,
               "height": 5,
               "hills": [
                 {
@@ -3127,10 +4433,111 @@
                   "z": -10
                 }
               ],
-              "octaves": 3,
-              "roughness": 0.45,
+              "moisture": 0.55,
+              "paints": [
+                {
+                  "ground": "forest",
+                  "radius": 18,
+                  "x": -138,
+                  "z": -40
+                },
+                {
+                  "ground": "forest",
+                  "radius": 16,
+                  "x": -130,
+                  "z": 60
+                },
+                {
+                  "ground": "forest",
+                  "radius": 18,
+                  "x": 135,
+                  "z": 35
+                },
+                {
+                  "ground": "forest",
+                  "radius": 15,
+                  "x": 128,
+                  "z": -70
+                },
+                {
+                  "ground": "forest",
+                  "radius": 9,
+                  "x": 40,
+                  "z": 65
+                },
+                {
+                  "ground": "forest",
+                  "radius": 10,
+                  "x": -45,
+                  "z": -70
+                },
+                {
+                  "depth": 1.4,
+                  "ground": "water",
+                  "radius": 10,
+                  "x": -28,
+                  "z": -14
+                }
+              ],
+              "plot": 30,
+              "relief": 0.3,
+              "roads": [
+                {
+                  "points": [
+                    {
+                      "x": -172,
+                      "z": 6
+                    },
+                    {
+                      "x": -95,
+                      "z": 15
+                    },
+                    {
+                      "x": 0,
+                      "z": 0
+                    },
+                    {
+                      "x": 100,
+                      "z": -12
+                    },
+                    {
+                      "x": 172,
+                      "z": -4
+                    }
+                  ],
+                  "width": 4
+                },
+                {
+                  "points": [
+                    {
+                      "x": 10,
+                      "z": -172
+                    },
+                    {
+                      "x": 0,
+                      "z": 0
+                    },
+                    {
+                      "x": -6,
+                      "z": 172
+                    }
+                  ],
+                  "width": 4
+                }
+              ],
+              "roughness": 0.35,
               "seed": 101,
-              "size": 340
+              "size": 340,
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "meadow"
+                },
+                {
+                  "from": "desert",
+                  "to": "field"
+                }
+              ]
             }
           },
           {
@@ -3436,19 +4843,42 @@
         },
         "generate": [
           {
-            "generator": "terrain",
+            "generator": "battlefield",
             "settings": {
+              "biome": "highland",
               "cells": 100,
-              "colors": {
-                "high": 11575930,
-                "low": 6979656
-              },
+              "cliff": 0.75,
               "feature": 34,
-              "height": 13,
-              "octaves": 4,
-              "roughness": 0.42,
+              "height": 14,
+              "mapCell": 2.5,
+              "moisture": 0.55,
+              "noise": 1,
+              "paints": [
+                {
+                  "ground": "forest",
+                  "radius": 10,
+                  "x": 22,
+                  "z": -6
+                }
+              ],
+              "relief": 0.6,
+              "roughness": 0.6,
               "seed": 31,
-              "size": 150
+              "size": 150,
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "meadow"
+                },
+                {
+                  "from": "desert",
+                  "to": "scrub"
+                },
+                {
+                  "from": "sand",
+                  "to": "scrub"
+                }
+              ]
             }
           },
           {
@@ -3530,13 +4960,18 @@
           {
             "generator": "battlefield",
             "settings": {
+              "biome": "autumn",
               "cells": 170,
-              "colors": {
-                "high": 10262120,
-                "low": 5665852
-              },
-              "feature": 60,
-              "height": 3,
+              "farmland": 0.3,
+              "feature": 80,
+              "fords": [
+                {
+                  "radius": 10,
+                  "x": 4,
+                  "z": 146
+                }
+              ],
+              "height": 4,
               "hills": [
                 {
                   "height": 5,
@@ -3551,7 +4986,53 @@
                   "z": -58
                 }
               ],
-              "octaves": 3,
+              "moisture": 0.55,
+              "paints": [
+                {
+                  "ground": "forest",
+                  "radius": 24,
+                  "x": -125,
+                  "z": -62
+                },
+                {
+                  "ground": "forest",
+                  "radius": 22,
+                  "x": 125,
+                  "z": -55
+                },
+                {
+                  "ground": "forest",
+                  "radius": 18,
+                  "x": -60,
+                  "z": -95
+                },
+                {
+                  "ground": "forest",
+                  "radius": 18,
+                  "x": 55,
+                  "z": -98
+                },
+                {
+                  "ground": "forest",
+                  "radius": 14,
+                  "x": -140,
+                  "z": 10
+                },
+                {
+                  "ground": "forest",
+                  "radius": 14,
+                  "x": 142,
+                  "z": 0
+                },
+                {
+                  "ground": "forest",
+                  "radius": 14,
+                  "x": 0,
+                  "z": -100
+                }
+              ],
+              "plot": 32,
+              "relief": 0.3,
               "ridges": [
                 {
                   "flat": 0.25,
@@ -3571,9 +5052,70 @@
                   "z2": 80
                 }
               ],
-              "roughness": 0.45,
+              "roads": [
+                {
+                  "points": [
+                    {
+                      "x": 6,
+                      "z": 172
+                    },
+                    {
+                      "x": 2,
+                      "z": 100
+                    },
+                    {
+                      "x": -4,
+                      "z": 0
+                    },
+                    {
+                      "x": -8,
+                      "z": -172
+                    }
+                  ],
+                  "width": 5
+                }
+              ],
+              "roughness": 0.4,
               "seed": 109,
-              "size": 340
+              "size": 340,
+              "streams": [
+                {
+                  "depth": 2.2,
+                  "points": [
+                    {
+                      "x": -172,
+                      "z": 150
+                    },
+                    {
+                      "x": -80,
+                      "z": 140
+                    },
+                    {
+                      "x": 0,
+                      "z": 152
+                    },
+                    {
+                      "x": 90,
+                      "z": 138
+                    },
+                    {
+                      "x": 172,
+                      "z": 146
+                    }
+                  ],
+                  "width": 16
+                }
+              ],
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "scrub"
+                },
+                {
+                  "from": "desert",
+                  "to": "scrub"
+                }
+              ]
             }
           },
           {
@@ -3897,20 +5439,33 @@
         },
         "generate": [
           {
-            "generator": "terrain",
+            "generator": "battlefield",
             "settings": {
+              "biome": "arid",
               "cells": 100,
-              "colors": {
-                "high": 11836008,
-                "low": 9080912
-              },
               "feature": 40,
-              "flat": 34,
               "height": 10,
-              "octaves": 3,
+              "hills": [
+                {
+                  "flat": 0.55,
+                  "height": -7,
+                  "radius": 55,
+                  "x": 0,
+                  "z": 0
+                }
+              ],
+              "mapCell": 2.5,
+              "moisture": 0.35,
+              "relief": 0.45,
               "roughness": 0.45,
               "seed": 73,
-              "size": 150
+              "size": 150,
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "scrub"
+                }
+              ]
             }
           },
           {
@@ -3968,13 +5523,11 @@
           {
             "generator": "battlefield",
             "settings": {
+              "biome": "harvest",
               "cells": 170,
-              "colors": {
-                "high": 11182192,
-                "low": 6455359
-              },
-              "feature": 60,
-              "height": 3,
+              "farmland": 0.75,
+              "feature": 80,
+              "height": 4,
               "hills": [
                 {
                   "height": -1.5,
@@ -3983,7 +5536,35 @@
                   "z": 8
                 }
               ],
-              "octaves": 3,
+              "moisture": 0.5,
+              "paints": [
+                {
+                  "ground": "forest",
+                  "radius": 12,
+                  "x": -86,
+                  "z": -16
+                },
+                {
+                  "ground": "forest",
+                  "radius": 16,
+                  "x": -140,
+                  "z": -95
+                },
+                {
+                  "ground": "forest",
+                  "radius": 16,
+                  "x": 140,
+                  "z": -90
+                },
+                {
+                  "ground": "forest",
+                  "radius": 12,
+                  "x": 145,
+                  "z": 30
+                }
+              ],
+              "plot": 30,
+              "relief": 0.25,
               "ridges": [
                 {
                   "flat": 0.2,
@@ -4004,9 +5585,87 @@
                   "z2": 72
                 }
               ],
-              "roughness": 0.45,
+              "roads": [
+                {
+                  "points": [
+                    {
+                      "x": -4,
+                      "z": -172
+                    },
+                    {
+                      "x": 0,
+                      "z": -104
+                    },
+                    {
+                      "x": 6,
+                      "z": -40
+                    },
+                    {
+                      "x": 10,
+                      "z": 78
+                    },
+                    {
+                      "x": 16,
+                      "z": 172
+                    }
+                  ],
+                  "width": 5
+                },
+                {
+                  "points": [
+                    {
+                      "x": -150,
+                      "z": -55
+                    },
+                    {
+                      "x": 0,
+                      "z": -52
+                    },
+                    {
+                      "x": 150,
+                      "z": -46
+                    }
+                  ],
+                  "width": 3
+                }
+              ],
+              "roughness": 0.35,
               "seed": 125,
-              "size": 340
+              "size": 340,
+              "streams": [
+                {
+                  "depth": 0.5,
+                  "points": [
+                    {
+                      "x": 96,
+                      "z": -14
+                    },
+                    {
+                      "x": 120,
+                      "z": -6
+                    },
+                    {
+                      "x": 172,
+                      "z": -10
+                    }
+                  ],
+                  "width": 4
+                }
+              ],
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "meadow"
+                },
+                {
+                  "from": "desert",
+                  "to": "field"
+                },
+                {
+                  "from": "sand",
+                  "to": "meadow"
+                }
+              ]
             }
           },
           {
@@ -4324,6 +5983,29 @@
             "spacing": 0
           }
         ]
+      }
+    },
+    "music": {
+      "battle": {
+        "cue": "field-battle",
+        "fade": 4,
+        "file": "",
+        "loop": true,
+        "volume": 0.45
+      },
+      "muster": {
+        "cue": "field-muster",
+        "fade": 3,
+        "file": "",
+        "loop": true,
+        "volume": 0.5
+      },
+      "over": {
+        "cue": "field-over",
+        "fade": 5,
+        "file": "",
+        "loop": true,
+        "volume": 0.5
       }
     },
     "particles": {
@@ -9334,6 +11016,18 @@
             "type": "setting"
           },
           {
+            "target": "volume-master",
+            "type": "setting"
+          },
+          {
+            "target": "volume-effects",
+            "type": "setting"
+          },
+          {
+            "target": "volume-music",
+            "type": "setting"
+          },
+          {
             "do": "back",
             "text": "common-back",
             "type": "button"
@@ -9395,6 +11089,45 @@
         "text": "setting-reduced-motion",
         "type": "toggle",
         "value": 0
+      },
+      "volume-effects": {
+        "actions": [],
+        "bus": "effects",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-effects",
+        "type": "range",
+        "value": 1
+      },
+      "volume-master": {
+        "actions": [],
+        "bus": "master",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-master",
+        "type": "range",
+        "value": 1
+      },
+      "volume-music": {
+        "actions": [],
+        "bus": "music",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-music",
+        "type": "range",
+        "value": 1
       }
     },
     "strategy-camera": {
@@ -10660,6 +12393,21 @@
       "field-tours": "Grand battle. The Frankish foot formed a square on a wooded rise and the Umayyad cavalry broke on it all day. Red holds the rise.",
       "field-valley": "Skirmish. A bowl of low ground between the two armies.",
       "field-waterloo": "Grand battle. Wellington's line held the ridge and the farms in front of it until the Prussians came. Red holds the ridge; blue attacks.",
+      "ground-deep": "Deep water",
+      "ground-desert": "Desert",
+      "ground-field": "Fields",
+      "ground-ford": "Ford",
+      "ground-forest": "Forest",
+      "ground-grass": "Grass",
+      "ground-ice": "Ice",
+      "ground-marsh": "Marsh",
+      "ground-meadow": "Meadow",
+      "ground-road": "Road",
+      "ground-rock": "Rock",
+      "ground-sand": "Sand",
+      "ground-scrub": "Scrub",
+      "ground-snow": "Snow",
+      "ground-water": "Shallow water",
       "hud-hint": "",
       "hud-speed": "Speed",
       "hud-time": "{time}",
@@ -10741,6 +12489,9 @@
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",
       "setting-scale": "Interface size",
+      "setting-volume-effects": "Battle sounds",
+      "setting-volume-master": "Volume",
+      "setting-volume-music": "Ambience and music",
       "settings-title": "Settings",
       "side-0": "Blue",
       "side-1": "Red",

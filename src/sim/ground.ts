@@ -13,11 +13,7 @@ import { Shape } from 'display-engine/scene';
 import { Obstacle, Woodland } from './components.ts';
 import { groundY, rulesOf, type RulesData, type UnitData } from './muster.ts';
 
-// Until the battlefield generator says what the ground is made of and where its water lies, every cell is grass and
-// dry. These three stand in for its exports.
-const waterDepthAt = (_world: World, _x: number, _z: number): number => 0;
-const groundTypeAt = (_world: World, _x: number, _z: number): string => '';
-const groundKindOf = (_world: World, _id: string) => ({ slow: 1, cover: 1, horse: 1, wheels: 1, hides: false });
+import { groundKindOf, groundTypeAt, waterDepthAt } from './terrain.ts';
 
 /** Foot, horse, or wheels and tracks. */
 export type Mobility = 0 | 1 | 2;
@@ -127,7 +123,8 @@ export class GroundMap {
     for (const w of this.woods) {
       const dx = x - w.x, dz = z - w.z;
       if (dx * dx + dz * dz > w.r2) continue;
-      out.slow *= woodSlow(m, w.slow);
+      // A wood stands on forest ground: the harder of the two counts, not both.
+      out.slow = Math.min(out.slow, woodSlow(m, w.slow));
       out.cover = Math.min(out.cover, w.cover);
       break;
     }
@@ -365,7 +362,9 @@ function buildGround(world: World, rules: RulesData): GroundMap {
       if (depth > rules.fordDepth) { map.barred[0][i] = 1; map.barred[1][i] = 1; map.barred[2][i] = 1; }
       if (depth > rules.fordDepth * 0.6) map.barred[2][i] = 1;
     }
-    map.slow[0][i] = foot; map.slow[1][i] = Math.min(1.1, horse); map.slow[2][i] = Math.min(1.1, wheels);
+    map.slow[0][i] = foot; map.slow[1][i] = Math.min(1.2, horse); map.slow[2][i] = Math.min(1.2, wheels);
+    // Ground no one of a kind can move on at all (deep water; water for guns) bars it.
+    for (let m = 0; m < 3; m++) if (map.slow[m]![i]! <= 0) map.barred[m]![i] = 1;
     map.cover[i] = k.cover;
     if (k.hides) map.hides[i] = 1;
   }
@@ -449,7 +448,7 @@ function buildGround(world: World, rules: RulesData): GroundMap {
       let s = map.slow[mm][i]!;
       for (const wd of map.woods) {
         const dx = map.centerX(i) - wd.x, dz = map.centerZ(i) - wd.z;
-        if (dx * dx + dz * dz <= wd.r2) { s *= woodSlow(mm, wd.slow); break; }
+        if (dx * dx + dz * dz <= wd.r2) { s = Math.min(s, woodSlow(mm, wd.slow)); break; }
       }
       map.cost[mm][i] = climb / Math.max(0.1, s);
     }

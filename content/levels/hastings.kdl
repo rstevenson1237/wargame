@@ -7,12 +7,35 @@ level "hastings" {
             direction -0.45 -1 -0.3
         }
     }
-    generate "battlefield" seed=118 size=340 cells=170 height=3 feature=60 octaves=3 roughness=0.45 {
-        colors low="#5a7640" high="#a49c74"
+    generate "battlefield" seed=118 size=340 cells=170 biome="autumn" height=3 relief=0.25 roughness=0.4 moisture=0.6 feature=70 farmland=0.15 {
+        swap "forest" "scrub"
+        swap "desert" "scrub"
         hill 0 88 radius=60 height=5
         hill -10 0 radius=40 height=-3
         hill 60 8 radius=30 height=-2
         ridge -75 -48 75 -48 width=40 height=12 flat=0.3
+        paint "forest" -120 -55 radius=28
+        paint "forest" 120 -50 radius=26
+        paint "forest" 0 -102 radius=24
+        paint "forest" -130 60 radius=18
+        paint "forest" 130 70 radius=18
+        // The boggy bottom below the hill, and the brook that drains it.
+        paint "marsh" -40 8 radius=22
+        paint "marsh" 64 10 radius=18
+        river width=4 depth=0.6 {
+            point -172 22
+            point -60 10
+            point 0 4
+            point 64 12
+            point 172 2
+        }
+        // The road from London over the hill and down to Hastings.
+        road width=4 {
+            point 6 -172
+            point 2 -60
+            point 0 0
+            point -4 172
+        }
     }
     spawn "woods" {
         at -120 0 -55

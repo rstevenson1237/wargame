@@ -198,3 +198,37 @@ export const ArmyList = defineKind('army', {
   leaderZ: t.num(0),
   regiments: t.list(t.struct({ type: t.ref('unit-type', ''), x: t.num(0), z: t.num(0) }, { args: ['type', 'x', 'z'] }), { each: 'regiment' }),
 });
+
+/**
+ * A kind of ground on a generated battlefield (`groundTypeAt` in terrain.ts names one): how it looks, and what it
+ * does to men crossing or fighting on it. `slow` is the share of their pace men keep on it, `cover` the share of
+ * shots that still hit them there; open ground is 1 and 1.
+ */
+export const GroundType = defineKind('ground', {
+  /** Text id of its name, for the HUD and the map legend. */
+  name: t.str(''),
+  color: t.color('#5e8a3a'),
+  slow: t.num(1),
+  cover: t.num(1),
+  /** Further shares of pace for horsemen, and for guns and machines, on top of `slow`. */
+  horse: t.num(1),
+  wheels: t.num(1),
+  /** Whether it blocks sight, as a forest does. */
+  hides: t.bool(false),
+});
+
+/**
+ * The look of a battlefield: colours that stand in for the grounds' own on maps of this biome, and the water's.
+ * The ground's shape and which grounds it has are the level's `generate "battlefield"` settings.
+ */
+export const Biome = defineKind('biome', {
+  /** Water's colour where it is shallow and where it is deep, and how much of the bed shows through it. */
+  shallow: t.color('#4f8fa8'),
+  deep: t.color('#1f4f73'),
+  clarity: t.num(0.25),
+  /** How much lighter the high ground is drawn, and how much each facet's colour may vary, from 0 to 1. */
+  lift: t.num(0.12),
+  speckle: t.num(0.06),
+  /** Colours for some grounds on this biome's maps: `tint "grass" "#9aa86a"`. */
+  tints: t.list(t.struct({ ground: t.str(''), color: t.color('#5e8a3a') }, { args: ['ground', 'color'] }), { each: 'tint' }),
+});

@@ -7,12 +7,36 @@ level "tours" {
             direction -0.45 -1 -0.3
         }
     }
-    generate "battlefield" seed=109 size=340 cells=170 height=3 feature=60 octaves=3 roughness=0.45 {
-        colors low="#56743c" high="#9c9668"
+    generate "battlefield" seed=109 size=340 cells=170 biome="autumn" height=4 relief=0.3 roughness=0.4 moisture=0.55 feature=80 farmland=0.3 plot=32 {
+        swap "forest" "scrub"
+        swap "desert" "scrub"
         hill -115 -62 radius=30 height=5
         hill 118 -58 radius=28 height=5
         ridge -120 -52 120 -48 width=34 height=8 flat=0.25
         ridge -150 75 150 80 width=30 height=3
+        paint "forest" -125 -62 radius=24
+        paint "forest" 125 -55 radius=22
+        paint "forest" -60 -95 radius=18
+        paint "forest" 55 -98 radius=18
+        paint "forest" -140 10 radius=14
+        paint "forest" 142 0 radius=14
+        paint "forest" 0 -100 radius=14
+        // The Clain, behind the Umayyad camp: deep, fordable only where the Roman road crosses it.
+        river width=16 depth=2.2 {
+            point -172 150
+            point -80 140
+            point 0 152
+            point 90 138
+            point 172 146
+        }
+        ford 4 146 radius=10
+        // The old Roman road from Poitiers to Tours.
+        road width=5 {
+            point 6 172
+            point 2 100
+            point -4 0
+            point -8 -172
+        }
     }
     spawn "woods" {
         at -125 0 -62

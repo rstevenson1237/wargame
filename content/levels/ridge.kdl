@@ -7,8 +7,11 @@ level "ridge" {
             direction 0.5 -0.9 -0.35
         }
     }
-    generate "terrain" seed=31 size=150 cells=100 height=13 feature=34 octaves=4 roughness=0.42 {
-        colors low="#6a8048" high="#b0a27a"
+    generate "battlefield" seed=31 size=150 cells=100 biome="highland" height=14 relief=0.6 roughness=0.6 moisture=0.55 feature=34 map-cell=2.5 noise=1 cliff=0.75 {
+        swap "forest" "meadow"
+        swap "desert" "scrub"
+        swap "sand" "scrub"
+        paint "forest" 22 -6 radius=10
     }
     spawn "woods" {
         at 22 0 -6

@@ -8,6 +8,7 @@ import { headlessGame } from './headless.ts';
 import { Battle, Begin, ChooseLeader, Deploy, Fallen, Refused, Regiment, Soldier } from './sim/components.ts';
 import { armyCost, regimentCount, rulesOf } from './sim/muster.ts';
 import { ArmyList, UnitType } from './sim/kinds.ts';
+import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
 
 type Army = [type: string, x: number, z: number][];
 
@@ -119,6 +120,23 @@ describe('grand fields', () => {
     const sim = headlessGame('hastings');
     sim.tick(1);
     expect(heightAt(sim.world, 0, -48)! - heightAt(sim.world, 0, 0)!).toBeGreaterThan(8);
+  });
+
+  it('lay water and grounds: the Clain is deep, the Roman road fords it, the field is dry', () => {
+    const sim = headlessGame('tours');
+    sim.tick(1);
+    expect(waterDepthAt(sim.world, -80, 140)).toBeGreaterThan(1.2);
+    expect(groundTypeAt(sim.world, -80, 140)).toBe('deep');
+    const ford = waterDepthAt(sim.world, 4, 146);
+    expect(ford).toBeGreaterThan(0.1);
+    expect(ford).toBeLessThan(0.6);
+    expect(groundTypeAt(sim.world, 4, 146)).toBe('ford');
+    expect(groundTypeAt(sim.world, -2, 40)).toBe('road');
+    expect(groundTypeAt(sim.world, -125, -62)).toBe('forest');
+    expect(waterDepthAt(sim.world, 60, 30)).toBe(0);
+    expect(groundTypeAt(sim.world, 999, 0)).toBe('');
+    expect(groundKindOf(sim.world, 'forest').hides).toBe(true);
+    expect(groundKindOf(sim.world, '').slow).toBe(1);
   });
 
   for (const field of ['tours', 'hastings', 'waterloo', 'gettysburg']) {
