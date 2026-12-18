@@ -1,0 +1,40 @@
+// The pass: a narrow way between a mountain wall and the sea, where a few can hold against many.
+level "pass" {
+    environment background="#c2d0dc" {
+        fog "#c2d0dc" near=140 far=320
+        ambient "#bcc4d0" intensity=1.2
+        sun "#ffeacc" intensity=1.35 {
+            direction 0.5 -0.9 -0.3
+        }
+    }
+    generate "battlefield" seed=221 size=150 cells=100 biome="highland" height=8 relief=0.5 roughness=0.55 moisture=0.5 feature=30 map-cell=2.5 noise=1 cliff=0.7 valley=10 {
+        swap "forest" "scrub"
+        swap "desert" "scrub"
+        ridge -80 -80 -76 80 width=34 height=30 flat=0.2
+        hill -62 -20 radius=14 height=9
+        hill -60 34 radius=12 height=8
+        // The sea along the east.
+        paint "deep" 126 0 radius=72 depth=3
+        paint "sand" 58 0 radius=20
+        road width=3 {
+            point 0 -76
+            point 8 -30
+            point 4 20
+            point 10 76
+        }
+    }
+    generate "scatter" seed=222 prefab="pine" density=6 spacing=2.6 radius=12 {
+        at -52 0 6
+    }
+    spawn "woods" {
+        at -52 0 6
+        woodland radius=12
+    }
+    spawn "stone-wall" {
+        at -6 0 0
+    }
+    spawn "stone-wall" {
+        at 8 0 0
+    }
+    generate "scatter" seed=223 prefab="rock" density=0.08 spacing=5 radius=70
+}

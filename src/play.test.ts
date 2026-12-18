@@ -7,7 +7,8 @@ import { heightAt } from 'display-engine/procgen/gen';
 import { headlessGame } from './headless.ts';
 import { Battle, Begin, ChooseLeader, Deploy, Fallen, Refused, Regiment, Soldier } from './sim/components.ts';
 import { armyCost, regimentCount, rulesOf } from './sim/muster.ts';
-import { ArmyList, UnitType } from './sim/kinds.ts';
+import { ArmyList, Battlefield, UnitType } from './sim/kinds.ts';
+import { content } from './content.gen.ts';
 import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
 
 type Army = [type: string, x: number, z: number][];
@@ -138,6 +139,25 @@ describe('grand fields', () => {
     expect(groundKindOf(sim.world, 'forest').hides).toBe(true);
     expect(groundKindOf(sim.world, '').slow).toBe(1);
   });
+
+  it('keep every deployment zone on dry ground, on every map', () => {
+    for (const field of content.ids(Battlefield)) {
+      const sim = headlessGame(field);
+      sim.tick(1);
+      const rules = rulesOf(sim.world, field);
+      let wet = 0, all = 0;
+      for (let x = -rules.half; x <= rules.half; x += 4) {
+        for (let z = rules.zoneFront; z <= rules.zoneBack; z += 4) {
+          for (const side of [z, -z]) {
+            all++;
+            if (waterDepthAt(sim.world, x, side) > 0.9) wet++;
+          }
+        }
+      }
+      expect({ field, wet: wet / all < 0.03 }).toEqual({ field, wet: true });
+      expect(groundTypeAt(sim.world, 0, 0)).not.toBe('');
+    }
+  }, 60_000);
 
   for (const field of ['tours', 'hastings', 'waterloo', 'gettysburg']) {
     it(`set every regiment of the historic armies at ${field}`, () => {

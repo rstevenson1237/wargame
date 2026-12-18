@@ -49,18 +49,20 @@ biome "arid" lift=0.14 {
 
 // Sand sea and gravel plain: water is the rare green of an oasis.
 biome "desert" shallow="#4fa3a0" deep="#2a6d78" lift=0.08 {
-    tint "grass" "#8f9a4e"
-    tint "scrub" "#b0a061"
-    tint "rock" "#a88a68"
-    tint "road" "#bba27a"
+    tint "grass" "#8fa257"
+    tint "desert" "#dac79a"
+    tint "sand" "#e9dbaf"
+    tint "scrub" "#a9a56e"
+    tint "rock" "#a89f92"
+    tint "road" "#c6b08a"
 }
 
 // Moor and mountain: heather, bracken and grey stone.
 biome "highland" shallow="#4d7f93" deep="#1d4561" lift=0.16 {
     tint "grass" "#6c8f4c"
     tint "meadow" "#84985a"
-    tint "scrub" "#857c80"
-    tint "rock" "#858480"
+    tint "scrub" "#7f8a64"
+    tint "rock" "#8a8984"
     tint "forest" "#2f553a"
 }
 
@@ -68,7 +70,7 @@ biome "highland" shallow="#4d7f93" deep="#1d4561" lift=0.16 {
 biome "wetland" shallow="#4f8a8a" deep="#24525e" clarity=0.2 {
     tint "grass" "#5f9147"
     tint "meadow" "#79a552"
-    tint "marsh" "#617f52"
+    tint "marsh" "#6b8a70"
     tint "scrub" "#7c8f4f"
 }
 

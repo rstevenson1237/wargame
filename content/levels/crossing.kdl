@@ -1,0 +1,49 @@
+// The ford: a deep river between the armies, crossable at two fords, with water meadow and reeds along its banks.
+level "crossing" {
+    environment background="#aec6d8" {
+        fog "#aec6d8" near=130 far=280
+        ambient "#b4bccc" intensity=1.25
+        sun "#fff2d8" intensity=1.25 {
+            direction -0.45 -1 -0.3
+        }
+    }
+    generate "battlefield" seed=201 size=150 cells=100 biome="wetland" height=4 relief=0.3 roughness=0.4 moisture=0.6 feature=45 map-cell=2.5 farmland=0.4 plot=16 valley=18 {
+        swap "forest" "meadow"
+        swap "desert" "meadow"
+        paint "marsh" -48 -8 radius=10
+        paint "marsh" 52 6 radius=9
+        paint "forest" -36 30 radius=8
+        paint "forest" 38 -32 radius=8
+        river width=13 depth=1.9 {
+            point -76 -6
+            point -40 4
+            point 0 -2
+            point 36 6
+            point 76 -2
+        }
+        ford -28 1 radius=8
+        ford 30 4 radius=7
+        road width=3 {
+            point 22 -76
+            point 30 4
+            point 26 76
+        }
+    }
+    spawn "woods" {
+        at -36 0 30
+        woodland radius=8
+    }
+    generate "scatter" seed=202 prefab="tree" density=7 spacing=2.6 radius=8 {
+        at -36 0 30
+    }
+    spawn "woods" {
+        at 38 0 -32
+        woodland radius=8
+    }
+    generate "scatter" seed=203 prefab="tree" density=7 spacing=2.6 radius=8 {
+        at 38 0 -32
+    }
+    spawn "house" {
+        at 18 0 -24
+    }
+}
