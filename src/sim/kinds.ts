@@ -149,7 +149,7 @@ export const Rules = defineKind('rules', {
   steep: t.num(0.7),
   /** How much dearer the pathfinder counts ground for each metre of rise per metre. */
   slopeCost: t.num(2),
-  /** Metres of water a man can wade; guns stop at six tenths of it. */
+  /** Metres of water a man can wade; guns stop at three quarters of it. */
   fordDepth: t.num(0.9),
   /** Buildings and walls up to this tall (metres) are seen and shot over. */
   sightHeight: t.num(2.4),
@@ -175,6 +175,25 @@ export const Rules = defineKind('rules', {
   uphillCharge: t.num(1.5),
   /** Seconds between a regiment's looks for its way round obstacles. */
   replan: t.num(1),
+  /** Choosing ground to stand on: worth per metre above the enemy (up to 8), per share of shots the ground's cover
+   * stops, and cost per metre walked to it. Seconds between looks, and how far a regiment waiting for the enemy
+   * moves from where it was set to stand on better ground. */
+  postHeight: t.num(1),
+  postCover: t.num(12),
+  postWalk: t.num(0.12),
+  repost: t.num(4),
+  postReach: t.num(8),
+});
+
+/**
+ * An age of war (a unit type's `era`): its place in time, and the music its battles have. See `music` in
+ * content/audio.kdl.
+ */
+export const Era = defineKind('era', {
+  /** Later ages have higher numbers: a field with armies of two ages hears the later one. */
+  order: t.int(0),
+  /** The music tracks' suffix, `<phase>-<ambience>`; empty for the plain tracks. */
+  ambience: t.str(''),
 });
 
 /** A map the players can fight on: its level has the same id. */

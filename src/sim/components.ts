@@ -51,6 +51,10 @@ export const Regiment = defineComponent('Regiment', {
   wx: t.num(0).state(),
   wz: t.num(0).state(),
   replan: t.num(0).state(),
+  /** The ground it chose to stand on (see `choosePost` in battle.ts), and seconds until it looks again. */
+  px: t.num(0).state(),
+  pz: t.num(0).state(),
+  repost: t.num(0).state(),
   /** Seconds its shooters have had no enemy in sight: long enough, and it moves up to find one. */
   blind: t.num(0).state(),
 });

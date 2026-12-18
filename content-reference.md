@@ -663,6 +663,11 @@ Written `rules "<id>"`.
 | `sight-share` | a number | 0.4 | config | property |
 | `uphill-charge` | a number | 1.5 | config | property |
 | `replan` | a number | 1 | config | property |
+| `post-height` | a number | 1 | config | property |
+| `post-cover` | a number | 12 | config | property |
+| `post-walk` | a number | 0.12 | config | property |
+| `repost` | a number | 4 | config | property |
+| `post-reach` | a number | 8 | config | property |
 
 ### `battlefield`
 
@@ -721,6 +726,15 @@ Written `biome "<id>"`.
 | `tints` | a list of a child node | (empty) | config | one `tint` child node per item |
 | `tint › ground` | text | "" | config | property, or argument 1 |
 | `tint › color` | a colour written "#rrggbb" | "#5e8a3a" | config | property, or argument 2 |
+
+### `era`
+
+Written `era "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `order` | a whole number | 0 | config | property |
+| `ambience` | text | "" | config | property |
 
 ## Components
 
@@ -922,6 +936,9 @@ No fields.
 | `wx` | a number | 0 | state | property |
 | `wz` | a number | 0 | state | property |
 | `replan` | a number | 0 | state | property |
+| `px` | a number | 0 | state | property |
+| `pz` | a number | 0 | state | property |
+| `repost` | a number | 0 | state | property |
 | `blind` | a number | 0 | state | property |
 
 ### `soldier` (Soldier)

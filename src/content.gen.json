@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "8dd265d57029470c",
+  "hash": "a7953eeac9e1a7b6",
   "kinds": {
     "action": {
       "back": {
@@ -1989,6 +1989,304 @@
         "voices": 1,
         "volume": 0.46
       },
+      "field-battle-modern": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.001,
+            "cutoff": 140,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 12,
+            "volume": 0.7,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "cutoff": 480,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 40,
+            "vibrato": 0.35,
+            "vibratoRate": 0.125,
+            "volume": 0.28,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "cutoff": 140,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 41.25,
+            "vibrato": 0.01,
+            "vibratoRate": 0.25,
+            "volume": 0.2,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 55,
+            "volume": 0.24,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 55.25,
+            "volume": 0.2,
+            "wave": "sine"
+          },
+          {
+            "attack": 6,
+            "cutoff": 300,
+            "decay": 8,
+            "delay": 4,
+            "hold": 4,
+            "pitch": 87.5,
+            "volume": 0.14,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.005,
+            "decay": 2.2,
+            "delay": 1,
+            "gap": 4.4,
+            "pitch": 42,
+            "repeat": 4,
+            "slide": -20,
+            "volume": 0.55,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.004,
+            "cutoff": 120,
+            "decay": 1.8,
+            "delay": 1,
+            "gap": 4.4,
+            "pitch": 9,
+            "repeat": 4,
+            "volume": 0.5,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.02,
+            "cutoff": 90,
+            "decay": 2,
+            "delay": 1.6,
+            "gap": 4.4,
+            "pitch": 9,
+            "repeat": 4,
+            "volume": 0.25,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 500,
+            "decay": 0.05,
+            "delay": 6.3,
+            "gap": 0.09,
+            "pitch": 120,
+            "repeat": 12,
+            "volume": 0.12,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 450,
+            "decay": 0.05,
+            "delay": 15.7,
+            "gap": 0.09,
+            "pitch": 120,
+            "repeat": 9,
+            "volume": 0.1,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 400,
+            "decay": 0.05,
+            "delay": 19.1,
+            "gap": 0.09,
+            "pitch": 120,
+            "repeat": 15,
+            "volume": 0.08,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.46
+      },
+      "field-battle-powder": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.001,
+            "cutoff": 180,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 15,
+            "volume": 0.65,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "cutoff": 480,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 40,
+            "vibrato": 0.35,
+            "vibratoRate": 0.125,
+            "volume": 0.3,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 49,
+            "volume": 0.24,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 49.25,
+            "volume": 0.2,
+            "wave": "sine"
+          },
+          {
+            "attack": 6,
+            "cutoff": 280,
+            "decay": 8,
+            "delay": 4,
+            "hold": 4,
+            "pitch": 73.5,
+            "volume": 0.14,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 700,
+            "decay": 0.12,
+            "delay": 2,
+            "gap": 0.137,
+            "pitch": 90,
+            "repeat": 14,
+            "volume": 0.2,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.004,
+            "cutoff": 300,
+            "decay": 0.3,
+            "delay": 2.4,
+            "gap": 0.137,
+            "pitch": 40,
+            "repeat": 14,
+            "volume": 0.16,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 650,
+            "decay": 0.12,
+            "delay": 11,
+            "gap": 0.173,
+            "pitch": 90,
+            "repeat": 10,
+            "volume": 0.16,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.004,
+            "cutoff": 280,
+            "decay": 0.3,
+            "delay": 11.4,
+            "gap": 0.173,
+            "pitch": 40,
+            "repeat": 10,
+            "volume": 0.13,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 600,
+            "decay": 0.12,
+            "delay": 17,
+            "gap": 0.151,
+            "pitch": 90,
+            "repeat": 12,
+            "volume": 0.13,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.005,
+            "decay": 1.4,
+            "delay": 2.5,
+            "gap": 6.5,
+            "pitch": 50,
+            "repeat": 3,
+            "slide": -25,
+            "volume": 0.5,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.004,
+            "cutoff": 150,
+            "decay": 1.2,
+            "delay": 2.5,
+            "gap": 6.5,
+            "pitch": 10,
+            "repeat": 3,
+            "volume": 0.5,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.02,
+            "cutoff": 90,
+            "decay": 1.4,
+            "delay": 3.2,
+            "gap": 6.5,
+            "pitch": 10,
+            "repeat": 3,
+            "volume": 0.25,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 600,
+            "decay": 0.08,
+            "delay": 0.75,
+            "gap": 1.55,
+            "pitch": 70,
+            "repeat": 14,
+            "volume": 0.1,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.46
+      },
       "field-muster": {
         "bus": "music",
         "caption": "",
@@ -2096,6 +2394,221 @@
             "pitch": 12,
             "repeat": 8,
             "volume": 0.45,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "field-muster-modern": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.001,
+            "cutoff": 520,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 40,
+            "vibrato": 0.35,
+            "vibratoRate": 0.125,
+            "volume": 0.55,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "cutoff": 120,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 41.25,
+            "vibrato": 0.01,
+            "vibratoRate": 0.25,
+            "volume": 0.16,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 55,
+            "volume": 0.26,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 55.25,
+            "volume": 0.22,
+            "wave": "sine"
+          },
+          {
+            "attack": 3,
+            "cutoff": 1000,
+            "decay": 4,
+            "delay": 8,
+            "hold": 1,
+            "pitch": 60,
+            "vibrato": 0.3,
+            "vibratoRate": 0.5,
+            "volume": 0.3,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.006,
+            "decay": 2.2,
+            "delay": 4,
+            "pitch": 40,
+            "slide": -18,
+            "volume": 0.4,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.004,
+            "cutoff": 120,
+            "decay": 1.8,
+            "delay": 4,
+            "pitch": 9,
+            "volume": 0.4,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.006,
+            "decay": 2.2,
+            "delay": 17,
+            "pitch": 38,
+            "slide": -16,
+            "volume": 0.3,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.02,
+            "cutoff": 90,
+            "decay": 2,
+            "delay": 17.6,
+            "pitch": 9,
+            "volume": 0.3,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "field-muster-powder": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.001,
+            "cutoff": 520,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 40,
+            "vibrato": 0.35,
+            "vibratoRate": 0.125,
+            "volume": 0.55,
+            "wave": "noise"
+          },
+          {
+            "attack": 3,
+            "cutoff": 1100,
+            "decay": 4,
+            "delay": 5,
+            "hold": 1,
+            "pitch": 60,
+            "vibrato": 0.3,
+            "vibratoRate": 0.5,
+            "volume": 0.3,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 49,
+            "volume": 0.3,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 49.25,
+            "volume": 0.26,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.001,
+            "cutoff": 280,
+            "decay": 0.001,
+            "hold": 23.998,
+            "pitch": 73.5,
+            "volume": 0.1,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.5,
+            "delay": 1,
+            "gap": 2.3,
+            "pitch": 62,
+            "repeat": 9,
+            "slide": -22,
+            "volume": 0.4,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 700,
+            "decay": 0.08,
+            "delay": 2.2,
+            "gap": 2.3,
+            "pitch": 70,
+            "repeat": 9,
+            "volume": 0.16,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 650,
+            "decay": 0.08,
+            "delay": 2.5,
+            "gap": 2.3,
+            "pitch": 70,
+            "repeat": 9,
+            "volume": 0.12,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.005,
+            "decay": 1.6,
+            "delay": 13,
+            "pitch": 46,
+            "slide": -20,
+            "volume": 0.35,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.004,
+            "cutoff": 130,
+            "decay": 1.4,
+            "delay": 13,
+            "pitch": 9,
+            "volume": 0.4,
             "wave": "noise"
           }
         ],
@@ -2514,6 +3027,36 @@
         "particles": "smoke",
         "scale": 1,
         "sprite": ""
+      }
+    },
+    "era": {
+      "era-ancient": {
+        "ambience": "",
+        "order": 1
+      },
+      "era-any": {
+        "ambience": "",
+        "order": 0
+      },
+      "era-medieval": {
+        "ambience": "",
+        "order": 2
+      },
+      "era-modern": {
+        "ambience": "modern",
+        "order": 6
+      },
+      "era-napoleonic": {
+        "ambience": "powder",
+        "order": 4
+      },
+      "era-renaissance": {
+        "ambience": "",
+        "order": 3
+      },
+      "era-rifle": {
+        "ambience": "powder",
+        "order": 5
       }
     },
     "flow": {
@@ -7502,8 +8045,36 @@
         "loop": true,
         "volume": 0.45
       },
+      "battle-modern": {
+        "cue": "field-battle-modern",
+        "fade": 4,
+        "file": "",
+        "loop": true,
+        "volume": 0.45
+      },
+      "battle-powder": {
+        "cue": "field-battle-powder",
+        "fade": 4,
+        "file": "",
+        "loop": true,
+        "volume": 0.45
+      },
       "muster": {
         "cue": "field-muster",
+        "fade": 3,
+        "file": "",
+        "loop": true,
+        "volume": 0.5
+      },
+      "muster-modern": {
+        "cue": "field-muster-modern",
+        "fade": 3,
+        "file": "",
+        "loop": true,
+        "volume": 0.5
+      },
+      "muster-powder": {
+        "cue": "field-muster-powder",
         "fade": 3,
         "file": "",
         "loop": true,
@@ -12339,6 +12910,10 @@
         "heightRangeMost": 0.3,
         "lossShock": 120,
         "mark": 1.2,
+        "postCover": 12,
+        "postHeight": 1,
+        "postReach": 8,
+        "postWalk": 0.12,
         "rallyAt": 35,
         "rear": 1.6,
         "rearShock": 0.6,
@@ -12346,6 +12921,7 @@
         "red": 13121835,
         "regiments": 10,
         "replan": 1,
+        "repost": 4,
         "routRadius": 22,
         "routShock": 12,
         "runUp": 1.2,
@@ -12385,6 +12961,10 @@
         "heightRangeMost": 0.3,
         "lossShock": 120,
         "mark": 1.2,
+        "postCover": 12,
+        "postHeight": 1,
+        "postReach": 8,
+        "postWalk": 0.12,
         "rallyAt": 35,
         "rear": 1.6,
         "rearShock": 0.6,
@@ -12392,6 +12972,7 @@
         "red": 13121835,
         "regiments": 30,
         "replan": 1,
+        "repost": 4,
         "routRadius": 26,
         "routShock": 12,
         "runUp": 1.2,

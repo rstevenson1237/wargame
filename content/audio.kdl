@@ -155,6 +155,79 @@ cue "field-over" bus="music" volume=0.5 voices=1 {
     synth wave="saw" pitch=98 delay=7.6 attack=0.8 hold=2 decay=3.5 cutoff=240 volume=0.14
 }
 
+// The gunpowder age (Napoleonic and rifle armies): ragged volleys rolling across the field, guns booming and
+// echoing, a far-off drum cadence, over the same roar and drone.
+cue "field-muster-powder" bus="music" volume=0.5 voices=1 {
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=520 volume=0.55 vibrato=0.35 vibrato-rate=0.125
+    synth wave="noise" pitch=60 delay=5 attack=3 hold=1 decay=4 cutoff=1100 volume=0.3 vibrato=0.3 vibrato-rate=0.5
+    synth wave="sine" pitch=49 attack=0.001 hold=23.998 decay=0.001 volume=0.3
+    synth wave="sine" pitch=49.25 attack=0.001 hold=23.998 decay=0.001 volume=0.26
+    synth wave="triangle" pitch=73.5 attack=0.001 hold=23.998 decay=0.001 cutoff=280 volume=0.1
+    synth wave="sine" pitch=62 slide=-22 delay=1 attack=0.005 decay=0.5 volume=0.4 repeat=9 gap=2.3
+    synth wave="noise" pitch=70 delay=2.2 attack=0.002 decay=0.08 cutoff=700 volume=0.16 repeat=9 gap=2.3
+    synth wave="noise" pitch=70 delay=2.5 attack=0.002 decay=0.08 cutoff=650 volume=0.12 repeat=9 gap=2.3
+    synth wave="sine" pitch=46 slide=-20 delay=13 attack=0.005 decay=1.6 volume=0.35
+    synth wave="noise" pitch=9 delay=13 attack=0.004 decay=1.4 cutoff=130 volume=0.4
+}
+cue "field-battle-powder" bus="music" volume=0.46 voices=1 {
+    synth wave="noise" pitch=15 attack=0.001 hold=23.998 decay=0.001 cutoff=180 volume=0.65
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=480 volume=0.3 vibrato=0.35 vibrato-rate=0.125
+    synth wave="sine" pitch=49 attack=0.001 hold=23.998 decay=0.001 volume=0.24
+    synth wave="sine" pitch=49.25 attack=0.001 hold=23.998 decay=0.001 volume=0.2
+    synth wave="triangle" pitch=73.5 delay=4 attack=6 hold=4 decay=8 cutoff=280 volume=0.14
+    synth wave="noise" pitch=90 delay=2 attack=0.002 decay=0.12 cutoff=700 volume=0.2 repeat=14 gap=0.137
+    synth wave="noise" pitch=40 delay=2.4 attack=0.004 decay=0.3 cutoff=300 volume=0.16 repeat=14 gap=0.137
+    synth wave="noise" pitch=90 delay=11 attack=0.002 decay=0.12 cutoff=650 volume=0.16 repeat=10 gap=0.173
+    synth wave="noise" pitch=40 delay=11.4 attack=0.004 decay=0.3 cutoff=280 volume=0.13 repeat=10 gap=0.173
+    synth wave="noise" pitch=90 delay=17 attack=0.002 decay=0.12 cutoff=600 volume=0.13 repeat=12 gap=0.151
+    synth wave="sine" pitch=50 slide=-25 delay=2.5 attack=0.005 decay=1.4 volume=0.5 repeat=3 gap=6.5
+    synth wave="noise" pitch=10 delay=2.5 attack=0.004 decay=1.2 cutoff=150 volume=0.5 repeat=3 gap=6.5
+    synth wave="noise" pitch=10 delay=3.2 attack=0.02 decay=1.4 cutoff=90 volume=0.25 repeat=3 gap=6.5
+    synth wave="noise" pitch=70 delay=0.75 attack=0.002 decay=0.08 cutoff=600 volume=0.1 repeat=14 gap=1.55
+}
+
+// The modern age (rifles, machine guns and tanks): no drums, only the rumble of engines, far artillery rolling in
+// echoes, and short bursts of fire in the distance.
+cue "field-muster-modern" bus="music" volume=0.5 voices=1 {
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=520 volume=0.55 vibrato=0.35 vibrato-rate=0.125
+    synth wave="saw" pitch=41.25 attack=0.001 hold=23.998 decay=0.001 cutoff=120 volume=0.16 vibrato=0.01 vibrato-rate=0.25
+    synth wave="sine" pitch=55 attack=0.001 hold=23.998 decay=0.001 volume=0.26
+    synth wave="sine" pitch=55.25 attack=0.001 hold=23.998 decay=0.001 volume=0.22
+    synth wave="noise" pitch=60 delay=8 attack=3 hold=1 decay=4 cutoff=1000 volume=0.3 vibrato=0.3 vibrato-rate=0.5
+    synth wave="sine" pitch=40 slide=-18 delay=4 attack=0.006 decay=2.2 volume=0.4
+    synth wave="noise" pitch=9 delay=4 attack=0.004 decay=1.8 cutoff=120 volume=0.4
+    synth wave="sine" pitch=38 slide=-16 delay=17 attack=0.006 decay=2.2 volume=0.3
+    synth wave="noise" pitch=9 delay=17.6 attack=0.02 decay=2 cutoff=90 volume=0.3
+}
+cue "field-battle-modern" bus="music" volume=0.46 voices=1 {
+    synth wave="noise" pitch=12 attack=0.001 hold=23.998 decay=0.001 cutoff=140 volume=0.7
+    synth wave="noise" pitch=40 attack=0.001 hold=23.998 decay=0.001 cutoff=480 volume=0.28 vibrato=0.35 vibrato-rate=0.125
+    synth wave="saw" pitch=41.25 attack=0.001 hold=23.998 decay=0.001 cutoff=140 volume=0.2 vibrato=0.01 vibrato-rate=0.25
+    synth wave="sine" pitch=55 attack=0.001 hold=23.998 decay=0.001 volume=0.24
+    synth wave="sine" pitch=55.25 attack=0.001 hold=23.998 decay=0.001 volume=0.2
+    synth wave="triangle" pitch=87.5 delay=4 attack=6 hold=4 decay=8 cutoff=300 volume=0.14
+    synth wave="sine" pitch=42 slide=-20 delay=1 attack=0.005 decay=2.2 volume=0.55 repeat=4 gap=4.4
+    synth wave="noise" pitch=9 delay=1 attack=0.004 decay=1.8 cutoff=120 volume=0.5 repeat=4 gap=4.4
+    synth wave="noise" pitch=9 delay=1.6 attack=0.02 decay=2 cutoff=90 volume=0.25 repeat=4 gap=4.4
+    synth wave="noise" pitch=120 delay=6.3 attack=0.002 decay=0.05 cutoff=500 volume=0.12 repeat=12 gap=0.09
+    synth wave="noise" pitch=120 delay=15.7 attack=0.002 decay=0.05 cutoff=450 volume=0.1 repeat=9 gap=0.09
+    synth wave="noise" pitch=120 delay=19.1 attack=0.002 decay=0.05 cutoff=400 volume=0.08 repeat=15 gap=0.09
+}
+
+// Which music an army's era hears: an era with an `ambience` plays `<phase>-<ambience>` where that track exists,
+// otherwise the plain track of the phase. The field plays the latest era (highest `order`) among the regiments on it.
+era "era-any" order=0
+era "era-ancient" order=1
+era "era-medieval" order=2
+era "era-renaissance" order=3
+era "era-napoleonic" order=4 ambience="powder"
+era "era-rifle" order=5 ambience="powder"
+era "era-modern" order=6 ambience="modern"
+
 music "muster" cue="field-muster" volume=0.5 fade=3
 music "battle" cue="field-battle" volume=0.45 fade=4
 music "over" cue="field-over" volume=0.5 fade=5
+music "muster-powder" cue="field-muster-powder" volume=0.5 fade=3
+music "battle-powder" cue="field-battle-powder" volume=0.45 fade=4
+music "muster-modern" cue="field-muster-modern" volume=0.5 fade=3
+music "battle-modern" cue="field-battle-modern" volume=0.45 fade=4

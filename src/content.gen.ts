@@ -99,7 +99,11 @@ export const Cues = {
   "clash": "clash",
   "fanfare": "fanfare",
   "field-battle": "field-battle",
+  "field-battle-modern": "field-battle-modern",
+  "field-battle-powder": "field-battle-powder",
   "field-muster": "field-muster",
+  "field-muster-modern": "field-muster-modern",
+  "field-muster-powder": "field-muster-powder",
   "field-over": "field-over",
   "horn": "horn",
   "musket": "musket",
@@ -122,6 +126,17 @@ export const Effects = {
   "smoke": "smoke",
 } as const;
 export type EffectId = keyof typeof Effects;
+
+export const Eras = {
+  "era-ancient": "era-ancient",
+  "era-any": "era-any",
+  "era-medieval": "era-medieval",
+  "era-modern": "era-modern",
+  "era-napoleonic": "era-napoleonic",
+  "era-renaissance": "era-renaissance",
+  "era-rifle": "era-rifle",
+} as const;
+export type EraId = keyof typeof Eras;
 
 export const Flows = {
   "default": "default",
@@ -195,7 +210,11 @@ export type LevelId = keyof typeof Levels;
 
 export const Musics = {
   "battle": "battle",
+  "battle-modern": "battle-modern",
+  "battle-powder": "battle-powder",
   "muster": "muster",
+  "muster-modern": "muster-modern",
+  "muster-powder": "muster-powder",
   "over": "over",
 } as const;
 export type MusicId = keyof typeof Musics;

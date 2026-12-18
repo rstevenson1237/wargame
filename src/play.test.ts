@@ -11,6 +11,7 @@ import { ArmyList, Battlefield, UnitType } from './sim/kinds.ts';
 import { content } from './content.gen.ts';
 import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
 import { canSee, groundOf, insideBox, wallCover } from './sim/ground.ts';
+import { fieldMusic } from './sim/music.ts';
 import { Transform } from 'display-engine/core';
 import { deployProblem, unitOf } from './sim/muster.ts';
 
@@ -187,6 +188,23 @@ describe('grand fields', () => {
   }, 60_000);
 });
 
+describe('the music', () => {
+  it('plays the latest age on the field: plain for swords and bows, drums and volleys for muskets, engines for tanks', () => {
+    const sim = headlessGame();
+    sim.tick(1);
+    expect(fieldMusic(sim.world, 'muster')).toBe('muster');
+    muster(sim, [['hoplites', -14, 22], ['archers', 14, 26]], [['knights', -14, 26]]);
+    expect(fieldMusic(sim.world, 'battle')).toBe('battle');
+    sim.send(Deploy, { team: 1, type: 'musketeers', x: 20, z: -24 });
+    sim.tick(1);
+    expect(fieldMusic(sim.world, 'battle')).toBe('battle-powder');
+    expect(fieldMusic(sim.world, 'over')).toBe('over');
+    sim.send(Deploy, { team: 0, type: 'tanks', x: 30, z: 30 });
+    sim.tick(1);
+    expect(fieldMusic(sim.world, 'muster')).toBe('muster-modern');
+  });
+});
+
 describe('new troop types', () => {
   it('skirmishers fall back from foot that comes for them', () => {
     const sim = headlessGame();
@@ -293,6 +311,47 @@ describe('ground and buildings', () => {
     expect(deepest).toBeLessThan(rules.fordDepth + 0.1);
     expect(crossed).toBe(true);
     expect(sim.world.query(Fallen).size).toBeGreaterThan(5);
+  }, 60_000);
+
+  it('never lets a man stand deeper than he can wade, even at a steep river bank', () => {
+    const sim = headlessGame('crossing');
+    sim.tick(1);
+    muster(sim, [['hoplites', -14, 22], ['legionaries', 0, 22], ['knights', -28, 26], ['cannon', 0, 40]],
+      [['hoplites', 14, 22], ['legionaries', 0, 22], ['hussars', 28, 26], ['cannon', 0, 40]]);
+    sim.send(Begin, {});
+    const rules = rulesOf(sim.world);
+    let deepest = 0;
+    for (let i = 0; i < 30 * 150 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      if (i % 3 !== 0) continue;
+      for (const b of bodies(sim)) deepest = Math.max(deepest, waterDepthAt(sim.world, b.x, b.z));
+    }
+    expect(deepest).toBeLessThanOrEqual(rules.fordDepth);
+  }, 60_000);
+
+  it('sends shooters to high ground to shoot from, and waiting foot to the nearest rise', () => {
+    const sim = headlessGame('ridge');
+    sim.tick(1);
+    const map = groundOf(sim.world);
+    muster(sim, [['archers', 14, 30], ['musketeers', 28, 26], ['crossbowmen', -30, 30], ['hoplites', -14, 22]],
+      [['archers', 14, 30], ['musketeers', 28, 26], ['crossbowmen', -30, 30], ['hoplites', -14, 22]]);
+    sim.send(Begin, {});
+    let rise = 0, n = 0;
+    for (let i = 0; i < 30 * 60 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      if (i % 10 !== 0) continue;
+      for (const e of sim.world.query(Regiment)) {
+        const r = sim.world.get(e, Regiment)!;
+        const t = r.target === 0 ? undefined : sim.world.get(r.target, Regiment);
+        if (t === undefined || r.status !== 'holding' || r.leader !== '') continue;
+        rise += map.heightAt(r.cx, r.cz) - map.heightAt(t.cx, t.cz);
+        n++;
+      }
+    }
+    // Both armies want the high ground, so they cannot both stand above the other; on average they stand above
+    // the regiments they face rather than below (the straight approach gave about a tenth of a metre below).
+    expect(n).toBeGreaterThan(50);
+    expect(rise / n).toBeGreaterThan(0.5);
   }, 60_000);
 
   it('hides men behind a crest or a house, and shelters them behind a low wall', () => {

@@ -364,15 +364,18 @@ function buildGround(world: World, rules: RulesData): GroundMap {
     let k = kinds.get(type);
     if (k === undefined) kinds.set(type, (k = groundKindOf(world, type)));
     const depth = waterDepthAt(world, x, z);
+    // A river bank can fall steeply inside one cell, so the deepest of its middle, corners and edges decides
+    // whether it is barred: a cell judged by its middle alone let men stand in water over their heads.
+    let deepest = depth;
+    for (let k = 0; k < 8; k++) deepest = Math.max(deepest, waterDepthAt(world, x + DX[k]! * cell * 0.5, z + DZ[k]! * cell * 0.5));
     let foot = k.slow, horse = k.slow * k.horse, wheels = k.slow * k.wheels;
     if (depth > 0) {
       // Wading slows everyone; deeper than a man can wade, no one crosses; guns need shallower water still.
       const wade = 1 - Math.min(0.6, depth / rules.fordDepth * 0.6);
       foot = Math.min(foot, wade); horse = Math.min(horse, wade * 1.15); wheels = Math.min(wheels, wade * 0.8);
-      // A cell is judged by its middle: bar it a little short of the limit, so no edge of it is deeper.
-      if (depth > rules.fordDepth * 0.8) { map.barred[0][i] = 1; map.barred[1][i] = 1; map.barred[2][i] = 1; }
-      if (depth > rules.fordDepth * 0.6) map.barred[2][i] = 1;
     }
+    if (deepest > rules.fordDepth) { map.barred[0][i] = 1; map.barred[1][i] = 1; map.barred[2][i] = 1; }
+    if (deepest > rules.fordDepth * 0.75) map.barred[2][i] = 1;
     map.slow[0][i] = foot; map.slow[1][i] = Math.min(1.2, horse); map.slow[2][i] = Math.min(1.2, wheels);
     // Ground no one of a kind can move on at all (deep water; water for guns) bars it.
     for (let m = 0; m < 3; m++) if (map.slow[m]![i]! <= 0) map.barred[m]![i] = 1;

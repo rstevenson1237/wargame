@@ -19,7 +19,7 @@ import {
   dropChildren, facingOf, footprint, groundY, leaderOf, rulesOf, unitOf, type LeaderData, type RulesData, type UnitData,
 } from './muster.ts';
 import {
-  canSee, forgetGround, groundOf, mobilityOf, pushOutOfBoxes, wallCover, type Footing, type GroundMap,
+  canSee, forgetGround, groundOf, mobilityOf, type Mobility, pushOutOfBoxes, wallCover, type Footing, type GroundMap,
 } from './ground.ts';
 
 type RegimentData = NonNullable<ReturnType<typeof regimentOf>>;
@@ -92,6 +92,7 @@ function begin(world: World): void {
     r.status = 'holding';
     r.cx = r.ax = r.wx = r.deployX;
     r.cz = r.az = r.wz = r.deployZ;
+    r.px = r.deployX; r.pz = r.deployZ; r.repost = 0;
     r.facing = facingOf(r.team);
     const worth = u.cost > 0 ? u.cost : RETINUE_WORTH * u.men;
     if (r.team === 0) battle.blueStart += worth; else battle.redStart += worth;
@@ -220,6 +221,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       r.inspired = dx * dx + dz * dz <= leader.aura * leader.aura;
     }
     r.quiet += dt;
+    r.repost -= dt;
     const top = u.morale + (r.inspired ? leader!.morale : 0);
 
     // Nearest enemy regiments: for fear, rallying and the target.
@@ -292,9 +294,11 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         if (Math.abs(gz - wantZ) > 3) gx = clamp(r.cx + (r.cx >= threatX ? 12 : -12), -rules.half + 6, rules.half - 6);
         if (Math.abs(gx - wantX) > 3) gz = clamp(r.cz + (r.cz >= threatZ ? 12 : -12), -rules.depth + 6, rules.depth - 6);
         r.status = 'withdrawing';
-      } else if (d > u.range * 0.9) {
-        gx = f.cx - (dx / d) * u.range * 0.8;
-        gz = f.cz - (dz / d) * u.range * 0.8;
+      } else if (d > u.range * 0.9 || (r.status === 'advancing' && d > u.range * 0.5 && sameHypot(r.px - r.ax, r.pz - r.az) > 2)) {
+        // Out of range: march to a place to shoot from, on high ground or in cover where there is some, and on
+        // the way there until it is reached.
+        if (r.repost <= 0) { firingPost(world, rules, r, u, f, fu); r.repost = rules.repost; }
+        gx = r.px; gz = r.pz;
         r.status = 'advancing';
       } else if (!u.lobbed && r.blind > rules.blindWait && d > contact) {
         // In range but nobody in sight (behind a crest, a wood or a town): go for the enemy, round whatever is in
@@ -308,7 +312,13 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     } else {
       const waiting = doctrine === 'steady' && !u.cavalry && !u.vehicle && battle.time < rules.steadyWait && d > 30 && r.quiet > 2;
       if (waiting) {
+        // Waiting for the enemy to come on: on the best ground near where it was set, a rise or a wood's edge.
+        // Only where it was set: a regiment that has already marched off and fought holds where it is.
         r.status = 'holding';
+        if (sameHypot(r.ax - r.deployX, r.az - r.deployZ) <= rules.postReach + 1) {
+          if (r.repost <= 0) { waitingPost(world, rules, r, u, f); r.repost = rules.repost; }
+          gx = r.px; gz = r.pz;
+        }
       } else if (d < contact) {
         r.status = 'engaged';
         gx = f.cx; gz = f.cz;
@@ -357,6 +367,73 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     if (lag > 4) { r.ax = r.cx + (lx / lag) * 4; r.az = r.cz + (lz / lag) * 4; }
   }
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Choosing ground: a regiment that has a choice of where to stand takes high ground and cover.
+
+/** Steps, in radians, of the arc round the target that shooters look along for a place to shoot from. */
+const POST_TURNS = [0, -0.2, 0.2, -0.4, 0.4, -0.6, 0.6] as const;
+/** Shares of a shooter's range at which it looks for a place: inside the range at which it halts. */
+const POST_RANGES = [0.84, 0.72, 0.6] as const;
+
+/**
+ * What a place to stand is worth to a regiment of mobility `m`: height above the enemy, the cover of its ground and
+ * woods, less the walk from (fromX, fromZ). A place it cannot enter, or off the field, is worth nothing.
+ */
+function postWorth(map: GroundMap, rules: RulesData, m: Mobility, x: number, z: number, enemyY: number, fromX: number, fromZ: number): number {
+  if (Math.abs(x) > rules.half - 4 || Math.abs(z) > rules.depth - 4 || !map.open(m, x, z)) return -Infinity;
+  const rise = clamp(map.heightAt(x, z) - enemyY, -8, 8);
+  const cover = map.footing(m, x, z, footing).cover;
+  return rules.postHeight * rise + rules.postCover * (1 - cover) - rules.postWalk * sameHypot(x - fromX, z - fromZ);
+}
+
+/**
+ * Where shooters out of range go to shoot from: the best place, by `postWorth`, on an arc round their target inside
+ * their range, from which the target can be seen. With none in sight, the nearest point in range on the straight line.
+ */
+function firingPost(world: World, rules: RulesData, r: RegimentData, u: UnitData, f: RegimentData, fu: UnitData): void {
+  const map = groundOf(world);
+  const m = mobilityOf(u);
+  const enemyY = map.heightAt(f.cx, f.cz);
+  const mark = enemyY + (fu.cavalry || fu.vehicle ? rules.eyeMounted : rules.mark);
+  const eye = u.cavalry || u.vehicle ? rules.eyeMounted : rules.eye;
+  const bearing = sameAtan2(r.cx - f.cx, r.cz - f.cz);
+  const d = Math.max(0.001, sameHypot(r.cx - f.cx, r.cz - f.cz));
+  r.px = f.cx + ((r.cx - f.cx) / d) * u.range * 0.8;
+  r.pz = f.cz + ((r.cz - f.cz) / d) * u.range * 0.8;
+  let best = -Infinity;
+  for (const share of POST_RANGES) {
+    for (const turn of POST_TURNS) {
+      const x = f.cx + sameSin(bearing + turn) * u.range * share;
+      const z = f.cz + sameCos(bearing + turn) * u.range * share;
+      const worth = postWorth(map, rules, m, x, z, enemyY, r.cx, r.cz);
+      if (worth <= best) continue;
+      if (!canSee(map, rules, x, map.heightAt(x, z) + eye, z, f.cx, mark, f.cz)) continue;
+      best = worth; r.px = x; r.pz = z;
+    }
+  }
+}
+
+/** Where a regiment waiting for the enemy stands: the best place, by `postWorth`, within reach of where it was set. */
+function waitingPost(world: World, rules: RulesData, r: RegimentData, u: UnitData, f: RegimentData): void {
+  const map = groundOf(world);
+  const m = mobilityOf(u);
+  const enemyY = map.heightAt(f.cx, f.cz);
+  // Where it stands now wins a tie, so it does not wander between places of the same worth.
+  let best = postWorth(map, rules, m, r.px, r.pz, enemyY, r.deployX, r.deployZ) + 0.5;
+  if (best === -Infinity) { r.px = r.deployX; r.pz = r.deployZ; best = postWorth(map, rules, m, r.px, r.pz, enemyY, r.deployX, r.deployZ); }
+  for (const share of [0.5, 1]) {
+    for (let k = 0; k < 8; k++) {
+      const x = r.deployX + DIRS[k]![0] * rules.postReach * share;
+      const z = r.deployZ + DIRS[k]![1] * rules.postReach * share;
+      const worth = postWorth(map, rules, m, x, z, enemyY, r.deployX, r.deployZ);
+      if (worth > best) { best = worth; r.px = x; r.pz = z; }
+    }
+  }
+}
+
+/** Eight ways round a point, each a metre long. */
+const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7071, 0.7071], [0.7071, -0.7071], [-0.7071, 0.7071], [-0.7071, -0.7071]] as const;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Damage.
@@ -886,6 +963,8 @@ export const battleSystem = defineSystem({
       tally(world);
       regiments(world, dt, rules);
       soldiers(world, dt, rules);
+      // Twice: in a press one pass pushes a man out of one neighbour and into the next.
+      separate(world);
       separate(world);
       shells(world, dt, rules);
       victory(world, rules);

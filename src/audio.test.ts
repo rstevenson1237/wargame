@@ -19,8 +19,8 @@ describe('the soundscape', () => {
   });
 
   it('loops each track without a dip or a jump at the seam', () => {
-    for (const phase of PHASES) {
-      const id = content.get(MusicKind, phase).cue;
+    for (const track of content.ids(MusicKind)) {
+      const id = content.get(MusicKind, track).cue;
       const samples = renderCue(id, content.get(CueKind, id), rate);
       // As loud just before the seam as just after it: no layer that fills the loop fades out or in at its ends.
       const span = Math.round(rate * 0.05);
@@ -28,6 +28,15 @@ describe('the soundscape', () => {
       expect(tail, id).toBeGreaterThan(0.02);
       expect(head / tail, id).toBeGreaterThan(0.6);
       expect(head / tail, id).toBeLessThan(1.6);
+    }
+  });
+
+  it('gives the gunpowder and modern ages battle music of their own', () => {
+    for (const ambience of ['powder', 'modern']) {
+      for (const phase of ['muster', 'battle']) {
+        expect(content.has(MusicKind, `${phase}-${ambience}`), `${phase}-${ambience}`).toBe(true);
+        expect(content.get(MusicKind, `${phase}-${ambience}`).cue).not.toBe(content.get(MusicKind, phase).cue);
+      }
     }
   });
 
