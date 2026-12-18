@@ -13,7 +13,7 @@ import { budgetOverlay, replayPanel } from 'display-engine/debug';
 import { createEngine, type ClientPlugin, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { uiPlugin } from 'display-engine/ui';
-import { procgenPlugin } from 'display-engine/procgen';
+import { procgenPlugin, type WorkerLike } from 'display-engine/procgen';
 import { effectsPlugin } from 'display-engine/effects';
 import { heightAt } from 'display-engine/procgen/gen';
 import { audioPlugin } from 'display-engine/audio';
@@ -23,6 +23,7 @@ import { HEADLESS, SEED } from './headless.ts';
 import { game } from './sim/game.ts';
 import { Battle, Regiment, Soldier } from './sim/components.ts';
 import { armyCost, regimentCount } from './sim/muster.ts';
+import { Battlefield } from './sim/kinds.ts';
 import { strengthOf } from './sim/battle.ts';
 import { musterPanel } from './page/muster.ts';
 import { battleHud } from './page/hud.ts';
@@ -39,6 +40,8 @@ interface TestHook {
   screenOf?(x: number, z: number): { x: number; y: number } | null;
   /** The ground under a canvas point. */
   groundOf?(x: number, y: number): { x: number; z: number } | null;
+  /** Points the camera at a ground point, for pictures of one place. */
+  focus?(x: number, z: number): void;
   warnings: string[];
 }
 const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [] };
@@ -47,7 +50,10 @@ const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warning
 const params = new URLSearchParams(location.search);
 const manual = params.get('loop') === 'manual';
 const menus = params.get('menus') === null ? !manual : params.get('menus') === '1';
-const MAPS = ['meadow', 'ridge', 'forest', 'valley'].filter((m) => content.has(LevelKind, m));
+/** Every map with a level, in the order its `battlefield` record gives. */
+const MAPS = content.ids(Battlefield).filter((id) => content.has(LevelKind, id))
+  .map((id) => ({ id, ...content.get(Battlefield, id) }))
+  .sort((a, b) => a.order - b.order);
 const firstMap = params.get('map') ?? content.game.startLevel!;
 const randomStart = params.get('armies') === null ? menus : params.get('armies') === 'random';
 
@@ -56,6 +62,11 @@ const ui = uiPlugin({ input });
 const budgets = budgetOverlay();
 const panel = replayPanel({ game: HEADLESS.id });
 const effects = effectsPlugin();
+// The game's battlefield ground is made in its own worker, beside the engine's generators.
+// A DOM Worker's onmessage takes a full MessageEvent, so TypeScript will not take it as a WorkerLike unaided.
+const procgen = procgenPlugin({
+  worker: () => new Worker(new URL('./gen.worker.ts', import.meta.url), { type: 'module', name: 'wargame-gen' }) as unknown as WorkerLike,
+});
 const audio = audioPlugin({ ui });
 
 /** The armies to set on the next map loaded: for rematches and map changes. */
@@ -93,16 +104,18 @@ const field: ClientPlugin = {
   name: 'field',
   client: (engine: Engine) => ({
     levelLoaded() {
-      engine.cameras.use('field', { blend: 0 });
-      // The muster panel covers the left of the screen: look a little to its right.
-      engine.cameras.focusOn(new Vector3(-14, 0, 0));
+      const map = MAPS.find((m) => m.id === engine.level);
+      engine.cameras.use(map?.camera ?? 'field', { blend: 0 });
+      // The muster panel covers the left of the screen: look a little to its right, further on a wider field.
+      engine.cameras.focusOn(new Vector3(map?.camera === 'grand' ? -34 : -14, 0, 0));
       const armies = pending;
       pending = undefined;
       if (armies !== undefined) {
         sendArmy(engine, 0, armies[0]);
         sendArmy(engine, 1, armies[1]);
       } else if (firstLoad && randomStart) {
-        muster.randomise();
+        // A historic field starts with its historic armies; any other with random ones.
+        if (!muster.historic()) muster.randomise();
       } else {
         // A fresh map with no armies: each side still gets a leader.
         sendArmy(engine, 0, { leader: 'strategos', blocks: [] });
@@ -150,8 +163,8 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    // Order matters: input before what reads it; the game's panels before the ui.
-    plugins: [scenePlugin, budgets, panel, procgenPlugin(), effects, audio, game, input, field, muster, hud, ui],
+    // Order matters: input before what reads it; the game's panels before the ui; audio after the ui, for its volume.
+    plugins: [scenePlugin, budgets, panel, procgen, effects, game, input, field, muster, hud, ui, audio],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -173,6 +186,7 @@ async function start(): Promise<void> {
     const p = engine.screenPoint(new Vector3(x, heightAt(engine.world, x, z) ?? 0, z));
     return p.z < -1 || p.z > 1 ? null : { x: r(p.x), y: r(p.y) };
   };
+  hook.focus = (x, z) => engine.cameras.focusOn(new Vector3(x, heightAt(engine.world, x, z) ?? 0, z));
   hook.groundOf = (x, y) => {
     const g = groundPoint(engine, x, y);
     return g === null ? null : { x: r(g.x), z: r(g.z) };

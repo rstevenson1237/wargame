@@ -65,3 +65,49 @@ and the stats.
 3. Morale, rout, leaders and auras, flanking, terrain effects. Balance with headless battles.
 4. Page: camera, muster panel, picking, start button, HUD, results screen.
 5. Polish: banners, effects, more maps, random armies, speed control. Browser check with screenshots.
+
+# Phase 2: grand battles
+
+Larger fields and armies on the scale of Tours, Hastings, Waterloo or Gettysburg, and many more troop types.
+
+Status: built. All five steps below are done and covered by `npm test`.
+
+## Goals
+
+- **Two scales of field.** The four skirmish maps stay as they are. Grand fields are about three times as wide and
+  twice as deep, with three times the points and regiments, so a side fields 400 to 700 men.
+- **Historic fields.** Tours (732), Hastings (1066), Waterloo (1815) and Gettysburg (1863), each with its ground
+  shaped to the battle (ridges, hills, woods, farms and towns), plus one open grand plain. Each historic field has
+  its two historic armies, loaded with one button and free to change. Any army can still fight on any field.
+- **More troop types:** from about 10 to about 25, so each era has foot, shooters, horse and, later, guns:
+  - Ancient: slingers, war elephants.
+  - Medieval: huscarls, men-at-arms, crossbowmen, horse archers.
+  - Napoleonic: grenadiers, light infantry, cuirassiers.
+  - Rifle age (1860s): rifle-musket infantry, sharpshooters, cavalry troopers, rifled guns.
+  - Modern: machine guns, mortars.
+- **Mechanics the new troops need:**
+  - Skirmishers keep their distance: they fall back from foot and horse that come close, and shoot as they go.
+  - Loose order: shots at skirmishers miss more often.
+  - Cover: farms and towns give strong cover and slow movement, like woods but more so.
+  - Army break: on a grand field a side quits when it has lost most of its strength, so a battle need not end
+    with the last regiment.
+
+## Design
+
+- **A `battlefield` record for each map** names the map, its blurb, its scale (the `rules` record it uses) and its
+  camera. The sim learns the map from `LevelLoaded`, so every rule (budget, zones, size, time limit) is per map.
+- **Field size** splits into `half` (across) and `depth` (along the line of battle) in the rules.
+- **A `battlefield` terrain generator** in the game shapes the ground from ridges, hills and a gentle noise, and
+  hands it to the engine's own terrain view and `heightAt`, so slopes and height bonuses work as before.
+- **An `army` record** holds a historic order of battle: leader, side, and each regiment's type and place.
+- **Muster panel:** era filter for the longer unit list, the field's blurb, a "Historic armies" button where the
+  field has them, and a random army that fills the larger zone.
+- **Camera and drawing:** a grand camera that zooms out further, a longer draw distance, and results that scroll.
+
+## Build order
+
+1. Per-field rules: `battlefield` kind, `half` and `depth`, rules chosen by the map loaded. Tests still green.
+2. The terrain generator and cover (farms, walls, towns). The grand plain first, then the four historic fields.
+3. New troop types, prefabs, skirmish and loose order, army break. Balance in headless battles.
+4. Historic armies and the muster panel changes. Random armies for the larger zones.
+5. Performance with 1,000+ soldiers, in Node and in the browser. Tests for a grand battle. Browser playthrough.

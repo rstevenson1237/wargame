@@ -1,0 +1,225 @@
+// Historic armies: each field's two sides as they stood, scaled to a grand field's budget (4500 points and 30
+// regiments). Blue musters in the south (z 26 to 102), red in the north (z -102 to -26). The muster panel's
+// "Historic armies" button sets both; the players may change them freely after.
+
+// The Franks under Charles Martel: a shield wall of household troops and levies, with archers behind.
+army "tours-franks" field="tours" team=1 name="army-franks" leader="iron" leader-x=0 leader-z=-88 {
+    regiment "huscarls" -70.0 -38
+    regiment "huscarls" -50.0 -38
+    regiment "huscarls" -30.0 -38
+    regiment "huscarls" -10.0 -38
+    regiment "huscarls" 10.0 -38
+    regiment "huscarls" 30.0 -38
+    regiment "huscarls" 50.0 -38
+    regiment "huscarls" 70.0 -38
+    regiment "men-at-arms" -45.0 -54
+    regiment "men-at-arms" -15.0 -54
+    regiment "men-at-arms" 15.0 -54
+    regiment "men-at-arms" 45.0 -54
+    regiment "hoplites" -125.0 -40
+    regiment "hoplites" -110.0 -40
+    regiment "hoplites" -95.0 -40
+    regiment "hoplites" 95.0 -40
+    regiment "hoplites" 110.0 -40
+    regiment "hoplites" 125.0 -40
+    regiment "archers" -60.0 -68
+    regiment "archers" -20.0 -68
+    regiment "archers" 20.0 -68
+    regiment "archers" 60.0 -68
+    regiment "slingers" -90.0 -30
+    regiment "slingers" -30.0 -30
+    regiment "slingers" 30.0 -30
+    regiment "slingers" 90.0 -30
+}
+
+// The Umayyad army under Abd al-Rahman: waves of heavy horse, horse archers on the wings, foot behind.
+army "tours-umayyads" field="tours" team=0 name="army-umayyads" leader="khan" leader-x=0 leader-z=92 {
+    regiment "knights" -90.0 44
+    regiment "knights" -64.3 44
+    regiment "knights" -38.6 44
+    regiment "knights" -12.9 44
+    regiment "knights" 12.9 44
+    regiment "knights" 38.6 44
+    regiment "knights" 64.3 44
+    regiment "knights" 90.0 44
+    regiment "horse-archers" -140.0 40
+    regiment "horse-archers" -125.0 40
+    regiment "horse-archers" -110.0 40
+    regiment "horse-archers" 110.0 40
+    regiment "horse-archers" 125.0 40
+    regiment "horse-archers" 140.0 40
+    regiment "hoplites" -45.0 64
+    regiment "hoplites" -15.0 64
+    regiment "hoplites" 15.0 64
+    regiment "hoplites" 45.0 64
+    regiment "archers" -60.0 78
+    regiment "archers" -20.0 78
+    regiment "archers" 20.0 78
+    regiment "archers" 60.0 78
+}
+
+// Harold's army: the huscarls in the middle of the shield wall, the fyrd's spearmen on its wings.
+army "hastings-saxons" field="hastings" team=1 name="army-saxons" leader="iron" leader-x=0 leader-z=-80 {
+    regiment "huscarls" -65.0 -40
+    regiment "huscarls" -50.6 -40
+    regiment "huscarls" -36.1 -40
+    regiment "huscarls" -21.7 -40
+    regiment "huscarls" -7.2 -40
+    regiment "huscarls" 7.2 -40
+    regiment "huscarls" 21.7 -40
+    regiment "huscarls" 36.1 -40
+    regiment "huscarls" 50.6 -40
+    regiment "huscarls" 65.0 -40
+    regiment "hoplites" -120.0 -40
+    regiment "hoplites" -106.0 -40
+    regiment "hoplites" -92.0 -40
+    regiment "hoplites" -78.0 -40
+    regiment "hoplites" 78.0 -40
+    regiment "hoplites" 92.0 -40
+    regiment "hoplites" 106.0 -40
+    regiment "hoplites" 120.0 -40
+    regiment "slingers" -60.0 -58
+    regiment "slingers" -20.0 -58
+    regiment "slingers" 20.0 -58
+    regiment "slingers" 60.0 -58
+}
+
+// William's army: archers and crossbowmen in front, heavy foot behind them, the knights at the back.
+army "hastings-normans" field="hastings" team=0 name="army-normans" leader="warlord" leader-x=0 leader-z=92 {
+    regiment "archers" -80.0 32
+    regiment "archers" -48.0 32
+    regiment "archers" -16.0 32
+    regiment "archers" 16.0 32
+    regiment "archers" 48.0 32
+    regiment "archers" 80.0 32
+    regiment "crossbowmen" -55.0 42
+    regiment "crossbowmen" -18.3 42
+    regiment "crossbowmen" 18.3 42
+    regiment "crossbowmen" 55.0 42
+    regiment "men-at-arms" -80.0 56
+    regiment "men-at-arms" -48.0 56
+    regiment "men-at-arms" -16.0 56
+    regiment "men-at-arms" 16.0 56
+    regiment "men-at-arms" 48.0 56
+    regiment "men-at-arms" 80.0 56
+    regiment "knights" -105.0 74
+    regiment "knights" -75.0 74
+    regiment "knights" -45.0 74
+    regiment "knights" -15.0 74
+    regiment "knights" 15.0 74
+    regiment "knights" 45.0 74
+    regiment "knights" 75.0 74
+    regiment "knights" 105.0 74
+}
+
+// Wellington's army: the line behind the crest, the Guards at Hougoumont and riflemen at La Haye Sainte.
+army "waterloo-allies" field="waterloo" team=1 name="army-allies" leader="strategos" leader-x=0 leader-z=-88 {
+    regiment "grenadiers" -88 -36
+    regiment "light-infantry" 4 -32
+    regiment "musketeers" -126.0 -52
+    regiment "musketeers" -98.0 -52
+    regiment "musketeers" -70.0 -52
+    regiment "musketeers" -42.0 -52
+    regiment "musketeers" -14.0 -52
+    regiment "musketeers" 14.0 -52
+    regiment "musketeers" 42.0 -52
+    regiment "musketeers" 70.0 -52
+    regiment "musketeers" 98.0 -52
+    regiment "musketeers" 126.0 -52
+    regiment "grenadiers" -60.0 -66
+    regiment "grenadiers" -40.0 -66
+    regiment "light-infantry" -50 -28
+    regiment "light-infantry" 60 -28
+    regiment "light-infantry" 126 -30
+    regiment "cannon" -90.0 -40
+    regiment "cannon" -30.0 -40
+    regiment "cannon" 30.0 -40
+    regiment "cannon" 90.0 -40
+    regiment "cuirassiers" -30.0 -76
+    regiment "cuirassiers" 30.0 -76
+    regiment "hussars" -130.0 -70
+    regiment "hussars" 130.0 -70
+}
+
+// Napoleon's army: the grand battery in front, the corps of the line, the Guard and the heavy horse behind.
+army "waterloo-french" field="waterloo" team=0 name="army-french" leader="marshal" leader-x=0 leader-z=96 {
+    regiment "cannon" -80.0 40
+    regiment "cannon" -40.0 40
+    regiment "cannon" 0.0 40
+    regiment "cannon" 40.0 40
+    regiment "cannon" 80.0 40
+    regiment "light-infantry" -110.0 30
+    regiment "light-infantry" 0.0 30
+    regiment "light-infantry" 110.0 30
+    regiment "musketeers" -120.0 56
+    regiment "musketeers" -90.0 56
+    regiment "musketeers" -60.0 56
+    regiment "musketeers" -30.0 56
+    regiment "musketeers" 0.0 56
+    regiment "musketeers" 30.0 56
+    regiment "musketeers" 60.0 56
+    regiment "musketeers" 90.0 56
+    regiment "musketeers" 120.0 56
+    regiment "grenadiers" -45.0 72
+    regiment "grenadiers" -15.0 72
+    regiment "grenadiers" 15.0 72
+    regiment "grenadiers" 45.0 72
+    regiment "cuirassiers" -40.0 86
+    regiment "cuirassiers" 0.0 86
+    regiment "cuirassiers" 40.0 86
+    regiment "hussars" -135.0 80
+    regiment "hussars" 135.0 80
+}
+
+// Meade's army: infantry along the wall, guns on the crest, sharpshooters on the Round Tops.
+army "gettysburg-union" field="gettysburg" team=0 name="army-union" leader="strategos" leader-x=0 leader-z=92 {
+    regiment "rifle-infantry" -108.0 40
+    regiment "rifle-infantry" -80.0 40
+    regiment "rifle-infantry" -52.0 40
+    regiment "rifle-infantry" -24.0 40
+    regiment "rifle-infantry" 4.0 40
+    regiment "rifle-infantry" 32.0 40
+    regiment "rifle-infantry" 60.0 40
+    regiment "rifle-infantry" 88.0 40
+    regiment "rifle-infantry" -60.0 62
+    regiment "rifle-infantry" -26.7 62
+    regiment "rifle-infantry" 6.7 62
+    regiment "rifle-infantry" 40.0 62
+    regiment "rifled-guns" -100.0 52
+    regiment "rifled-guns" -55.0 52
+    regiment "rifled-guns" -10.0 52
+    regiment "rifled-guns" 35.0 52
+    regiment "rifled-guns" 80.0 52
+    regiment "sharpshooters" 100.0 48
+    regiment "sharpshooters" 120.0 48
+    regiment "troopers" -130.0 86
+    regiment "troopers" 130.0 86
+}
+
+// Lee's army: the guns in front for the bombardment, then the divisions of Pickett's charge.
+army "gettysburg-confederates" field="gettysburg" team=1 name="army-confederates" leader="warlord" leader-x=0 leader-z=-92 {
+    regiment "rifled-guns" -100.0 -36
+    regiment "rifled-guns" -50.0 -36
+    regiment "rifled-guns" 0.0 -36
+    regiment "rifled-guns" 50.0 -36
+    regiment "rifled-guns" 100.0 -36
+    regiment "rifle-infantry" -120.0 -52
+    regiment "rifle-infantry" -90.0 -52
+    regiment "rifle-infantry" -60.0 -52
+    regiment "rifle-infantry" -30.0 -52
+    regiment "rifle-infantry" 0.0 -52
+    regiment "rifle-infantry" 30.0 -52
+    regiment "rifle-infantry" 60.0 -52
+    regiment "rifle-infantry" 90.0 -52
+    regiment "rifle-infantry" 120.0 -52
+    regiment "rifle-infantry" -80.0 -70
+    regiment "rifle-infantry" -48.0 -70
+    regiment "rifle-infantry" -16.0 -70
+    regiment "rifle-infantry" 16.0 -70
+    regiment "rifle-infantry" 48.0 -70
+    regiment "rifle-infantry" 80.0 -70
+    regiment "sharpshooters" -40.0 -30
+    regiment "sharpshooters" 40.0 -30
+    regiment "troopers" -135.0 -88
+    regiment "troopers" 135.0 -88
+}

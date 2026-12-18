@@ -570,7 +570,7 @@ Written `unit-type "<id>"`.
 | `reload` | a number | 2 | config | property |
 | `accuracy` | a number | 0.5 | config | property |
 | `splash` | a number | 0 | config | property |
-| `shot` | one of "none", "arrow", "bullet", "ball", "shell" | "none" | config | property |
+| `shot` | one of "none", "arrow", "bullet", "ball", "shell", "stone" | "none" | config | property |
 | `shot-speed` | a number | 40 | config | property |
 | `lobbed` | #true or #false | #false | config | property |
 | `piercing` | a number | 0 | config | property |
@@ -582,6 +582,8 @@ Written `unit-type "<id>"`.
 | `fearsome` | a number | 0 | config | property |
 | `cavalry` | #true or #false | #false | config | property |
 | `vehicle` | #true or #false | #false | config | property |
+| `skirmish` | #true or #false | #false | config | property |
+| `dodge` | a number | 0 | config | property |
 | `fire-effect` | text | "" | config | property |
 | `impact-effect` | text | "" | config | property |
 | `fire-sound` | text | "" | config | property |
@@ -620,11 +622,13 @@ Written `rules "<id>"`.
 | `budget` | a whole number | 1500 | config | property |
 | `regiments` | a whole number | 10 | config | property |
 | `half` | a number | 50 | config | property |
+| `depth` | a number | 50 | config | property |
 | `zone-front` | a number | 14 | config | property |
 | `zone-back` | a number | 46 | config | property |
 | `blue` | a colour written "#rrggbb" | "#2f6fd6" | config | property |
 | `red` | a colour written "#rrggbb" | "#c8392b" | config | property |
 | `time-limit` | a number | 300 | config | property |
+| `break-at` | a number | 0 | config | property |
 | `loss-shock` | a number | 140 | config | property |
 | `rout-shock` | a number | 12 | config | property |
 | `rout-radius` | a number | 22 | config | property |
@@ -636,12 +640,39 @@ Written `rules "<id>"`.
 | `brace` | a number | 0.6 | config | property |
 | `charge-shock` | a number | 1 | config | property |
 | `run-up` | a number | 1.2 | config | property |
-| `woods-speed` | a number | 0.6 | config | property |
-| `woods-cover` | a number | 0.55 | config | property |
 | `height-aim` | a number | 0.015 | config | property |
 | `steady-wait` | a number | 35 | config | property |
 | `engage` | a number | 9 | config | property |
 | `slope-step` | a number | 1.5 | config | property |
+
+### `battlefield`
+
+Written `battlefield "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `name` | text | "" | config | property |
+| `blurb` | text | "" | config | property |
+| `order` | a whole number | 0 | config | property |
+| `rules` | the id of a rules | "default" | config | property |
+| `camera` | text | "field" | config | property |
+
+### `army`
+
+Written `army "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `field` | the id of a battlefield | "" | config | property |
+| `team` | a whole number | 0 | config | property |
+| `name` | text | "" | config | property |
+| `leader` | the id of a leader | "" | config | property |
+| `leader-x` | a number | 0 | config | property |
+| `leader-z` | a number | 0 | config | property |
+| `regiments` | a list of a child node | (empty) | config | one `regiment` child node per item |
+| `regiment › type` | the id of a unit-type | "" | config | property, or argument 1 |
+| `regiment › x` | a number | 0 | config | property, or argument 2 |
+| `regiment › z` | a number | 0 | config | property, or argument 3 |
 
 ## Components
 
@@ -818,7 +849,7 @@ No fields.
 | `team` | a whole number | 0 | state | property |
 | `type` | text | "" | state | property |
 | `leader` | text | "" | state | property |
-| `status` | one of "block", "advancing", "holding", "engaged", "routing", "destroyed" | "block" | state | property |
+| `status` | one of "block", "advancing", "holding", "engaged", "withdrawing", "routing", "destroyed" | "block" | state | property |
 | `deploy-x` | a number | 0 | state | property |
 | `deploy-z` | a number | 0 | state | property |
 | `ax` | a number | 0 | state | property |
@@ -887,6 +918,14 @@ No fields.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `radius` | a number | 8 | config | property |
+| `cover` | a number | 0.55 | config | property |
+| `slow` | a number | 0.6 | config | property |
+
+### `grounded` (Grounded)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `sink` | a number | 0.3 | config | property |
 
 ## Level blocks
 
@@ -981,6 +1020,36 @@ Written `generate "<name>" …` in a level. Phase E7 runs them.
 | `tile › class` | text | "" | config | property, or argument 1 |
 | `tile › sprite` | text | "" | config | property |
 | `tile › color` | a colour written "#rrggbb" or #null | #null | config | property |
+
+### `battlefield`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seed` | a whole number or #null | #null | config | property |
+| `size` | a number | 340 | config | property |
+| `cells` | a whole number | 170 | config | property |
+| `height` | a number | 3 | config | property |
+| `feature` | a number | 60 | config | property |
+| `octaves` | a whole number | 3 | config | property |
+| `roughness` | a number | 0.45 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `colors` | a child node | (see fields) | config | child node |
+| `colors › low` | a colour written "#rrggbb" | "#5d7a3e" | config | property |
+| `colors › high` | a colour written "#rrggbb" | "#a89a70" | config | property |
+| `hills` | a list of a child node | (empty) | config | one `hill` child node per item |
+| `hill › x` | a number | 0 | config | property, or argument 1 |
+| `hill › z` | a number | 0 | config | property, or argument 2 |
+| `hill › radius` | a number | 30 | config | property |
+| `hill › height` | a number | 8 | config | property |
+| `hill › flat` | a number | 0 | config | property |
+| `ridges` | a list of a child node | (empty) | config | one `ridge` child node per item |
+| `ridge › x1` | a number | 0 | config | property, or argument 1 |
+| `ridge › z1` | a number | 0 | config | property, or argument 2 |
+| `ridge › x2` | a number | 0 | config | property, or argument 3 |
+| `ridge › z2` | a number | 0 | config | property, or argument 4 |
+| `ridge › width` | a number | 20 | config | property |
+| `ridge › height` | a number | 6 | config | property |
+| `ridge › flat` | a number | 0 | config | property |
 
 ## Events
 

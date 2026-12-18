@@ -35,7 +35,9 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | Path | What it is |
 |---|---|
 | `content/` | Levels, prefabs, input, cameras, menus, text and the frame budget, in KDL |
-| `src/sim/` | The game's components, commands and systems |
+| `src/sim/` | The game's components, commands and systems; `terrain.ts` is the `battlefield` generator (hills, ridges) |
+| `src/gen.worker.ts` | The generator worker: the engine's generators plus `battlefield` |
+| `content/battlefields.kdl`, `content/armies.kdl` | Which levels are maps (rules, camera, blurb), and the historic armies |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
 | `src/page/` | The muster panel, the battle HUD and results, mouse picking |
 | `src/content.gen.*`, `content-reference.md`, `art.gen/` | Generated. Rebuild with `npm run content:build` or `npm run art:sync` |

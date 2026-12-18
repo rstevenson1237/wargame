@@ -27,9 +27,11 @@ const soldierOf = (world: World, e: Entity) => world.get(e, Soldier);
 
 /** Rebuilt every step and never saved: who stands where, by side, and each regiment's tally this step. */
 export const BattleCache = defineResource('BattleCache', () => ({
-  hashes: [new SpatialHash(4), new SpatialHash(4)],
+  hashes: [new SpatialHash(8), new SpatialHash(8)],
   tally: new Map<Entity, { sx: number; sz: number; fighting: number; all: number }>(),
-  woods: [] as { x: number; z: number; r2: number }[],
+  /** Each regiment's living men, so a shooter can look over its target regiment without searching the field. */
+  members: new Map<Entity, Entity[]>(),
+  woods: [] as { x: number; z: number; r2: number; cover: number; slow: number }[],
 }));
 
 /** A formation place, from the front left, as an offset from the anchor of a block facing `facing`. */
@@ -82,6 +84,8 @@ function begin(world: World): void {
     r.cx = r.ax = r.deployX;
     r.cz = r.az = r.deployZ;
     r.facing = facingOf(r.team);
+    const worth = u.cost > 0 ? u.cost : RETINUE_WORTH * u.men;
+    if (r.team === 0) battle.blueStart += worth; else battle.redStart += worth;
     for (let slot = 0; slot < u.men; slot++) {
       slotOffset(u, slot, r.facing, at);
       const x = r.ax + at.x, z = r.az + at.z;
@@ -105,6 +109,7 @@ function begin(world: World): void {
 function tally(world: World): void {
   const cache = world.resource(BattleCache);
   cache.tally.clear();
+  for (const list of cache.members.values()) list.length = 0;
   cache.hashes[0]!.clear();
   cache.hashes[1]!.clear();
   for (const e of world.query(Soldier, Transform)) {
@@ -115,16 +120,22 @@ function tally(world: World): void {
     if (t === undefined) cache.tally.set(s.regiment, (t = { sx: 0, sz: 0, fighting: 0, all: 0 }));
     t.all++;
     if (!s.routing) { t.fighting++; t.sx += p.x; t.sz += p.z; }
+    let list = cache.members.get(s.regiment);
+    if (list === undefined) cache.members.set(s.regiment, (list = []));
+    list.push(e);
     cache.hashes[s.team]!.insert(e, p.x, p.z);
   }
 }
 
-function inWoods(world: World, x: number, z: number): boolean {
+const OPEN = { cover: 1, slow: 1 };
+
+/** The cover at (x, z): the share of shots that still hit there, and the pace men keep. Open ground is 1 and 1. */
+function coverAt(world: World, x: number, z: number): { cover: number; slow: number } {
   for (const w of world.resource(BattleCache).woods) {
     const dx = x - w.x, dz = z - w.z;
-    if (dx * dx + dz * dz <= w.r2) return true;
+    if (dx * dx + dz * dz <= w.r2) return w;
   }
-  return false;
+  return OPEN;
 }
 
 function shake(world: World, r: RegimentData, amount: number): void {
@@ -211,6 +222,8 @@ function regiments(world: World, dt: number, rules: RulesData): void {
 
     // Nearest enemy regiments: for fear, rallying and the target.
     let best = 0, bestScore = Infinity, nearest = Infinity;
+    // The nearest enemy that would close to fight (foot or horse, not shooters standing off): skirmishers fall back from it.
+    let threat = Infinity, threatX = 0, threatZ = 0;
     for (const o of list) {
       const f = world.get(o, Regiment)!;
       if (f.team === r.team || !fighting(f)) continue;
@@ -218,6 +231,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       const d = sameHypot(dx, dz);
       nearest = Math.min(nearest, d);
       const fu = unitOf(world, f.type);
+      if ((fu.ranged === 0 || fu.cavalry) && d < threat) { threat = d; threatX = f.cx; threatZ = f.cz; }
       if (fu.fearsome > 0 && d < 16 && r.status !== 'routing') shake(world, r, fu.fearsome * dt);
       const score = d * preference(u, fu, f, leader?.doctrine ?? 'steady');
       if (score < bestScore) { bestScore = score; best = o; }
@@ -265,7 +279,18 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       if (n > 0) { gx = sx / n; gz = sz / n + (r.team === 0 ? 9 : -9); }
       r.status = nearest < contact ? 'engaged' : 'holding';
     } else if (u.ranged > 0) {
-      if (d > u.range * 0.9) {
+      if (u.skirmish && threat < u.range * (u.cavalry ? 0.6 : 0.45)) {
+        // Fall back from it, shooting as they go, but not off the field.
+        const ax = r.cx - threatX, az = r.cz - threatZ;
+        const ad = Math.max(0.001, sameHypot(ax, az));
+        const wantX = r.cx + (ax / ad) * 12, wantZ = r.cz + (az / ad) * 12;
+        gx = clamp(wantX, -rules.half + 6, rules.half - 6);
+        gz = clamp(wantZ, -rules.depth + 6, rules.depth - 6);
+        // Pinned against an edge: slide along it, away from the threat, rather than wait to be caught.
+        if (Math.abs(gz - wantZ) > 3) gx = clamp(r.cx + (r.cx >= threatX ? 12 : -12), -rules.half + 6, rules.half - 6);
+        if (Math.abs(gx - wantX) > 3) gz = clamp(r.cz + (r.cz >= threatZ ? 12 : -12), -rules.depth + 6, rules.depth - 6);
+        r.status = 'withdrawing';
+      } else if (d > u.range * 0.9) {
         gx = f.cx - (dx / d) * u.range * 0.8;
         gz = f.cz - (dz / d) * u.range * 0.8;
         r.status = 'advancing';
@@ -300,7 +325,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       r.facing = wrapAngle(r.facing + clamp(turn, -most, most));
     }
     // The anchor moves toward its goal at the regiment's pace, but never far ahead of its men.
-    const speed = u.speed * (r.inspired ? leader!.speed : 1) * (inWoods(world, r.ax, r.az) ? rules.woodsSpeed : 1) * 0.9;
+    const speed = u.speed * (r.inspired ? leader!.speed : 1) * coverAt(world, r.ax, r.az).slow * 0.9;
     const mx = gx - r.ax, mz = gz - r.az;
     const md = sameHypot(mx, mz);
     if (md > 0.01) {
@@ -399,16 +424,23 @@ function strike(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity,
   // One blow in four is heard: enough for the din of a melee without drowning everything else.
   if (u.strikeSound !== '' && world.random() < 0.25) world.emit(SoundRequested, { cue: u.strikeSound, entity: e });
   hurt(world, t, dmg, u.piercing, s.regiment, rules);
+  if (u.splash > 0 && u.ranged === 0) {
+    // A blow that sweeps a crowd (an elephant's trample): half its weight on everyone else within `splash`.
+    world.resource(BattleCache).hashes[1 - s.team]!.near(b.x, b.z, u.splash, (o) => {
+      if (o !== t) hurt(world, o, dmg * 0.5, u.piercing, s.regiment, rules);
+    });
+  }
 }
 
 function fire(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity, d: number, rules: RulesData): void {
   const ts = world.get(t, Soldier)!;
+  const tu = unitOf(world, ts.type);
   const r = world.get(s.regiment, Regiment)!;
   const tr = world.get(ts.regiment, Regiment)!;
   const leader = r.inspired ? leaderFor(world, s.team) : undefined;
   const a = world.get(e, Transform)!.position, b = world.get(t, Transform)!.position;
   let chance = u.accuracy * (1 - 0.55 * d / Math.max(1, u.range)) + rules.heightAim * (a.y - b.y) + (leader?.accuracy ?? 0);
-  if (inWoods(world, b.x, b.z)) chance *= rules.woodsCover;
+  chance *= coverAt(world, b.x, b.z).cover * (1 - tu.dodge);
   const hit = world.random() < clamp(chance, 0.03, 0.95);
   let toX = b.x, toZ = b.z;
   if (!hit) {
@@ -432,17 +464,40 @@ function fire(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity, d
 
 /** The nearest enemy worth fighting within `radius`, preferring men of the regiment's own target. */
 function findTarget(world: World, e: Entity, s: SoldierData, radius: number, x: number, z: number, prefer: Entity): Entity {
+  const cache = world.resource(BattleCache);
   let best = 0, bestScore = Infinity;
-  world.resource(BattleCache).hashes[1 - s.team]!.near(x, z, radius, (o, d2) => {
+  const consider = (o: Entity, d2: number): void => {
     const os = world.get(o, Soldier);
-    if (os === undefined || os.hp <= 0) return;
+    if (os === undefined || os.hp <= 0 || os.team === s.team) return;
     let score = d2;
     if (os.regiment === prefer) score *= 0.5;
     if (os.routing) score *= 2;
     if (score < bestScore) { bestScore = score; best = o; }
-  });
+  };
+  // Over a long reach, searching the whole circle is slow on a grand field. Look over the target regiment's men
+  // first; then only close by, for anyone nearer than the best of them.
+  const members = prefer === 0 ? undefined : cache.members.get(prefer);
+  if (members !== undefined && radius > NEAR_SEARCH) {
+    const r2 = radius * radius;
+    for (const o of members) {
+      const p = world.get(o, Transform)!.position;
+      const d2 = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
+      if (d2 <= r2) consider(o, d2);
+    }
+    if (best !== 0) {
+      cache.hashes[1 - s.team]!.near(x, z, Math.min(radius, NEAR_SEARCH), consider);
+      return best;
+    }
+  }
+  // The target regiment is out of reach: anyone within a middling circle will do until it comes closer.
+  cache.hashes[1 - s.team]!.near(x, z, Math.min(radius, FAR_SEARCH), consider);
   return best;
 }
+
+/** Metres around a shooter searched for anyone closer than its target regiment's men. */
+const NEAR_SEARCH = 16;
+/** The widest circle searched when the target regiment is out of reach. */
+const FAR_SEARCH = 40;
 
 function soldiers(world: World, dt: number, rules: RulesData): void {
   const cache = world.resource(BattleCache);
@@ -460,7 +515,7 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
     if (s.routing) {
       gz = p.z + (s.team === 0 ? 20 : -20);
       speed *= 1.15;
-      if (Math.abs(p.z) > rules.half + 4) {
+      if (Math.abs(p.z) > rules.depth + 4 || Math.abs(p.x) > rules.half + 4) {
         s.hp = -1;
         r.fled++;
         world.despawn(e);
@@ -482,10 +537,18 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
         const tu = unitOf(world, ts.type);
         const reach = u.reach + u.radius + tu.radius;
         const canShoot = u.ranged > 0 && d <= u.range && d >= u.minRange;
-        if (u.melee > 0 && d <= reach) {
+        if (u.melee > 0 && d <= reach && r.status !== 'withdrawing') {
           move = false;
           face = sameAtan2(dx, dz);
           if (s.wait <= 0) { s.wait = u.swing * (0.85 + world.random() * 0.3); strike(world, e, s, u, s.target, rules); }
+        } else if (canShoot && r.status === 'withdrawing') {
+          // Skirmishers falling back keep to their places and shoot on the move.
+          if (s.wait <= 0) {
+            s.wait = u.reload * (leader?.reload ?? 1) * (0.85 + world.random() * 0.3);
+            fire(world, e, s, u, s.target, d, rules);
+          }
+          slotOffset(u, s.slot, r.facing, goal);
+          gx = r.ax + goal.x; gz = r.az + goal.z;
         } else if (canShoot && (r.status !== 'advancing' || d <= u.range * 0.7)) {
           move = false;
           face = sameAtan2(dx, dz);
@@ -533,13 +596,14 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
     cache.hashes[1]!.near(p.x, p.z, 2.6, push);
     let pace = sameHypot(vx, vz);
     if (pace > 0.01) {
-      const ground = inWoods(world, p.x, p.z) ? (u.cavalry ? rules.woodsSpeed * 0.75 : u.vehicle ? 0.8 : rules.woodsSpeed) : 1;
+      const slow = coverAt(world, p.x, p.z).slow;
+      const ground = slow >= 1 ? 1 : u.cavalry ? slow * 0.75 : u.vehicle ? Math.max(slow, 0.8) : slow;
       const ahead = groundY(world, p.x + (vx / pace) * rules.slopeStep, p.z + (vz / pace) * rules.slopeStep) - p.y;
       const slope = 1 - clamp(ahead / rules.slopeStep, 0, 0.6);
       const most = speed * 1.2 * ground * slope;
       if (pace > most) { vx *= most / pace; vz *= most / pace; pace = most; }
       let nx = p.x + vx * dt, nz = p.z + vz * dt;
-      if (!s.routing) { nx = clamp(nx, -rules.half - 2, rules.half + 2); nz = clamp(nz, -rules.half - 2, rules.half + 2); }
+      if (!s.routing) { nx = clamp(nx, -rules.half - 2, rules.half + 2); nz = clamp(nz, -rules.depth - 2, rules.depth + 2); }
       p.set(nx, groundY(world, nx, nz), nz);
       if (Number.isNaN(face) && pace > 0.3) face = sameAtan2(vx, vz);
     }
@@ -585,7 +649,10 @@ function land(world: World, sh: DataOf<typeof Shell.schema>, rules: RulesData): 
     world.resource(BattleCache).hashes[1 - sh.team]!.near(sh.toX, sh.toZ, u.splash, (o, _d2, ox, oz) => {
       if (o === sh.target && sh.hit) return;
       const d = sameHypot(ox - sh.toX, oz - sh.toZ);
-      hurt(world, o, u.ranged * 0.6 * (1 - d / u.splash), u.piercing, sh.regiment, rules);
+      const os = world.get(o, Soldier);
+      // Men in loose order stand further apart, so fewer are near where a shot bursts.
+      const loose = os === undefined ? 1 : 1 - unitOf(world, os.type).dodge * 0.5;
+      hurt(world, o, u.ranged * 0.6 * (1 - d / u.splash) * loose, u.piercing, sh.regiment, rules);
     });
   }
   if (u.impactEffect !== '') world.emit(EffectRequested, { effect: u.impactEffect, entity: 0, at: new Vector3(sh.toX, sh.toY, sh.toZ) });
@@ -602,10 +669,13 @@ export function strengthOf(world: World, team: number): number {
     const s = world.get(e, Soldier)!;
     if (s.team !== team || s.hp <= 0 || s.routing) continue;
     const u = unitOf(world, s.type);
-    total += u.cost > 0 ? u.cost / u.men : 5;
+    total += u.cost > 0 ? u.cost / u.men : RETINUE_WORTH;
   }
   return total;
 }
+
+/** What a man of a leader's retinue counts for in a side's strength: they are not bought, so they have no cost. */
+const RETINUE_WORTH = 5;
 
 function victory(world: World, rules: RulesData): void {
   const battle = world.resource(Battle);
@@ -619,7 +689,16 @@ function victory(world: World, rules: RulesData): void {
   if (left[0] === 0 || left[1] === 0) {
     winner = left[0] === 0 && left[1] === 0 ? 2 : left[0] === 0 ? 1 : 0;
     reason = 'rout';
-  } else if (battle.time >= rules.timeLimit) {
+  } else if (rules.breakAt > 0) {
+    // On a grand field an army that has lost most of its strength quits, as real armies did.
+    const a = strengthOf(world, 0) < rules.breakAt * battle.blueStart;
+    const b = strengthOf(world, 1) < rules.breakAt * battle.redStart;
+    if (a || b) {
+      winner = a && b ? 2 : a ? 1 : 0;
+      reason = 'break';
+    }
+  }
+  if (winner < 0 && battle.time >= rules.timeLimit) {
     const a = strengthOf(world, 0), b = strengthOf(world, 1);
     winner = a === b ? 2 : a > b ? 0 : 1;
     reason = 'time';
@@ -655,8 +734,8 @@ export const battleSystem = defineSystem({
     cache.woods.length = 0;
     for (const e of world.query(Woodland, Transform)) {
       const p = world.get(e, Transform)!.position;
-      const rad = world.get(e, Woodland)!.radius;
-      cache.woods.push({ x: p.x, z: p.z, r2: rad * rad });
+      const w = world.get(e, Woodland)!;
+      cache.woods.push({ x: p.x, z: p.z, r2: w.radius * w.radius, cover: w.cover, slow: w.slow });
     }
     for (let i = 0; i < battle.speed; i++) {
       const dt = world.dt;

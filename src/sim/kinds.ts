@@ -33,10 +33,10 @@ export const UnitType = defineKind('unit-type', {
   reload: t.num(2),
   /** Chance to hit at point blank. It falls with distance. */
   accuracy: t.num(0.5),
-  /** Metres around the point of impact that a shot also hurts. */
+  /** Metres around the point of impact that a shot also hurts; for a unit with no shot, around the target of a blow. */
   splash: t.num(0),
   /** How a shot looks and flies. Lobbed shots fly over friends. */
-  shot: t.oneOf('none', 'arrow', 'bullet', 'ball', 'shell'),
+  shot: t.oneOf('none', 'arrow', 'bullet', 'ball', 'shell', 'stone'),
   shotSpeed: t.num(40),
   lobbed: t.bool(false),
   /** Share of the target's armour a hit ignores. */
@@ -53,6 +53,10 @@ export const UnitType = defineKind('unit-type', {
   fearsome: t.num(0),
   cavalry: t.bool(false),
   vehicle: t.bool(false),
+  /** Skirmishers keep their distance: they fall back from enemies closer than half their range, shooting as they go. */
+  skirmish: t.bool(false),
+  /** Loose order, from 0 to 1: the share of shots at it that miss because there is little to hit. */
+  dodge: t.num(0),
   /** Effects (content/effects.kdl) played when it fires, and where its shot lands. */
   fireEffect: t.str(''),
   impactEffect: t.str(''),
@@ -89,13 +93,18 @@ export const Leader = defineKind('leader', {
   doctrine: t.oneOf('steady', 'aggressive', 'flanking'),
 });
 
-/** The battle rules. The game reads the record `default`. */
+/**
+ * The battle rules of one scale of field. Each `battlefield` names the record it uses; a map without one uses
+ * `default`.
+ */
 export const Rules = defineKind('rules', {
   /** Points each army may spend, and the most regiments it may field. */
   budget: t.int(1500),
   regiments: t.int(10),
-  /** Half the battlefield's side, in metres: the playing area is a square from -half to half. */
+  /** Half the battlefield's width and depth, in metres: the playing area runs from -half to half across (x) and
+   * from -depth to depth along the line of battle (z). */
   half: t.num(50),
+  depth: t.num(50),
   /** Each deployment zone runs from `zone-front` metres off the centre line to `zone-back`. */
   zoneFront: t.num(14),
   zoneBack: t.num(46),
@@ -104,6 +113,8 @@ export const Rules = defineKind('rules', {
   red: t.color('#c8392b'),
   /** Seconds before a battle is called on the strength left. */
   timeLimit: t.num(300),
+  /** A side quits the field when its strength falls below this share of what it began with; 0 fights to the last. */
+  breakAt: t.num(0),
   /** Morale lost when a regiment loses all its men, spread over each man lost. */
   lossShock: t.num(140),
   /** Morale lost when a friendly regiment close by breaks, and how close counts. */
@@ -123,9 +134,6 @@ export const Rules = defineKind('rules', {
   chargeShock: t.num(1),
   /** Seconds a cavalry soldier must run before its blow counts as a charge. */
   runUp: t.num(1.2),
-  /** Woods: speed multiplier and the chance a shot into them still hits. */
-  woodsSpeed: t.num(0.6),
-  woodsCover: t.num(0.55),
   /** Chance to hit, per metre the shooter stands above the target. */
   heightAim: t.num(0.015),
   /** Seconds a steady army holds its foot before advancing anyway. */
@@ -134,4 +142,28 @@ export const Rules = defineKind('rules', {
   engage: t.num(9),
   /** Metres of terrain that one cell of the generated map covers: for slope. */
   slopeStep: t.num(1.5),
+});
+
+/** A map the players can fight on: its level has the same id. */
+export const Battlefield = defineKind('battlefield', {
+  /** Text ids: the map's name in the list, and a line about it. */
+  name: t.str(''),
+  blurb: t.str(''),
+  order: t.int(0),
+  /** The rules record for this scale of field, and the camera that looks over it. */
+  rules: t.ref('rules', 'default'),
+  camera: t.str('field'),
+});
+
+/** A historic army: who leads it, which side it musters on, and where each regiment stands. */
+export const ArmyList = defineKind('army', {
+  /** The field it fought on, its side there (0 blue, 1 red) and a text id for its name. */
+  field: t.ref('battlefield', ''),
+  team: t.int(0),
+  name: t.str(''),
+  leader: t.ref('leader', ''),
+  /** Where the leader's retinue stands; 0 and 0 put it at the back of the zone. */
+  leaderX: t.num(0),
+  leaderZ: t.num(0),
+  regiments: t.list(t.struct({ type: t.ref('unit-type', ''), x: t.num(0), z: t.num(0) }, { args: ['type', 'x', 'z'] }), { each: 'regiment' }),
 });

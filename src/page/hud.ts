@@ -77,6 +77,9 @@ export function battleHud(options: HudOptions): Hud {
     say(text(id, { side: sideName(ev.team), unit }), ev.team);
   }
 
+  /** Past this many regiments a side, the results show one row for each kind of regiment. */
+  const GROUP_OVER = 12;
+
   function showResults(): void {
     if (engine === undefined) return;
     const world = engine.world;
@@ -87,7 +90,7 @@ export function battleHud(options: HudOptions): Hud {
     const winColor = battle.winner === 0 ? rules.blue : battle.winner === 1 ? rules.red : 0xb0a890;
     panel.style.setProperty('--win', hexColor(winColor));
     panel.append(el('h1', 'wg-results-title', text(`result-title-${battle.winner}`)),
-      el('p', 'wg-results-reason', text(battle.reason === 'time' ? 'result-time' : 'result-rout', { time: clock(battle.time) })));
+      el('p', 'wg-results-reason', text(`result-${battle.reason}`, { time: clock(battle.time) })));
     let best: { team: number; name: string; kills: number } | undefined;
     const tables = el('div', 'wg-results-tables');
     for (let t = 0; t < 2; t++) {
@@ -100,19 +103,38 @@ export function battleHud(options: HudOptions): Hud {
       caption.style.color = hexColor(t === 0 ? rules.blue : rules.red);
       table.append(caption, head);
       const sum = { men: 0, left: 0, kills: 0, lost: 0, fled: 0, shots: 0, hits: 0 };
+      // One row a regiment; on a grand field, where a side has many, one row for each kind, with how many held.
+      const rows: { name: string; count: number; held: number; men: number; left: number; kills: number; lost: number; fled: number; shots: number; hits: number; fate: string }[] = [];
       for (const e of world.query(Regiment)) {
         const r = world.get(e, Regiment)!;
         if (r.team !== t) continue;
         const name = regimentName(world, r);
         const left = r.status === 'destroyed' ? 0 : r.alive;
-        const row = el('tr');
-        const pct = r.shots > 0 ? `${Math.round((r.hits / r.shots) * 100)}%` : '-';
-        for (const v of [name, r.men, left, r.kills, r.losses, r.fled, r.shots || '-', pct, text(`fate-${r.status}`)]) row.append(el('td', '', String(v)));
-        if (r.status === 'routing' || r.status === 'destroyed') row.classList.add('wg-broken');
-        table.append(row);
+        const broken = r.status === 'routing' || r.status === 'destroyed';
+        rows.push({ name, count: 1, held: broken ? 0 : 1, men: r.men, left, kills: r.kills, lost: r.losses, fled: r.fled, shots: r.shots, hits: r.hits, fate: text(`fate-${r.status}`) });
         sum.men += r.men; sum.left += left; sum.kills += r.kills; sum.lost += r.losses; sum.fled += r.fled;
         sum.shots += r.shots; sum.hits += r.hits;
         if (best === undefined || r.kills > best.kills) best = { team: t, name, kills: r.kills };
+      }
+      let shown = rows;
+      if (rows.length > GROUP_OVER) {
+        const kinds = new Map<string, (typeof rows)[number]>();
+        for (const row of rows) {
+          const k = kinds.get(row.name);
+          if (k === undefined) { kinds.set(row.name, { ...row }); continue; }
+          k.count++; k.held += row.held; k.men += row.men; k.left += row.left; k.kills += row.kills; k.lost += row.lost;
+          k.fled += row.fled; k.shots += row.shots; k.hits += row.hits;
+        }
+        shown = [...kinds.values()];
+        for (const k of shown) if (k.count > 1) k.fate = text('fate-held-of', { held: k.held, count: k.count });
+      }
+      for (const v of shown) {
+        const row = el('tr');
+        const pct = v.shots > 0 ? `${Math.round((v.hits / v.shots) * 100)}%` : '-';
+        const name = v.count > 1 ? `${v.name} ×${v.count}` : v.name;
+        for (const cell of [name, v.men, v.left, v.kills, v.lost, v.fled, v.shots || '-', pct, v.fate]) row.append(el('td', '', String(cell)));
+        if (v.held === 0) row.classList.add('wg-broken');
+        table.append(row);
       }
       const total = el('tr', 'wg-total');
       for (const v of [text('result-total'), sum.men, sum.left, sum.kills, sum.lost, sum.fled, sum.shots || '-',

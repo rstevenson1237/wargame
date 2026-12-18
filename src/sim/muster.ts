@@ -7,16 +7,26 @@ import { contentOf, LevelLoaded } from 'display-engine/content';
 import { Shape } from 'display-engine/scene';
 import { heightAt } from 'display-engine/procgen/gen';
 import {
-  Battle, ChooseLeader, ClearArmy, Deploy, MoveBlock, Refused, Regiment, RemoveBlock,
+  Battle, ChooseLeader, ClearArmy, Deploy, Grounded, MoveBlock, Refused, Regiment, RemoveBlock,
 } from './components.ts';
-import { Leader, Rules, UnitType } from './kinds.ts';
+import { Battlefield, Leader, Rules, UnitType } from './kinds.ts';
 
 export type RulesData = ReturnType<typeof rulesOf>;
 export type UnitData = ReturnType<typeof unitOf>;
 export type LeaderData = ReturnType<typeof leaderOf>;
 
-export function rulesOf(world: World) {
-  return contentOf(world).content.get(Rules, 'default');
+/**
+ * The rules of a map: by default the one the sim has loaded. The page passes the level it has just loaded, which the
+ * sim learns only on its next tick.
+ */
+export function rulesOf(world: World, field = world.resource(Battle).field) {
+  return contentOf(world).content.get(Rules, rulesIdOf(world, field));
+}
+
+/** The id of the rules record a map uses: `default` for a map with no `battlefield` record. */
+export function rulesIdOf(world: World, field: string): string {
+  const { content } = contentOf(world);
+  return field !== '' && content.has(Battlefield, field) ? content.get(Battlefield, field).rules : 'default';
 }
 
 export function unitOf(world: World, type: string) {
@@ -171,8 +181,12 @@ export const musterSystem = defineSystem({
   run(world) {
     const battle = world.resource(Battle);
     // A map loaded afresh starts a new muster.
-    if (world.events(LevelLoaded).length > 0) {
-      Object.assign(battle, { phase: 'muster', blueLeader: '', redLeader: '', time: 0, winner: -1, reason: '', speed: 1, blueLeaderFell: false, redLeaderFell: false });
+    for (const ev of world.events(LevelLoaded)) {
+      for (const e of world.query(Grounded, Transform)) {
+        const p = world.get(e, Transform)!.position;
+        p.y = groundY(world, p.x, p.z) - world.get(e, Grounded)!.sink;
+      }
+      Object.assign(battle, { field: ev.level, blueStart: 0, redStart: 0, phase: 'muster', blueLeader: '', redLeader: '', time: 0, winner: -1, reason: '', speed: 1, blueLeaderFell: false, redLeaderFell: false });
     }
     const placed: Rect[] = [];
     /** Cost and count of blocks placed this tick: blue's, then red's. */

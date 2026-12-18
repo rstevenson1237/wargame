@@ -2,10 +2,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { type Sim } from 'display-engine/core';
-import { loadLevel } from 'display-engine/content';
+import { contentOf, loadLevel } from 'display-engine/content';
+import { heightAt } from 'display-engine/procgen/gen';
 import { headlessGame } from './headless.ts';
-import { Battle, Begin, ChooseLeader, Deploy, Fallen, Regiment, Soldier } from './sim/components.ts';
-import { armyCost, regimentCount } from './sim/muster.ts';
+import { Battle, Begin, ChooseLeader, Deploy, Fallen, Refused, Regiment, Soldier } from './sim/components.ts';
+import { armyCost, regimentCount, rulesOf } from './sim/muster.ts';
+import { ArmyList, UnitType } from './sim/kinds.ts';
 
 type Army = [type: string, x: number, z: number][];
 
@@ -81,4 +83,96 @@ describe('the battle', () => {
     };
     expect(play()).toBe(play());
   });
+});
+
+describe('grand fields', () => {
+  /** Sets a field's historic armies by command, as the muster panel does, and returns the refusals. */
+  function historic(sim: Sim, field: string): string[] {
+    const refused: string[] = [];
+    const stop = sim.on(Refused, (r) => refused.push(`${r.team} ${r.reason}`));
+    const { content } = contentOf(sim.world);
+    for (const id of content.ids(ArmyList)) {
+      const a = content.get(ArmyList, id);
+      if (a.field !== field) continue;
+      sim.send(ChooseLeader, { team: a.team, leader: a.leader, x: a.leaderX, z: a.leaderZ });
+      for (const r of a.regiments) sim.send(Deploy, { team: a.team, type: r.type, x: r.x, z: r.z });
+    }
+    sim.tick(1);
+    stop();
+    return refused;
+  }
+
+  it('use the grand rules: a larger budget, more regiments and deeper zones', () => {
+    const sim = headlessGame('plain');
+    sim.tick(1);
+    const rules = rulesOf(sim.world);
+    expect(rules.budget).toBe(4500);
+    expect(rules.regiments).toBe(30);
+    // Twenty blocks far out on the field, where a skirmish map would refuse them.
+    const blue: Army = Array.from({ length: 20 }, (_, i) => ['hoplites', -133 + (i % 10) * 29, 40 + Math.floor(i / 10) * 40]);
+    muster(sim, blue, [['tanks', 120, 90]]);
+    expect(regimentCount(sim.world, 0)).toBe(20);
+    expect(regimentCount(sim.world, 1)).toBe(1);
+  });
+
+  it('shape the ground: the crest of Senlac Hill stands well above the valley below it', () => {
+    const sim = headlessGame('hastings');
+    sim.tick(1);
+    expect(heightAt(sim.world, 0, -48)! - heightAt(sim.world, 0, 0)!).toBeGreaterThan(8);
+  });
+
+  for (const field of ['tours', 'hastings', 'waterloo', 'gettysburg']) {
+    it(`set every regiment of the historic armies at ${field}`, () => {
+      const sim = headlessGame(field);
+      sim.tick(1);
+      expect(historic(sim, field)).toEqual([]);
+      expect(regimentCount(sim.world, 0)).toBeGreaterThan(15);
+      expect(regimentCount(sim.world, 1)).toBeGreaterThan(15);
+    });
+  }
+
+  it('fight a historic battle until one army quits the field', () => {
+    const sim = headlessGame('waterloo');
+    sim.tick(1);
+    historic(sim, 'waterloo');
+    sim.send(Begin, {});
+    sim.tick(1);
+    expect(sim.world.query(Soldier).size).toBeGreaterThan(700);
+    fight(sim, 720);
+    const battle = sim.world.resource(Battle);
+    expect(battle.phase).toBe('over');
+    expect(battle.winner).toBeGreaterThanOrEqual(0);
+    expect(['break', 'rout']).toContain(battle.reason);
+  }, 60_000);
+});
+
+describe('new troop types', () => {
+  it('skirmishers fall back from foot that comes for them', () => {
+    const sim = headlessGame();
+    muster(sim, [['slingers', 0, 30]], [['hoplites', 0, 22]]);
+    sim.send(Begin, {});
+    let withdrew = false;
+    for (let i = 0; i < 30 * 40 && !withdrew; i++) {
+      sim.tick(1);
+      for (const e of sim.world.query(Regiment)) if (sim.world.get(e, Regiment)!.status === 'withdrawing') withdrew = true;
+    }
+    expect(withdrew).toBe(true);
+  });
+
+  it('every buyable unit fights: none is left without kills against unarmoured foot', () => {
+    const { content } = contentOf(headlessGame().world);
+    const types = content.ids(UnitType).filter((id) => content.get(UnitType, id).cost > 0);
+    expect(types.length).toBeGreaterThanOrEqual(25);
+    for (const type of types) {
+      const sim = headlessGame();
+      muster(sim, [[type, 0, 30]], [['musketeers', 0, 22]]);
+      fight(sim, 120);
+      let kills = 0;
+      for (const e of sim.world.query(Regiment)) {
+        const r = sim.world.get(e, Regiment)!;
+        if (r.team === 0 && r.leader === '') kills += r.kills;
+      }
+      expect(kills, type).toBeGreaterThan(0);
+    }
+  }, 120_000);
 });

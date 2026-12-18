@@ -1,0 +1,313 @@
+// Buildings: farms, houses, a church and stone walls, built from boxes. Each stands on the ground where the level
+// puts it (`grounded`), and those that give cover carry a `woodland` circle: shots into it hit less often and men in
+// it move slowly. Box shapes stand on their origin; roofs are square boxes turned 45 degrees.
+// A roof box of side b turned 45 degrees has its middle 0.354 b above and beside its pivot, so the pivot sits that far
+// below the eaves and that far to the other side of the ridge line.
+
+// One house.
+prefab "house" {
+    grounded
+    child "house-walls" {
+        shape "box" color="#e6dcc6" batch=#true {
+            size 6 3.5 4.5
+        }
+        transform {
+            position 0 -0.3 0
+        }
+    }
+    child "house-roof" {
+        shape "box" color="#8e3e2c" batch=#true cast-shadow=#false {
+            size 6.4 3.58 3.58
+        }
+        transform {
+            position 0 1.933 -1.267
+            rotation 45 0 0
+        }
+    }
+}
+
+// A walled farm: house, barn and courtyard. Strong cover, as at Hougoumont and La Haye Sainte.
+prefab "farm" {
+    grounded
+    woodland radius=10 cover=0.35 slow=0.5
+    child "house-walls" {
+        shape "box" color="#e6dcc6" batch=#true {
+            size 8 3.6999999999999997 5
+        }
+        transform {
+            position -3 -0.3 -4
+        }
+    }
+    child "house-roof" {
+        shape "box" color="#8e3e2c" batch=#true cast-shadow=#false {
+            size 8.4 3.95 3.95
+        }
+        transform {
+            position -3 2.002 -5.398
+            rotation 45 0 0
+        }
+    }
+    child "barn-walls" {
+        shape "box" color="#7a5233" batch=#true {
+            size 5.5 4.3 9
+        }
+        transform {
+            position 4.2 -0.3 2.5
+        }
+    }
+    child "barn-roof" {
+        shape "box" color="#5c5852" batch=#true cast-shadow=#false {
+            size 4.33 4.33 9.4
+        }
+        transform {
+            position 5.733 2.467 2.5
+            rotation 0 0 45
+        }
+    }
+    child "wall-n" {
+        shape "box" color="#9a948a" batch=#true {
+            size 16 2 0.5
+        }
+        transform {
+            position 0 -0.2 -8
+        }
+    }
+    child "wall-s" {
+        shape "box" color="#9a948a" batch=#true {
+            size 16 2 0.5
+        }
+        transform {
+            position 0 -0.2 8
+        }
+    }
+    child "wall-w" {
+        shape "box" color="#9a948a" batch=#true {
+            size 0.5 2 16
+        }
+        transform {
+            position -8 -0.2 0
+        }
+    }
+    child "gate-e" {
+        shape "box" color="#9a948a" batch=#true {
+            size 0.5 2 5
+        }
+        transform {
+            position 8 -0.2 -5.5
+        }
+    }
+}
+
+// A village church: nave, tower and spire.
+prefab "church" {
+    grounded
+    child "nave-walls" {
+        shape "box" color="#9a948a" batch=#true {
+            size 6 5.3 12
+        }
+        transform {
+            position 0 -0.3 1.5
+        }
+    }
+    child "nave-roof" {
+        shape "box" color="#5c5852" batch=#true cast-shadow=#false {
+            size 4.7 4.7 12.4
+        }
+        transform {
+            position 1.664 3.336 1.5
+            rotation 0 0 45
+        }
+    }
+    child "tower" {
+        shape "box" color="#9a948a" batch=#true {
+            size 3.4 11 3.4
+        }
+        transform {
+            position 0 -0.3 -6.2
+        }
+    }
+    child "spire" {
+        shape "cone" color="#5c5852" batch=#true {
+            size 3.6 5.5 3.6
+        }
+        transform {
+            position 0 10.7 -6.2
+        }
+    }
+}
+
+// A small town: houses round a square. Cover for anyone who holds it.
+prefab "town" {
+    grounded
+    woodland radius=17 cover=0.4 slow=0.6
+    child "house0-walls" {
+        shape "box" color="#e6dcc6" batch=#true {
+            size 6 3.3 4.5
+        }
+        transform {
+            position -12 -0.3 -9
+        }
+    }
+    child "house0-roof" {
+        shape "box" color="#8e3e2c" batch=#true cast-shadow=#false {
+            size 6.4 3.58 3.58
+        }
+        transform {
+            position -12 1.733 -10.267
+            rotation 45 0 0
+        }
+    }
+    child "house1-walls" {
+        shape "box" color="#d9cba8" batch=#true {
+            size 7 4.1 4.5
+        }
+        transform {
+            position -3 -0.3 -11
+        }
+    }
+    child "house1-roof" {
+        shape "box" color="#8e3e2c" batch=#true cast-shadow=#false {
+            size 7.4 3.58 3.58
+        }
+        transform {
+            position -3 2.533 -12.267
+            rotation 45 0 0
+        }
+    }
+    child "house2-walls" {
+        shape "box" color="#e6dcc6" batch=#true {
+            size 8 3.3 4.5
+        }
+        transform {
+            position 6 -0.3 -10
+        }
+    }
+    child "house2-roof" {
+        shape "box" color="#5c5852" batch=#true cast-shadow=#false {
+            size 8.4 3.58 3.58
+        }
+        transform {
+            position 6 1.733 -11.267
+            rotation 45 0 0
+        }
+    }
+    child "house3-walls" {
+        shape "box" color="#d9cba8" batch=#true {
+            size 4.5 4.1 6
+        }
+        transform {
+            position 13 -0.3 -3
+        }
+    }
+    child "house3-roof" {
+        shape "box" color="#5c5852" batch=#true cast-shadow=#false {
+            size 3.58 3.58 6.4
+        }
+        transform {
+            position 14.267 2.533 -3
+            rotation 0 0 45
+        }
+    }
+    child "house4-walls" {
+        shape "box" color="#e6dcc6" batch=#true {
+            size 4.5 3.3 7
+        }
+        transform {
+            position -14 -0.3 2
+        }
+    }
+    child "house4-roof" {
+        shape "box" color="#8e3e2c" batch=#true cast-shadow=#false {
+            size 3.58 3.58 7.4
+        }
+        transform {
+            position -12.733 1.733 2
+            rotation 0 0 45
+        }
+    }
+    child "house5-walls" {
+        shape "box" color="#d9cba8" batch=#true {
+            size 4.5 4.1 8
+        }
+        transform {
+            position 13 -0.3 7
+        }
+    }
+    child "house5-roof" {
+        shape "box" color="#8e3e2c" batch=#true cast-shadow=#false {
+            size 3.58 3.58 8.4
+        }
+        transform {
+            position 14.267 2.533 7
+            rotation 0 0 45
+        }
+    }
+    child "house6-walls" {
+        shape "box" color="#e6dcc6" batch=#true {
+            size 6 3.3 4.5
+        }
+        transform {
+            position -6 -0.3 11
+        }
+    }
+    child "house6-roof" {
+        shape "box" color="#5c5852" batch=#true cast-shadow=#false {
+            size 6.4 3.58 3.58
+        }
+        transform {
+            position -6 1.733 9.733
+            rotation 45 0 0
+        }
+    }
+    child "house7-walls" {
+        shape "box" color="#d9cba8" batch=#true {
+            size 7 4.1 4.5
+        }
+        transform {
+            position 4 -0.3 12
+        }
+    }
+    child "house7-roof" {
+        shape "box" color="#5c5852" batch=#true cast-shadow=#false {
+            size 7.4 3.58 3.58
+        }
+        transform {
+            position 4 2.533 10.733
+            rotation 45 0 0
+        }
+    }
+}
+
+// A field wall, waist high: cover for men who line it.
+prefab "stone-wall" {
+    grounded
+    woodland radius=8 cover=0.5 slow=0.8
+    child "stones" {
+        shape "box" color="#9a948a" batch=#true {
+            size 14 1.1 0.7
+        }
+        transform {
+            position 0 -0.2 0
+        }
+    }
+}
+
+// An orchard: rows of fruit trees with light cover. The level scatters the trees over it.
+prefab "orchard" {
+    woodland radius=12 cover=0.75 slow=0.85
+}
+
+// A fruit tree: short, round and pale.
+prefab "fruit-tree" {
+    shape "cylinder" color="#5b4027" batch=#true {
+        size 0.25 1.1 0.25
+    }
+    child "crown" {
+        shape "sphere" color="#5f8a3a" batch=#true {
+            size 2.2 1.9 2.2
+        }
+        transform {
+            position 0 0.9 0
+        }
+    }
+}
