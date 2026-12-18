@@ -359,7 +359,8 @@ function buildGround(world: World, rules: RulesData): GroundMap {
       // Wading slows everyone; deeper than a man can wade, no one crosses; guns need shallower water still.
       const wade = 1 - Math.min(0.6, depth / rules.fordDepth * 0.6);
       foot = Math.min(foot, wade); horse = Math.min(horse, wade * 1.15); wheels = Math.min(wheels, wade * 0.8);
-      if (depth > rules.fordDepth) { map.barred[0][i] = 1; map.barred[1][i] = 1; map.barred[2][i] = 1; }
+      // A cell is judged by its middle: bar it a little short of the limit, so no edge of it is deeper.
+      if (depth > rules.fordDepth * 0.8) { map.barred[0][i] = 1; map.barred[1][i] = 1; map.barred[2][i] = 1; }
       if (depth > rules.fordDepth * 0.6) map.barred[2][i] = 1;
     }
     map.slow[0][i] = foot; map.slow[1][i] = Math.min(1.2, horse); map.slow[2][i] = Math.min(1.2, wheels);
