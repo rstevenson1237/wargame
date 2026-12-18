@@ -7,11 +7,36 @@ level "waterloo" {
             direction 0.4 -0.9 -0.4
         }
     }
-    generate "battlefield" seed=125 size=340 cells=170 height=3 feature=60 octaves=3 roughness=0.45 {
-        colors low="#62803f" high="#aaa070"
+    generate "battlefield" seed=125 size=340 cells=170 biome="harvest" height=4 relief=0.25 roughness=0.35 moisture=0.5 feature=80 farmland=0.75 plot=30 {
+        swap "forest" "meadow"
+        swap "desert" "field"
+        swap "sand" "meadow"
         hill 0 8 radius=30 height=-1.5
         ridge -145 -50 145 -46 width=36 height=7 flat=0.2
         ridge -130 70 130 72 width=34 height=5 flat=0.2
+        paint "forest" -86 -16 radius=12
+        paint "forest" -140 -95 radius=16
+        paint "forest" 140 -90 radius=16
+        paint "forest" 145 30 radius=12
+        // The Smohain brook below Papelotte, shallow enough to wade.
+        river width=4 depth=0.5 {
+            point 96 -14
+            point 120 -6
+            point 172 -10
+        }
+        // The Brussels road over the ridge, past La Haye Sainte to La Belle Alliance; the Ohain lane along the crest.
+        road width=5 {
+            point -4 -172
+            point 0 -104
+            point 6 -40
+            point 10 78
+            point 16 172
+        }
+        road width=3 {
+            point -150 -55
+            point 0 -52
+            point 150 -46
+        }
     }
     spawn "farm" name="hougoumont" {
         at -88 0 -36

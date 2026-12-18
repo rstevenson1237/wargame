@@ -57,6 +57,18 @@ export const Battlefields = {
 } as const;
 export type BattlefieldId = keyof typeof Battlefields;
 
+export const Biomes = {
+  "arid": "arid",
+  "autumn": "autumn",
+  "desert": "desert",
+  "harvest": "harvest",
+  "highland": "highland",
+  "temperate": "temperate",
+  "wetland": "wetland",
+  "winter": "winter",
+} as const;
+export type BiomeId = keyof typeof Biomes;
+
 export const Budgets = {
   "default": "default",
 } as const;
@@ -109,6 +121,25 @@ export const Flows = {
   "default": "default",
 } as const;
 export type FlowId = keyof typeof Flows;
+
+export const Grounds = {
+  "deep": "deep",
+  "desert": "desert",
+  "field": "field",
+  "ford": "ford",
+  "forest": "forest",
+  "grass": "grass",
+  "ice": "ice",
+  "marsh": "marsh",
+  "meadow": "meadow",
+  "road": "road",
+  "rock": "rock",
+  "sand": "sand",
+  "scrub": "scrub",
+  "snow": "snow",
+  "water": "water",
+} as const;
+export type GroundId = keyof typeof Grounds;
 
 export const Huds = {
   "play": "play",
@@ -365,6 +396,21 @@ export const Texts = {
   "field-tours": "field-tours",
   "field-valley": "field-valley",
   "field-waterloo": "field-waterloo",
+  "ground-deep": "ground-deep",
+  "ground-desert": "ground-desert",
+  "ground-field": "ground-field",
+  "ground-ford": "ground-ford",
+  "ground-forest": "ground-forest",
+  "ground-grass": "ground-grass",
+  "ground-ice": "ground-ice",
+  "ground-marsh": "ground-marsh",
+  "ground-meadow": "ground-meadow",
+  "ground-road": "ground-road",
+  "ground-rock": "ground-rock",
+  "ground-sand": "ground-sand",
+  "ground-scrub": "ground-scrub",
+  "ground-snow": "ground-snow",
+  "ground-water": "ground-water",
   "hud-hint": "hud-hint",
   "hud-speed": "hud-speed",
   "hud-time": "hud-time",

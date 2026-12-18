@@ -674,6 +674,35 @@ Written `army "<id>"`.
 | `regiment › x` | a number | 0 | config | property, or argument 2 |
 | `regiment › z` | a number | 0 | config | property, or argument 3 |
 
+### `ground`
+
+Written `ground "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `name` | text | "" | config | property |
+| `color` | a colour written "#rrggbb" | "#5e8a3a" | config | property |
+| `slow` | a number | 1 | config | property |
+| `cover` | a number | 1 | config | property |
+| `horse` | a number | 1 | config | property |
+| `wheels` | a number | 1 | config | property |
+| `hides` | #true or #false | #false | config | property |
+
+### `biome`
+
+Written `biome "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `shallow` | a colour written "#rrggbb" | "#4f8fa8" | config | property |
+| `deep` | a colour written "#rrggbb" | "#1f4f73" | config | property |
+| `clarity` | a number | 0.25 | config | property |
+| `lift` | a number | 0.12 | config | property |
+| `speckle` | a number | 0.06 | config | property |
+| `tints` | a list of a child node | (empty) | config | one `tint` child node per item |
+| `tint › ground` | text | "" | config | property, or argument 1 |
+| `tint › color` | a colour written "#rrggbb" | "#5e8a3a" | config | property, or argument 2 |
+
 ## Components
 
 ### `transform` (Transform)
@@ -927,6 +956,15 @@ No fields.
 |---|---|---|---|---|
 | `sink` | a number | 0.3 | config | property |
 
+### `battleground` (Battleground)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `key` | text | "" | config | property |
+| `size` | a number | 340 | config | property |
+| `cells` | a whole number | 170 | config | property |
+| `biome` | text | "temperate" | config | property |
+
 ## Level blocks
 
 ### `environment`
@@ -1028,14 +1066,27 @@ Written `generate "<name>" …` in a level. Phase E7 runs them.
 | `seed` | a whole number or #null | #null | config | property |
 | `size` | a number | 340 | config | property |
 | `cells` | a whole number | 170 | config | property |
-| `height` | a number | 3 | config | property |
-| `feature` | a number | 60 | config | property |
-| `octaves` | a whole number | 3 | config | property |
-| `roughness` | a number | 0.45 | config | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
-| `colors` | a child node | (see fields) | config | child node |
-| `colors › low` | a colour written "#rrggbb" | "#5d7a3e" | config | property |
-| `colors › high` | a colour written "#rrggbb" | "#a89a70" | config | property |
+| `biome` | text | "temperate" | config | property |
+| `height` | a number | 6 | config | property |
+| `noise` | a number | 0.6 | config | property |
+| `moisture` | a number | 0.5 | config | property |
+| `roughness` | a number | 0.35 | config | property |
+| `relief` | a number | 0.3 | config | property |
+| `sea` | a number | 0 | config | property |
+| `rivers` | a whole number | 0 | config | property |
+| `simplify` | a number | 2 | config | property |
+| `feature` | a number | 70 | config | property |
+| `map-cell` | a number | 4 | config | property |
+| `farmland` | a number | 0 | config | property |
+| `plot` | a number | 26 | config | property |
+| `depth` | a number | 2.2 | config | property |
+| `shelf` | a number | 0.35 | config | property |
+| `valley` | a number | 14 | config | property |
+| `cliff` | a number | 0.9 | config | property |
+| `swaps` | a list of a child node | (empty) | config | one `swap` child node per item |
+| `swap › from` | one of "grass", "meadow", "field", "scrub", "forest", "marsh", "sand", "desert", "rock", "snow", "road", "ford", "water", "deep", "ice" | "grass" | config | property, or argument 1 |
+| `swap › to` | one of "grass", "meadow", "field", "scrub", "forest", "marsh", "sand", "desert", "rock", "snow", "road", "ford", "water", "deep", "ice" | "grass" | config | property, or argument 2 |
 | `hills` | a list of a child node | (empty) | config | one `hill` child node per item |
 | `hill › x` | a number | 0 | config | property, or argument 1 |
 | `hill › z` | a number | 0 | config | property, or argument 2 |
@@ -1050,6 +1101,28 @@ Written `generate "<name>" …` in a level. Phase E7 runs them.
 | `ridge › width` | a number | 20 | config | property |
 | `ridge › height` | a number | 6 | config | property |
 | `ridge › flat` | a number | 0 | config | property |
+| `paints` | a list of a child node | (empty) | config | one `paint` child node per item |
+| `paint › ground` | one of "grass", "meadow", "field", "scrub", "forest", "marsh", "sand", "desert", "rock", "snow", "road", "ford", "water", "deep", "ice" | "grass" | config | property, or argument 1 |
+| `paint › x` | a number | 0 | config | property, or argument 2 |
+| `paint › z` | a number | 0 | config | property, or argument 3 |
+| `paint › radius` | a number | 20 | config | property |
+| `paint › depth` | a number | 0 | config | property |
+| `streams` | a list of a child node | (empty) | config | one `river` child node per item |
+| `river › width` | a number | 8 | config | property |
+| `river › depth` | a number | 1.8 | config | property |
+| `river › points` | a list of a child node | (empty) | config | one `point` child node per item |
+| `point › x` | a number | 0 | config | property, or argument 1 |
+| `point › z` | a number | 0 | config | property, or argument 2 |
+| `fords` | a list of a child node | (empty) | config | one `ford` child node per item |
+| `ford › x` | a number | 0 | config | property, or argument 1 |
+| `ford › z` | a number | 0 | config | property, or argument 2 |
+| `ford › radius` | a number | 8 | config | property |
+| `ford › depth` | a number | 0.4 | config | property |
+| `roads` | a list of a child node | (empty) | config | one `road` child node per item |
+| `road › width` | a number | 4 | config | property |
+| `road › points` | a list of a child node | (empty) | config | one `point` child node per item |
+| `point › x` | a number | 0 | config | property, or argument 1 |
+| `point › z` | a number | 0 | config | property, or argument 2 |
 
 ## Events
 

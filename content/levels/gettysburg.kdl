@@ -7,13 +7,42 @@ level "gettysburg" {
             direction -0.45 -1 -0.3
         }
     }
-    generate "battlefield" seed=133 size=340 cells=170 height=3 feature=60 octaves=3 roughness=0.45 {
-        colors low="#64823e" high="#b0a674"
+    generate "battlefield" seed=133 size=340 cells=170 biome="harvest" height=3 relief=0.25 roughness=0.35 moisture=0.5 feature=80 farmland=0.7 plot=34 {
+        swap "forest" "meadow"
+        swap "desert" "field"
+        swap "sand" "meadow"
         hill -132 52 radius=30 height=10 flat=0.2
         hill 118 58 radius=24 height=14
         hill 140 82 radius=28 height=20
         ridge -120 46 95 50 width=30 height=6 flat=0.2
         ridge -150 -58 150 -62 width=34 height=6 flat=0.25
+        paint "forest" -60 -66 radius=18
+        paint "forest" 0 -70 radius=20
+        paint "forest" 65 -68 radius=18
+        paint "forest" 125 -60 radius=16
+        paint "forest" 140 82 radius=20
+        // Devil's Den: boulders below Little Round Top.
+        paint "rock" 104 70 radius=12
+        // Plum Run, a shallow creek between the ridge and the Round Tops.
+        river width=3 depth=0.4 {
+            point 70 -10
+            point 92 30
+            point 100 70
+            point 96 172
+        }
+        // The Emmitsburg road past the Codori farm, and the Taneytown road behind the ridge.
+        road width=4 {
+            point 172 -24
+            point 60 -14
+            point -10 -2
+            point -172 40
+        }
+        road width=3 {
+            point -150 100
+            point -40 76
+            point 60 82
+            point 172 100
+        }
     }
     spawn "stone-wall" {
         at -108 0 36
