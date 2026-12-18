@@ -660,6 +660,7 @@ Written `rules "<id>"`.
 | `height-range-most` | a number | 0.3 | config | property |
 | `blind-fire` | a number | 0.5 | config | property |
 | `blind-wait` | a number | 3 | config | property |
+| `sight-share` | a number | 0.4 | config | property |
 | `uphill-charge` | a number | 1.5 | config | property |
 | `replan` | a number | 1 | config | property |
 

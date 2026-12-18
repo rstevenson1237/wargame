@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "42df525223f4639c",
+  "hash": "2dca3d4252f154af",
   "kinds": {
     "action": {
       "back": {
@@ -4812,6 +4812,295 @@
             "count": 1,
             "name": null,
             "prefab": "woods",
+            "spacing": 0
+          }
+        ]
+      },
+      "proving-river": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11844812,
+              "intensity": 1.25
+            },
+            "background": 11125980,
+            "sun": {
+              "color": 16773848,
+              "direction": [
+                -0.45,
+                -1,
+                -0.3
+              ],
+              "intensity": 1.25
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "battlefield",
+            "settings": {
+              "cells": 100,
+              "feature": 45,
+              "fords": [
+                {
+                  "depth": 0.4,
+                  "radius": 7,
+                  "x": 30,
+                  "z": 0
+                }
+              ],
+              "height": 0.5,
+              "mapCell": 2.5,
+              "moisture": 0.3,
+              "noise": 0,
+              "relief": 0,
+              "roughness": 0,
+              "seed": 3,
+              "size": 150,
+              "streams": [
+                {
+                  "depth": 1.8,
+                  "points": [
+                    {
+                      "x": -90,
+                      "z": 0
+                    },
+                    {
+                      "x": 90,
+                      "z": 0
+                    }
+                  ],
+                  "width": 10
+                }
+              ],
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "grass"
+                },
+                {
+                  "from": "scrub",
+                  "to": "grass"
+                },
+                {
+                  "from": "marsh",
+                  "to": "grass"
+                },
+                {
+                  "from": "sand",
+                  "to": "grass"
+                },
+                {
+                  "from": "desert",
+                  "to": "grass"
+                },
+                {
+                  "from": "rock",
+                  "to": "grass"
+                }
+              ],
+              "valley": 4
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": []
+      },
+      "proving-works": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11844812,
+              "intensity": 1.25
+            },
+            "background": 11125980,
+            "sun": {
+              "color": 16773848,
+              "direction": [
+                -0.45,
+                -1,
+                -0.3
+              ],
+              "intensity": 1.25
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "battlefield",
+            "settings": {
+              "cells": 100,
+              "cliff": 0,
+              "feature": 45,
+              "height": 0.5,
+              "mapCell": 2.5,
+              "moisture": 0.3,
+              "noise": 0,
+              "relief": 0,
+              "ridges": [
+                {
+                  "flat": 0.2,
+                  "height": 9,
+                  "width": 14,
+                  "x1": -75,
+                  "x2": -45,
+                  "z1": 0,
+                  "z2": 0
+                }
+              ],
+              "roughness": 0,
+              "seed": 3,
+              "size": 150,
+              "swaps": [
+                {
+                  "from": "forest",
+                  "to": "grass"
+                },
+                {
+                  "from": "scrub",
+                  "to": "grass"
+                },
+                {
+                  "from": "marsh",
+                  "to": "grass"
+                },
+                {
+                  "from": "sand",
+                  "to": "grass"
+                },
+                {
+                  "from": "desert",
+                  "to": "grass"
+                },
+                {
+                  "from": "rock",
+                  "to": "grass"
+                }
+              ]
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -16,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -10,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -4,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  2,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  8,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  14,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -32,
+                  0,
+                  18
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
             "spacing": 0
           }
         ]
@@ -10841,6 +11130,7 @@
         "routShock": 12,
         "runUp": 1.2,
         "sightHeight": 2.4,
+        "sightShare": 0.4,
         "slopeCost": 2,
         "slopeStep": 1.5,
         "steadyWait": 35,
@@ -10886,6 +11176,7 @@
         "routShock": 12,
         "runUp": 1.2,
         "sightHeight": 2.4,
+        "sightShare": 0.4,
         "slopeCost": 2,
         "slopeStep": 2,
         "steadyWait": 60,

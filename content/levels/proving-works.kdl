@@ -1,0 +1,40 @@
+// A proving ground for the tests, not a map in the muster panel: flat grass with a row of houses across the
+// middle (a gap on the right), a field wall on the left and a high ridge on the far left.
+level "proving-works" {
+    environment background="#a9c4dc" {
+        ambient "#b4bccc" intensity=1.25
+        sun "#fff2d8" intensity=1.25 {
+            direction -0.45 -1 -0.3
+        }
+    }
+    generate "battlefield" seed=3 size=150 cells=100 height=0.5 noise=0 relief=0 roughness=0 moisture=0.3 feature=45 map-cell=2.5 cliff=0 {
+        swap "forest" "grass"
+        swap "scrub" "grass"
+        swap "marsh" "grass"
+        swap "sand" "grass"
+        swap "desert" "grass"
+        swap "rock" "grass"
+        ridge -75 0 -45 0 width=14 height=9 flat=0.2
+    }
+    spawn "house" {
+        at -16 0 0
+    }
+    spawn "house" {
+        at -10 0 0
+    }
+    spawn "house" {
+        at -4 0 0
+    }
+    spawn "house" {
+        at 2 0 0
+    }
+    spawn "house" {
+        at 8 0 0
+    }
+    spawn "house" {
+        at 14 0 0
+    }
+    spawn "stone-wall" {
+        at -32 0 18
+    }
+}

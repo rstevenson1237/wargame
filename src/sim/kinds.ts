@@ -167,8 +167,10 @@ export const Rules = defineKind('rules', {
   heightRangeMost: t.num(0.3),
   /** Chance to hit, times this, for a lobbed shot at an enemy the shooter cannot see. */
   blindFire: t.num(0.5),
-  /** Seconds a regiment of shooters waits with no enemy in sight before moving up. */
+  /** Seconds a regiment of shooters waits with too few men who can see an enemy before moving up, and the share of
+   * its men that must see one for it to halt. */
   blindWait: t.num(3),
+  sightShare: t.num(0.4),
   /** Metres below its target at which a charge loses its weight, uphill. */
   uphillCharge: t.num(1.5),
   /** Seconds between a regiment's looks for its way round obstacles. */

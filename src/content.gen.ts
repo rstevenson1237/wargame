@@ -172,6 +172,8 @@ export const Levels = {
   "hastings": "hastings",
   "meadow": "meadow",
   "plain": "plain",
+  "proving-river": "proving-river",
+  "proving-works": "proving-works",
   "ridge": "ridge",
   "tours": "tours",
   "valley": "valley",

@@ -36,8 +36,8 @@ export const BattleCache = defineResource('BattleCache', () => ({
   members: new Map<Entity, Entity[]>(),
   /** Every living soldier where it stands after moving, for keeping bodies apart. */
   bodies: new SpatialHash(1.5),
-  /** Regiments with a shooter that had an enemy in sight this step. */
-  sighted: new Set<Entity>(),
+  /** How many shooters of each regiment had an enemy in sight this step. */
+  sighted: new Map<Entity, number>(),
 }));
 
 /** A formation place, from the front left, as an offset from the anchor of a block facing `facing`. */
@@ -297,9 +297,9 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         gz = f.cz - (dz / d) * u.range * 0.8;
         r.status = 'advancing';
       } else if (!u.lobbed && r.blind > rules.blindWait && d > contact) {
-        // In range but nobody in sight (behind a crest, a wood or a town): move up until there is.
-        gx = f.cx - (dx / d) * u.range * 0.4;
-        gz = f.cz - (dz / d) * u.range * 0.4;
+        // In range but nobody in sight (behind a crest, a wood or a town): go for the enemy, round whatever is in
+        // the way, until someone comes in sight; then halt and shoot.
+        gx = f.cx; gz = f.cz;
         r.status = 'advancing';
       } else {
         r.status = d < contact && u.melee > 0 ? 'engaged' : 'holding';
@@ -331,7 +331,6 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       const most = 0.6 * dt;
       r.facing = wrapAngle(r.facing + clamp(turn, -most, most));
     }
-    if (r.status !== 'holding') r.blind = 0;
     // The way there: straight when nothing stands between, otherwise round the buildings, woods, water and slopes,
     // looked for again every so often and whenever the last point on it is reached.
     const map = groundOf(world);
@@ -344,7 +343,8 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       if (map.nextStep(m, r.ax, r.az, gx, gz, way, WAY_SEARCH)) { r.wx = way.x; r.wz = way.z; } else { r.wx = r.ax; r.wz = r.az; }
     }
     // The anchor moves along the way at the regiment's pace, but never far ahead of its men.
-    const speed = u.speed * (r.inspired ? leader!.speed : 1) * map.footing(m, r.ax, r.az, footing).slow * 0.9;
+    // (The anchor is only a mark: over water it cannot stand in, it still moves, slowly.)
+    const speed = u.speed * (r.inspired ? leader!.speed : 1) * Math.max(0.3, map.footing(m, r.ax, r.az, footing).slow) * 0.9;
     const mx = r.wx - r.ax, mz = r.wz - r.az;
     const md = sameHypot(mx, mz);
     if (md > 0.01) {
@@ -596,7 +596,7 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
         // Higher ground carries a shot further.
         const range = u.range * (1 + clamp((p.y - tp.y) * rules.heightRange, 0, rules.heightRangeMost));
         const canShoot = u.ranged > 0 && d <= range && d >= u.minRange;
-        if (canShoot) cache.sighted.add(s.regiment);
+        if (canShoot) cache.sighted.set(s.regiment, (cache.sighted.get(s.regiment) ?? 0) + 1);
         if (u.melee > 0 && d <= reach && r.status !== 'withdrawing') {
           move = false;
           face = sameAtan2(dx, dz);
@@ -607,8 +607,8 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
             s.wait = u.reload * (leader?.reload ?? 1) * (0.85 + world.random() * 0.3);
             fire(world, e, s, u, s.target, d, rules);
           }
-          slotOffset(u, s.slot, r.facing, goal);
-          gx = r.ax + goal.x; gz = r.az + goal.z;
+          slotGoal(map, u, s, r, goal);
+          gx = goal.x; gz = goal.z;
         } else if (canShoot && (r.status !== 'advancing' || d <= u.range * 0.7)) {
           move = false;
           face = sameAtan2(dx, dz);
@@ -620,12 +620,12 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
           gx = tp.x - (dx / Math.max(d, 0.001)) * reach * 0.8;
           gz = tp.z - (dz / Math.max(d, 0.001)) * reach * 0.8;
         } else {
-          slotOffset(u, s.slot, r.facing, goal);
-          gx = r.ax + goal.x; gz = r.az + goal.z;
+          slotGoal(map, u, s, r, goal);
+          gx = goal.x; gz = goal.z;
         }
       } else {
-        slotOffset(u, s.slot, r.facing, goal);
-        gx = r.ax + goal.x; gz = r.az + goal.z;
+        slotGoal(map, u, s, r, goal);
+        gx = goal.x; gz = goal.z;
       }
     }
 
@@ -675,13 +675,33 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
     s.run = pace >= u.speed * 0.6 ? s.run + dt : Math.max(0, s.run - dt * 2);
     if (!Number.isNaN(face)) setYaw(at.rotation, face);
   }
-  // Shooters with no one in sight count the seconds, and move up when it has been long enough.
+  // Shooters with too few men who can see count the seconds, and move up when it has been long enough.
   for (const e of world.query(Regiment).entities()) {
     const r = world.get(e, Regiment)!;
-    if (r.status !== 'holding' || unitOf(world, r.type).ranged <= 0) continue;
-    r.blind = cache.sighted.has(e) ? 0 : r.blind + dt;
+    if (unitOf(world, r.type).ranged <= 0) continue;
+    // Halted only when a fair share of its men can see: one man at a corner is not enough.
+    const seeing = (cache.sighted.get(e) ?? 0) >= Math.max(1, r.alive * rules.sightShare);
+    if (seeing || (r.status !== 'holding' && r.status !== 'advancing')) r.blind = 0;
+    else if (r.status === 'holding') r.blind += dt;
   }
 }
+
+/**
+ * Where a soldier keeps its place in the formation. A place that falls in a building, deep water or on a cliff is
+ * drawn in toward the anchor until it is clear: the files close up to pass a ford, a gate or a gap between houses.
+ */
+function slotGoal(map: GroundMap, u: UnitData, s: SoldierData, r: RegimentData, out: { x: number; z: number }): void {
+  slotOffset(u, s.slot, r.facing, out);
+  const m = mobilityOf(u);
+  const ox = out.x, oz = out.z;
+  for (const k of SQUEEZE) {
+    out.x = r.ax + ox * k; out.z = r.az + oz * k;
+    if (map.open(m, out.x, out.z)) return;
+  }
+}
+
+/** Shares of its place's offset a soldier tries, in turn, when its place is blocked. */
+const SQUEEZE = [1, 0.7, 0.45, 0.25, 0] as const;
 
 /** Cells searched for a soldier's detour round one building or wall. */
 const DETOUR_SEARCH = 600;
