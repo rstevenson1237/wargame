@@ -1,0 +1,16 @@
+// The maps the players choose from, in the muster panel's order. Each has a level of the same id
+// (content/levels/), the rules record for its scale (content/rules.kdl) and the camera that looks over it.
+
+// Skirmish fields: a hundred metres square.
+battlefield "meadow" name="map-meadow" blurb="field-meadow" order=1 rules="default" camera="field"
+battlefield "ridge" name="map-ridge" blurb="field-ridge" order=2 rules="default" camera="field"
+battlefield "forest" name="map-forest" blurb="field-forest" order=3 rules="default" camera="field"
+battlefield "valley" name="map-valley" blurb="field-valley" order=4 rules="default" camera="field"
+
+// Grand fields: three hundred metres across, thirty regiments a side. The historic ones have their armies in
+// content/armies.kdl.
+battlefield "plain" name="map-plain" blurb="field-plain" order=5 rules="grand" camera="grand"
+battlefield "tours" name="map-tours" blurb="field-tours" order=6 rules="grand" camera="grand"
+battlefield "hastings" name="map-hastings" blurb="field-hastings" order=7 rules="grand" camera="grand"
+battlefield "waterloo" name="map-waterloo" blurb="field-waterloo" order=8 rules="grand" camera="grand"
+battlefield "gettysburg" name="map-gettysburg" blurb="field-gettysburg" order=9 rules="grand" camera="grand"

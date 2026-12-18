@@ -11,17 +11,17 @@ import { heightAt } from 'display-engine/procgen/gen';
 import { type UiPlugin } from 'display-engine/ui';
 import { Battle, Begin, ChooseLeader, MoveBlock, Refused, Regiment, RemoveBlock, TEAMS } from '../sim/components.ts';
 import {
-  armyCost, deployProblem, footprint, leaderIds, leaderOf, regimentCount, rulesOf, unitOf, unitTypes, zoneOf,
+  armyCost, deployProblem, footprint, leaderIds, leaderOf, regimentCount, rulesIdOf, rulesOf, unitOf, unitTypes, zoneOf,
 } from '../sim/muster.ts';
 import { Deploy } from '../sim/components.ts';
 import { blockAt, groundPoint } from './picking.ts';
-import { randomArmy, readArmy, sendArmy, type Army } from './armies.ts';
+import { historicArmy, historicName, randomArmy, readArmy, rescaleArmy, sendArmy, type Army } from './armies.ts';
 import { el, hexColor } from './dom.ts';
 
 export interface MusterOptions {
   ui: UiPlugin;
-  /** The maps the player may choose, as level ids. */
-  maps: readonly string[];
+  /** The maps the player may choose, as level ids, with the text id of each one's name. */
+  maps: readonly { id: string; name: string; blurb: string }[];
   /** Loads a map and sets these armies on it (the page's job, between ticks). */
   loadMap(map: string, armies: [Army, Army]): void;
   /** Called with both armies as they stood, just before the battle begins. */
@@ -31,6 +31,8 @@ export interface MusterOptions {
 export interface Muster extends ClientPlugin {
   /** Fills both sides with random armies. */
   randomise(): void;
+  /** Sets both sides' historic armies, if the map has them. Returns whether it did. */
+  historic(): boolean;
   readonly root: HTMLElement;
   /** For checks: the side the panel shows and the unit picked. */
   readonly side: number;
@@ -42,6 +44,8 @@ export function musterPanel(options: MusterOptions): Muster {
   let engine: Engine | undefined;
   let side = 0;
   let picked = '';
+  /** The era the unit list shows, or '' for every era. */
+  let era = '';
   let dragging: Entity = 0;
   let dragFrom = { x: 0, z: 0 };
   let dragMoved = false;
@@ -56,6 +60,7 @@ export function musterPanel(options: MusterOptions): Muster {
   const title = el('h1', 'wg-title');
   const mapSelect = el('select', 'wg-select') as HTMLSelectElement;
   head.append(title, mapSelect);
+  const mapInfo = el('p', 'wg-map-info');
   const tabs = el('div', 'wg-tabs');
   const tabButtons = TEAMS.map((_, t) => {
     const b = el('button', `wg-tab wg-side-${t}`);
@@ -71,22 +76,24 @@ export function musterPanel(options: MusterOptions): Muster {
   const budgetFill = el('div', 'wg-bar-fill');
   budgetBar.append(budgetFill);
   const unitHead = el('h2', 'wg-h2');
+  const eras = el('div', 'wg-eras');
   const units = el('div', 'wg-units');
   const unitInfo = el('div', 'wg-unit-info');
   const actions = el('div', 'wg-actions');
   const randomButton = el('button', 'wg-button');
   const clearButton = el('button', 'wg-button');
-  actions.append(randomButton, clearButton);
+  const historicButton = el('button', 'wg-button wg-historic');
+  actions.append(randomButton, clearButton, historicButton);
   const help = el('p', 'wg-help');
   const startButton = el('button', 'wg-start');
   const toast = el('div', 'wg-toast');
   const scroll = el('div', 'wg-scroll');
-  scroll.append(leaderHead, leaders, leaderInfo, budget, budgetBar, unitHead, units, help);
-  root.append(head, tabs, actions, scroll, startButton);
+  scroll.append(leaderHead, leaders, leaderInfo, budget, budgetBar, unitHead, eras, units, help);
+  root.append(head, mapInfo, tabs, actions, scroll, startButton);
 
   randomButton.addEventListener('click', () => {
     if (engine === undefined) return;
-    sendArmy(engine, side, randomArmy(engine.world, side));
+    sendArmy(engine, side, randomArmy(engine.world, side, engine.level));
   });
   clearButton.addEventListener('click', () => {
     if (engine === undefined) return;
@@ -97,10 +104,36 @@ export function musterPanel(options: MusterOptions): Muster {
     options.begun([readArmy(engine.world, 0), readArmy(engine.world, 1)]);
     engine.sim.send(Begin, {});
   });
+  historicButton.addEventListener('click', () => { if (!setHistoric()) say(text('muster-no-history')); });
   mapSelect.addEventListener('change', () => {
     if (engine === undefined) return;
-    options.loadMap(mapSelect.value, [readArmy(engine.world, 0), readArmy(engine.world, 1)]);
+    options.loadMap(mapSelect.value, armiesFor(mapSelect.value));
   });
+
+  /** Both sides' historic armies on the map now loaded, if it has them. */
+  function setHistoric(): boolean {
+    if (engine === undefined) return false;
+    const a = historicArmy(engine.world, engine.level, 0), b = historicArmy(engine.world, engine.level, 1);
+    if (a === undefined || b === undefined) return false;
+    sendArmy(engine, 0, a);
+    sendArmy(engine, 1, b);
+    return true;
+  }
+
+  /**
+   * The armies to take to another map: its historic armies if it has them; the armies on the map now if the new
+   * one is as large or larger (moved to fit its zones); random armies for a smaller map, where the old would not fit.
+   */
+  function armiesFor(map: string): [Army, Army] {
+    const world = engine!.world, from = engine!.level;
+    const a = historicArmy(world, map, 0), b = historicArmy(world, map, 1);
+    if (a !== undefined && b !== undefined) return [a, b];
+    const now: [Army, Army] = [readArmy(world, 0), readArmy(world, 1)];
+    if (rulesIdOf(world, from) === rulesIdOf(world, map)) return now;
+    const old = rulesOf(world, from), next = rulesOf(world, map);
+    if (next.budget >= old.budget) return [rescaleArmy(world, now[0], 0, from, map), rescaleArmy(world, now[1], 1, from, map)];
+    return [randomArmy(world, 0, map), randomArmy(world, 1, map)];
+  }
 
   const ready = (): boolean => engine !== undefined && regimentCount(engine.world, 0) > 0 && regimentCount(engine.world, 1) > 0;
 
@@ -144,24 +177,28 @@ export function musterPanel(options: MusterOptions): Muster {
     if (engine === undefined) return;
     const world = engine.world;
     const battle = world.resource(Battle);
-    const rules = rulesOf(world);
+    const rules = rulesOf(world, engine.level);
     const spent = armyCost(world, side);
     const count = regimentCount(world, side);
     const leader = side === 0 ? battle.blueLeader : battle.redLeader;
-    const key = [side, picked, spent, count, leader, regimentCount(world, 1 - side), engine.level].join('|');
+    const key = [side, picked, era, spent, count, leader, regimentCount(world, 1 - side), engine.level].join('|');
     if (!force && key === refreshKey) return;
     refreshKey = key;
     title.textContent = text('muster-title');
     if (mapSelect.options.length !== options.maps.length) {
       mapSelect.replaceChildren(...options.maps.map((m) => {
-        const o = el('option', '', text(`map-${m}`)) as HTMLOptionElement;
-        o.value = m;
+        const o = el('option', '', text(m.name)) as HTMLOptionElement;
+        o.value = m.id;
         return o;
       }));
     }
     mapSelect.value = engine.level;
+    const map = options.maps.find((m) => m.id === engine!.level);
+    mapInfo.textContent = map === undefined || map.blurb === '' ? '' : text(map.blurb);
     TEAMS.forEach((_, t) => {
+      const army = historicName(world, engine!.level, t);
       tabButtons[t]!.textContent = `${text(`side-${t}`)} · ${armyCost(world, t)}`;
+      tabButtons[t]!.title = army === '' ? '' : text(army);
       tabButtons[t]!.classList.toggle('wg-on', t === side);
     });
     root.style.setProperty('--side', hexColor(side === 0 ? rules.blue : rules.red));
@@ -179,7 +216,14 @@ export function musterPanel(options: MusterOptions): Muster {
       el('span', '', text('muster-count', { count, most: rules.regiments })));
     budgetFill.style.width = `${Math.min(100, (spent / rules.budget) * 100)}%`;
     unitHead.textContent = text('muster-units');
-    units.replaceChildren(...unitTypes(world).map((type) => {
+    const all = unitTypes(world);
+    const eraIds = [...new Set(all.map((type) => unitOf(world, type).era))];
+    eras.replaceChildren(...['', ...eraIds].map((id) => {
+      const b = el('button', `wg-era-chip${id === era ? ' wg-on' : ''}`, text(id === '' ? 'era-all' : id));
+      b.addEventListener('click', () => { era = id; refresh(true); });
+      return b;
+    }));
+    units.replaceChildren(...all.filter((type) => era === '' || unitOf(world, type).era === era).map((type) => {
       const u = unitOf(world, type);
       const b = el('button', `wg-unit${type === picked ? ' wg-on' : ''}`);
       const affordable = spent + u.cost <= rules.budget && count < rules.regiments;
@@ -193,6 +237,8 @@ export function musterPanel(options: MusterOptions): Muster {
     showUnit(picked);
     randomButton.textContent = text('muster-random');
     clearButton.textContent = text('muster-clear');
+    historicButton.textContent = text('muster-historic');
+    historicButton.classList.toggle('wg-hidden', historicArmy(world, engine.level, 0) === undefined);
     help.textContent = ready() ? text('muster-help') : `${text('muster-help')} ${text('muster-need')}`;
     startButton.textContent = text('muster-start');
     startButton.toggleAttribute('disabled', !ready());
@@ -208,10 +254,10 @@ export function musterPanel(options: MusterOptions): Muster {
     if (engine === undefined) return;
     for (const m of zoneMeshes) { engine.scene.remove(m); (m as Mesh).geometry.dispose(); ((m as Mesh).material as MeshBasicMaterial).dispose(); }
     zoneMeshes.length = 0;
-    const rules = rulesOf(engine.world);
+    const rules = rulesOf(engine.world, engine.level);
     for (let team = 0; team < 2; team++) {
       const zone = zoneOf(rules, team);
-      const step = 2;
+      const step = rules.half > 80 ? 4 : 2;
       const nx = Math.round((rules.half * 2) / step) + 1, nz = Math.round((zone.max - zone.min) / step) + 1;
       const pos = new Float32Array(nx * nz * 3);
       for (let j = 0; j < nz; j++) {
@@ -348,8 +394,9 @@ export function musterPanel(options: MusterOptions): Muster {
     get picked() { return picked; },
     randomise() {
       if (engine === undefined) return;
-      for (let t = 0; t < 2; t++) sendArmy(engine, t, randomArmy(engine.world, t));
+      for (let t = 0; t < 2; t++) sendArmy(engine, t, randomArmy(engine.world, t, engine.level));
     },
+    historic: () => setHistoric(),
     client(e) {
       engine = e;
       document.body.append(root, toast, unitInfo);

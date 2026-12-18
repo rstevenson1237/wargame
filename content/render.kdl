@@ -1,5 +1,5 @@
-// Quality presets for a whole battlefield seen from above: the view reaches past the far edge of the map, and
+// Quality presets for a whole battlefield seen from above: the view reaches past the far edge of a grand field, and
 // shadows cover the middle of it.
-quality "low" resolution-scale=0.75 shadow-map-size=0 draw-distance=320 local-shadows=0 local-shadow-every=2
-quality "medium" resolution-scale=1 shadow-map-size=2048 draw-distance=320 local-shadows=0 shadow-distance=90
-quality "high" resolution-scale=1 shadow-map-size=4096 draw-distance=360 local-shadows=0 shadow-distance=120
+quality "low" resolution-scale=0.75 shadow-map-size=0 draw-distance=800 local-shadows=0 local-shadow-every=2
+quality "medium" resolution-scale=1 shadow-map-size=2048 draw-distance=800 local-shadows=0 shadow-distance=110
+quality "high" resolution-scale=1 shadow-map-size=4096 draw-distance=900 local-shadows=0 shadow-distance=150

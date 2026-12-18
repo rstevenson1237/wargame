@@ -1,0 +1,73 @@
+// Tours, 732: the Frankish foot waits on a wooded rise in the north; the Umayyad army comes up from the south.
+level "tours" {
+    environment background="#b8c8d4" {
+        fog "#b8c8d4" near=260 far=700
+        ambient "#b4bccc" intensity=1.2
+        sun "#ffeacc" intensity=1.3 {
+            direction -0.45 -1 -0.3
+        }
+    }
+    generate "battlefield" seed=109 size=340 cells=170 height=3 feature=60 octaves=3 roughness=0.45 {
+        colors low="#56743c" high="#9c9668"
+        hill -115 -62 radius=30 height=5
+        hill 118 -58 radius=28 height=5
+        ridge -120 -52 120 -48 width=34 height=8 flat=0.25
+        ridge -150 75 150 80 width=30 height=3
+    }
+    spawn "woods" {
+        at -125 0 -62
+        woodland radius=24
+    }
+    generate "scatter" seed=110 prefab="tree" density=7 spacing=2.6 radius=24 {
+        at -125 0 -62
+    }
+    spawn "woods" {
+        at 125 0 -55
+        woodland radius=22
+    }
+    generate "scatter" seed=111 prefab="tree" density=7 spacing=2.6 radius=22 {
+        at 125 0 -55
+    }
+    spawn "woods" {
+        at -60 0 -95
+        woodland radius=18
+    }
+    generate "scatter" seed=112 prefab="tree" density=6 spacing=2.6 radius=18 {
+        at -60 0 -95
+    }
+    spawn "woods" {
+        at 55 0 -98
+        woodland radius=18
+    }
+    generate "scatter" seed=113 prefab="tree" density=6 spacing=2.6 radius=18 {
+        at 55 0 -98
+    }
+    spawn "woods" {
+        at -140 0 10
+        woodland radius=14
+    }
+    generate "scatter" seed=114 prefab="tree" density=6 spacing=2.6 radius=14 {
+        at -140 0 10
+    }
+    spawn "woods" {
+        at 142 0 0
+        woodland radius=14
+    }
+    generate "scatter" seed=115 prefab="tree" density=6 spacing=2.6 radius=14 {
+        at 142 0 0
+    }
+    spawn "woods" {
+        at 0 0 -100
+        woodland radius=14
+    }
+    generate "scatter" seed=116 prefab="pine" density=6 spacing=2.6 radius=14 {
+        at 0 0 -100
+    }
+    spawn "farm" {
+        at 15 0 95
+    }
+    spawn "house" {
+        at -40 0 70
+    }
+    generate "scatter" seed=117 prefab="rock" density=0.015 spacing=6 radius=160
+}

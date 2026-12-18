@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "4eada7c70b917b68",
+  "hash": "dfca1e450931b808",
   "kinds": {
     "action": {
       "back": {
@@ -73,6 +73,1038 @@
         ]
       }
     },
+    "army": {
+      "gettysburg-confederates": {
+        "field": "gettysburg",
+        "leader": "warlord",
+        "leaderX": 0,
+        "leaderZ": -92,
+        "name": "army-confederates",
+        "regiments": [
+          {
+            "type": "rifled-guns",
+            "x": -100,
+            "z": -36
+          },
+          {
+            "type": "rifled-guns",
+            "x": -50,
+            "z": -36
+          },
+          {
+            "type": "rifled-guns",
+            "x": 0,
+            "z": -36
+          },
+          {
+            "type": "rifled-guns",
+            "x": 50,
+            "z": -36
+          },
+          {
+            "type": "rifled-guns",
+            "x": 100,
+            "z": -36
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -120,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -90,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -60,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -30,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 0,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 30,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 60,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 90,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 120,
+            "z": -52
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -80,
+            "z": -70
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -48,
+            "z": -70
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -16,
+            "z": -70
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 16,
+            "z": -70
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 48,
+            "z": -70
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 80,
+            "z": -70
+          },
+          {
+            "type": "sharpshooters",
+            "x": -40,
+            "z": -30
+          },
+          {
+            "type": "sharpshooters",
+            "x": 40,
+            "z": -30
+          },
+          {
+            "type": "troopers",
+            "x": -135,
+            "z": -88
+          },
+          {
+            "type": "troopers",
+            "x": 135,
+            "z": -88
+          }
+        ],
+        "team": 1
+      },
+      "gettysburg-union": {
+        "field": "gettysburg",
+        "leader": "strategos",
+        "leaderX": 0,
+        "leaderZ": 92,
+        "name": "army-union",
+        "regiments": [
+          {
+            "type": "rifle-infantry",
+            "x": -108,
+            "z": 40
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -80,
+            "z": 40
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -52,
+            "z": 40
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -24,
+            "z": 40
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 4,
+            "z": 40
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 32,
+            "z": 40
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 60,
+            "z": 40
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 88,
+            "z": 40
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -60,
+            "z": 62
+          },
+          {
+            "type": "rifle-infantry",
+            "x": -26.7,
+            "z": 62
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 6.7,
+            "z": 62
+          },
+          {
+            "type": "rifle-infantry",
+            "x": 40,
+            "z": 62
+          },
+          {
+            "type": "rifled-guns",
+            "x": -100,
+            "z": 52
+          },
+          {
+            "type": "rifled-guns",
+            "x": -55,
+            "z": 52
+          },
+          {
+            "type": "rifled-guns",
+            "x": -10,
+            "z": 52
+          },
+          {
+            "type": "rifled-guns",
+            "x": 35,
+            "z": 52
+          },
+          {
+            "type": "rifled-guns",
+            "x": 80,
+            "z": 52
+          },
+          {
+            "type": "sharpshooters",
+            "x": 100,
+            "z": 48
+          },
+          {
+            "type": "sharpshooters",
+            "x": 120,
+            "z": 48
+          },
+          {
+            "type": "troopers",
+            "x": -130,
+            "z": 86
+          },
+          {
+            "type": "troopers",
+            "x": 130,
+            "z": 86
+          }
+        ],
+        "team": 0
+      },
+      "hastings-normans": {
+        "field": "hastings",
+        "leader": "warlord",
+        "leaderX": 0,
+        "leaderZ": 92,
+        "name": "army-normans",
+        "regiments": [
+          {
+            "type": "archers",
+            "x": -80,
+            "z": 32
+          },
+          {
+            "type": "archers",
+            "x": -48,
+            "z": 32
+          },
+          {
+            "type": "archers",
+            "x": -16,
+            "z": 32
+          },
+          {
+            "type": "archers",
+            "x": 16,
+            "z": 32
+          },
+          {
+            "type": "archers",
+            "x": 48,
+            "z": 32
+          },
+          {
+            "type": "archers",
+            "x": 80,
+            "z": 32
+          },
+          {
+            "type": "crossbowmen",
+            "x": -55,
+            "z": 42
+          },
+          {
+            "type": "crossbowmen",
+            "x": -18.3,
+            "z": 42
+          },
+          {
+            "type": "crossbowmen",
+            "x": 18.3,
+            "z": 42
+          },
+          {
+            "type": "crossbowmen",
+            "x": 55,
+            "z": 42
+          },
+          {
+            "type": "men-at-arms",
+            "x": -80,
+            "z": 56
+          },
+          {
+            "type": "men-at-arms",
+            "x": -48,
+            "z": 56
+          },
+          {
+            "type": "men-at-arms",
+            "x": -16,
+            "z": 56
+          },
+          {
+            "type": "men-at-arms",
+            "x": 16,
+            "z": 56
+          },
+          {
+            "type": "men-at-arms",
+            "x": 48,
+            "z": 56
+          },
+          {
+            "type": "men-at-arms",
+            "x": 80,
+            "z": 56
+          },
+          {
+            "type": "knights",
+            "x": -105,
+            "z": 74
+          },
+          {
+            "type": "knights",
+            "x": -75,
+            "z": 74
+          },
+          {
+            "type": "knights",
+            "x": -45,
+            "z": 74
+          },
+          {
+            "type": "knights",
+            "x": -15,
+            "z": 74
+          },
+          {
+            "type": "knights",
+            "x": 15,
+            "z": 74
+          },
+          {
+            "type": "knights",
+            "x": 45,
+            "z": 74
+          },
+          {
+            "type": "knights",
+            "x": 75,
+            "z": 74
+          },
+          {
+            "type": "knights",
+            "x": 105,
+            "z": 74
+          }
+        ],
+        "team": 0
+      },
+      "hastings-saxons": {
+        "field": "hastings",
+        "leader": "iron",
+        "leaderX": 0,
+        "leaderZ": -80,
+        "name": "army-saxons",
+        "regiments": [
+          {
+            "type": "huscarls",
+            "x": -65,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": -50.6,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": -36.1,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": -21.7,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": -7.2,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": 7.2,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": 21.7,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": 36.1,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": 50.6,
+            "z": -40
+          },
+          {
+            "type": "huscarls",
+            "x": 65,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": -120,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": -106,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": -92,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": -78,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": 78,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": 92,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": 106,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": 120,
+            "z": -40
+          },
+          {
+            "type": "slingers",
+            "x": -60,
+            "z": -58
+          },
+          {
+            "type": "slingers",
+            "x": -20,
+            "z": -58
+          },
+          {
+            "type": "slingers",
+            "x": 20,
+            "z": -58
+          },
+          {
+            "type": "slingers",
+            "x": 60,
+            "z": -58
+          }
+        ],
+        "team": 1
+      },
+      "tours-franks": {
+        "field": "tours",
+        "leader": "iron",
+        "leaderX": 0,
+        "leaderZ": -88,
+        "name": "army-franks",
+        "regiments": [
+          {
+            "type": "huscarls",
+            "x": -70,
+            "z": -38
+          },
+          {
+            "type": "huscarls",
+            "x": -50,
+            "z": -38
+          },
+          {
+            "type": "huscarls",
+            "x": -30,
+            "z": -38
+          },
+          {
+            "type": "huscarls",
+            "x": -10,
+            "z": -38
+          },
+          {
+            "type": "huscarls",
+            "x": 10,
+            "z": -38
+          },
+          {
+            "type": "huscarls",
+            "x": 30,
+            "z": -38
+          },
+          {
+            "type": "huscarls",
+            "x": 50,
+            "z": -38
+          },
+          {
+            "type": "huscarls",
+            "x": 70,
+            "z": -38
+          },
+          {
+            "type": "men-at-arms",
+            "x": -45,
+            "z": -54
+          },
+          {
+            "type": "men-at-arms",
+            "x": -15,
+            "z": -54
+          },
+          {
+            "type": "men-at-arms",
+            "x": 15,
+            "z": -54
+          },
+          {
+            "type": "men-at-arms",
+            "x": 45,
+            "z": -54
+          },
+          {
+            "type": "hoplites",
+            "x": -125,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": -110,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": -95,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": 95,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": 110,
+            "z": -40
+          },
+          {
+            "type": "hoplites",
+            "x": 125,
+            "z": -40
+          },
+          {
+            "type": "archers",
+            "x": -60,
+            "z": -68
+          },
+          {
+            "type": "archers",
+            "x": -20,
+            "z": -68
+          },
+          {
+            "type": "archers",
+            "x": 20,
+            "z": -68
+          },
+          {
+            "type": "archers",
+            "x": 60,
+            "z": -68
+          },
+          {
+            "type": "slingers",
+            "x": -90,
+            "z": -30
+          },
+          {
+            "type": "slingers",
+            "x": -30,
+            "z": -30
+          },
+          {
+            "type": "slingers",
+            "x": 30,
+            "z": -30
+          },
+          {
+            "type": "slingers",
+            "x": 90,
+            "z": -30
+          }
+        ],
+        "team": 1
+      },
+      "tours-umayyads": {
+        "field": "tours",
+        "leader": "khan",
+        "leaderX": 0,
+        "leaderZ": 92,
+        "name": "army-umayyads",
+        "regiments": [
+          {
+            "type": "knights",
+            "x": -90,
+            "z": 44
+          },
+          {
+            "type": "knights",
+            "x": -64.3,
+            "z": 44
+          },
+          {
+            "type": "knights",
+            "x": -38.6,
+            "z": 44
+          },
+          {
+            "type": "knights",
+            "x": -12.9,
+            "z": 44
+          },
+          {
+            "type": "knights",
+            "x": 12.9,
+            "z": 44
+          },
+          {
+            "type": "knights",
+            "x": 38.6,
+            "z": 44
+          },
+          {
+            "type": "knights",
+            "x": 64.3,
+            "z": 44
+          },
+          {
+            "type": "knights",
+            "x": 90,
+            "z": 44
+          },
+          {
+            "type": "horse-archers",
+            "x": -140,
+            "z": 40
+          },
+          {
+            "type": "horse-archers",
+            "x": -125,
+            "z": 40
+          },
+          {
+            "type": "horse-archers",
+            "x": -110,
+            "z": 40
+          },
+          {
+            "type": "horse-archers",
+            "x": 110,
+            "z": 40
+          },
+          {
+            "type": "horse-archers",
+            "x": 125,
+            "z": 40
+          },
+          {
+            "type": "horse-archers",
+            "x": 140,
+            "z": 40
+          },
+          {
+            "type": "hoplites",
+            "x": -45,
+            "z": 64
+          },
+          {
+            "type": "hoplites",
+            "x": -15,
+            "z": 64
+          },
+          {
+            "type": "hoplites",
+            "x": 15,
+            "z": 64
+          },
+          {
+            "type": "hoplites",
+            "x": 45,
+            "z": 64
+          },
+          {
+            "type": "archers",
+            "x": -60,
+            "z": 78
+          },
+          {
+            "type": "archers",
+            "x": -20,
+            "z": 78
+          },
+          {
+            "type": "archers",
+            "x": 20,
+            "z": 78
+          },
+          {
+            "type": "archers",
+            "x": 60,
+            "z": 78
+          }
+        ],
+        "team": 0
+      },
+      "waterloo-allies": {
+        "field": "waterloo",
+        "leader": "strategos",
+        "leaderX": 0,
+        "leaderZ": -88,
+        "name": "army-allies",
+        "regiments": [
+          {
+            "type": "grenadiers",
+            "x": -88,
+            "z": -36
+          },
+          {
+            "type": "light-infantry",
+            "x": 4,
+            "z": -32
+          },
+          {
+            "type": "musketeers",
+            "x": -126,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": -98,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": -70,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": -42,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": -14,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": 14,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": 42,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": 70,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": 98,
+            "z": -52
+          },
+          {
+            "type": "musketeers",
+            "x": 126,
+            "z": -52
+          },
+          {
+            "type": "grenadiers",
+            "x": -60,
+            "z": -66
+          },
+          {
+            "type": "grenadiers",
+            "x": -40,
+            "z": -66
+          },
+          {
+            "type": "light-infantry",
+            "x": -50,
+            "z": -28
+          },
+          {
+            "type": "light-infantry",
+            "x": 60,
+            "z": -28
+          },
+          {
+            "type": "light-infantry",
+            "x": 126,
+            "z": -30
+          },
+          {
+            "type": "cannon",
+            "x": -90,
+            "z": -40
+          },
+          {
+            "type": "cannon",
+            "x": -30,
+            "z": -40
+          },
+          {
+            "type": "cannon",
+            "x": 30,
+            "z": -40
+          },
+          {
+            "type": "cannon",
+            "x": 90,
+            "z": -40
+          },
+          {
+            "type": "cuirassiers",
+            "x": -30,
+            "z": -76
+          },
+          {
+            "type": "cuirassiers",
+            "x": 30,
+            "z": -76
+          },
+          {
+            "type": "hussars",
+            "x": -130,
+            "z": -70
+          },
+          {
+            "type": "hussars",
+            "x": 130,
+            "z": -70
+          }
+        ],
+        "team": 1
+      },
+      "waterloo-french": {
+        "field": "waterloo",
+        "leader": "marshal",
+        "leaderX": 0,
+        "leaderZ": 96,
+        "name": "army-french",
+        "regiments": [
+          {
+            "type": "cannon",
+            "x": -80,
+            "z": 40
+          },
+          {
+            "type": "cannon",
+            "x": -40,
+            "z": 40
+          },
+          {
+            "type": "cannon",
+            "x": 0,
+            "z": 40
+          },
+          {
+            "type": "cannon",
+            "x": 40,
+            "z": 40
+          },
+          {
+            "type": "cannon",
+            "x": 80,
+            "z": 40
+          },
+          {
+            "type": "light-infantry",
+            "x": -110,
+            "z": 30
+          },
+          {
+            "type": "light-infantry",
+            "x": 0,
+            "z": 30
+          },
+          {
+            "type": "light-infantry",
+            "x": 110,
+            "z": 30
+          },
+          {
+            "type": "musketeers",
+            "x": -120,
+            "z": 56
+          },
+          {
+            "type": "musketeers",
+            "x": -90,
+            "z": 56
+          },
+          {
+            "type": "musketeers",
+            "x": -60,
+            "z": 56
+          },
+          {
+            "type": "musketeers",
+            "x": -30,
+            "z": 56
+          },
+          {
+            "type": "musketeers",
+            "x": 0,
+            "z": 56
+          },
+          {
+            "type": "musketeers",
+            "x": 30,
+            "z": 56
+          },
+          {
+            "type": "musketeers",
+            "x": 60,
+            "z": 56
+          },
+          {
+            "type": "musketeers",
+            "x": 90,
+            "z": 56
+          },
+          {
+            "type": "musketeers",
+            "x": 120,
+            "z": 56
+          },
+          {
+            "type": "grenadiers",
+            "x": -45,
+            "z": 72
+          },
+          {
+            "type": "grenadiers",
+            "x": -15,
+            "z": 72
+          },
+          {
+            "type": "grenadiers",
+            "x": 15,
+            "z": 72
+          },
+          {
+            "type": "grenadiers",
+            "x": 45,
+            "z": 72
+          },
+          {
+            "type": "cuirassiers",
+            "x": -40,
+            "z": 86
+          },
+          {
+            "type": "cuirassiers",
+            "x": 0,
+            "z": 86
+          },
+          {
+            "type": "cuirassiers",
+            "x": 40,
+            "z": 86
+          },
+          {
+            "type": "hussars",
+            "x": -135,
+            "z": 80
+          },
+          {
+            "type": "hussars",
+            "x": 135,
+            "z": 80
+          }
+        ],
+        "team": 0
+      }
+    },
     "axis": {
       "turn": {
         "context": "play",
@@ -114,6 +1146,71 @@
           "LeftStick"
         ],
         "scale": 1
+      }
+    },
+    "battlefield": {
+      "forest": {
+        "blurb": "field-forest",
+        "camera": "field",
+        "name": "map-forest",
+        "order": 3,
+        "rules": "default"
+      },
+      "gettysburg": {
+        "blurb": "field-gettysburg",
+        "camera": "grand",
+        "name": "map-gettysburg",
+        "order": 9,
+        "rules": "grand"
+      },
+      "hastings": {
+        "blurb": "field-hastings",
+        "camera": "grand",
+        "name": "map-hastings",
+        "order": 7,
+        "rules": "grand"
+      },
+      "meadow": {
+        "blurb": "field-meadow",
+        "camera": "field",
+        "name": "map-meadow",
+        "order": 1,
+        "rules": "default"
+      },
+      "plain": {
+        "blurb": "field-plain",
+        "camera": "grand",
+        "name": "map-plain",
+        "order": 5,
+        "rules": "grand"
+      },
+      "ridge": {
+        "blurb": "field-ridge",
+        "camera": "field",
+        "name": "map-ridge",
+        "order": 2,
+        "rules": "default"
+      },
+      "tours": {
+        "blurb": "field-tours",
+        "camera": "grand",
+        "name": "map-tours",
+        "order": 6,
+        "rules": "grand"
+      },
+      "valley": {
+        "blurb": "field-valley",
+        "camera": "field",
+        "name": "map-valley",
+        "order": 4,
+        "rules": "default"
+      },
+      "waterloo": {
+        "blurb": "field-waterloo",
+        "camera": "grand",
+        "name": "map-waterloo",
+        "order": 8,
+        "rules": "grand"
       }
     },
     "budget": {
@@ -905,6 +2002,952 @@
           }
         ]
       },
+      "gettysburg": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11844812,
+              "intensity": 1.2
+            },
+            "background": 11847900,
+            "fog": {
+              "color": 11847900,
+              "far": 700,
+              "near": 260
+            },
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.45,
+                -1,
+                -0.3
+              ],
+              "intensity": 1.35
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "battlefield",
+            "settings": {
+              "cells": 170,
+              "colors": {
+                "high": 11576948,
+                "low": 6586942
+              },
+              "feature": 60,
+              "height": 3,
+              "hills": [
+                {
+                  "flat": 0.2,
+                  "height": 10,
+                  "radius": 30,
+                  "x": -132,
+                  "z": 52
+                },
+                {
+                  "height": 14,
+                  "radius": 24,
+                  "x": 118,
+                  "z": 58
+                },
+                {
+                  "height": 20,
+                  "radius": 28,
+                  "x": 140,
+                  "z": 82
+                }
+              ],
+              "octaves": 3,
+              "ridges": [
+                {
+                  "flat": 0.2,
+                  "height": 6,
+                  "width": 30,
+                  "x1": -120,
+                  "x2": 95,
+                  "z1": 46,
+                  "z2": 50
+                },
+                {
+                  "flat": 0.25,
+                  "height": 6,
+                  "width": 34,
+                  "x1": -150,
+                  "x2": 150,
+                  "z1": -58,
+                  "z2": -62
+                }
+              ],
+              "roughness": 0.45,
+              "seed": 133,
+              "size": 340
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -60,
+                0,
+                -66
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 18,
+              "seed": 134,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                0,
+                0,
+                -70
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 20,
+              "seed": 135,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                65,
+                0,
+                -68
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 18,
+              "seed": 136,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                125,
+                0,
+                -60
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 16,
+              "seed": 137,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                140,
+                0,
+                82
+              ],
+              "density": 5,
+              "prefab": "tree",
+              "radius": 20,
+              "seed": 138,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                118,
+                0,
+                60
+              ],
+              "density": 4,
+              "prefab": "tree",
+              "radius": 10,
+              "seed": 139,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                104,
+                0,
+                70
+              ],
+              "density": 0.4,
+              "prefab": "rock",
+              "radius": 14,
+              "seed": 140,
+              "spacing": 6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                70,
+                0,
+                -8
+              ],
+              "density": 4,
+              "prefab": "fruit-tree",
+              "radius": 12,
+              "seed": 141,
+              "spacing": 4
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "density": 0.012,
+              "prefab": "rock",
+              "radius": 160,
+              "seed": 142,
+              "spacing": 6
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -108,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -94,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -80,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -66,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -52,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -38,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -24,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -10,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  4,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  18,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  32,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  46,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  74,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  88,
+                  0,
+                  36
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stone-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -66
+                ]
+              },
+              "Woodland": {
+                "radius": 18
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -70
+                ]
+              },
+              "Woodland": {
+                "radius": 20
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  65,
+                  0,
+                  -68
+                ]
+              },
+              "Woodland": {
+                "radius": 18
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  125,
+                  0,
+                  -60
+                ]
+              },
+              "Woodland": {
+                "radius": 16
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  140,
+                  0,
+                  82
+                ]
+              },
+              "Woodland": {
+                "radius": 20
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  118,
+                  0,
+                  60
+                ]
+              },
+              "Woodland": {
+                "radius": 10
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  70,
+                  0,
+                  -8
+                ]
+              },
+              "Woodland": {
+                "cover": 0.75,
+                "radius": 12,
+                "slow": 0.85
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "orchard",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -10,
+                  0,
+                  -6
+                ]
+              }
+            },
+            "count": 1,
+            "name": "codori",
+            "prefab": "farm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -140,
+                  0,
+                  100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "town",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -116,
+                  0,
+                  92
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "church",
+            "spacing": 0
+          }
+        ]
+      },
+      "hastings": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 12106952,
+              "intensity": 1.2
+            },
+            "background": 12897492,
+            "fog": {
+              "color": 12897492,
+              "far": 700,
+              "near": 260
+            },
+            "sun": {
+              "color": 16773340,
+              "direction": [
+                -0.45,
+                -1,
+                -0.3
+              ],
+              "intensity": 1.2
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "battlefield",
+            "settings": {
+              "cells": 170,
+              "colors": {
+                "high": 10787956,
+                "low": 5928512
+              },
+              "feature": 60,
+              "height": 3,
+              "hills": [
+                {
+                  "height": 5,
+                  "radius": 60,
+                  "x": 0,
+                  "z": 88
+                },
+                {
+                  "height": -3,
+                  "radius": 40,
+                  "x": -10,
+                  "z": 0
+                },
+                {
+                  "height": -2,
+                  "radius": 30,
+                  "x": 60,
+                  "z": 8
+                }
+              ],
+              "octaves": 3,
+              "ridges": [
+                {
+                  "flat": 0.3,
+                  "height": 12,
+                  "width": 40,
+                  "x1": -75,
+                  "x2": 75,
+                  "z1": -48,
+                  "z2": -48
+                }
+              ],
+              "roughness": 0.45,
+              "seed": 118,
+              "size": 340
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -120,
+                0,
+                -55
+              ],
+              "density": 7,
+              "prefab": "tree",
+              "radius": 28,
+              "seed": 119,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                120,
+                0,
+                -50
+              ],
+              "density": 7,
+              "prefab": "tree",
+              "radius": 26,
+              "seed": 120,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                0,
+                0,
+                -102
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 24,
+              "seed": 121,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -130,
+                0,
+                60
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 18,
+              "seed": 122,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                130,
+                0,
+                70
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 18,
+              "seed": 123,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "density": 0.012,
+              "prefab": "rock",
+              "radius": 160,
+              "seed": 124,
+              "spacing": 6
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  -55
+                ]
+              },
+              "Woodland": {
+                "radius": 28
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  120,
+                  0,
+                  -50
+                ]
+              },
+              "Woodland": {
+                "radius": 26
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -102
+                ]
+              },
+              "Woodland": {
+                "radius": 24
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -130,
+                  0,
+                  60
+                ]
+              },
+              "Woodland": {
+                "radius": 18
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  70
+                ]
+              },
+              "Woodland": {
+                "radius": 18
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  -98
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "church",
+            "spacing": 0
+          }
+        ]
+      },
       "meadow": {
         "anchors": [],
         "blocks": {
@@ -1033,6 +3076,338 @@
           }
         ]
       },
+      "plain": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11844812,
+              "intensity": 1.2
+            },
+            "background": 11125980,
+            "fog": {
+              "color": 11125980,
+              "far": 700,
+              "near": 260
+            },
+            "sun": {
+              "color": 16773848,
+              "direction": [
+                -0.45,
+                -1,
+                -0.3
+              ],
+              "intensity": 1.3
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "battlefield",
+            "settings": {
+              "cells": 170,
+              "colors": {
+                "high": 10723440,
+                "low": 6257989
+              },
+              "feature": 70,
+              "height": 5,
+              "hills": [
+                {
+                  "height": 4,
+                  "radius": 45,
+                  "x": -60,
+                  "z": 0
+                },
+                {
+                  "height": 5,
+                  "radius": 50,
+                  "x": 70,
+                  "z": -10
+                }
+              ],
+              "octaves": 3,
+              "roughness": 0.45,
+              "seed": 101,
+              "size": 340
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -138,
+                0,
+                -40
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 18,
+              "seed": 102,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -130,
+                0,
+                60
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 16,
+              "seed": 103,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                135,
+                0,
+                35
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 18,
+              "seed": 104,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                128,
+                0,
+                -70
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 15,
+              "seed": 105,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                40,
+                0,
+                65
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 9,
+              "seed": 106,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -45,
+                0,
+                -70
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 10,
+              "seed": 107,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "density": 0.02,
+              "prefab": "rock",
+              "radius": 160,
+              "seed": 108,
+              "spacing": 6
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "town",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -95,
+                  0,
+                  15
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "farm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  -12
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "farm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -138,
+                  0,
+                  -40
+                ]
+              },
+              "Woodland": {
+                "radius": 18
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -130,
+                  0,
+                  60
+                ]
+              },
+              "Woodland": {
+                "radius": 16
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  135,
+                  0,
+                  35
+                ]
+              },
+              "Woodland": {
+                "radius": 18
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  128,
+                  0,
+                  -70
+                ]
+              },
+              "Woodland": {
+                "radius": 15
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  65
+                ]
+              },
+              "Woodland": {
+                "radius": 9
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -45,
+                  0,
+                  -70
+                ]
+              },
+              "Woodland": {
+                "radius": 10
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          }
+        ]
+      },
       "ridge": {
         "anchors": [],
         "blocks": {
@@ -1125,6 +3500,375 @@
           }
         ]
       },
+      "tours": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11844812,
+              "intensity": 1.2
+            },
+            "background": 12110036,
+            "fog": {
+              "color": 12110036,
+              "far": 700,
+              "near": 260
+            },
+            "sun": {
+              "color": 16771788,
+              "direction": [
+                -0.45,
+                -1,
+                -0.3
+              ],
+              "intensity": 1.3
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "battlefield",
+            "settings": {
+              "cells": 170,
+              "colors": {
+                "high": 10262120,
+                "low": 5665852
+              },
+              "feature": 60,
+              "height": 3,
+              "hills": [
+                {
+                  "height": 5,
+                  "radius": 30,
+                  "x": -115,
+                  "z": -62
+                },
+                {
+                  "height": 5,
+                  "radius": 28,
+                  "x": 118,
+                  "z": -58
+                }
+              ],
+              "octaves": 3,
+              "ridges": [
+                {
+                  "flat": 0.25,
+                  "height": 8,
+                  "width": 34,
+                  "x1": -120,
+                  "x2": 120,
+                  "z1": -52,
+                  "z2": -48
+                },
+                {
+                  "height": 3,
+                  "width": 30,
+                  "x1": -150,
+                  "x2": 150,
+                  "z1": 75,
+                  "z2": 80
+                }
+              ],
+              "roughness": 0.45,
+              "seed": 109,
+              "size": 340
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -125,
+                0,
+                -62
+              ],
+              "density": 7,
+              "prefab": "tree",
+              "radius": 24,
+              "seed": 110,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                125,
+                0,
+                -55
+              ],
+              "density": 7,
+              "prefab": "tree",
+              "radius": 22,
+              "seed": 111,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -60,
+                0,
+                -95
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 18,
+              "seed": 112,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                55,
+                0,
+                -98
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 18,
+              "seed": 113,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -140,
+                0,
+                10
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 14,
+              "seed": 114,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                142,
+                0,
+                0
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 14,
+              "seed": 115,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                0,
+                0,
+                -100
+              ],
+              "density": 6,
+              "prefab": "pine",
+              "radius": 14,
+              "seed": 116,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "density": 0.015,
+              "prefab": "rock",
+              "radius": 160,
+              "seed": 117,
+              "spacing": 6
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -125,
+                  0,
+                  -62
+                ]
+              },
+              "Woodland": {
+                "radius": 24
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  125,
+                  0,
+                  -55
+                ]
+              },
+              "Woodland": {
+                "radius": 22
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -95
+                ]
+              },
+              "Woodland": {
+                "radius": 18
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  55,
+                  0,
+                  -98
+                ]
+              },
+              "Woodland": {
+                "radius": 18
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -140,
+                  0,
+                  10
+                ]
+              },
+              "Woodland": {
+                "radius": 14
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  142,
+                  0,
+                  0
+                ]
+              },
+              "Woodland": {
+                "radius": 14
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -100
+                ]
+              },
+              "Woodland": {
+                "radius": 14
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  15,
+                  0,
+                  95
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "farm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -40,
+                  0,
+                  70
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          }
+        ]
+      },
       "valley": {
         "anchors": [],
         "blocks": {
@@ -1193,6 +3937,390 @@
         ],
         "rules": [],
         "spawns": []
+      },
+      "waterloo": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11843780,
+              "intensity": 1.2
+            },
+            "background": 12371148,
+            "fog": {
+              "color": 12371148,
+              "far": 700,
+              "near": 260
+            },
+            "sun": {
+              "color": 16770760,
+              "direction": [
+                0.4,
+                -0.9,
+                -0.4
+              ],
+              "intensity": 1.2
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "battlefield",
+            "settings": {
+              "cells": 170,
+              "colors": {
+                "high": 11182192,
+                "low": 6455359
+              },
+              "feature": 60,
+              "height": 3,
+              "hills": [
+                {
+                  "height": -1.5,
+                  "radius": 30,
+                  "x": 0,
+                  "z": 8
+                }
+              ],
+              "octaves": 3,
+              "ridges": [
+                {
+                  "flat": 0.2,
+                  "height": 7,
+                  "width": 36,
+                  "x1": -145,
+                  "x2": 145,
+                  "z1": -50,
+                  "z2": -46
+                },
+                {
+                  "flat": 0.2,
+                  "height": 5,
+                  "width": 34,
+                  "x1": -130,
+                  "x2": 130,
+                  "z1": 70,
+                  "z2": 72
+                }
+              ],
+              "roughness": 0.45,
+              "seed": 125,
+              "size": 340
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -86,
+                0,
+                -16
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 12,
+              "seed": 126,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -106,
+                0,
+                -30
+              ],
+              "density": 4,
+              "prefab": "fruit-tree",
+              "radius": 9,
+              "seed": 127,
+              "spacing": 4
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -8,
+                0,
+                -26
+              ],
+              "density": 4,
+              "prefab": "fruit-tree",
+              "radius": 7,
+              "seed": 128,
+              "spacing": 4
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                -140,
+                0,
+                -95
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 16,
+              "seed": 129,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                140,
+                0,
+                -90
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 16,
+              "seed": 130,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "at": [
+                145,
+                0,
+                30
+              ],
+              "density": 6,
+              "prefab": "tree",
+              "radius": 12,
+              "seed": 131,
+              "spacing": 2.6
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "density": 0.01,
+              "prefab": "rock",
+              "radius": 160,
+              "seed": 132,
+              "spacing": 6
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -88,
+                  0,
+                  -36
+                ]
+              }
+            },
+            "count": 1,
+            "name": "hougoumont",
+            "prefab": "farm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -86,
+                  0,
+                  -16
+                ]
+              },
+              "Woodland": {
+                "radius": 12
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -106,
+                  0,
+                  -30
+                ]
+              },
+              "Woodland": {
+                "cover": 0.75,
+                "radius": 9,
+                "slow": 0.85
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "orchard",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  4,
+                  0,
+                  -32
+                ]
+              }
+            },
+            "count": 1,
+            "name": "la-haye-sainte",
+            "prefab": "farm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -8,
+                  0,
+                  -26
+                ]
+              },
+              "Woodland": {
+                "cover": 0.75,
+                "radius": 7,
+                "slow": 0.85
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "orchard",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  112,
+                  0,
+                  -28
+                ]
+              }
+            },
+            "count": 1,
+            "name": "papelotte",
+            "prefab": "farm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  10,
+                  0,
+                  78
+                ]
+              }
+            },
+            "count": 1,
+            "name": "la-belle-alliance",
+            "prefab": "farm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -104
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "town",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -140,
+                  0,
+                  -95
+                ]
+              },
+              "Woodland": {
+                "radius": 16
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  140,
+                  0,
+                  -90
+                ]
+              },
+              "Woodland": {
+                "radius": 16
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  145,
+                  0,
+                  30
+                ]
+              },
+              "Woodland": {
+                "radius": 12
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "woods",
+            "spacing": 0
+          }
+        ]
       }
     },
     "particles": {
@@ -1581,6 +4709,934 @@
           }
         }
       },
+      "church": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 10130570,
+                "kind": "box",
+                "size": [
+                  6,
+                  5.3,
+                  12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  -0.3,
+                  1.5
+                ]
+              }
+            },
+            "name": "nave-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6051922,
+                "kind": "box",
+                "size": [
+                  4.7,
+                  4.7,
+                  12.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  1.664,
+                  3.336,
+                  1.5
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.3826834323650898,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "nave-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 10130570,
+                "kind": "box",
+                "size": [
+                  3.4,
+                  11,
+                  3.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  -0.3,
+                  -6.2
+                ]
+              }
+            },
+            "name": "tower"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 6051922,
+                "kind": "cone",
+                "size": [
+                  3.6,
+                  5.5,
+                  3.6
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  10.7,
+                  -6.2
+                ]
+              }
+            },
+            "name": "spire"
+          }
+        ],
+        "components": {
+          "Grounded": {}
+        }
+      },
+      "crossbowman": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6975094,
+                "kind": "cylinder",
+                "size": [
+                  0.6,
+                  0.06,
+                  0.6
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.36,
+                  0
+                ]
+              }
+            },
+            "name": "brim"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6975094,
+                "kind": "cylinder",
+                "size": [
+                  0.34,
+                  0.24,
+                  0.34
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.4,
+                  0
+                ]
+              }
+            },
+            "name": "crown"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 8018488,
+                "kind": "box",
+                "size": [
+                  0.08,
+                  0.08,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.15,
+                  1,
+                  0.35
+                ]
+              }
+            },
+            "name": "stock"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 2763310,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  0.05,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.15,
+                  1.04,
+                  0.7
+                ]
+              }
+            },
+            "name": "bow"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 11569744,
+                "kind": "box",
+                "size": [
+                  0.5,
+                  0.9,
+                  0.06
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.2,
+                  0.2,
+                  -0.3
+                ]
+              }
+            },
+            "name": "pavise"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "cylinder",
+            "size": [
+              0.46,
+              1.4,
+              0.46
+            ]
+          }
+        }
+      },
+      "cuirassier": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3811872,
+                "kind": "box",
+                "size": [
+                  0.32,
+                  0.5,
+                  0.6
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.95,
+                  0.9750000000000001
+                ]
+              }
+            },
+            "name": "head"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3811872,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  0.5,
+                  0.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.5,
+                  -0.925
+                ]
+              }
+            },
+            "name": "tail"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 2502730,
+                "kind": "cylinder",
+                "size": [
+                  0.48,
+                  0.95,
+                  0.48
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.1,
+                  -0.15
+                ]
+              }
+            },
+            "name": "rider"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "cylinder",
+                "size": [
+                  0.52,
+                  0.5,
+                  0.52
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.45,
+                  -0.15
+                ]
+              }
+            },
+            "name": "cuirass"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "sphere",
+                "size": [
+                  0.36,
+                  0.36,
+                  0.36
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  2.05,
+                  -0.15
+                ]
+              }
+            },
+            "name": "helmet"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 1973796,
+                "kind": "box",
+                "size": [
+                  0.06,
+                  0.26,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  2.18,
+                  -0.2
+                ]
+              }
+            },
+            "name": "crest"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  1.1,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.34,
+                  1.65,
+                  0.15
+                ],
+                "rotation": [
+                  0.3007057995042731,
+                  0,
+                  0,
+                  0.9537169507482269
+                ]
+              }
+            },
+            "name": "sword"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              0.8,
+              1.1,
+              1.95
+            ]
+          }
+        }
+      },
+      "elephant": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9341574,
+                "kind": "box",
+                "size": [
+                  1.2,
+                  1.2,
+                  1
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.3,
+                  1.7
+                ]
+              }
+            },
+            "name": "head"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9341574,
+                "kind": "cylinder",
+                "size": [
+                  0.32,
+                  1.7,
+                  0.32
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.1,
+                  2.3
+                ]
+              }
+            },
+            "name": "trunk"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 15722188,
+                "kind": "cone",
+                "size": [
+                  0.14,
+                  0.9,
+                  0.14
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.35,
+                  1,
+                  2.25
+                ],
+                "rotation": [
+                  0.766044443118978,
+                  0,
+                  0,
+                  0.6427876096865394
+                ]
+              }
+            },
+            "name": "tusk-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 15722188,
+                "kind": "cone",
+                "size": [
+                  0.14,
+                  0.9,
+                  0.14
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.35,
+                  1,
+                  2.25
+                ],
+                "rotation": [
+                  0.766044443118978,
+                  0,
+                  0,
+                  0.6427876096865394
+                ]
+              }
+            },
+            "name": "tusk-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9341574,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  1,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.75,
+                  1.4,
+                  1.5
+                ]
+              }
+            },
+            "name": "ear-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9341574,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  1,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.75,
+                  1.4,
+                  1.5
+                ]
+              }
+            },
+            "name": "ear-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 8018488,
+                "kind": "box",
+                "size": [
+                  1.3,
+                  0.8,
+                  1.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  2,
+                  -0.3
+                ]
+              }
+            },
+            "name": "tower"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 14208176,
+                "kind": "cylinder",
+                "size": [
+                  0.4,
+                  0.8,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  2.8,
+                  -0.3
+                ]
+              }
+            },
+            "name": "rider"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 8018488,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  2.4,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.4,
+                  2.5,
+                  -0.3
+                ],
+                "rotation": [
+                  0.17364817766693033,
+                  0,
+                  0,
+                  0.9848077530122081
+                ]
+              }
+            },
+            "name": "spear"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              1.7,
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "farm": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 15129798,
+                "kind": "box",
+                "size": [
+                  8,
+                  3.6999999999999997,
+                  5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3,
+                  -0.3,
+                  -4
+                ]
+              }
+            },
+            "name": "house-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9322028,
+                "kind": "box",
+                "size": [
+                  8.4,
+                  3.95,
+                  3.95
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3,
+                  2.002,
+                  -5.398
+                ],
+                "rotation": [
+                  0.3826834323650898,
+                  0,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 8016435,
+                "kind": "box",
+                "size": [
+                  5.5,
+                  4.3,
+                  9
+                ]
+              },
+              "Transform": {
+                "position": [
+                  4.2,
+                  -0.3,
+                  2.5
+                ]
+              }
+            },
+            "name": "barn-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6051922,
+                "kind": "box",
+                "size": [
+                  4.33,
+                  4.33,
+                  9.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  5.733,
+                  2.467,
+                  2.5
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.3826834323650898,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "barn-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 10130570,
+                "kind": "box",
+                "size": [
+                  16,
+                  2,
+                  0.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  -0.2,
+                  -8
+                ]
+              }
+            },
+            "name": "wall-n"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 10130570,
+                "kind": "box",
+                "size": [
+                  16,
+                  2,
+                  0.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  -0.2,
+                  8
+                ]
+              }
+            },
+            "name": "wall-s"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 10130570,
+                "kind": "box",
+                "size": [
+                  0.5,
+                  2,
+                  16
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -8,
+                  -0.2,
+                  0
+                ]
+              }
+            },
+            "name": "wall-w"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 10130570,
+                "kind": "box",
+                "size": [
+                  0.5,
+                  2,
+                  5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  8,
+                  -0.2,
+                  -5.5
+                ]
+              }
+            },
+            "name": "gate-e"
+          }
+        ],
+        "components": {
+          "Grounded": {},
+          "Woodland": {
+            "cover": 0.35,
+            "radius": 10,
+            "slow": 0.5
+          }
+        }
+      },
+      "fruit-tree": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 6261306,
+                "kind": "sphere",
+                "size": [
+                  2.2,
+                  1.9,
+                  2.2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.9,
+                  0
+                ]
+              }
+            },
+            "name": "crown"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 5980199,
+            "kind": "cylinder",
+            "size": [
+              0.25,
+              1.1,
+              0.25
+            ]
+          }
+        }
+      },
       "general": {
         "children": [
           {
@@ -1712,6 +5768,148 @@
               0.8,
               1.1,
               2
+            ]
+          }
+        }
+      },
+      "grenadier": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 15525590,
+                "kind": "box",
+                "size": [
+                  0.5,
+                  0.12,
+                  0.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.98,
+                  0
+                ]
+              }
+            },
+            "name": "belts"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 15525590,
+                "kind": "box",
+                "size": [
+                  0.5,
+                  0.5,
+                  0.1
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.75,
+                  0.21
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.3420201433256687,
+                  0.9396926207859084
+                ]
+              }
+            },
+            "name": "belt-up"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 1973796,
+                "kind": "cylinder",
+                "size": [
+                  0.4,
+                  0.62,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.45,
+                  0
+                ]
+              }
+            },
+            "name": "bearskin"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3813414,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  1.55,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.28,
+                  0.35,
+                  0.08
+                ]
+              }
+            },
+            "name": "musket"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "cylinder",
+                "size": [
+                  0.03,
+                  0.4,
+                  0.03
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.28,
+                  1.9,
+                  0.08
+                ]
+              }
+            },
+            "name": "bayonet"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "cylinder",
+            "size": [
+              0.48,
+              1.5,
+              0.48
             ]
           }
         }
@@ -1882,6 +6080,355 @@
               }
             },
             "name": "spear"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "cylinder",
+            "size": [
+              0.5,
+              1.45,
+              0.5
+            ]
+          }
+        }
+      },
+      "horse-archer": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9071168,
+                "kind": "box",
+                "size": [
+                  0.32,
+                  0.5,
+                  0.6
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.95,
+                  0.9750000000000001
+                ]
+              }
+            },
+            "name": "head"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9071168,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  0.5,
+                  0.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.5,
+                  -0.925
+                ]
+              }
+            },
+            "name": "tail"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 14208176,
+                "kind": "cylinder",
+                "size": [
+                  0.44,
+                  0.9,
+                  0.44
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1,
+                  -0.1
+                ]
+              }
+            },
+            "name": "rider"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5914672,
+                "kind": "cone",
+                "size": [
+                  0.38,
+                  0.42,
+                  0.38
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.88,
+                  -0.1
+                ]
+              }
+            },
+            "name": "cap"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 8018488,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  1,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.32,
+                  1.45,
+                  0.15
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.13052619222005157,
+                  0.9914448613738104
+                ]
+              }
+            },
+            "name": "bow"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 7228976,
+                "kind": "cylinder",
+                "size": [
+                  0.14,
+                  0.5,
+                  0.14
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.3,
+                  1.1,
+                  -0.35
+                ],
+                "rotation": [
+                  0.17364817766693033,
+                  0,
+                  0,
+                  0.9848077530122081
+                ]
+              }
+            },
+            "name": "quiver"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              0.68,
+              1,
+              1.75
+            ]
+          }
+        }
+      },
+      "house": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 15129798,
+                "kind": "box",
+                "size": [
+                  6,
+                  3.5,
+                  4.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  -0.3,
+                  0
+                ]
+              }
+            },
+            "name": "house-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9322028,
+                "kind": "box",
+                "size": [
+                  6.4,
+                  3.58,
+                  3.58
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.933,
+                  -1.267
+                ],
+                "rotation": [
+                  0.3826834323650898,
+                  0,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house-roof"
+          }
+        ],
+        "components": {
+          "Grounded": {}
+        }
+      },
+      "huscarl": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6975094,
+                "kind": "cone",
+                "size": [
+                  0.4,
+                  0.5,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.32,
+                  0
+                ]
+              }
+            },
+            "name": "helm"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 11026476,
+                "kind": "cylinder",
+                "size": [
+                  0.85,
+                  0.08,
+                  0.85
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.85,
+                  0.27
+                ],
+                "rotation": [
+                  0.7071067811865475,
+                  0,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "name": "shield"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 8018488,
+                "kind": "cylinder",
+                "size": [
+                  0.06,
+                  1.9,
+                  0.06
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.32,
+                  0.3,
+                  0.05
+                ]
+              }
+            },
+            "name": "haft"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "box",
+                "size": [
+                  0.05,
+                  0.35,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.32,
+                  1.95,
+                  0.16
+                ]
+              }
+            },
+            "name": "axe"
           }
         ],
         "components": {
@@ -2219,6 +6766,594 @@
           }
         }
       },
+      "light-infantry": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 2763298,
+                "kind": "box",
+                "size": [
+                  0.44,
+                  0.1,
+                  0.44
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.9,
+                  0
+                ]
+              }
+            },
+            "name": "belt"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 2502698,
+                "kind": "cylinder",
+                "size": [
+                  0.34,
+                  0.32,
+                  0.34
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.4,
+                  0
+                ]
+              }
+            },
+            "name": "shako"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3967548,
+                "kind": "cylinder",
+                "size": [
+                  0.06,
+                  0.22,
+                  0.06
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.7,
+                  0.1
+                ]
+              }
+            },
+            "name": "plume"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3813414,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  1.3,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.25,
+                  0.4,
+                  0.1
+                ]
+              }
+            },
+            "name": "rifle"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "cylinder",
+            "size": [
+              0.42,
+              1.4,
+              0.42
+            ]
+          }
+        }
+      },
+      "machine-gun": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 2763310,
+                "kind": "box",
+                "size": [
+                  0.18,
+                  0.2,
+                  1
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.75,
+                  0.45
+                ]
+              }
+            },
+            "name": "gun"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 2763310,
+                "kind": "cylinder",
+                "size": [
+                  0.07,
+                  0.7,
+                  0.07
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.85,
+                  1.1
+                ],
+                "rotation": [
+                  0.7071067811865475,
+                  0,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "name": "barrel"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6975094,
+                "kind": "cylinder",
+                "size": [
+                  0.06,
+                  0.8,
+                  0.06
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0.6
+                ],
+                "rotation": [
+                  -0.21643961393810288,
+                  0,
+                  0,
+                  0.9762960071199334
+                ]
+              }
+            },
+            "name": "tripod"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 5200442,
+                "kind": "box",
+                "size": [
+                  0.46,
+                  0.9,
+                  0.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -0.35
+                ]
+              }
+            },
+            "name": "gunner"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5200442,
+                "kind": "sphere",
+                "size": [
+                  0.38,
+                  0.22,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.88,
+                  -0.3
+                ]
+              }
+            },
+            "name": "helmet"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5200442,
+                "kind": "box",
+                "size": [
+                  0.44,
+                  0.8,
+                  0.46
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.7,
+                  0,
+                  -0.6
+                ]
+              }
+            },
+            "name": "loader"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5200442,
+                "kind": "sphere",
+                "size": [
+                  0.36,
+                  0.2,
+                  0.38
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.7,
+                  0.78,
+                  -0.6
+                ]
+              }
+            },
+            "name": "loader-helmet"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              1.4,
+              0.55,
+              0.5
+            ]
+          }
+        }
+      },
+      "man-at-arms": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "cylinder",
+                "size": [
+                  0.36,
+                  0.42,
+                  0.36
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.38,
+                  0
+                ]
+              }
+            },
+            "name": "helm"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 2763310,
+                "kind": "box",
+                "size": [
+                  0.3,
+                  0.12,
+                  0.08
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.55,
+                  0.17
+                ]
+              }
+            },
+            "name": "visor"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "box",
+                "size": [
+                  0.66,
+                  0.16,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.22,
+                  0
+                ]
+              }
+            },
+            "name": "pauldrons"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 8018488,
+                "kind": "cylinder",
+                "size": [
+                  0.06,
+                  2.1,
+                  0.06
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.33,
+                  0.2,
+                  0.12
+                ]
+              }
+            },
+            "name": "poleaxe"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "box",
+                "size": [
+                  0.05,
+                  0.4,
+                  0.24
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.33,
+                  2.15,
+                  0.2
+                ]
+              }
+            },
+            "name": "blade"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              0.52,
+              1.45,
+              0.42
+            ]
+          }
+        }
+      },
+      "mortar": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 2763310,
+                "kind": "cylinder",
+                "size": [
+                  0.22,
+                  1.2,
+                  0.22
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.1,
+                  0.1
+                ],
+                "rotation": [
+                  0.3420201433256687,
+                  0,
+                  0,
+                  0.9396926207859084
+                ]
+              }
+            },
+            "name": "tube"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6975094,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  0.75,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.05,
+                  0.6
+                ],
+                "rotation": [
+                  -0.17364817766693033,
+                  0,
+                  0,
+                  0.9848077530122081
+                ]
+              }
+            },
+            "name": "bipod"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 5200442,
+                "kind": "box",
+                "size": [
+                  0.46,
+                  1.1,
+                  0.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.65,
+                  0,
+                  -0.4
+                ]
+              }
+            },
+            "name": "crew"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5200442,
+                "kind": "sphere",
+                "size": [
+                  0.38,
+                  0.22,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.65,
+                  1.08,
+                  -0.4
+                ]
+              }
+            },
+            "name": "helmet"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5921344,
+                "kind": "box",
+                "size": [
+                  0.5,
+                  0.3,
+                  0.35
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.6,
+                  0,
+                  -0.4
+                ]
+              }
+            },
+            "name": "shells"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              1,
+              0.12,
+              1
+            ]
+          }
+        }
+      },
       "musketeer": {
         "children": [
           {
@@ -2304,6 +7439,16 @@
               1.45,
               0.46
             ]
+          }
+        }
+      },
+      "orchard": {
+        "children": [],
+        "components": {
+          "Woodland": {
+            "cover": 0.75,
+            "radius": 12,
+            "slow": 0.85
           }
         }
       },
@@ -2416,6 +7561,323 @@
           }
         }
       },
+      "rifle-infantry": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 2896968,
+                "kind": "cylinder",
+                "size": [
+                  0.32,
+                  0.26,
+                  0.32
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.4,
+                  -0.03
+                ]
+              }
+            },
+            "name": "kepi"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 1973796,
+                "kind": "box",
+                "size": [
+                  0.28,
+                  0.04,
+                  0.14
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.42,
+                  0.17
+                ]
+              }
+            },
+            "name": "visor"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9075296,
+                "kind": "cylinder",
+                "size": [
+                  0.16,
+                  0.6,
+                  0.16
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.1,
+                  -0.18
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.573576436351046,
+                  0.8191520442889918
+                ]
+              }
+            },
+            "name": "bedroll"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3813414,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  1.6,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.27,
+                  0.3,
+                  0.1
+                ]
+              }
+            },
+            "name": "rifle"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 12107464,
+                "kind": "cylinder",
+                "size": [
+                  0.03,
+                  0.35,
+                  0.03
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.27,
+                  1.9,
+                  0.1
+                ]
+              }
+            },
+            "name": "bayonet"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "cylinder",
+            "size": [
+              0.44,
+              1.45,
+              0.44
+            ]
+          }
+        }
+      },
+      "rifled-gun": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 3817544,
+                "kind": "cylinder",
+                "size": [
+                  0.24,
+                  2.5,
+                  0.24
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.6,
+                  -0.5
+                ],
+                "rotation": [
+                  0.6560590289905073,
+                  0,
+                  0,
+                  0.754709580222772
+                ]
+              }
+            },
+            "name": "barrel"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 8018488,
+                "kind": "cylinder",
+                "size": [
+                  1.05,
+                  0.12,
+                  1.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.43,
+                  0.52,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.7071067811865475,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "name": "wheel-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 8018488,
+                "kind": "cylinder",
+                "size": [
+                  1.05,
+                  0.12,
+                  1.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.55,
+                  0.52,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.7071067811865475,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "name": "wheel-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 4872762,
+                "kind": "box",
+                "size": [
+                  0.9,
+                  0.6,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.1,
+                  -2
+                ]
+              }
+            },
+            "name": "limber"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 2896968,
+                "kind": "cylinder",
+                "size": [
+                  0.42,
+                  1.4,
+                  0.42
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.9,
+                  0,
+                  -0.9
+                ]
+              }
+            },
+            "name": "gunner"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 2896968,
+                "kind": "cylinder",
+                "size": [
+                  0.3,
+                  0.24,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.9,
+                  1.38,
+                  -0.9
+                ]
+              }
+            },
+            "name": "kepi"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              0.85,
+              0.45,
+              1.5
+            ]
+          }
+        }
+      },
       "rifleman": {
         "children": [
           {
@@ -2495,6 +7957,118 @@
           }
         }
       },
+      "sharpshooter": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4866096,
+                "kind": "cylinder",
+                "size": [
+                  0.62,
+                  0.05,
+                  0.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.38,
+                  0
+                ]
+              }
+            },
+            "name": "brim"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4866096,
+                "kind": "cylinder",
+                "size": [
+                  0.34,
+                  0.2,
+                  0.34
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.4,
+                  0
+                ]
+              }
+            },
+            "name": "crown"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3813414,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  1.7,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.25,
+                  0.3,
+                  0.1
+                ]
+              }
+            },
+            "name": "rifle"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 13148240,
+                "kind": "cylinder",
+                "size": [
+                  0.06,
+                  0.4,
+                  0.06
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.25,
+                  1.65,
+                  0.16
+                ]
+              }
+            },
+            "name": "scope"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "cylinder",
+            "size": [
+              0.42,
+              1.4,
+              0.42
+            ]
+          }
+        }
+      },
       "shot-arrow": {
         "children": [],
         "components": {
@@ -2570,6 +8144,151 @@
               0.14,
               0.7
             ]
+          }
+        }
+      },
+      "shot-stone": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 10525328,
+            "kind": "sphere",
+            "size": [
+              0.14,
+              0.14,
+              0.14
+            ]
+          }
+        }
+      },
+      "slinger": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "sphere",
+                "size": [
+                  0.3,
+                  0.3,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.28,
+                  0
+                ]
+              }
+            },
+            "name": "head"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 7228976,
+                "kind": "box",
+                "size": [
+                  0.22,
+                  0.22,
+                  0.14
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.22,
+                  0.7,
+                  0.12
+                ]
+              }
+            },
+            "name": "pouch"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 14208176,
+                "kind": "cylinder",
+                "size": [
+                  0.03,
+                  0.8,
+                  0.03
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.25,
+                  1.1,
+                  0.05
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.3007057995042731,
+                  0.9537169507482269
+                ]
+              }
+            },
+            "name": "sling"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "cylinder",
+            "size": [
+              0.42,
+              1.3,
+              0.42
+            ]
+          }
+        }
+      },
+      "stone-wall": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 10130570,
+                "kind": "box",
+                "size": [
+                  14,
+                  1.1,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  -0.2,
+                  0
+                ]
+              }
+            },
+            "name": "stones"
+          }
+        ],
+        "components": {
+          "Grounded": {},
+          "Woodland": {
+            "cover": 0.5,
+            "radius": 8,
+            "slow": 0.8
           }
         }
       },
@@ -2687,6 +8406,442 @@
           }
         }
       },
+      "town": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 15129798,
+                "kind": "box",
+                "size": [
+                  6,
+                  3.3,
+                  4.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -12,
+                  -0.3,
+                  -9
+                ]
+              }
+            },
+            "name": "house0-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9322028,
+                "kind": "box",
+                "size": [
+                  6.4,
+                  3.58,
+                  3.58
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -12,
+                  1.733,
+                  -10.267
+                ],
+                "rotation": [
+                  0.3826834323650898,
+                  0,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house0-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 14273448,
+                "kind": "box",
+                "size": [
+                  7,
+                  4.1,
+                  4.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3,
+                  -0.3,
+                  -11
+                ]
+              }
+            },
+            "name": "house1-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9322028,
+                "kind": "box",
+                "size": [
+                  7.4,
+                  3.58,
+                  3.58
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3,
+                  2.533,
+                  -12.267
+                ],
+                "rotation": [
+                  0.3826834323650898,
+                  0,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house1-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 15129798,
+                "kind": "box",
+                "size": [
+                  8,
+                  3.3,
+                  4.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  6,
+                  -0.3,
+                  -10
+                ]
+              }
+            },
+            "name": "house2-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6051922,
+                "kind": "box",
+                "size": [
+                  8.4,
+                  3.58,
+                  3.58
+                ]
+              },
+              "Transform": {
+                "position": [
+                  6,
+                  1.733,
+                  -11.267
+                ],
+                "rotation": [
+                  0.3826834323650898,
+                  0,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house2-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 14273448,
+                "kind": "box",
+                "size": [
+                  4.5,
+                  4.1,
+                  6
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13,
+                  -0.3,
+                  -3
+                ]
+              }
+            },
+            "name": "house3-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6051922,
+                "kind": "box",
+                "size": [
+                  3.58,
+                  3.58,
+                  6.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  14.267,
+                  2.533,
+                  -3
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.3826834323650898,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house3-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 15129798,
+                "kind": "box",
+                "size": [
+                  4.5,
+                  3.3,
+                  7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -14,
+                  -0.3,
+                  2
+                ]
+              }
+            },
+            "name": "house4-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9322028,
+                "kind": "box",
+                "size": [
+                  3.58,
+                  3.58,
+                  7.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -12.733,
+                  1.733,
+                  2
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.3826834323650898,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house4-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 14273448,
+                "kind": "box",
+                "size": [
+                  4.5,
+                  4.1,
+                  8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13,
+                  -0.3,
+                  7
+                ]
+              }
+            },
+            "name": "house5-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 9322028,
+                "kind": "box",
+                "size": [
+                  3.58,
+                  3.58,
+                  8.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  14.267,
+                  2.533,
+                  7
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.3826834323650898,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house5-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 15129798,
+                "kind": "box",
+                "size": [
+                  6,
+                  3.3,
+                  4.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -6,
+                  -0.3,
+                  11
+                ]
+              }
+            },
+            "name": "house6-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6051922,
+                "kind": "box",
+                "size": [
+                  6.4,
+                  3.58,
+                  3.58
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -6,
+                  1.733,
+                  9.733
+                ],
+                "rotation": [
+                  0.3826834323650898,
+                  0,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house6-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 14273448,
+                "kind": "box",
+                "size": [
+                  7,
+                  4.1,
+                  4.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  4,
+                  -0.3,
+                  12
+                ]
+              }
+            },
+            "name": "house7-walls"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6051922,
+                "kind": "box",
+                "size": [
+                  7.4,
+                  3.58,
+                  3.58
+                ]
+              },
+              "Transform": {
+                "position": [
+                  4,
+                  2.533,
+                  10.733
+                ],
+                "rotation": [
+                  0.3826834323650898,
+                  0,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "name": "house7-roof"
+          }
+        ],
+        "components": {
+          "Grounded": {},
+          "Woodland": {
+            "cover": 0.4,
+            "radius": 17,
+            "slow": 0.6
+          }
+        }
+      },
       "tree": {
         "children": [
           {
@@ -2726,6 +8881,171 @@
           }
         }
       },
+      "trooper": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6965806,
+                "kind": "box",
+                "size": [
+                  0.32,
+                  0.5,
+                  0.6
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.95,
+                  0.9750000000000001
+                ]
+              }
+            },
+            "name": "head"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 6965806,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  0.5,
+                  0.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.5,
+                  -0.925
+                ]
+              }
+            },
+            "name": "tail"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 2896968,
+                "kind": "cylinder",
+                "size": [
+                  0.44,
+                  0.92,
+                  0.44
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1,
+                  -0.12
+                ]
+              }
+            },
+            "name": "rider"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3814440,
+                "kind": "cylinder",
+                "size": [
+                  0.58,
+                  0.05,
+                  0.58
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.88,
+                  -0.12
+                ]
+              }
+            },
+            "name": "brim"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3814440,
+                "kind": "cylinder",
+                "size": [
+                  0.32,
+                  0.2,
+                  0.32
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.9,
+                  -0.12
+                ]
+              }
+            },
+            "name": "crown"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3813414,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  0.9,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.32,
+                  1.25,
+                  0.05
+                ],
+                "rotation": [
+                  0.17364817766693033,
+                  0,
+                  0,
+                  0.9848077530122081
+                ]
+              }
+            },
+            "name": "carbine"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              0.7,
+              1,
+              1.8
+            ]
+          }
+        }
+      },
       "woods": {
         "children": [],
         "components": {
@@ -2737,16 +9057,16 @@
     },
     "quality": {
       "high": {
-        "drawDistance": 360,
+        "drawDistance": 900,
         "localShadowEvery": 1,
         "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 1,
-        "shadowDistance": 120,
+        "shadowDistance": 150,
         "shadowMapSize": 4096
       },
       "low": {
-        "drawDistance": 320,
+        "drawDistance": 800,
         "localShadowEvery": 2,
         "localShadowSize": 256,
         "localShadows": 0,
@@ -2755,12 +9075,12 @@
         "shadowMapSize": 0
       },
       "medium": {
-        "drawDistance": 320,
+        "drawDistance": 800,
         "localShadowEvery": 1,
         "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 1,
-        "shadowDistance": 90,
+        "shadowDistance": 110,
         "shadowMapSize": 2048
       }
     },
@@ -2774,8 +9094,10 @@
       "default": {
         "blue": 3108822,
         "brace": 0.6,
+        "breakAt": 0,
         "budget": 1500,
         "chargeShock": 1,
+        "depth": 50,
         "engage": 9,
         "flank": 1.25,
         "half": 50,
@@ -2793,10 +9115,35 @@
         "slopeStep": 1.5,
         "steadyWait": 35,
         "timeLimit": 300,
-        "woodsCover": 0.55,
-        "woodsSpeed": 0.6,
         "zoneBack": 46,
         "zoneFront": 14
+      },
+      "grand": {
+        "blue": 3108822,
+        "brace": 0.6,
+        "breakAt": 0.2,
+        "budget": 4500,
+        "chargeShock": 1,
+        "depth": 110,
+        "engage": 9,
+        "flank": 1.25,
+        "half": 150,
+        "heightAim": 0.015,
+        "lossShock": 120,
+        "rallyAt": 35,
+        "rear": 1.6,
+        "rearShock": 0.6,
+        "recover": 1.5,
+        "red": 13121835,
+        "regiments": 30,
+        "routRadius": 26,
+        "routShock": 12,
+        "runUp": 1.2,
+        "slopeStep": 2,
+        "steadyWait": 60,
+        "timeLimit": 720,
+        "zoneBack": 102,
+        "zoneFront": 26
       }
     },
     "screen": {
@@ -3005,6 +9352,32 @@
         "yaw": 0,
         "zoom": "zoom",
         "zoomStep": 6
+      },
+      "grand": {
+        "boundsMax": [
+          160,
+          120
+        ],
+        "boundsMin": [
+          -160,
+          -120
+        ],
+        "distance": 230,
+        "fov": 50,
+        "look": "",
+        "lookSpeed": 0.003490658503988659,
+        "maxDistance": 380,
+        "minDistance": 18,
+        "move": "pan",
+        "near": 0.05,
+        "panSpeed": 1.3,
+        "pitch": 0.9773843811168246,
+        "turn": "turn",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "zoom",
+        "zoomStep": 12
       }
     },
     "theme": {
@@ -3032,6 +9405,7 @@
         "columns": 8,
         "cost": 110,
         "discipline": 0.4,
+        "dodge": 0,
         "era": "era-medieval",
         "fearsome": 0,
         "fireEffect": "",
@@ -3046,7 +9420,7 @@
         "minRange": 4,
         "morale": 45,
         "name": "unit-archers",
-        "order": 4,
+        "order": 10,
         "piercing": 0,
         "prefab": "archer",
         "radius": 0.3,
@@ -3056,6 +9430,7 @@
         "reload": 2.6,
         "shot": "arrow",
         "shotSpeed": 32,
+        "skirmish": false,
         "spacing": 1.2,
         "speed": 2.5,
         "splash": 0,
@@ -3073,6 +9448,7 @@
         "columns": 3,
         "cost": 180,
         "discipline": 0.5,
+        "dodge": 0.3,
         "era": "era-napoleonic",
         "fearsome": 0,
         "fireEffect": "cannon-smoke",
@@ -3087,7 +9463,7 @@
         "minRange": 8,
         "morale": 50,
         "name": "unit-cannon",
-        "order": 8,
+        "order": 32,
         "piercing": 0.8,
         "prefab": "cannon",
         "radius": 0.8,
@@ -3097,12 +9473,185 @@
         "reload": 7,
         "shot": "ball",
         "shotSpeed": 60,
+        "skirmish": false,
         "spacing": 4,
         "speed": 1.2,
         "splash": 2.8,
         "strikeSound": "thud",
         "swing": 1.5,
         "vehicle": true
+      },
+      "crossbowmen": {
+        "accuracy": 0.55,
+        "antiCavalry": 1,
+        "armour": 2,
+        "blurb": "blurb-crossbowmen",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 8,
+        "cost": 130,
+        "discipline": 0.5,
+        "dodge": 0,
+        "era": "era-medieval",
+        "fearsome": 0,
+        "fireEffect": "",
+        "fireSound": "bow",
+        "hp": 9,
+        "icon": "",
+        "impactEffect": "",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 1.6,
+        "men": 16,
+        "minRange": 3,
+        "morale": 50,
+        "name": "unit-crossbowmen",
+        "order": 14,
+        "piercing": 0.8,
+        "prefab": "crossbowman",
+        "radius": 0.3,
+        "range": 44,
+        "ranged": 6,
+        "reach": 0.9,
+        "reload": 4.5,
+        "shot": "arrow",
+        "shotSpeed": 55,
+        "skirmish": false,
+        "spacing": 1.2,
+        "speed": 2.2,
+        "splash": 0,
+        "strikeSound": "thud",
+        "swing": 1.2,
+        "vehicle": false
+      },
+      "cuirassiers": {
+        "accuracy": 0.5,
+        "antiCavalry": 1,
+        "armour": 4,
+        "blurb": "blurb-cuirassiers",
+        "cavalry": true,
+        "charge": 2.4,
+        "columns": 5,
+        "cost": 230,
+        "discipline": 0.65,
+        "dodge": 0,
+        "era": "era-napoleonic",
+        "fearsome": 0,
+        "fireEffect": "",
+        "fireSound": "",
+        "hp": 22,
+        "icon": "",
+        "impactEffect": "",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 5,
+        "men": 10,
+        "minRange": 0,
+        "morale": 75,
+        "name": "unit-cuirassiers",
+        "order": 35,
+        "piercing": 0,
+        "prefab": "cuirassier",
+        "radius": 0.55,
+        "range": 0,
+        "ranged": 0,
+        "reach": 1.4,
+        "reload": 2,
+        "shot": "none",
+        "shotSpeed": 40,
+        "skirmish": false,
+        "spacing": 1.8,
+        "speed": 7,
+        "splash": 0,
+        "strikeSound": "clash",
+        "swing": 1.1,
+        "vehicle": false
+      },
+      "elephants": {
+        "accuracy": 0.5,
+        "antiCavalry": 1,
+        "armour": 3,
+        "blurb": "blurb-elephants",
+        "cavalry": true,
+        "charge": 2,
+        "columns": 4,
+        "cost": 260,
+        "discipline": 0.5,
+        "dodge": 0,
+        "era": "era-ancient",
+        "fearsome": 3,
+        "fireEffect": "",
+        "fireSound": "",
+        "hp": 100,
+        "icon": "",
+        "impactEffect": "",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 10,
+        "men": 4,
+        "minRange": 0,
+        "morale": 70,
+        "name": "unit-elephants",
+        "order": 4,
+        "piercing": 0,
+        "prefab": "elephant",
+        "radius": 1.4,
+        "range": 0,
+        "ranged": 0,
+        "reach": 1.8,
+        "reload": 2,
+        "shot": "none",
+        "shotSpeed": 40,
+        "skirmish": false,
+        "spacing": 4,
+        "speed": 4.2,
+        "splash": 1.8,
+        "strikeSound": "thud",
+        "swing": 1.4,
+        "vehicle": false
+      },
+      "grenadiers": {
+        "accuracy": 0.44,
+        "antiCavalry": 1,
+        "armour": 0,
+        "blurb": "blurb-grenadiers",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 10,
+        "cost": 180,
+        "discipline": 0.85,
+        "dodge": 0,
+        "era": "era-napoleonic",
+        "fearsome": 0,
+        "fireEffect": "smoke",
+        "fireSound": "musket",
+        "hp": 12,
+        "icon": "",
+        "impactEffect": "puff",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 3.2,
+        "men": 20,
+        "minRange": 2,
+        "morale": 80,
+        "name": "unit-grenadiers",
+        "order": 33,
+        "piercing": 0.7,
+        "prefab": "grenadier",
+        "radius": 0.3,
+        "range": 36,
+        "ranged": 8,
+        "reach": 1.4,
+        "reload": 5.5,
+        "shot": "bullet",
+        "shotSpeed": 140,
+        "skirmish": false,
+        "spacing": 1.1,
+        "speed": 2.3,
+        "splash": 0,
+        "strikeSound": "clash",
+        "swing": 1.1,
+        "vehicle": false
       },
       "hoplites": {
         "accuracy": 0.5,
@@ -3114,6 +9663,7 @@
         "columns": 10,
         "cost": 120,
         "discipline": 0.7,
+        "dodge": 0,
         "era": "era-ancient",
         "fearsome": 0,
         "fireEffect": "",
@@ -3138,11 +9688,98 @@
         "reload": 2,
         "shot": "none",
         "shotSpeed": 40,
+        "skirmish": false,
         "spacing": 1.1,
         "speed": 2.1,
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "vehicle": false
+      },
+      "horse-archers": {
+        "accuracy": 0.4,
+        "antiCavalry": 1,
+        "armour": 1,
+        "blurb": "blurb-horse-archers",
+        "cavalry": true,
+        "charge": 1.3,
+        "columns": 5,
+        "cost": 170,
+        "discipline": 0.5,
+        "dodge": 0.2,
+        "era": "era-medieval",
+        "fearsome": 0,
+        "fireEffect": "",
+        "fireSound": "bow",
+        "hp": 13,
+        "icon": "",
+        "impactEffect": "",
+        "impactSound": "",
+        "lobbed": true,
+        "melee": 2.5,
+        "men": 10,
+        "minRange": 3,
+        "morale": 55,
+        "name": "unit-horse-archers",
+        "order": 15,
+        "piercing": 0,
+        "prefab": "horse-archer",
+        "radius": 0.55,
+        "range": 40,
+        "ranged": 2.6,
+        "reach": 1.2,
+        "reload": 2.2,
+        "shot": "arrow",
+        "shotSpeed": 32,
+        "skirmish": true,
+        "spacing": 2,
+        "speed": 8,
+        "splash": 0,
+        "strikeSound": "clash",
+        "swing": 1.1,
+        "vehicle": false
+      },
+      "huscarls": {
+        "accuracy": 0.5,
+        "antiCavalry": 1.4,
+        "armour": 3,
+        "blurb": "blurb-huscarls",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 9,
+        "cost": 160,
+        "discipline": 0.85,
+        "dodge": 0,
+        "era": "era-medieval",
+        "fearsome": 0,
+        "fireEffect": "",
+        "fireSound": "",
+        "hp": 13,
+        "icon": "",
+        "impactEffect": "",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 4.6,
+        "men": 18,
+        "minRange": 0,
+        "morale": 80,
+        "name": "unit-huscarls",
+        "order": 12,
+        "piercing": 0.5,
+        "prefab": "huscarl",
+        "radius": 0.3,
+        "range": 0,
+        "ranged": 0,
+        "reach": 1.3,
+        "reload": 2,
+        "shot": "none",
+        "shotSpeed": 40,
+        "skirmish": false,
+        "spacing": 1.1,
+        "speed": 2.2,
+        "splash": 0,
+        "strikeSound": "clash",
+        "swing": 1.2,
         "vehicle": false
       },
       "hussars": {
@@ -3155,6 +9792,7 @@
         "columns": 6,
         "cost": 140,
         "discipline": 0.45,
+        "dodge": 0,
         "era": "era-napoleonic",
         "fearsome": 0,
         "fireEffect": "",
@@ -3169,7 +9807,7 @@
         "minRange": 0,
         "morale": 60,
         "name": "unit-hussars",
-        "order": 6,
+        "order": 31,
         "piercing": 0,
         "prefab": "hussar",
         "radius": 0.5,
@@ -3179,6 +9817,7 @@
         "reload": 2,
         "shot": "none",
         "shotSpeed": 40,
+        "skirmish": false,
         "spacing": 1.7,
         "speed": 8,
         "splash": 0,
@@ -3196,6 +9835,7 @@
         "columns": 5,
         "cost": 200,
         "discipline": 0.6,
+        "dodge": 0,
         "era": "era-medieval",
         "fearsome": 0,
         "fireEffect": "",
@@ -3210,7 +9850,7 @@
         "minRange": 0,
         "morale": 75,
         "name": "unit-knights",
-        "order": 5,
+        "order": 11,
         "piercing": 0,
         "prefab": "knight",
         "radius": 0.55,
@@ -3220,6 +9860,7 @@
         "reload": 2,
         "shot": "none",
         "shotSpeed": 40,
+        "skirmish": false,
         "spacing": 1.8,
         "speed": 6,
         "splash": 0,
@@ -3237,6 +9878,7 @@
         "columns": 10,
         "cost": 150,
         "discipline": 0.85,
+        "dodge": 0,
         "era": "era-ancient",
         "fearsome": 0,
         "fireEffect": "",
@@ -3261,11 +9903,184 @@
         "reload": 2,
         "shot": "none",
         "shotSpeed": 40,
+        "skirmish": false,
         "spacing": 1.1,
         "speed": 2.3,
         "splash": 0,
         "strikeSound": "clash",
         "swing": 0.9,
+        "vehicle": false
+      },
+      "light-infantry": {
+        "accuracy": 0.5,
+        "antiCavalry": 1,
+        "armour": 0,
+        "blurb": "blurb-light-infantry",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 7,
+        "cost": 140,
+        "discipline": 0.55,
+        "dodge": 0.35,
+        "era": "era-napoleonic",
+        "fearsome": 0,
+        "fireEffect": "smoke",
+        "fireSound": "musket",
+        "hp": 9,
+        "icon": "",
+        "impactEffect": "puff",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 2,
+        "men": 14,
+        "minRange": 2,
+        "morale": 55,
+        "name": "unit-light-infantry",
+        "order": 34,
+        "piercing": 0.7,
+        "prefab": "light-infantry",
+        "radius": 0.3,
+        "range": 46,
+        "ranged": 6.5,
+        "reach": 1.3,
+        "reload": 4,
+        "shot": "bullet",
+        "shotSpeed": 150,
+        "skirmish": true,
+        "spacing": 1.8,
+        "speed": 2.9,
+        "splash": 0,
+        "strikeSound": "clash",
+        "swing": 1.1,
+        "vehicle": false
+      },
+      "machine-guns": {
+        "accuracy": 0.4,
+        "antiCavalry": 1,
+        "armour": 2,
+        "blurb": "blurb-machine-guns",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 4,
+        "cost": 220,
+        "discipline": 0.7,
+        "dodge": 0.3,
+        "era": "era-modern",
+        "fearsome": 0,
+        "fireEffect": "flash",
+        "fireSound": "rifle",
+        "hp": 40,
+        "icon": "",
+        "impactEffect": "puff",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 1.5,
+        "men": 4,
+        "minRange": 2,
+        "morale": 65,
+        "name": "unit-machine-guns",
+        "order": 52,
+        "piercing": 0.5,
+        "prefab": "machine-gun",
+        "radius": 0.6,
+        "range": 65,
+        "ranged": 6,
+        "reach": 1,
+        "reload": 0.45,
+        "shot": "bullet",
+        "shotSpeed": 220,
+        "skirmish": false,
+        "spacing": 3,
+        "speed": 1.6,
+        "splash": 0,
+        "strikeSound": "thud",
+        "swing": 1.2,
+        "vehicle": false
+      },
+      "men-at-arms": {
+        "accuracy": 0.5,
+        "antiCavalry": 1,
+        "armour": 6,
+        "blurb": "blurb-men-at-arms",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 8,
+        "cost": 190,
+        "discipline": 0.75,
+        "dodge": 0,
+        "era": "era-medieval",
+        "fearsome": 0,
+        "fireEffect": "",
+        "fireSound": "",
+        "hp": 15,
+        "icon": "",
+        "impactEffect": "",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 4.2,
+        "men": 16,
+        "minRange": 0,
+        "morale": 80,
+        "name": "unit-men-at-arms",
+        "order": 13,
+        "piercing": 0.4,
+        "prefab": "man-at-arms",
+        "radius": 0.3,
+        "range": 0,
+        "ranged": 0,
+        "reach": 1.5,
+        "reload": 2,
+        "shot": "none",
+        "shotSpeed": 40,
+        "skirmish": false,
+        "spacing": 1.1,
+        "speed": 1.9,
+        "splash": 0,
+        "strikeSound": "clash",
+        "swing": 1.1,
+        "vehicle": false
+      },
+      "mortars": {
+        "accuracy": 0.3,
+        "antiCavalry": 1,
+        "armour": 0,
+        "blurb": "blurb-mortars",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 3,
+        "cost": 200,
+        "discipline": 0.55,
+        "dodge": 0.3,
+        "era": "era-modern",
+        "fearsome": 0,
+        "fireEffect": "cannon-smoke",
+        "fireSound": "cannon",
+        "hp": 30,
+        "icon": "",
+        "impactEffect": "blast",
+        "impactSound": "blast",
+        "lobbed": true,
+        "melee": 1,
+        "men": 3,
+        "minRange": 25,
+        "morale": 55,
+        "name": "unit-mortars",
+        "order": 53,
+        "piercing": 0.9,
+        "prefab": "mortar",
+        "radius": 0.6,
+        "range": 110,
+        "ranged": 22,
+        "reach": 1,
+        "reload": 5,
+        "shot": "shell",
+        "shotSpeed": 45,
+        "skirmish": false,
+        "spacing": 3.5,
+        "speed": 1.6,
+        "splash": 4,
+        "strikeSound": "thud",
+        "swing": 1.5,
         "vehicle": false
       },
       "musketeers": {
@@ -3278,6 +10093,7 @@
         "columns": 10,
         "cost": 150,
         "discipline": 0.65,
+        "dodge": 0,
         "era": "era-napoleonic",
         "fearsome": 0,
         "fireEffect": "smoke",
@@ -3292,7 +10108,7 @@
         "minRange": 2,
         "morale": 60,
         "name": "unit-musketeers",
-        "order": 7,
+        "order": 30,
         "piercing": 0.7,
         "prefab": "musketeer",
         "radius": 0.3,
@@ -3302,6 +10118,7 @@
         "reload": 6,
         "shot": "bullet",
         "shotSpeed": 140,
+        "skirmish": false,
         "spacing": 1.1,
         "speed": 2.2,
         "splash": 0,
@@ -3319,6 +10136,7 @@
         "columns": 8,
         "cost": 120,
         "discipline": 0.6,
+        "dodge": 0,
         "era": "era-renaissance",
         "fearsome": 0,
         "fireEffect": "",
@@ -3333,7 +10151,7 @@
         "minRange": 0,
         "morale": 65,
         "name": "unit-pikemen",
-        "order": 3,
+        "order": 20,
         "piercing": 0,
         "prefab": "pikeman",
         "radius": 0.3,
@@ -3343,6 +10161,7 @@
         "reload": 2,
         "shot": "none",
         "shotSpeed": 40,
+        "skirmish": false,
         "spacing": 1,
         "speed": 1.9,
         "splash": 0,
@@ -3360,6 +10179,7 @@
         "columns": 5,
         "cost": 0,
         "discipline": 0.9,
+        "dodge": 0,
         "era": "era-any",
         "fearsome": 0,
         "fireEffect": "",
@@ -3384,12 +10204,99 @@
         "reload": 2,
         "shot": "none",
         "shotSpeed": 40,
+        "skirmish": false,
         "spacing": 1.8,
         "speed": 6,
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
         "vehicle": false
+      },
+      "rifle-infantry": {
+        "accuracy": 0.42,
+        "antiCavalry": 1,
+        "armour": 0,
+        "blurb": "blurb-rifle-infantry",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 10,
+        "cost": 170,
+        "discipline": 0.65,
+        "dodge": 0,
+        "era": "era-rifle",
+        "fearsome": 0,
+        "fireEffect": "smoke",
+        "fireSound": "musket",
+        "hp": 9,
+        "icon": "",
+        "impactEffect": "puff",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 2.4,
+        "men": 20,
+        "minRange": 2,
+        "morale": 60,
+        "name": "unit-rifle-infantry",
+        "order": 40,
+        "piercing": 0.8,
+        "prefab": "rifle-infantry",
+        "radius": 0.3,
+        "range": 55,
+        "ranged": 8,
+        "reach": 1.4,
+        "reload": 5,
+        "shot": "bullet",
+        "shotSpeed": 160,
+        "skirmish": false,
+        "spacing": 1.1,
+        "speed": 2.4,
+        "splash": 0,
+        "strikeSound": "clash",
+        "swing": 1.1,
+        "vehicle": false
+      },
+      "rifled-guns": {
+        "accuracy": 0.42,
+        "antiCavalry": 1,
+        "armour": 2,
+        "blurb": "blurb-rifled-guns",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 3,
+        "cost": 220,
+        "discipline": 0.55,
+        "dodge": 0.3,
+        "era": "era-rifle",
+        "fearsome": 0,
+        "fireEffect": "cannon-smoke",
+        "fireSound": "cannon",
+        "hp": 40,
+        "icon": "",
+        "impactEffect": "blast",
+        "impactSound": "blast",
+        "lobbed": true,
+        "melee": 1,
+        "men": 3,
+        "minRange": 10,
+        "morale": 55,
+        "name": "unit-rifled-guns",
+        "order": 43,
+        "piercing": 0.85,
+        "prefab": "rifled-gun",
+        "radius": 0.8,
+        "range": 120,
+        "ranged": 16,
+        "reach": 1,
+        "reload": 6,
+        "shot": "ball",
+        "shotSpeed": 90,
+        "skirmish": false,
+        "spacing": 4.5,
+        "speed": 1.3,
+        "splash": 3,
+        "strikeSound": "thud",
+        "swing": 1.5,
+        "vehicle": true
       },
       "riflemen": {
         "accuracy": 0.42,
@@ -3401,6 +10308,7 @@
         "columns": 6,
         "cost": 210,
         "discipline": 0.6,
+        "dodge": 0.35,
         "era": "era-modern",
         "fearsome": 0,
         "fireEffect": "flash",
@@ -3415,7 +10323,7 @@
         "minRange": 2,
         "morale": 55,
         "name": "unit-riflemen",
-        "order": 9,
+        "order": 50,
         "piercing": 0.9,
         "prefab": "rifleman",
         "radius": 0.3,
@@ -3425,11 +10333,98 @@
         "reload": 2.4,
         "shot": "bullet",
         "shotSpeed": 200,
+        "skirmish": false,
         "spacing": 1.6,
         "speed": 2.7,
         "splash": 0,
         "strikeSound": "thud",
         "swing": 1,
+        "vehicle": false
+      },
+      "sharpshooters": {
+        "accuracy": 0.6,
+        "antiCavalry": 1,
+        "armour": 0,
+        "blurb": "blurb-sharpshooters",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 5,
+        "cost": 160,
+        "discipline": 0.55,
+        "dodge": 0.4,
+        "era": "era-rifle",
+        "fearsome": 0,
+        "fireEffect": "flash",
+        "fireSound": "rifle",
+        "hp": 9,
+        "icon": "",
+        "impactEffect": "puff",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 1.8,
+        "men": 10,
+        "minRange": 3,
+        "morale": 50,
+        "name": "unit-sharpshooters",
+        "order": 41,
+        "piercing": 0.85,
+        "prefab": "sharpshooter",
+        "radius": 0.3,
+        "range": 75,
+        "ranged": 9,
+        "reach": 1.2,
+        "reload": 4.5,
+        "shot": "bullet",
+        "shotSpeed": 200,
+        "skirmish": true,
+        "spacing": 2,
+        "speed": 2.6,
+        "splash": 0,
+        "strikeSound": "thud",
+        "swing": 1.1,
+        "vehicle": false
+      },
+      "slingers": {
+        "accuracy": 0.45,
+        "antiCavalry": 1,
+        "armour": 0,
+        "blurb": "blurb-slingers",
+        "cavalry": false,
+        "charge": 1,
+        "columns": 8,
+        "cost": 80,
+        "discipline": 0.3,
+        "dodge": 0.35,
+        "era": "era-ancient",
+        "fearsome": 0,
+        "fireEffect": "",
+        "fireSound": "bow",
+        "hp": 7,
+        "icon": "",
+        "impactEffect": "",
+        "impactSound": "",
+        "lobbed": true,
+        "melee": 1.2,
+        "men": 16,
+        "minRange": 3,
+        "morale": 40,
+        "name": "unit-slingers",
+        "order": 3,
+        "piercing": 0,
+        "prefab": "slinger",
+        "radius": 0.3,
+        "range": 38,
+        "ranged": 2.2,
+        "reach": 0.9,
+        "reload": 1.8,
+        "shot": "stone",
+        "shotSpeed": 34,
+        "skirmish": true,
+        "spacing": 1.5,
+        "speed": 2.9,
+        "splash": 0,
+        "strikeSound": "thud",
+        "swing": 1.2,
         "vehicle": false
       },
       "tanks": {
@@ -3442,6 +10437,7 @@
         "columns": 2,
         "cost": 450,
         "discipline": 0.9,
+        "dodge": 0,
         "era": "era-modern",
         "fearsome": 4,
         "fireEffect": "cannon-smoke",
@@ -3456,7 +10452,7 @@
         "minRange": 3,
         "morale": 90,
         "name": "unit-tanks",
-        "order": 10,
+        "order": 51,
         "piercing": 1,
         "prefab": "tank",
         "radius": 1.4,
@@ -3466,12 +10462,56 @@
         "reload": 5,
         "shot": "shell",
         "shotSpeed": 120,
+        "skirmish": false,
         "spacing": 5,
         "speed": 3.6,
         "splash": 3.2,
         "strikeSound": "thud",
         "swing": 1.5,
         "vehicle": true
+      },
+      "troopers": {
+        "accuracy": 0.38,
+        "antiCavalry": 1,
+        "armour": 0,
+        "blurb": "blurb-troopers",
+        "cavalry": true,
+        "charge": 1.6,
+        "columns": 6,
+        "cost": 180,
+        "discipline": 0.55,
+        "dodge": 0,
+        "era": "era-rifle",
+        "fearsome": 0,
+        "fireEffect": "flash",
+        "fireSound": "rifle",
+        "hp": 14,
+        "icon": "",
+        "impactEffect": "puff",
+        "impactSound": "",
+        "lobbed": false,
+        "melee": 3,
+        "men": 12,
+        "minRange": 2,
+        "morale": 55,
+        "name": "unit-troopers",
+        "order": 42,
+        "piercing": 0.8,
+        "prefab": "trooper",
+        "radius": 0.5,
+        "range": 40,
+        "ranged": 5,
+        "reach": 1.3,
+        "reload": 3,
+        "shot": "bullet",
+        "shotSpeed": 140,
+        "skirmish": false,
+        "spacing": 1.8,
+        "speed": 7.5,
+        "splash": 0,
+        "strikeSound": "clash",
+        "swing": 1,
+        "vehicle": false
       }
     }
   },
@@ -3481,38 +10521,74 @@
       "action-pause": "Pause",
       "action-turn": "Turn the view",
       "action-zoom": "Zoom",
+      "army-allies": "Anglo-Allied army",
+      "army-confederates": "Confederate army",
+      "army-franks": "Franks",
+      "army-french": "French army",
+      "army-normans": "Normans",
+      "army-saxons": "Saxons",
+      "army-umayyads": "Umayyads",
+      "army-union": "Union army",
       "blurb-archers": "Long range and a steady rain of arrows. Weak if anything reaches them.",
       "blurb-cannon": "Three guns. Long range; each ball tears through a crowd. Easy prey up close.",
+      "blurb-crossbowmen": "Slow to load, but a bolt goes through armour, and they shoot flat and true.",
+      "blurb-cuirassiers": "Heavy horse in steel breastplates. Their charge breaks lines that lighter horse cannot.",
+      "blurb-elephants": "Four elephants with towers. They crush and terrify what they reach, but braced spears and missiles goad them.",
+      "blurb-grenadiers": "Picked men of the line: steadier, and harder-hitting with the bayonet, than ordinary musketeers.",
       "blurb-hoplites": "Spearmen behind bronze shields. Steady, and deadly to cavalry.",
+      "blurb-horse-archers": "Fast riders who shoot from the saddle and ride away before anyone can catch them.",
+      "blurb-huscarls": "A household shield wall with long Dane axes that bite through mail. Steady, and they brace against horse.",
       "blurb-hussars": "Fast light cavalry. Ride down archers, guns and anyone who runs.",
       "blurb-iron": "Huge morale boost and fast rallies. Losing them hurts more than most.",
       "blurb-khan": "Men in the aura move 25% faster. Cavalry swing wide to strike the flanks and the shooters.",
       "blurb-knights": "Armoured horsemen. A charge in the flank breaks almost anything. Avoid the spears.",
       "blurb-legionaries": "Heavy infantry with short swords and iron discipline. Best in a straight fight.",
+      "blurb-light-infantry": "Skirmishers in loose order with rifled muskets. They screen the line, shoot far, and fall back from a charge.",
+      "blurb-machine-guns": "Four guns on tripods. A storm of bullets that empties the ground in front of them, but slow to move.",
       "blurb-marshal": "Faster reloads and better aim within the aura. Made for archers, muskets and guns.",
+      "blurb-men-at-arms": "Knights on foot in plate armour with poleaxes. Slow, but the best-armoured men on any field before the gun.",
+      "blurb-mortars": "Shells lobbed high over cover and friends onto crowds far away. Useless up close.",
       "blurb-musketeers": "Slow volleys that pierce armour, and bayonets when it comes to it.",
       "blurb-pikemen": "A hedge of long pikes. No horse will charge it, but they are slow and lightly armoured.",
       "blurb-retinue": "The leader and their mounted guard.",
+      "blurb-rifle-infantry": "The line infantry of the 1860s: the musket's drill, but deadly at half again the range.",
+      "blurb-rifled-guns": "Field guns with rifled barrels: longer reach and truer aim than the smoothbores.",
       "blurb-riflemen": "Accurate, quick to reload and long-ranged. Costly, and few.",
+      "blurb-sharpshooters": "A few marksmen in loose order with telescopic rifles. They hit at ranges no one else can, and keep their distance.",
+      "blurb-slingers": "Cheap skirmishers who pelt the enemy with stones and fall back from anyone who comes close. Hard to hit.",
       "blurb-strategos": "Wide aura. Steadies morale and sharpens aim. Holds the line until the enemy comes.",
       "blurb-tanks": "Two tanks. Almost proof against swords and arrows, and they terrify older troops.",
+      "blurb-troopers": "Fast horsemen with carbines who shoot before they close, then charge with the sabre.",
       "blurb-warlord": "Small aura, but men near them hit 30% harder and march faster. Everyone charges.",
       "common-back": "Back",
       "controls-reset": "Reset to the defaults",
       "controls-title": "Controls",
       "controls-waiting": "Press a key",
+      "era-all": "All",
       "era-ancient": "Ancient",
       "era-any": "Any age",
       "era-medieval": "Medieval",
       "era-modern": "Modern",
       "era-napoleonic": "Napoleonic",
       "era-renaissance": "Renaissance",
+      "era-rifle": "Rifle age",
       "fate-advancing": "Held",
       "fate-block": "Held",
       "fate-destroyed": "Destroyed",
       "fate-engaged": "Held",
+      "fate-held-of": "{held} of {count} held",
       "fate-holding": "Held",
       "fate-routing": "Routed",
+      "fate-withdrawing": "Held",
+      "field-forest": "Skirmish. A clearing ringed by woods that slow men and hide them from shots.",
+      "field-gettysburg": "Grand battle. On the third day Pickett's charge crossed the open fields to the stone wall on Cemetery Ridge. Blue holds the ridge.",
+      "field-hastings": "Grand battle. Harold's shield wall held Senlac Hill for hours against William's knights and archers. Red holds the hill.",
+      "field-meadow": "Skirmish. Open, gently rolling ground with two small woods.",
+      "field-plain": "Grand battle. Open rolling ground, a village in the middle and woods on both wings.",
+      "field-ridge": "Skirmish. Steep hills: shooters on the high ground have the edge.",
+      "field-tours": "Grand battle. The Frankish foot formed a square on a wooded rise and the Umayyad cavalry broke on it all day. Red holds the rise.",
+      "field-valley": "Skirmish. A bowl of low ground between the two armies.",
+      "field-waterloo": "Grand battle. Wellington's line held the ridge and the farms in front of it until the Prussians came. Red holds the ridge; blue attacks.",
       "hud-hint": "",
       "hud-speed": "Speed",
       "hud-time": "{time}",
@@ -3535,17 +10611,24 @@
       "main-story": "Field two armies from any age, press Start, and watch the blocks break into battle.",
       "main-title": "Wargame",
       "map-forest": "Forest clearing",
+      "map-gettysburg": "Gettysburg, 1863",
+      "map-hastings": "Hastings, 1066",
       "map-meadow": "Rolling meadows",
+      "map-plain": "The great plain",
       "map-ridge": "The ridge",
+      "map-tours": "Tours, 732",
       "map-valley": "The basin",
+      "map-waterloo": "Waterloo, 1815",
       "muster-clear": "Clear",
       "muster-cost": "{cost} pts",
       "muster-count": "{count} / {most} regiments",
       "muster-help": "Pick a regiment, then click inside your zone to place it. Drag a block to move it; right-click to remove it.",
+      "muster-historic": "Historic armies",
       "muster-leader": "Leader",
       "muster-map": "Map",
       "muster-men": "{men} men",
       "muster-need": "Both sides need at least one regiment.",
+      "muster-no-history": "This field has no historic armies.",
       "muster-points": "{spent} / {budget} points",
       "muster-random": "Random army",
       "muster-start": "Start battle",
@@ -3564,6 +10647,7 @@
       "refused-unknown": "Unknown unit.",
       "refused-zone": "Place it inside your deployment zone.",
       "result-best": "Best regiment: {side} {unit}, {kills} kills",
+      "result-break": "The beaten army quit the field after {time}.",
       "result-fate": "Fate",
       "result-fled": "Fled",
       "result-hits": "Hit %",
@@ -3602,15 +10686,30 @@
       "title-warlord": "Aggressive",
       "unit-archers": "Longbowmen",
       "unit-cannon": "Field guns",
+      "unit-crossbowmen": "Crossbowmen",
+      "unit-cuirassiers": "Cuirassiers",
+      "unit-elephants": "War elephants",
+      "unit-grenadiers": "Grenadiers",
       "unit-hoplites": "Hoplites",
+      "unit-horse-archers": "Horse archers",
+      "unit-huscarls": "Huscarls",
       "unit-hussars": "Hussars",
       "unit-knights": "Knights",
       "unit-legionaries": "Legionaries",
+      "unit-light-infantry": "Light infantry",
+      "unit-machine-guns": "Machine guns",
+      "unit-men-at-arms": "Men-at-arms",
+      "unit-mortars": "Mortars",
       "unit-musketeers": "Musketeers",
       "unit-pikemen": "Pikemen",
       "unit-retinue": "Retinue",
+      "unit-rifle-infantry": "Rifle-musket infantry",
+      "unit-rifled-guns": "Rifled guns",
       "unit-riflemen": "Riflemen",
-      "unit-tanks": "Tanks"
+      "unit-sharpshooters": "Sharpshooters",
+      "unit-slingers": "Slingers",
+      "unit-tanks": "Tanks",
+      "unit-troopers": "Cavalry troopers"
     }
   }
 }

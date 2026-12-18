@@ -1,0 +1,74 @@
+// Waterloo, 1815: the Allied army along the ridge of Mont-Saint-Jean in the north, with Hougoumont, La Haye Sainte and Papelotte held in front; the French come from La Belle Alliance in the south.
+level "waterloo" {
+    environment background="#bcc4cc" {
+        fog "#bcc4cc" near=260 far=700
+        ambient "#b4b8c4" intensity=1.2
+        sun "#ffe6c8" intensity=1.2 {
+            direction 0.4 -0.9 -0.4
+        }
+    }
+    generate "battlefield" seed=125 size=340 cells=170 height=3 feature=60 octaves=3 roughness=0.45 {
+        colors low="#62803f" high="#aaa070"
+        hill 0 8 radius=30 height=-1.5
+        ridge -145 -50 145 -46 width=36 height=7 flat=0.2
+        ridge -130 70 130 72 width=34 height=5 flat=0.2
+    }
+    spawn "farm" name="hougoumont" {
+        at -88 0 -36
+    }
+    spawn "woods" {
+        at -86 0 -16
+        woodland radius=12
+    }
+    generate "scatter" seed=126 prefab="tree" density=6 spacing=2.6 radius=12 {
+        at -86 0 -16
+    }
+    spawn "orchard" {
+        at -106 0 -30
+        woodland radius=9 cover=0.75 slow=0.85
+    }
+    generate "scatter" seed=127 prefab="fruit-tree" density=4 spacing=4 radius=9 {
+        at -106 0 -30
+    }
+    spawn "farm" name="la-haye-sainte" {
+        at 4 0 -32
+    }
+    spawn "orchard" {
+        at -8 0 -26
+        woodland radius=7 cover=0.75 slow=0.85
+    }
+    generate "scatter" seed=128 prefab="fruit-tree" density=4 spacing=4 radius=7 {
+        at -8 0 -26
+    }
+    spawn "farm" name="papelotte" {
+        at 112 0 -28
+    }
+    spawn "farm" name="la-belle-alliance" {
+        at 10 0 78
+    }
+    spawn "town" {
+        at 0 0 -104
+    }
+    spawn "woods" {
+        at -140 0 -95
+        woodland radius=16
+    }
+    generate "scatter" seed=129 prefab="tree" density=6 spacing=2.6 radius=16 {
+        at -140 0 -95
+    }
+    spawn "woods" {
+        at 140 0 -90
+        woodland radius=16
+    }
+    generate "scatter" seed=130 prefab="tree" density=6 spacing=2.6 radius=16 {
+        at 140 0 -90
+    }
+    spawn "woods" {
+        at 145 0 30
+        woodland radius=12
+    }
+    generate "scatter" seed=131 prefab="tree" density=6 spacing=2.6 radius=12 {
+        at 145 0 30
+    }
+    generate "scatter" seed=132 prefab="rock" density=0.01 spacing=6 radius=160
+}

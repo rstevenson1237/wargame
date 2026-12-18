@@ -15,7 +15,7 @@ export const Regiment = defineComponent('Regiment', {
   type: t.str('').state(),
   /** The leader's id for a leader's retinue, else empty. */
   leader: t.str('').state(),
-  status: t.oneOf('block', 'advancing', 'holding', 'engaged', 'routing', 'destroyed').state(),
+  status: t.oneOf('block', 'advancing', 'holding', 'engaged', 'withdrawing', 'routing', 'destroyed').state(),
   /** Where the block stood, for rematches. */
   deployX: t.num(0).state(),
   deployZ: t.num(0).state(),
@@ -92,14 +92,30 @@ export const Fallen = defineComponent('Fallen', {
   team: t.int(0).state(),
 });
 
-/** Woods: slow going and cover from shots, within `radius` metres. Trees are scattered over it for the look. */
+/**
+ * Cover within `radius` metres: woods, farms, a town. Shots into it hit only `cover` as often, and men in it move
+ * at `slow` of their pace (horse and guns slower still). Trees or buildings are set over it for the look.
+ */
 export const Woodland = defineComponent('Woodland', {
   radius: t.num(8),
+  cover: t.num(0.55),
+  slow: t.num(0.6),
+});
+
+/** Stands on the ground: a level's buildings and walls are set to the terrain's height when the level loads. */
+export const Grounded = defineComponent('Grounded', {
+  /** Metres it sits below the ground, so a building on a slope shows no gap under it. */
+  sink: t.num(0.3),
 });
 
 /** The battle as a whole. */
 export const Battle = defineResource('Battle', {
   phase: t.oneOf('muster', 'battle', 'over').state(),
+  /** The map now loaded: its `battlefield` record says which rules apply. */
+  field: t.str('').state(),
+  /** Each side's strength when the battle began, for the army break. */
+  blueStart: t.num(0).state(),
+  redStart: t.num(0).state(),
   /** The leader each side chose. */
   blueLeader: t.str('').state(),
   redLeader: t.str('').state(),
@@ -107,7 +123,7 @@ export const Battle = defineResource('Battle', {
   time: t.num(0).state(),
   /** 0 blue, 1 red, 2 a draw, -1 none yet. */
   winner: t.int(-1).state(),
-  /** Why it ended: `rout`, `time`. */
+  /** Why it ended: `rout`, `break` (an army quit the field) or `time`. */
   reason: t.str('').state(),
   /** Sim steps per tick: 1, 2 or 4. */
   speed: t.int(1).state(),

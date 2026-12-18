@@ -2,20 +2,27 @@
 
 A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.1.0.
 
-Two armies of geometric blocks from any age, from hoplites to tanks, meet on a terrain map. Press Start, the blocks
+Two armies of geometric blocks from any age, from slingers and war elephants to machine guns and tanks, meet on a
+terrain map. Press Start, the blocks
 break into men, and the battle plays out until one side breaks or time runs out. Then the results show each
 regiment's kills, losses and accuracy.
 
 ## How to play
 
 - **Muster.** Pick Blue or Red, choose a leader, then pick a regiment and click inside that side's zone to place it.
-  Drag a block to move it; right-click to remove it. Each side has 1500 points and up to 10 regiments.
+  Drag a block to move it; right-click to remove it. Each side has 1500 points and up to 10 regiments on the small
+  fields, and 4500 points and up to 30 regiments on the grand fields.
+- **Troops.** 25 regiment types in six eras. The era chips above the list filter it (Ancient to Modern, or All).
+- **Grand battles.** Plain, Tours, Hastings, Waterloo and Gettysburg are 300 m fields with hills, ridges, farms, walls
+  and towns that give cover. The historic fields have a **Historic armies** button that sets up both sides as they
+  stood. A grand battle ends when one army falls below a fifth of its starting strength, routs, or time runs out.
 - **Leaders** give their aura and a doctrine: steady, aggressive, flanking, firepower or unbreakable.
 - **Start battle.** Watch at 1x, 2x or 4x speed. WASD pans, Q/E turn, the wheel zooms.
 - **Results.** Rematch with the same armies, start a new battle, or look over the field.
 
 Both sides start with a random army: press Clear to build your own. Add `?map=ridge` to start on another map
-(meadow, ridge, forest, valley).
+(meadow, ridge, forest, valley, plain, tours, hastings, waterloo, gettysburg). Historic fields open with their
+historic armies; add `&armies=random` for random ones.
 The design is in `docs/PLAN.md`.
 
 Needs Node 22.18 or later.

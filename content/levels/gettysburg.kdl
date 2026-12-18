@@ -1,0 +1,125 @@
+// Gettysburg, 1863: the Union army holds Cemetery Ridge in the south, from Cemetery Hill to the Round Tops, behind a stone wall; the Confederates wait on wooded Seminary Ridge in the north.
+level "gettysburg" {
+    environment background="#b4c8dc" {
+        fog "#b4c8dc" near=260 far=700
+        ambient "#b4bccc" intensity=1.2
+        sun "#fff0d0" intensity=1.35 {
+            direction -0.45 -1 -0.3
+        }
+    }
+    generate "battlefield" seed=133 size=340 cells=170 height=3 feature=60 octaves=3 roughness=0.45 {
+        colors low="#64823e" high="#b0a674"
+        hill -132 52 radius=30 height=10 flat=0.2
+        hill 118 58 radius=24 height=14
+        hill 140 82 radius=28 height=20
+        ridge -120 46 95 50 width=30 height=6 flat=0.2
+        ridge -150 -58 150 -62 width=34 height=6 flat=0.25
+    }
+    spawn "stone-wall" {
+        at -108 0 36
+    }
+    spawn "stone-wall" {
+        at -94 0 36
+    }
+    spawn "stone-wall" {
+        at -80 0 36
+    }
+    spawn "stone-wall" {
+        at -66 0 36
+    }
+    spawn "stone-wall" {
+        at -52 0 36
+    }
+    spawn "stone-wall" {
+        at -38 0 36
+    }
+    spawn "stone-wall" {
+        at -24 0 36
+    }
+    spawn "stone-wall" {
+        at -10 0 36
+    }
+    spawn "stone-wall" {
+        at 4 0 36
+    }
+    spawn "stone-wall" {
+        at 18 0 36
+    }
+    spawn "stone-wall" {
+        at 32 0 36
+    }
+    spawn "stone-wall" {
+        at 46 0 36
+    }
+    spawn "stone-wall" {
+        at 60 0 36
+    }
+    spawn "stone-wall" {
+        at 74 0 36
+    }
+    spawn "stone-wall" {
+        at 88 0 36
+    }
+    spawn "woods" {
+        at -60 0 -66
+        woodland radius=18
+    }
+    generate "scatter" seed=134 prefab="tree" density=6 spacing=2.6 radius=18 {
+        at -60 0 -66
+    }
+    spawn "woods" {
+        at 0 0 -70
+        woodland radius=20
+    }
+    generate "scatter" seed=135 prefab="tree" density=6 spacing=2.6 radius=20 {
+        at 0 0 -70
+    }
+    spawn "woods" {
+        at 65 0 -68
+        woodland radius=18
+    }
+    generate "scatter" seed=136 prefab="tree" density=6 spacing=2.6 radius=18 {
+        at 65 0 -68
+    }
+    spawn "woods" {
+        at 125 0 -60
+        woodland radius=16
+    }
+    generate "scatter" seed=137 prefab="tree" density=6 spacing=2.6 radius=16 {
+        at 125 0 -60
+    }
+    spawn "woods" {
+        at 140 0 82
+        woodland radius=20
+    }
+    generate "scatter" seed=138 prefab="tree" density=5 spacing=2.6 radius=20 {
+        at 140 0 82
+    }
+    spawn "woods" {
+        at 118 0 60
+        woodland radius=10
+    }
+    generate "scatter" seed=139 prefab="tree" density=4 spacing=2.6 radius=10 {
+        at 118 0 60
+    }
+    generate "scatter" seed=140 prefab="rock" density=0.4 spacing=6 radius=14 {
+        at 104 0 70
+    }
+    spawn "orchard" {
+        at 70 0 -8
+        woodland radius=12 cover=0.75 slow=0.85
+    }
+    generate "scatter" seed=141 prefab="fruit-tree" density=4 spacing=4 radius=12 {
+        at 70 0 -8
+    }
+    spawn "farm" name="codori" {
+        at -10 0 -6
+    }
+    spawn "town" {
+        at -140 0 100
+    }
+    spawn "church" {
+        at -116 0 92
+    }
+    generate "scatter" seed=142 prefab="rock" density=0.012 spacing=6 radius=160
+}

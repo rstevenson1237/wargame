@@ -1,0 +1,789 @@
+// The troop types added for grand battles, era by era. See army.kdl for the first ten.
+
+// Ancient.
+
+// A slinger: bare-headed, a pouch of stones and a sling.
+prefab "slinger" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.42 1.3 0.42
+    }
+    child "head" {
+        shape "sphere" color="#d6ae86" batch=#true cast-shadow=#false {
+            size 0.3 0.3 0.3
+        }
+        transform {
+            position 0 1.28 0
+        }
+    }
+    child "pouch" {
+        shape "box" color="#6e4e30" batch=#true cast-shadow=#false {
+            size 0.22 0.22 0.14
+        }
+        transform {
+            position -0.22 0.7 0.12
+        }
+    }
+    child "sling" {
+        shape "cylinder" color="#d8ccb0" batch=#true cast-shadow=#false {
+            size 0.03 0.8 0.03
+        }
+        transform {
+            position 0.25 1.1 0.05
+            rotation 0 0 -35
+        }
+    }
+}
+
+// A war elephant with a tower on its back. The body takes its side's colour, as a caparison.
+prefab "elephant" {
+    shape "box" color="#808080" batch=#true {
+        size 1.7 2.0 3.0
+    }
+    child "head" {
+        shape "box" color="#8e8a86" batch=#true {
+            size 1.2 1.2 1.0
+        }
+        transform {
+            position 0 1.3 1.7
+        }
+    }
+    child "trunk" {
+        shape "cylinder" color="#8e8a86" batch=#true cast-shadow=#false {
+            size 0.32 1.7 0.32
+        }
+        transform {
+            position 0 0.1 2.3
+        }
+    }
+    child "tusk-left" {
+        shape "cone" color="#efe6cc" batch=#true cast-shadow=#false {
+            size 0.14 0.9 0.14
+        }
+        transform {
+            position -0.35 1.0 2.25
+            rotation 100 0 0
+        }
+    }
+    child "tusk-right" {
+        shape "cone" color="#efe6cc" batch=#true cast-shadow=#false {
+            size 0.14 0.9 0.14
+        }
+        transform {
+            position 0.35 1.0 2.25
+            rotation 100 0 0
+        }
+    }
+    child "ear-left" {
+        shape "box" color="#8e8a86" batch=#true cast-shadow=#false {
+            size 0.12 1.0 0.8
+        }
+        transform {
+            position -0.75 1.4 1.5
+        }
+    }
+    child "ear-right" {
+        shape "box" color="#8e8a86" batch=#true cast-shadow=#false {
+            size 0.12 1.0 0.8
+        }
+        transform {
+            position 0.75 1.4 1.5
+        }
+    }
+    child "tower" {
+        shape "box" color="#7a5a38" batch=#true {
+            size 1.3 0.8 1.3
+        }
+        transform {
+            position 0 2.0 -0.3
+        }
+    }
+    child "rider" {
+        shape "cylinder" color="#d8ccb0" batch=#true cast-shadow=#false {
+            size 0.4 0.8 0.4
+        }
+        transform {
+            position 0 2.8 -0.3
+        }
+    }
+    child "spear" {
+        shape "cylinder" color="#7a5a38" batch=#true cast-shadow=#false {
+            size 0.05 2.4 0.05
+        }
+        transform {
+            position 0.4 2.5 -0.3
+            rotation 20 0 0
+        }
+    }
+}
+
+// Medieval.
+
+// A huscarl: mail, a conical helm, a round shield and a long Dane axe.
+prefab "huscarl" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.5 1.45 0.5
+    }
+    child "helm" {
+        shape "cone" color="#6a6e76" batch=#true cast-shadow=#false {
+            size 0.4 0.5 0.4
+        }
+        transform {
+            position 0 1.32 0
+        }
+    }
+    child "shield" {
+        shape "cylinder" color="#a8402c" batch=#true cast-shadow=#false {
+            size 0.85 0.08 0.85
+        }
+        transform {
+            position 0 0.85 0.27
+            rotation 90 0 0
+        }
+    }
+    child "haft" {
+        shape "cylinder" color="#7a5a38" batch=#true cast-shadow=#false {
+            size 0.06 1.9 0.06
+        }
+        transform {
+            position 0.32 0.3 0.05
+        }
+    }
+    child "axe" {
+        shape "box" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.05 0.35 0.3
+        }
+        transform {
+            position 0.32 1.95 0.16
+        }
+    }
+}
+
+// A man-at-arms on foot: plate armour under a tabard, a visored helm and a poleaxe.
+prefab "man-at-arms" {
+    shape "box" color="#808080" batch=#true {
+        size 0.52 1.45 0.42
+    }
+    child "helm" {
+        shape "cylinder" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.36 0.42 0.36
+        }
+        transform {
+            position 0 1.38 0
+        }
+    }
+    child "visor" {
+        shape "box" color="#2a2a2e" batch=#true cast-shadow=#false {
+            size 0.3 0.12 0.08
+        }
+        transform {
+            position 0 1.55 0.17
+        }
+    }
+    child "pauldrons" {
+        shape "box" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.66 0.16 0.4
+        }
+        transform {
+            position 0 1.22 0
+        }
+    }
+    child "poleaxe" {
+        shape "cylinder" color="#7a5a38" batch=#true cast-shadow=#false {
+            size 0.06 2.1 0.06
+        }
+        transform {
+            position 0.33 0.2 0.12
+        }
+    }
+    child "blade" {
+        shape "box" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.05 0.4 0.24
+        }
+        transform {
+            position 0.33 2.15 0.2
+        }
+    }
+}
+
+// A crossbowman: a kettle hat, a padded coat and a heavy crossbow.
+prefab "crossbowman" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.46 1.4 0.46
+    }
+    child "brim" {
+        shape "cylinder" color="#6a6e76" batch=#true cast-shadow=#false {
+            size 0.6 0.06 0.6
+        }
+        transform {
+            position 0 1.36 0
+        }
+    }
+    child "crown" {
+        shape "cylinder" color="#6a6e76" batch=#true cast-shadow=#false {
+            size 0.34 0.24 0.34
+        }
+        transform {
+            position 0 1.4 0
+        }
+    }
+    child "stock" {
+        shape "box" color="#7a5a38" batch=#true cast-shadow=#false {
+            size 0.08 0.08 0.8
+        }
+        transform {
+            position 0.15 1.0 0.35
+        }
+    }
+    child "bow" {
+        shape "box" color="#2a2a2e" batch=#true cast-shadow=#false {
+            size 0.7 0.05 0.05
+        }
+        transform {
+            position 0.15 1.04 0.7
+        }
+    }
+    child "pavise" {
+        shape "box" color="#b08a50" batch=#true cast-shadow=#false {
+            size 0.5 0.9 0.06
+        }
+        transform {
+            position -0.2 0.2 -0.3
+        }
+    }
+}
+
+// A horse archer of the steppe: a fast horse, a fur cap and a short bow.
+prefab "horse-archer" {
+    shape "box" color="#808080" batch=#true {
+        size 0.68 1.0 1.75
+    }
+    child "head" {
+        shape "box" color="#8a6a40" batch=#true cast-shadow=#false {
+            size 0.32 0.5 0.6
+        }
+        transform {
+            position 0 0.95 0.9750000000000001
+        }
+    }
+    child "tail" {
+        shape "box" color="#8a6a40" batch=#true cast-shadow=#false {
+            size 0.12 0.5 0.12
+        }
+        transform {
+            position 0 0.5 -0.925
+        }
+    }
+    child "rider" {
+        shape "cylinder" color="#d8ccb0" batch=#true {
+            size 0.44 0.9 0.44
+        }
+        transform {
+            position 0 1.0 -0.1
+        }
+    }
+    child "cap" {
+        shape "cone" color="#5a4030" batch=#true cast-shadow=#false {
+            size 0.38 0.42 0.38
+        }
+        transform {
+            position 0 1.88 -0.1
+        }
+    }
+    child "bow" {
+        shape "cylinder" color="#7a5a38" batch=#true cast-shadow=#false {
+            size 0.05 1.0 0.05
+        }
+        transform {
+            position 0.32 1.45 0.15
+            rotation 0 0 15
+        }
+    }
+    child "quiver" {
+        shape "cylinder" color="#6e4e30" batch=#true cast-shadow=#false {
+            size 0.14 0.5 0.14
+        }
+        transform {
+            position -0.3 1.1 -0.35
+            rotation 20 0 0
+        }
+    }
+}
+
+// Napoleonic.
+
+// A grenadier: the tallest men of the line in bearskin caps, with white cross belts.
+prefab "grenadier" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.48 1.5 0.48
+    }
+    child "belts" {
+        shape "box" color="#ece6d6" batch=#true cast-shadow=#false {
+            size 0.5 0.12 0.5
+        }
+        transform {
+            position 0 0.98 0
+        }
+    }
+    child "belt-up" {
+        shape "box" color="#ece6d6" batch=#true cast-shadow=#false {
+            size 0.5 0.5 0.1
+        }
+        transform {
+            position 0 0.75 0.21
+            rotation 0 0 40
+        }
+    }
+    child "bearskin" {
+        shape "cylinder" color="#1e1e24" batch=#true cast-shadow=#false {
+            size 0.4 0.62 0.4
+        }
+        transform {
+            position 0 1.45 0
+        }
+    }
+    child "musket" {
+        shape "cylinder" color="#3a3026" batch=#true cast-shadow=#false {
+            size 0.05 1.55 0.05
+        }
+        transform {
+            position 0.28 0.35 0.08
+        }
+    }
+    child "bayonet" {
+        shape "cylinder" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.03 0.4 0.03
+        }
+        transform {
+            position 0.28 1.9 0.08
+        }
+    }
+}
+
+// A light infantryman: a skirmisher in a short shako with a rifled musket, fighting in loose order.
+prefab "light-infantry" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.42 1.4 0.42
+    }
+    child "belt" {
+        shape "box" color="#2a2a22" batch=#true cast-shadow=#false {
+            size 0.44 0.1 0.44
+        }
+        transform {
+            position 0 0.9 0
+        }
+    }
+    child "shako" {
+        shape "cylinder" color="#26302a" batch=#true cast-shadow=#false {
+            size 0.34 0.32 0.34
+        }
+        transform {
+            position 0 1.4 0
+        }
+    }
+    child "plume" {
+        shape "cylinder" color="#3c8a3c" batch=#true cast-shadow=#false {
+            size 0.06 0.22 0.06
+        }
+        transform {
+            position 0 1.7 0.1
+        }
+    }
+    child "rifle" {
+        shape "cylinder" color="#3a3026" batch=#true cast-shadow=#false {
+            size 0.05 1.3 0.05
+        }
+        transform {
+            position 0.25 0.4 0.1
+        }
+    }
+}
+
+// A cuirassier: heavy cavalry with a steel breastplate, a crested helmet and a straight sword.
+prefab "cuirassier" {
+    shape "box" color="#808080" batch=#true {
+        size 0.8 1.1 1.95
+    }
+    child "head" {
+        shape "box" color="#3a2a20" batch=#true cast-shadow=#false {
+            size 0.32 0.5 0.6
+        }
+        transform {
+            position 0 0.95 0.9750000000000001
+        }
+    }
+    child "tail" {
+        shape "box" color="#3a2a20" batch=#true cast-shadow=#false {
+            size 0.12 0.5 0.12
+        }
+        transform {
+            position 0 0.5 -0.925
+        }
+    }
+    child "rider" {
+        shape "cylinder" color="#26304a" batch=#true {
+            size 0.48 0.95 0.48
+        }
+        transform {
+            position 0 1.1 -0.15
+        }
+    }
+    child "cuirass" {
+        shape "cylinder" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.52 0.5 0.52
+        }
+        transform {
+            position 0 1.45 -0.15
+        }
+    }
+    child "helmet" {
+        shape "sphere" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.36 0.36 0.36
+        }
+        transform {
+            position 0 2.05 -0.15
+        }
+    }
+    child "crest" {
+        shape "box" color="#1e1e24" batch=#true cast-shadow=#false {
+            size 0.06 0.26 0.4
+        }
+        transform {
+            position 0 2.18 -0.2
+        }
+    }
+    child "sword" {
+        shape "cylinder" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.05 1.1 0.05
+        }
+        transform {
+            position 0.34 1.65 0.15
+            rotation 35 0 0
+        }
+    }
+}
+
+// The rifle age: the 1860s.
+
+// A rifle-musket infantryman: a kepi, a bedroll over the shoulder and a long rifle with its bayonet.
+prefab "rifle-infantry" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.44 1.45 0.44
+    }
+    child "kepi" {
+        shape "cylinder" color="#2c3448" batch=#true cast-shadow=#false {
+            size 0.32 0.26 0.32
+        }
+        transform {
+            position 0 1.4 -0.03
+        }
+    }
+    child "visor" {
+        shape "box" color="#1e1e24" batch=#true cast-shadow=#false {
+            size 0.28 0.04 0.14
+        }
+        transform {
+            position 0 1.42 0.17
+        }
+    }
+    child "bedroll" {
+        shape "cylinder" color="#8a7a60" batch=#true cast-shadow=#false {
+            size 0.16 0.6 0.16
+        }
+        transform {
+            position 0 1.1 -0.18
+            rotation 0 0 70
+        }
+    }
+    child "rifle" {
+        shape "cylinder" color="#3a3026" batch=#true cast-shadow=#false {
+            size 0.05 1.6 0.05
+        }
+        transform {
+            position 0.27 0.3 0.1
+        }
+    }
+    child "bayonet" {
+        shape "cylinder" color="#b8bec8" batch=#true cast-shadow=#false {
+            size 0.03 0.35 0.03
+        }
+        transform {
+            position 0.27 1.9 0.1
+        }
+    }
+}
+
+// A sharpshooter: a slouch hat and a long rifle with a telescope, picking off officers from far away.
+prefab "sharpshooter" {
+    shape "cylinder" color="#808080" batch=#true {
+        size 0.42 1.4 0.42
+    }
+    child "brim" {
+        shape "cylinder" color="#4a4030" batch=#true cast-shadow=#false {
+            size 0.62 0.05 0.62
+        }
+        transform {
+            position 0 1.38 0
+        }
+    }
+    child "crown" {
+        shape "cylinder" color="#4a4030" batch=#true cast-shadow=#false {
+            size 0.34 0.2 0.34
+        }
+        transform {
+            position 0 1.4 0
+        }
+    }
+    child "rifle" {
+        shape "cylinder" color="#3a3026" batch=#true cast-shadow=#false {
+            size 0.05 1.7 0.05
+        }
+        transform {
+            position 0.25 0.3 0.1
+        }
+    }
+    child "scope" {
+        shape "cylinder" color="#c8a050" batch=#true cast-shadow=#false {
+            size 0.06 0.4 0.06
+        }
+        transform {
+            position 0.25 1.65 0.16
+        }
+    }
+}
+
+// A cavalry trooper of the 1860s: a slouch hat, a carbine and a sabre.
+prefab "trooper" {
+    shape "box" color="#808080" batch=#true {
+        size 0.7 1.0 1.8
+    }
+    child "head" {
+        shape "box" color="#6a4a2e" batch=#true cast-shadow=#false {
+            size 0.32 0.5 0.6
+        }
+        transform {
+            position 0 0.95 0.9750000000000001
+        }
+    }
+    child "tail" {
+        shape "box" color="#6a4a2e" batch=#true cast-shadow=#false {
+            size 0.12 0.5 0.12
+        }
+        transform {
+            position 0 0.5 -0.925
+        }
+    }
+    child "rider" {
+        shape "cylinder" color="#2c3448" batch=#true {
+            size 0.44 0.92 0.44
+        }
+        transform {
+            position 0 1.0 -0.12
+        }
+    }
+    child "brim" {
+        shape "cylinder" color="#3a3428" batch=#true cast-shadow=#false {
+            size 0.58 0.05 0.58
+        }
+        transform {
+            position 0 1.88 -0.12
+        }
+    }
+    child "crown" {
+        shape "cylinder" color="#3a3428" batch=#true cast-shadow=#false {
+            size 0.32 0.2 0.32
+        }
+        transform {
+            position 0 1.9 -0.12
+        }
+    }
+    child "carbine" {
+        shape "cylinder" color="#3a3026" batch=#true cast-shadow=#false {
+            size 0.05 0.9 0.05
+        }
+        transform {
+            position 0.32 1.25 0.05
+            rotation 20 0 0
+        }
+    }
+}
+
+// A rifled field gun: a longer, thinner barrel than the smoothbores, and a limber behind.
+prefab "rifled-gun" {
+    shape "box" color="#808080" batch=#true {
+        size 0.85 0.45 1.5
+    }
+    child "barrel" {
+        shape "cylinder" color="#3a4048" batch=#true {
+            size 0.24 2.5 0.24
+        }
+        transform {
+            position 0 0.6 -0.5
+            rotation 82 0 0
+        }
+    }
+    child "wheel-left" {
+        shape "cylinder" color="#7a5a38" batch=#true cast-shadow=#false {
+            size 1.05 0.12 1.05
+        }
+        transform {
+            position -0.43 0.52 0
+            rotation 0 0 90
+        }
+    }
+    child "wheel-right" {
+        shape "cylinder" color="#7a5a38" batch=#true cast-shadow=#false {
+            size 1.05 0.12 1.05
+        }
+        transform {
+            position 0.55 0.52 0
+            rotation 0 0 90
+        }
+    }
+    child "limber" {
+        shape "box" color="#4a5a3a" batch=#true {
+            size 0.9 0.6 0.8
+        }
+        transform {
+            position 0 0.1 -2.0
+        }
+    }
+    child "gunner" {
+        shape "cylinder" color="#2c3448" batch=#true {
+            size 0.42 1.4 0.42
+        }
+        transform {
+            position 0.9 0 -0.9
+        }
+    }
+    child "kepi" {
+        shape "cylinder" color="#2c3448" batch=#true cast-shadow=#false {
+            size 0.3 0.24 0.3
+        }
+        transform {
+            position 0.9 1.38 -0.9
+        }
+    }
+}
+
+// Modern.
+
+// A machine-gun team: the gun on its tripod behind sandbags, a gunner crouched at it.
+prefab "machine-gun" {
+    shape "box" color="#808080" batch=#true {
+        size 1.4 0.55 0.5
+    }
+    child "gun" {
+        shape "box" color="#2a2a2e" batch=#true {
+            size 0.18 0.2 1.0
+        }
+        transform {
+            position 0 0.75 0.45
+        }
+    }
+    child "barrel" {
+        shape "cylinder" color="#2a2a2e" batch=#true cast-shadow=#false {
+            size 0.07 0.7 0.07
+        }
+        transform {
+            position 0 0.85 1.1
+            rotation 90 0 0
+        }
+    }
+    child "tripod" {
+        shape "cylinder" color="#6a6e76" batch=#true cast-shadow=#false {
+            size 0.06 0.8 0.06
+        }
+        transform {
+            position 0 0.0 0.6
+            rotation -25 0 0
+        }
+    }
+    child "gunner" {
+        shape "box" color="#4f5a3a" batch=#true {
+            size 0.46 0.9 0.5
+        }
+        transform {
+            position 0 0 -0.35
+        }
+    }
+    child "helmet" {
+        shape "sphere" color="#4f5a3a" batch=#true cast-shadow=#false {
+            size 0.38 0.22 0.4
+        }
+        transform {
+            position 0 0.88 -0.3
+        }
+    }
+    child "loader" {
+        shape "box" color="#4f5a3a" batch=#true cast-shadow=#false {
+            size 0.44 0.8 0.46
+        }
+        transform {
+            position 0.7 0 -0.6
+        }
+    }
+    child "loader-helmet" {
+        shape "sphere" color="#4f5a3a" batch=#true cast-shadow=#false {
+            size 0.36 0.2 0.38
+        }
+        transform {
+            position 0.7 0.78 -0.6
+        }
+    }
+}
+
+// A mortar team: a short tube on a baseplate, lobbing shells high over cover.
+prefab "mortar" {
+    shape "box" color="#808080" batch=#true {
+        size 1.0 0.12 1.0
+    }
+    child "tube" {
+        shape "cylinder" color="#2a2a2e" batch=#true {
+            size 0.22 1.2 0.22
+        }
+        transform {
+            position 0 0.1 0.1
+            rotation 40 0 0
+        }
+    }
+    child "bipod" {
+        shape "cylinder" color="#6a6e76" batch=#true cast-shadow=#false {
+            size 0.05 0.75 0.05
+        }
+        transform {
+            position 0 0.05 0.6
+            rotation -20 0 0
+        }
+    }
+    child "crew" {
+        shape "box" color="#4f5a3a" batch=#true {
+            size 0.46 1.1 0.5
+        }
+        transform {
+            position 0.65 0 -0.4
+        }
+    }
+    child "helmet" {
+        shape "sphere" color="#4f5a3a" batch=#true cast-shadow=#false {
+            size 0.38 0.22 0.4
+        }
+        transform {
+            position 0.65 1.08 -0.4
+        }
+    }
+    child "shells" {
+        shape "box" color="#5a5a40" batch=#true cast-shadow=#false {
+            size 0.5 0.3 0.35
+        }
+        transform {
+            position -0.6 0 -0.4
+        }
+    }
+}
+
+// A sling stone in flight.
+prefab "shot-stone" {
+    shape "sphere" color="#a09a90" batch=#true cast-shadow=#false {
+        size 0.14 0.14 0.14
+    }
+}
