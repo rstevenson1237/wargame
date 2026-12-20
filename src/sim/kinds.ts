@@ -67,30 +67,91 @@ export const UnitType = defineKind('unit-type', {
   cost: t.int(100),
 });
 
-/** A leader: their own retinue on the field, an aura that lifts nearby regiments, and a way of fighting. */
+/**
+ * A commander: a named general, from history or imagined, who leads one side. What they do comes from their traits
+ * (`trait` records); the record itself gives only who they are, their retinue and how far their presence reaches.
+ * A `rolled` record is the base of an imagined commander rolled at the muster: the roll brings the name and traits.
+ */
 export const Leader = defineKind('leader', {
+  /** Text ids: the commander's name, the epithet under it and a line about them. */
   name: t.str(''),
   title: t.str(''),
   blurb: t.str(''),
+  /** The age they fought in (a text id, as a unit type's `era`), for the muster panel's filter. */
+  era: t.str(''),
   order: t.int(0),
-  /** The leader's own figure; the rest of the retinue are `retinue` soldiers. */
+  /** The commander's own figure; the rest of the retinue are `retinue` soldiers. */
   prefab: t.ref('prefab', ''),
   retinue: t.ref('unit-type', ''),
-  /** Metres from the leader that the aura reaches. */
+  /** Metres from the commander that their aura reaches, before traits. */
   aura: t.num(20),
-  /** Added to morale, and morale regained a second, inside the aura. */
+  /** Morale every regiment of the army loses when the commander falls, before traits. */
+  loss: t.num(25),
+  /** What any commander's presence gives the men inside the aura: morale, and morale regained a second. */
+  morale: t.num(8),
+  rally: t.num(1),
+  /** Their traits: at most one `plan` or `style`, which sets how the army fights, and the rest. */
+  traits: t.list(t.ref('trait', '')),
+  /** The base of a rolled commander: not in the list, and its name and traits come with the roll. */
+  rolled: t.bool(false),
+});
+
+/**
+ * A commander's trait. Each one touches the troops it `applies` to, either inside the commander's aura or across the
+ * whole army (`within`), and some change how the commander sends the captains in (`plan`, `doctrine`) and what
+ * happens when a captain falls. Additive fields add across traits, multipliers multiply.
+ */
+export const Trait = defineKind('trait', {
+  /** Text ids: the trait's name and a line on what it does. */
+  name: t.str(''),
+  blurb: t.str(''),
+  order: t.int(0),
+  /** Its kind, for the muster panel and for rolling a commander: a plan or a style sets how the army fights, and a
+   * commander has one of them at most; presence works in the aura; army across the army; captains on the officers. */
+  group: t.oneOf('plan', 'style', 'presence', 'army', 'captains'),
+  /** Where its effects on the troops reach: the commander's aura, or the whole army. */
+  within: t.oneOf('aura', 'army'),
+  /** Which troops: everyone, foot, horse, guns (lobbed fire), armour (machines that close), shooters (foot and horse
+   * with a shot that is not lobbed), fighters (no shot at all) or mobile (horse and armour). */
+  applies: t.oneOf('all', 'foot', 'horse', 'guns', 'armour', 'shooters', 'fighters', 'mobile'),
+  /** Added to the troops' morale, to morale regained a second, to the chance to hit, and to their discipline. */
   morale: t.num(0),
   rally: t.num(0),
-  /** Multipliers inside the aura. */
+  accuracy: t.num(0),
+  discipline: t.num(0),
+  /** Multipliers of the troops' blows, seconds between shots, pace, and the weight of a charge. */
   melee: t.num(1),
   reload: t.num(1),
   speed: t.num(1),
-  /** Added to the chance to hit inside the aura. */
-  accuracy: t.num(0),
-  /** Morale every regiment of the army loses when the leader falls. */
-  loss: t.num(25),
-  /** How the army fights: hold for the enemy, go straight in, or send the horse round the flanks. */
-  doctrine: t.oneOf('steady', 'aggressive', 'flanking'),
+  charge: t.num(1),
+  /** Metres added to the aura, morale added to what the army loses if the commander falls, and a share added to
+   * the points the army may spend. */
+  aura: t.num(0),
+  loss: t.num(0),
+  budget: t.num(0),
+  /** Morale a second that enemy regiments inside the commander's aura lose. */
+  fear: t.num(0),
+  /** Multiplier of the morale the army's regiments lose to their own losses and to friends breaking nearby. */
+  shock: t.num(1),
+  /** The orders the commander gives the captains who have none at the start of the battle (see `issueOrders` in
+   * command.ts), and the army's way of fighting. */
+  plan: t.oneOf('none', 'assault', 'envelop', 'concentrate', 'broad-front', 'defend', 'oblique'),
+  doctrine: t.oneOf('none', 'steady', 'aggressive', 'flanking'),
+  /** Horse and armour ride down men who break, instead of letting them go. */
+  pursuit: t.bool(false),
+  /** Times in each regiment a fallen captain's place is taken, so the goal is kept. */
+  lieutenants: t.int(0),
+  /** Multipliers of the morale a regiment loses when its captain falls, and of the seconds a steady army waits. */
+  captainShock: t.num(1),
+  steadyWait: t.num(1),
+});
+
+/** The parts imagined commanders' names are rolled from: given names, family names and epithets. */
+export const NamePool = defineKind('name-pool', {
+  given: t.list(t.str('')),
+  family: t.list(t.str('')),
+  /** Text ids of epithets: "the Bold". */
+  epithets: t.list(t.str('')),
 });
 
 /**
@@ -191,6 +252,9 @@ export const Rules = defineKind('rules', {
   aimlessReach: t.num(12),
   /** Metres from its goal's point at which a regiment counts as there. */
   arrive: t.num(4),
+  /** A commander's own orders to hold lapse, and the army advances, once the enemy's strength still fighting falls
+   * below this share of the army's own. */
+  generalAdvance: t.num(0.6),
 });
 
 /**

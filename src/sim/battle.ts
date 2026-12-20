@@ -12,13 +12,14 @@ import { Shape } from 'display-engine/scene';
 import { EffectRequested } from 'display-engine/effects/sim';
 import { SoundRequested } from 'display-engine/audio';
 import {
-  Battle, BattleBegun, BattleOver, Begin, CaptainFell, Destroyed, Fallen, GoalReached, LeaderFell, Rallied, Regiment,
-  Routed, SetSpeed, Shell, Soldier,
+  Battle, BattleBegun, BattleOver, Begin, CaptainFell, CaptainPromoted, Destroyed, Fallen, GeneralAdvance, GoalReached, LeaderFell, OrdersGiven,
+  Rallied, Regiment, Routed, SetSpeed, Shell, Soldier,
 } from './components.ts';
 import {
-  captainSlot, dropChildren, facingOf, footprint, goalOf, groundY, leaderOf, rulesOf, unitOf, type LeaderData,
-  type RulesData, type UnitData,
+  captainSlot, dropChildren, facingOf, footprint, goalOf, groundY, leaderOf, rulesOf, unitOf, type RulesData,
+  type UnitData,
 } from './muster.ts';
+import { commandOf, issueOrders } from './command.ts';
 import {
   canSee, forgetGround, groundOf, mobilityOf, type Mobility, pushOutOfBoxes, wallCover, type Footing, type GroundMap,
 } from './ground.ts';
@@ -39,6 +40,8 @@ export const BattleCache = defineResource('BattleCache', () => ({
   bodies: new SpatialHash(1.5),
   /** How many shooters of each regiment had an enemy in sight this step. */
   sighted: new Map<Entity, number>(),
+  /** Each side's strength still fighting (see `strengthOf`), as tallied this step. */
+  strength: [0, 0],
 }));
 
 /** A formation place, from the front left, as an offset from the anchor of a block facing `facing`. */
@@ -56,11 +59,9 @@ export function slotOffset(u: UnitData, slot: number, facing: number, out = { x:
 const fighting = (r: RegimentData): boolean => r.status !== 'routing' && r.status !== 'destroyed' && r.status !== 'block';
 const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
 
-function leaderFor(world: World, team: number): LeaderData | undefined {
-  const b = world.resource(Battle);
-  const id = team === 0 ? b.blueLeader : b.redLeader;
-  return id === '' ? undefined : leaderOf(world, id);
-}
+/** The commander's bonuses for a regiment's men, inside the aura or out of it. */
+const modsOf = (world: World, r: { team: number; type: string; inspired: boolean }) =>
+  commandOf(world, r.team).mods(r.type, r.inspired);
 
 /** The leader's regiment of a side, if it still has men. */
 function leaderRegiment(world: World, team: number): Entity {
@@ -81,6 +82,8 @@ function begin(world: World): void {
   // The ground is built afresh, now the terrain and buildings have surely settled.
   forgetGround(world);
   const map = groundOf(world);
+  // The commanders give their captains their orders, before the blocks become men.
+  const ordered = [0, 1].map((team) => issueOrders(world, team, rules, (type) => unitOf(world, type)));
   for (const e of world.query(Regiment, Transform)) {
     const r = world.get(e, Regiment)!;
     if (r.status !== 'block') continue;
@@ -89,7 +92,8 @@ function begin(world: World): void {
     dropChildren(world, e);
     world.remove(e, Shape);
     r.men = r.alive = u.men;
-    r.morale = u.morale;
+    const command = commandOf(world, r.team);
+    r.morale = u.morale + command.mods(r.type, false).morale;
     r.status = 'holding';
     r.cx = r.ax = r.wx = r.deployX;
     r.cz = r.az = r.wz = r.deployZ;
@@ -101,6 +105,7 @@ function begin(world: World): void {
     const captain = r.leader === '' ? captainSlot(u) : -1;
     r.captain = r.pennon = 0;
     r.lost = false;
+    r.heirs = captain >= 0 ? command.lieutenants : 0;
     // A regiment set to hold the ground it musters on is there already: no news of it.
     r.reached = r.goal !== '' && goalOf(world, r.goal).does === 'hold' && sameHypot(r.goalX - r.deployX, r.goalZ - r.deployZ) <= rules.arrive;
     for (let slot = 0; slot < u.men; slot++) {
@@ -126,6 +131,7 @@ function begin(world: World): void {
   battle.phase = 'battle';
   battle.time = 0;
   world.emit(BattleBegun, {});
+  ordered.forEach((count, team) => { if (count > 0) world.emit(OrdersGiven, { team, plan: commandOf(world, team).plan, count }); });
   world.emit(SoundRequested, { cue: 'horn', entity: 0 });
 }
 
@@ -138,6 +144,7 @@ function tally(world: World): void {
   for (const list of cache.members.values()) list.length = 0;
   cache.hashes[0]!.clear();
   cache.hashes[1]!.clear();
+  cache.strength[0] = cache.strength[1] = 0;
   for (const e of world.query(Soldier, Transform)) {
     const s = world.get(e, Soldier)!;
     if (s.hp <= 0) continue;
@@ -145,7 +152,11 @@ function tally(world: World): void {
     let t = cache.tally.get(s.regiment);
     if (t === undefined) cache.tally.set(s.regiment, (t = { sx: 0, sz: 0, fighting: 0, all: 0 }));
     t.all++;
-    if (!s.routing) { t.fighting++; t.sx += p.x; t.sz += p.z; }
+    if (!s.routing) {
+      t.fighting++; t.sx += p.x; t.sz += p.z;
+      const u = unitOf(world, s.type);
+      cache.strength[s.team]! += u.cost > 0 ? u.cost / u.men : RETINUE_WORTH;
+    }
     let list = cache.members.get(s.regiment);
     if (list === undefined) cache.members.set(s.regiment, (list = []));
     list.push(e);
@@ -156,7 +167,8 @@ function tally(world: World): void {
 const footing: Footing = { slow: 1, cover: 1 };
 
 function shake(world: World, r: RegimentData, amount: number): void {
-  r.morale -= amount * (1 - unitOf(world, r.type).discipline * 0.6);
+  const discipline = clamp(unitOf(world, r.type).discipline + modsOf(world, r).discipline, 0, 1);
+  r.morale -= amount * (1 - discipline * 0.6);
 }
 
 function rout(world: World, e: Entity, r: RegimentData, rules: RulesData): void {
@@ -173,7 +185,7 @@ function rout(world: World, e: Entity, r: RegimentData, rules: RulesData): void 
     const f = world.get(o, Regiment)!;
     if (o === e || f.team !== r.team || !fighting(f)) continue;
     const dx = f.cx - r.cx, dz = f.cz - r.cz;
-    if (dx * dx + dz * dz <= rules.routRadius * rules.routRadius) shake(world, f, rules.routShock);
+    if (dx * dx + dz * dz <= rules.routRadius * rules.routRadius) shake(world, f, rules.routShock * commandOf(world, f.team).shock);
   }
 }
 
@@ -186,7 +198,7 @@ function destroy(world: World, e: Entity, r: RegimentData): void {
   if (r.leader === '') return;
   if (r.team === 0) battle.blueLeaderFell = true; else battle.redLeaderFell = true;
   world.emit(LeaderFell, { team: r.team, leader: r.leader });
-  const loss = leaderOf(world, r.leader).loss;
+  const loss = commandOf(world, r.team).loss;
   for (const o of world.query(Regiment)) {
     const f = world.get(o, Regiment)!;
     if (f.team === r.team && fighting(f)) shake(world, f, loss);
@@ -194,15 +206,41 @@ function destroy(world: World, e: Entity, r: RegimentData): void {
 }
 
 /**
- * The regiment's captain has fallen or fled: its goal is lost with him, and the regiment is shaken. From now on, away
- * from its leader's aura, it fights without purpose (see `regiments`).
+ * The regiment's captain has fallen or fled. If the commander's lieutenants have one left in it, the man standing
+ * nearest the regiment's middle takes up the pennon and the goal; the regiment is shaken half as much. Otherwise its
+ * goal is lost with him, and from now on, away from its leader's aura, it fights without purpose (see `regiments`).
  */
 function loseCaptain(world: World, e: Entity, r: RegimentData, rules: RulesData): void {
-  r.lost = true;
   if (world.isAlive(r.pennon)) world.despawn(r.pennon);
   r.pennon = 0;
-  shake(world, r, rules.captainShock);
+  const shock = rules.captainShock * commandOf(world, r.team).captainShock;
+  const heir = r.heirs > 0 ? heirOf(world, e, r) : 0;
+  if (heir !== 0) {
+    r.heirs--;
+    r.captain = heir;
+    const u = unitOf(world, r.type);
+    const color = r.team === 0 ? rules.blue : rules.red;
+    r.pennon = world.instantiate(u.cavalry || u.vehicle ? 'captain-mounted' : 'captain', Parent.with({ entity: heir }), Shape.with({ color }));
+    shake(world, r, shock * 0.5);
+    world.emit(CaptainPromoted, { regiment: e, team: r.team, type: r.type });
+    return;
+  }
+  r.lost = true;
+  shake(world, r, shock);
   world.emit(CaptainFell, { regiment: e, team: r.team, type: r.type, goal: r.goal });
+}
+
+/** The man of a regiment, on his feet and not running, who stands nearest its middle: the next captain. */
+function heirOf(world: World, e: Entity, r: RegimentData): Entity {
+  let best = 0, bestD = Infinity;
+  for (const m of world.resource(BattleCache).members.get(e) ?? []) {
+    const s = world.get(m, Soldier)!;
+    if (s.hp <= 0 || s.routing) continue;
+    const p = world.get(m, Transform)!.position;
+    const d = sameHypot(p.x - r.cx, p.z - r.cz);
+    if (d < bestD) { bestD = d; best = m; }
+  }
+  return best;
 }
 
 /** A regiment comes to its goal's point: once only. */
@@ -263,17 +301,27 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     const r = world.get(e, Regiment)!;
     if (r.status === 'destroyed' || r.status === 'block') continue;
     const u = unitOf(world, r.type);
-    const leader = leaderFor(world, r.team);
+    const command = commandOf(world, r.team);
     const lr = leaders[r.team]!;
     const lrd = lr === 0 ? undefined : world.get(lr, Regiment)!;
     r.inspired = false;
-    if (leader !== undefined && lrd !== undefined && lrd.status !== 'routing') {
+    if (lrd !== undefined && lrd.status !== 'routing') {
       const dx = r.cx - lrd.cx, dz = r.cz - lrd.cz;
-      r.inspired = dx * dx + dz * dz <= leader.aura * leader.aura;
+      r.inspired = dx * dx + dz * dz <= command.aura * command.aura;
     }
+    const mods = command.mods(r.type, r.inspired);
     r.quiet += dt;
     r.repost -= dt;
-    const top = u.morale + (r.inspired ? leader!.morale : 0);
+    const top = u.morale + mods.morale;
+    // A dreaded enemy commander close by: the men near them lose heart.
+    const foe = commandOf(world, 1 - r.team);
+    const fr = leaders[1 - r.team]!;
+    const frd = fr === 0 || foe.fear <= 0 ? undefined : world.get(fr, Regiment)!;
+    if (frd !== undefined && fighting(frd) && r.status !== 'routing' && sameHypot(r.cx - frd.cx, r.cz - frd.cz) <= foe.aura) {
+      shake(world, r, foe.fear * dt);
+    }
+    /** Horse and armour of a commander who pursues ride down men who break. */
+    const pursue = command.pursuit && (u.cavalry || (u.vehicle && !u.lobbed));
 
     // Nearest enemy regiments: for fear, rallying and the target.
     let best = 0, bestScore = Infinity, nearest = Infinity, nearestE = 0;
@@ -281,20 +329,27 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     let threat = Infinity, threatX = 0, threatZ = 0;
     for (const o of list) {
       const f = world.get(o, Regiment)!;
-      if (f.team === r.team || !fighting(f)) continue;
+      if (f.team === r.team) continue;
+      if (!fighting(f)) {
+        // A broken regiment still on the field: worth riding down for a pursuer, close enough, and nothing else.
+        if (!pursue || f.status !== 'routing' || f.alive === 0 || r.status === 'routing') continue;
+        const d = sameHypot(f.cx - r.cx, f.cz - r.cz);
+        if (d < 40 && d * 0.8 < bestScore) { bestScore = d * 0.8; best = o; }
+        continue;
+      }
       const dx = f.cx - r.cx, dz = f.cz - r.cz;
       const d = sameHypot(dx, dz);
       if (d < nearest) { nearest = d; nearestE = o; }
       const fu = unitOf(world, f.type);
       if ((fu.ranged === 0 || fu.cavalry) && d < threat) { threat = d; threatX = f.cx; threatZ = f.cz; }
       if (fu.fearsome > 0 && d < 16 && r.status !== 'routing') shake(world, r, fu.fearsome * dt);
-      const score = d * preference(u, fu, f, leader?.doctrine ?? 'steady');
+      const score = d * preference(u, fu, f, command.doctrine);
       if (score < bestScore) { bestScore = score; best = o; }
     }
 
     if (r.status === 'routing') {
       if (r.inspired && !r.rallied && nearest > 14) {
-        r.morale += (rules.recover + leader!.rally) * 2 * dt;
+        r.morale += (rules.recover + mods.rally) * 2 * dt;
         if (r.morale >= rules.rallyAt) {
           r.status = 'holding';
           r.rallied = true;
@@ -310,11 +365,21 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       }
       continue;
     }
-    if (r.quiet > 3) r.morale = Math.min(top, r.morale + (rules.recover + (r.inspired ? leader!.rally : 0)) * dt);
+    if (r.quiet > 3) r.morale = Math.min(top, r.morale + (rules.recover + mods.rally) * dt);
     if (r.morale <= 0) { rout(world, e, r, rules); continue; }
 
     // The captain's goal, while he stands. Without him the goal is gone; inside the leader's aura the leader takes
     // the regiment in hand and it fights by the army's doctrine, but away from it the regiment has no purpose.
+    // The commander's own orders to hold lapse once the enemy is beaten down: a general advance.
+    if (r.planned && r.goal !== '' && cache.strength[1 - r.team]! < rules.generalAdvance * cache.strength[r.team]!
+      && goalOf(world, r.goal).does === 'hold') {
+      r.goal = '';
+      r.planned = false;
+      if (!(r.team === 0 ? battle.blueAdvanced : battle.redAdvanced)) {
+        if (r.team === 0) battle.blueAdvanced = true; else battle.redAdvanced = true;
+        world.emit(GeneralAdvance, { team: r.team });
+      }
+    }
     const order = r.lost || r.goal === '' ? undefined : goalOf(world, r.goal);
     /** Where the regiment goes instead of at an enemy: its goal's point, or the ground it stands on. */
     let march: { x: number; z: number } | undefined;
@@ -351,7 +416,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     let dx = f.cx - r.cx, dz = f.cz - r.cz;
     const d = Math.max(0.001, sameHypot(dx, dz));
     const contact = rules.engage + (footprint(u).d + footprint(fu).d) / 2;
-    const doctrine = leader?.doctrine ?? 'steady';
+    const doctrine = command.doctrine;
     let gx = r.ax, gz = r.az;
 
     if (march !== undefined) {
@@ -399,7 +464,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       }
     } else {
       // A regiment with a goal of its own does not wait for the enemy.
-      const waiting = order === undefined && doctrine === 'steady' && !u.cavalry && !u.vehicle && battle.time < rules.steadyWait && d > 30 && r.quiet > 2;
+      const waiting = order === undefined && doctrine === 'steady' && !u.cavalry && !u.vehicle && battle.time < rules.steadyWait * command.steadyWait && d > 30 && r.quiet > 2;
       if (waiting) {
         // Waiting for the enemy to come on: on the best ground near where it was set, a rise or a wood's edge.
         // Only where it was set: a regiment that has already marched off and fought holds where it is.
@@ -443,7 +508,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     }
     // The anchor moves along the way at the regiment's pace, but never far ahead of its men.
     // (The anchor is only a mark: over water it cannot stand in, it still moves, slowly.)
-    const speed = u.speed * (r.inspired ? leader!.speed : 1) * Math.max(0.3, map.footing(m, r.ax, r.az, footing).slow) * 0.9;
+    const speed = u.speed * mods.speed * Math.max(0.3, map.footing(m, r.ax, r.az, footing).slow) * 0.9;
     const mx = r.wx - r.ax, mz = r.wz - r.az;
     const md = sameHypot(mx, mz);
     if (md > 0.01) {
@@ -565,7 +630,7 @@ function hurt(world: World, e: Entity, amount: number, piercing: number, by: Ent
   if (s.hp > 0) return false;
   r.losses++;
   if (src !== undefined) src.kills++;
-  shake(world, r, rules.lossShock / Math.max(1, r.men));
+  shake(world, r, (rules.lossShock / Math.max(1, r.men)) * commandOf(world, r.team).shock);
   fall(world, e, s, u);
   return true;
 }
@@ -592,9 +657,9 @@ function strike(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity,
   const tu = unitOf(world, ts.type);
   const r = world.get(s.regiment, Regiment)!;
   const tr = world.get(ts.regiment, Regiment)!;
-  const leader = r.inspired ? leaderFor(world, s.team) : undefined;
+  const mods = modsOf(world, r);
   const a = world.get(e, Transform)!.position, b = world.get(t, Transform)!.position;
-  let dmg = u.melee * (leader?.melee ?? 1);
+  let dmg = u.melee * mods.melee;
   if (tu.cavalry) dmg *= u.antiCavalry;
   const bonus = flankBonus(world, tr, a.x, a.z, b.x, b.z, rules);
   const map = groundOf(world);
@@ -608,8 +673,9 @@ function strike(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity,
       hurt(world, e, tu.melee * tu.antiCavalry * rules.brace, 0, ts.regiment, rules);
       if (s.hp <= 0) return;
     } else {
-      dmg *= u.charge;
-      shake(world, tr, u.charge * rules.chargeShock);
+      const charge = Math.max(1, u.charge * mods.charge);
+      dmg *= charge;
+      shake(world, tr, charge * rules.chargeShock);
     }
   }
   dmg *= bonus * (1 + clamp((a.y - b.y) * 0.08, -0.2, 0.2));
@@ -631,12 +697,12 @@ function fire(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity, d
   const tu = unitOf(world, ts.type);
   const r = world.get(s.regiment, Regiment)!;
   const tr = world.get(ts.regiment, Regiment)!;
-  const leader = r.inspired ? leaderFor(world, s.team) : undefined;
+  const mods = modsOf(world, r);
   const a = world.get(e, Transform)!.position, b = world.get(t, Transform)!.position;
   const map = groundOf(world);
   // A flat shot needs its mark in sight: if it has gone behind a crest or a house, look for another.
   if (!u.lobbed && !seen(world, map, rules, u, a, tu, b)) { s.look = 0; return; }
-  let chance = u.accuracy * (1 - 0.55 * d / Math.max(1, u.range)) + rules.heightAim * (a.y - b.y) + (leader?.accuracy ?? 0);
+  let chance = u.accuracy * (1 - 0.55 * d / Math.max(1, u.range)) + rules.heightAim * (a.y - b.y) + mods.accuracy;
   chance *= map.footing(mobilityOf(tu), b.x, b.z, footing).cover * (1 - tu.dodge);
   // Flat shots are stopped by a wall in front of the target; lobbed ones drop behind it, but fly blind when the
   // shooter cannot see where they fall.
@@ -731,8 +797,8 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
     const r = world.get(s.regiment, Regiment)!;
     const at = world.get(e, Transform)!;
     const p = at.position;
-    const leader = r.inspired ? leaderFor(world, s.team) : undefined;
-    let speed = u.speed * (leader?.speed ?? 1);
+    const mods = modsOf(world, r);
+    let speed = u.speed * mods.speed;
     let gx = p.x, gz = p.z, face = Number.NaN, move = true;
 
     if (s.routing) {
@@ -770,7 +836,7 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
         } else if (canShoot && r.status === 'withdrawing') {
           // Skirmishers falling back keep to their places and shoot on the move.
           if (s.wait <= 0) {
-            s.wait = u.reload * (leader?.reload ?? 1) * (0.85 + world.random() * 0.3);
+            s.wait = u.reload * mods.reload * (0.85 + world.random() * 0.3);
             fire(world, e, s, u, s.target, d, rules);
           }
           slotGoal(map, u, s, r, goal);
@@ -779,7 +845,7 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
           move = false;
           face = sameAtan2(dx, dz);
           if (s.wait <= 0) {
-            s.wait = u.reload * (leader?.reload ?? 1) * (0.85 + world.random() * 0.3);
+            s.wait = u.reload * mods.reload * (0.85 + world.random() * 0.3);
             fire(world, e, s, u, s.target, d, rules);
           }
         } else if (u.melee > 0 && (engaged || d < 5) && !(u.ranged > 0 && canShoot)) {

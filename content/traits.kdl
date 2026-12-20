@@ -1,0 +1,45 @@
+// The pool of commanders' traits. Every commander (content/leaders.kdl) has a few, and an imagined commander rolled
+// at the muster draws two to four from here: at most one plan or style, then the rest. What each field does is in
+// `trait` in content-reference.md; additive fields add across a commander's traits and multipliers multiply.
+
+// Plans: the orders the commander gives every captain left without a goal at the muster, and the army's way of
+// fighting.
+trait "plan-assault" name="trait-plan-assault" blurb="trait-plan-assault-blurb" order=1 group="plan" plan="assault" doctrine="aggressive"
+trait "plan-envelop" name="trait-plan-envelop" blurb="trait-plan-envelop-blurb" order=2 group="plan" plan="envelop" doctrine="flanking"
+trait "plan-concentrate" name="trait-plan-concentrate" blurb="trait-plan-concentrate-blurb" order=3 group="plan" plan="concentrate" doctrine="aggressive"
+trait "plan-broad-front" name="trait-plan-broad-front" blurb="trait-plan-broad-front-blurb" order=4 group="plan" plan="broad-front" doctrine="aggressive"
+trait "plan-defend" name="trait-plan-defend" blurb="trait-plan-defend-blurb" order=5 group="plan" plan="defend" doctrine="steady"
+trait "plan-oblique" name="trait-plan-oblique" blurb="trait-plan-oblique-blurb" order=6 group="plan" plan="oblique" doctrine="steady"
+
+// Styles: no orders, the captains are left to their own judgment, but the army fights one way.
+trait "style-steady" name="trait-style-steady" blurb="trait-style-steady-blurb" order=10 group="style" doctrine="steady"
+trait "style-aggressive" name="trait-style-aggressive" blurb="trait-style-aggressive-blurb" order=11 group="style" doctrine="aggressive"
+trait "style-flanking" name="trait-style-flanking" blurb="trait-style-flanking-blurb" order=12 group="style" doctrine="flanking"
+
+// Presence: what the commander does to the men near them, inside the aura.
+trait "inspiring" name="trait-inspiring" blurb="trait-inspiring-blurb" order=20 group="presence" within="aura" morale=12 rally=2
+trait "commanding" name="trait-commanding" blurb="trait-commanding-blurb" order=21 group="presence" within="aura" aura=8
+trait "front-line" name="trait-front-line" blurb="trait-front-line-blurb" order=22 group="presence" within="aura" melee=1.25 speed=1.1 loss=8
+trait "dread" name="trait-dread" blurb="trait-dread-blurb" order=23 group="presence" within="aura" fear=3 aura=4
+trait "steady-aim" name="trait-steady-aim" blurb="trait-steady-aim-blurb" order=24 group="presence" within="aura" applies="shooters" accuracy=0.07 reload=0.8
+trait "unshakeable" name="trait-unshakeable" blurb="trait-unshakeable-blurb" order=25 group="presence" within="aura" morale=20 rally=3 loss=10
+
+// The army: what the commander's training and care do for every regiment of a kind, wherever it stands.
+trait "gunner" name="trait-gunner" blurb="trait-gunner-blurb" order=30 group="army" within="army" applies="guns" accuracy=0.08 reload=0.85
+trait "cavalryman" name="trait-cavalryman" blurb="trait-cavalryman-blurb" order=31 group="army" within="army" applies="horse" speed=1.12 charge=1.25
+trait "tanker" name="trait-tanker" blurb="trait-tanker-blurb" order=32 group="army" within="army" applies="armour" speed=1.2 accuracy=0.06 melee=1.15
+trait "swift" name="trait-swift" blurb="trait-swift-blurb" order=33 group="army" within="army" speed=1.1
+trait "iron-discipline" name="trait-iron-discipline" blurb="trait-iron-discipline-blurb" order=34 group="army" within="army" discipline=0.2
+trait "beloved" name="trait-beloved" blurb="trait-beloved-blurb" order=35 group="army" within="army" morale=8 loss=15
+trait "quartermaster" name="trait-quartermaster" blurb="trait-quartermaster-blurb" order=36 group="army" within="army" budget=0.15
+trait "musketry" name="trait-musketry" blurb="trait-musketry-blurb" order=37 group="army" within="army" applies="shooters" accuracy=0.05 reload=0.9
+trait "shield-wall" name="trait-shield-wall" blurb="trait-shield-wall-blurb" order=38 group="army" within="army" applies="foot" discipline=0.15 morale=6 speed=0.92
+trait "reckless" name="trait-reckless" blurb="trait-reckless-blurb" order=39 group="army" within="army" speed=1.08 melee=1.1 discipline=-0.12
+trait "cautious" name="trait-cautious" blurb="trait-cautious-blurb" order=40 group="army" within="army" steady-wait=1.8 discipline=0.08 speed=0.95
+trait "grim" name="trait-grim" blurb="trait-grim-blurb" order=41 group="army" within="army" shock=0.65
+
+// Captains: how the commander's officers carry their orders.
+trait "trusted-officers" name="trait-trusted-officers" blurb="trait-trusted-officers-blurb" order=50 group="captains" lieutenants=1 captain-shock=0.6
+trait "staff" name="trait-staff" blurb="trait-staff-blurb" order=51 group="captains" lieutenants=2
+trait "pursuit" name="trait-pursuit" blurb="trait-pursuit-blurb" order=52 group="captains" within="army" applies="mobile" pursuit=#true speed=1.05
+trait "tight-rein" name="trait-tight-rein" blurb="trait-tight-rein-blurb" order=53 group="captains" within="aura" aura=10 morale=6 captain-shock=1.5

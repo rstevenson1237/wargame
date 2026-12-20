@@ -4,7 +4,7 @@
 // goal and the goal's point (content/goals.kdl): `regiment "huscarls" -65 -40 goal="hold" gx=-65 gz=-40`.
 
 // The Franks under Charles Martel: a shield wall of household troops and levies, with archers behind.
-army "tours-franks" field="tours" team=1 name="army-franks" leader="iron" leader-x=0 leader-z=-88 {
+army "tours-franks" field="tours" team=1 name="army-franks" leader="charles-martel" leader-x=0 leader-z=-88 {
     regiment "huscarls" -70.0 -38
     regiment "huscarls" -50.0 -38
     regiment "huscarls" -30.0 -38
@@ -34,7 +34,7 @@ army "tours-franks" field="tours" team=1 name="army-franks" leader="iron" leader
 }
 
 // The Umayyad army under Abd al-Rahman: waves of heavy horse, horse archers on the wings, foot behind.
-army "tours-umayyads" field="tours" team=0 name="army-umayyads" leader="khan" leader-x=0 leader-z=92 {
+army "tours-umayyads" field="tours" team=0 name="army-umayyads" leader="abd-al-rahman" leader-x=0 leader-z=92 {
     regiment "knights" -90.0 44
     regiment "knights" -64.3 44
     regiment "knights" -38.6 44
@@ -61,7 +61,7 @@ army "tours-umayyads" field="tours" team=0 name="army-umayyads" leader="khan" le
 
 // Harold's army: the huscarls in the middle of the shield wall, the fyrd's spearmen on its wings. The huscarls' captains
 // are to hold the crest where they stand.
-army "hastings-saxons" field="hastings" team=1 name="army-saxons" leader="iron" leader-x=0 leader-z=-80 {
+army "hastings-saxons" field="hastings" team=1 name="army-saxons" leader="harold" leader-x=0 leader-z=-80 {
     regiment "huscarls" -65.0 -40 goal="hold" gx=-65.0 gz=-40
     regiment "huscarls" -50.6 -40 goal="hold" gx=-50.6 gz=-40
     regiment "huscarls" -36.1 -40 goal="hold" gx=-36.1 gz=-40
@@ -88,7 +88,7 @@ army "hastings-saxons" field="hastings" team=1 name="army-saxons" leader="iron" 
 
 // William's army: archers and crossbowmen in front, heavy foot behind them, the knights at the back; the outermost
 // knights are to go round the wings.
-army "hastings-normans" field="hastings" team=0 name="army-normans" leader="warlord" leader-x=0 leader-z=92 {
+army "hastings-normans" field="hastings" team=0 name="army-normans" leader="william" leader-x=0 leader-z=92 {
     regiment "archers" -80.0 32
     regiment "archers" -48.0 32
     regiment "archers" -16.0 32
@@ -117,7 +117,7 @@ army "hastings-normans" field="hastings" team=0 name="army-normans" leader="warl
 
 // Wellington's army: the line behind the crest, the Guards at Hougoumont and riflemen at La Haye Sainte, each to hold
 // their farm.
-army "waterloo-allies" field="waterloo" team=1 name="army-allies" leader="strategos" leader-x=0 leader-z=-88 {
+army "waterloo-allies" field="waterloo" team=1 name="army-allies" leader="wellington" leader-x=0 leader-z=-88 {
     regiment "grenadiers" -88 -36 goal="hold" gx=-88 gz=-36
     regiment "light-infantry" 4 -32 goal="hold" gx=4 gz=-32
     regiment "musketeers" -126.0 -52
@@ -146,7 +146,7 @@ army "waterloo-allies" field="waterloo" team=1 name="army-allies" leader="strate
 }
 
 // Napoleon's army: the grand battery in front, the corps of the line, the Guard and the heavy horse behind.
-army "waterloo-french" field="waterloo" team=0 name="army-french" leader="marshal" leader-x=0 leader-z=96 {
+army "waterloo-french" field="waterloo" team=0 name="army-french" leader="napoleon" leader-x=0 leader-z=96 {
     regiment "cannon" -80.0 40
     regiment "cannon" -40.0 40
     regiment "cannon" 0.0 40
@@ -176,7 +176,7 @@ army "waterloo-french" field="waterloo" team=0 name="army-french" leader="marsha
 }
 
 // Meade's army: infantry along the wall, guns on the crest, sharpshooters on the Round Tops.
-army "gettysburg-union" field="gettysburg" team=0 name="army-union" leader="strategos" leader-x=0 leader-z=92 {
+army "gettysburg-union" field="gettysburg" team=0 name="army-union" leader="meade" leader-x=0 leader-z=92 {
     regiment "rifle-infantry" -108.0 40
     regiment "rifle-infantry" -80.0 40
     regiment "rifle-infantry" -52.0 40
@@ -201,7 +201,7 @@ army "gettysburg-union" field="gettysburg" team=0 name="army-union" leader="stra
 }
 
 // Lee's army: the guns in front for the bombardment, then the divisions of Pickett's charge.
-army "gettysburg-confederates" field="gettysburg" team=1 name="army-confederates" leader="warlord" leader-x=0 leader-z=-92 {
+army "gettysburg-confederates" field="gettysburg" team=1 name="army-confederates" leader="lee" leader-x=0 leader-z=-92 {
     regiment "rifled-guns" -100.0 -36
     regiment "rifled-guns" -50.0 -36
     regiment "rifled-guns" 0.0 -36

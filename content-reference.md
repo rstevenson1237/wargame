@@ -600,18 +600,16 @@ Written `leader "<id>"`.
 | `name` | text | "" | config | property |
 | `title` | text | "" | config | property |
 | `blurb` | text | "" | config | property |
+| `era` | text | "" | config | property |
 | `order` | a whole number | 0 | config | property |
 | `prefab` | the id of a prefab | "" | config | property |
 | `retinue` | the id of a unit-type | "" | config | property |
 | `aura` | a number | 20 | config | property |
-| `morale` | a number | 0 | config | property |
-| `rally` | a number | 0 | config | property |
-| `melee` | a number | 1 | config | property |
-| `reload` | a number | 1 | config | property |
-| `speed` | a number | 1 | config | property |
-| `accuracy` | a number | 0 | config | property |
 | `loss` | a number | 25 | config | property |
-| `doctrine` | one of "steady", "aggressive", "flanking" | "steady" | config | property |
+| `morale` | a number | 8 | config | property |
+| `rally` | a number | 1 | config | property |
+| `traits` | a list of the id of a trait | (empty) | config | child node |
+| `rolled` | #true or #false | #false | config | property |
 
 ### `rules`
 
@@ -672,6 +670,7 @@ Written `rules "<id>"`.
 | `captain-shock` | a number | 15 | config | property |
 | `aimless-reach` | a number | 12 | config | property |
 | `arrive` | a number | 4 | config | property |
+| `general-advance` | a number | 0.6 | config | property |
 
 ### `battlefield`
 
@@ -754,6 +753,48 @@ Written `goal "<id>"`.
 | `order` | a whole number | 0 | config | property |
 | `does` | one of "hold", "strike", "flank" | "hold" | config | property |
 | `reach` | a number | 18 | config | property |
+
+### `trait`
+
+Written `trait "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `name` | text | "" | config | property |
+| `blurb` | text | "" | config | property |
+| `order` | a whole number | 0 | config | property |
+| `group` | one of "plan", "style", "presence", "army", "captains" | "plan" | config | property |
+| `within` | one of "aura", "army" | "aura" | config | property |
+| `applies` | one of "all", "foot", "horse", "guns", "armour", "shooters", "fighters", "mobile" | "all" | config | property |
+| `morale` | a number | 0 | config | property |
+| `rally` | a number | 0 | config | property |
+| `accuracy` | a number | 0 | config | property |
+| `discipline` | a number | 0 | config | property |
+| `melee` | a number | 1 | config | property |
+| `reload` | a number | 1 | config | property |
+| `speed` | a number | 1 | config | property |
+| `charge` | a number | 1 | config | property |
+| `aura` | a number | 0 | config | property |
+| `loss` | a number | 0 | config | property |
+| `budget` | a number | 0 | config | property |
+| `fear` | a number | 0 | config | property |
+| `shock` | a number | 1 | config | property |
+| `plan` | one of "none", "assault", "envelop", "concentrate", "broad-front", "defend", "oblique" | "none" | config | property |
+| `doctrine` | one of "none", "steady", "aggressive", "flanking" | "none" | config | property |
+| `pursuit` | #true or #false | #false | config | property |
+| `lieutenants` | a whole number | 0 | config | property |
+| `captain-shock` | a number | 1 | config | property |
+| `steady-wait` | a number | 1 | config | property |
+
+### `name-pool`
+
+Written `name-pool "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `given` | a list of text | (empty) | config | child node |
+| `family` | a list of text | (empty) | config | child node |
+| `epithets` | a list of text | (empty) | config | child node |
 
 ## Components
 
@@ -966,6 +1007,8 @@ No fields.
 | `captain` | an entity's name | (none) | state | property |
 | `pennon` | an entity's name | (none) | state | property |
 | `lost` | #true or #false | #false | state | property |
+| `heirs` | a whole number | 0 | state | property |
+| `planned` | #true or #false | #false | state | property |
 
 ### `soldier` (Soldier)
 
@@ -1299,6 +1342,28 @@ No fields.
 | `team` | a whole number | 0 | config | property |
 | `type` | text | "" | config | property |
 | `goal` | text | "" | config | property |
+
+### `captain-promoted`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `regiment` | an entity's name | (none) | state | property |
+| `team` | a whole number | 0 | config | property |
+| `type` | text | "" | config | property |
+
+### `orders-given`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `team` | a whole number | 0 | config | property |
+| `plan` | text | "" | config | property |
+| `count` | a whole number | 0 | config | property |
+
+### `general-advance`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `team` | a whole number | 0 | config | property |
 
 ## Actions
 
