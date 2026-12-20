@@ -35,6 +35,41 @@ prefab "banner" {
     }
 }
 
+// A captain's pennon: a small flag on a staff over his shoulder, in his side's colour, so he can be picked out in
+// the crowd. It goes when he falls. The mounted one stands higher, over a rider or a tank's turret.
+prefab "captain" {
+    shape "box" color="#808080" batch=#true cast-shadow=#false {
+        size 0.6 0.36 0.04
+    }
+    transform {
+        position 0.55 2.55 -0.1
+    }
+    child "staff" {
+        shape "cylinder" color="#e6dcc4" batch=#true cast-shadow=#false {
+            size 0.05 2.1 0.05
+        }
+        transform {
+            position -0.3 -1.0 0
+        }
+    }
+}
+prefab "captain-mounted" {
+    shape "box" color="#808080" batch=#true cast-shadow=#false {
+        size 0.7 0.42 0.04
+    }
+    transform {
+        position 0.6 3.5 -0.2
+    }
+    child "staff" {
+        shape "cylinder" color="#e6dcc4" batch=#true cast-shadow=#false {
+            size 0.05 2.4 0.05
+        }
+        transform {
+            position -0.35 -1.1 0
+        }
+    }
+}
+
 prefab "hoplite" {
     shape "cylinder" color="#808080" batch=#true {
         size 0.5 1.45 0.5

@@ -17,6 +17,10 @@ regiment's kills, losses and accuracy.
   and towns that give cover. The historic fields have a **Historic armies** button that sets up both sides as they
   stood. A grand battle ends when one army falls below a fifth of its starting strength, routs, or time runs out.
 - **Leaders** give their aura and a doctrine: steady, aggressive, flanking, firepower or unbreakable.
+- **Captains.** Every regiment has a captain, marked by a small pennon. Click a block at the muster to give its captain
+  a goal, then click the field for its point: **Hold** that ground, **Strike** the enemy nearest it, or **Go round by**
+  it and then attack. Lines show each goal. If the captain falls, the goal is lost and the regiment is shaken. Inside its
+  leader's aura it then fights the army's way; anywhere else it stands and fights only what comes close.
 - **Start battle.** Watch at 1x, 2x or 4x speed. WASD pans, Q/E turn, the wheel zooms.
 - **Results.** Rematch with the same armies, start a new battle, or look over the field.
 

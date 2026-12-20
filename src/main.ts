@@ -31,6 +31,7 @@ import { readArmy, sendArmy, type Army } from './page/armies.ts';
 import { groundPoint } from './page/picking.ts';
 import { soundscape } from './page/soundscape.ts';
 import { battlegroundPlugin } from './page/ground-view.ts';
+import { goalsView } from './page/goals-view.ts';
 
 /** What browser checks read (see CLAUDE.md, "Checks"). */
 interface TestHook {
@@ -136,7 +137,10 @@ function report(engine: Engine): void {
   const regiments: Record<string, unknown>[] = [];
   for (const e of world.query(Regiment)) {
     const g = world.get(e, Regiment)!;
-    regiments.push({ entity: e, team: g.team, type: g.type, leader: g.leader, status: g.status, alive: g.alive, morale: r(g.morale), kills: g.kills });
+    regiments.push({
+      entity: e, team: g.team, type: g.type, leader: g.leader, status: g.status, alive: g.alive, morale: r(g.morale), kills: g.kills,
+      x: r(g.deployX), z: r(g.deployZ), goal: g.goal, goalX: g.goalX, goalZ: g.goalZ, captain: g.captain, lost: g.lost,
+    });
   }
   hook.info = {
     engine: ENGINE_VERSION,
@@ -149,7 +153,7 @@ function report(engine: Engine): void {
     red: { cost: armyCost(world, 1), regiments: regimentCount(world, 1), strength: r(strengthOf(world, 1)) },
     soldiers: world.query(Soldier).size,
     regiments,
-    muster: { side: muster.side, picked: muster.picked },
+    muster: { side: muster.side, picked: muster.picked, selected: muster.selected, aiming: muster.aiming },
     log: [...hud.log],
     results: hud.resultsOpen,
     camera: { active: engine.cameras.active, at: engine.view.position.toArray().map(r), focus: engine.cameras.state?.focus.toArray().map(r) ?? null },
@@ -167,7 +171,7 @@ async function start(): Promise<void> {
     content,
     // Order matters: input before what reads it; the game's panels before the ui; audio after the ui, for its volume;
     // the soundscape after the audio it plays through.
-    plugins: [scenePlugin, budgets, panel, procgen, battlegroundPlugin, effects, game, input, field, muster, hud, ui, audio, soundscape(audio)],
+    plugins: [scenePlugin, budgets, panel, procgen, battlegroundPlugin, effects, game, input, field, muster, goalsView(), hud, ui, audio, soundscape(audio)],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,

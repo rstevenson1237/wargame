@@ -183,6 +183,31 @@ export const Rules = defineKind('rules', {
   postWalk: t.num(0.12),
   repost: t.num(4),
   postReach: t.num(8),
+  /** Captains (see `goal` in content/goals.kdl): a captain's health, times his men's; the morale his regiment loses
+   * when he falls; and how close an enemy must come before a regiment without a captain, out of its leader's aura,
+   * stirs to fight it. */
+  captainHp: t.num(2),
+  captainShock: t.num(15),
+  aimlessReach: t.num(12),
+  /** Metres from its goal's point at which a regiment counts as there. */
+  arrive: t.num(4),
+});
+
+/**
+ * A strategic goal a regiment's captain can be given at the muster, with a point on the field. It holds while the
+ * captain lives; when he falls the regiment forgets it. `does` is how the regiment pursues it:
+ * - `hold`: march to the point and keep it, fighting only enemies that come within `reach` metres of it.
+ * - `strike`: go for whichever enemy regiment stands nearest the point, and on to the next nearest when it is gone.
+ * - `flank`: march by way of the point, fighting only what blocks the road, then fall on the enemy from there.
+ */
+export const Goal = defineKind('goal', {
+  /** Text ids: the order's name on its button, and a line on what it does. */
+  name: t.str(''),
+  blurb: t.str(''),
+  order: t.int(0),
+  does: t.oneOf('hold', 'strike', 'flank'),
+  /** Metres round the point: the ground a `hold` keeps, the distance at which a `flank` march counts as there. */
+  reach: t.num(18),
 });
 
 /**
@@ -217,7 +242,10 @@ export const ArmyList = defineKind('army', {
   /** Where the leader's retinue stands; 0 and 0 put it at the back of the zone. */
   leaderX: t.num(0),
   leaderZ: t.num(0),
-  regiments: t.list(t.struct({ type: t.ref('unit-type', ''), x: t.num(0), z: t.num(0) }, { args: ['type', 'x', 'z'] }), { each: 'regiment' }),
+  /** Each regiment's type and place, and its captain's goal (a `goal` id, or none) and the goal's point. */
+  regiments: t.list(t.struct({
+    type: t.ref('unit-type', ''), x: t.num(0), z: t.num(0), goal: t.str(''), gx: t.num(0), gz: t.num(0),
+  }, { args: ['type', 'x', 'z'] }), { each: 'regiment' }),
 });
 
 /**

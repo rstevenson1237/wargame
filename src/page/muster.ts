@@ -2,16 +2,17 @@
 // a side's zone places for that side. Every change goes to the sim as a command; the panel only reads the world.
 
 import {
-  BoxGeometry, BufferAttribute, BufferGeometry, Color, DoubleSide, Line, LineBasicMaterial, Mesh, MeshBasicMaterial, Vector3,
-  type Object3D,
+  BoxGeometry, BufferAttribute, BufferGeometry, Color, DoubleSide, EdgesGeometry, Line, LineBasicMaterial, LineSegments,
+  Mesh, MeshBasicMaterial, Vector3, type Object3D,
 } from 'three';
 import { Transform, type Entity } from 'display-engine/core';
 import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { heightAt } from 'display-engine/procgen/gen';
 import { type UiPlugin } from 'display-engine/ui';
-import { Battle, Begin, ChooseLeader, MoveBlock, Refused, Regiment, RemoveBlock, TEAMS } from '../sim/components.ts';
+import { Battle, Begin, ChooseLeader, MoveBlock, Refused, Regiment, RemoveBlock, SetGoal, TEAMS } from '../sim/components.ts';
 import {
-  armyCost, deployProblem, footprint, leaderIds, leaderOf, regimentCount, rulesIdOf, rulesOf, unitOf, unitTypes, zoneOf,
+  armyCost, deployProblem, footprint, goalIds, goalOf, goalProblem, leaderIds, leaderOf, regimentCount, rulesIdOf, rulesOf,
+  unitOf, unitTypes, zoneOf,
 } from '../sim/muster.ts';
 import { Deploy } from '../sim/components.ts';
 import { blockAt, groundPoint } from './picking.ts';
@@ -35,9 +36,11 @@ export interface Muster extends ClientPlugin {
   /** Sets both sides' historic armies, if the map has them. Returns whether it did. */
   historic(): boolean;
   readonly root: HTMLElement;
-  /** For checks: the side the panel shows and the unit picked. */
+  /** For checks: the side the panel shows, the unit picked, the block chosen for orders and the goal being aimed. */
   readonly side: number;
   readonly picked: string;
+  readonly selected: Entity;
+  readonly aiming: string;
 }
 
 export function musterPanel(options: MusterOptions): Muster {
@@ -50,6 +53,9 @@ export function musterPanel(options: MusterOptions): Muster {
   let dragging: Entity = 0;
   let dragFrom = { x: 0, z: 0 };
   let dragMoved = false;
+  /** The block whose captain's orders the panel shows, and the goal waiting for a click on the field for its point. */
+  let selected: Entity = 0;
+  let aiming = '';
   let shown = false;
   let refreshKey = '';
   const point = new Vector3();
@@ -76,6 +82,9 @@ export function musterPanel(options: MusterOptions): Muster {
   const budgetBar = el('div', 'wg-bar');
   const budgetFill = el('div', 'wg-bar-fill');
   budgetBar.append(budgetFill);
+  const ordersHead = el('h2', 'wg-h2');
+  const ordersLine = el('p', 'wg-info');
+  const orders = el('div', 'wg-orders');
   const unitHead = el('h2', 'wg-h2');
   const eras = el('div', 'wg-eras');
   const units = el('div', 'wg-units');
@@ -91,7 +100,7 @@ export function musterPanel(options: MusterOptions): Muster {
   /** What the ground under the mouse does to the men on it. */
   const groundLine = el('div', 'wg-ground-line');
   const scroll = el('div', 'wg-scroll');
-  scroll.append(leaderHead, leaders, leaderInfo, budget, budgetBar, unitHead, eras, units, help);
+  scroll.append(leaderHead, leaders, leaderInfo, budget, budgetBar, ordersHead, ordersLine, orders, unitHead, eras, units, help);
   root.append(head, mapInfo, tabs, actions, scroll, startButton);
 
   randomButton.addEventListener('click', () => {
@@ -184,7 +193,10 @@ export function musterPanel(options: MusterOptions): Muster {
     const spent = armyCost(world, side);
     const count = regimentCount(world, side);
     const leader = side === 0 ? battle.blueLeader : battle.redLeader;
-    const key = [side, picked, era, spent, count, leader, regimentCount(world, 1 - side), engine.level].join('|');
+    const sel = selected === 0 ? undefined : world.get(selected, Regiment);
+    if (sel === undefined && selected !== 0) { selected = 0; aiming = ''; }
+    const key = [side, picked, era, spent, count, leader, regimentCount(world, 1 - side), engine.level, selected, aiming,
+      sel?.goal, sel?.goalX, sel?.goalZ].join('|');
     if (!force && key === refreshKey) return;
     refreshKey = key;
     title.textContent = text('muster-title');
@@ -218,6 +230,7 @@ export function musterPanel(options: MusterOptions): Muster {
     budget.replaceChildren(el('span', '', text('muster-points', { spent, budget: rules.budget })),
       el('span', '', text('muster-count', { count, most: rules.regiments })));
     budgetFill.style.width = `${Math.min(100, (spent / rules.budget) * 100)}%`;
+    showOrders();
     unitHead.textContent = text('muster-units');
     const all = unitTypes(world);
     const eraIds = [...new Set(all.map((type) => unitOf(world, type).era))];
@@ -245,6 +258,47 @@ export function musterPanel(options: MusterOptions): Muster {
     help.textContent = ready() ? text('muster-help') : `${text('muster-help')} ${text('muster-need')}`;
     startButton.textContent = text('muster-start');
     startButton.toggleAttribute('disabled', !ready());
+  }
+
+  /** The captain's orders of the chosen block: a button for each goal, and what the chosen one does. */
+  function showOrders(): void {
+    const world = engine!.world;
+    ordersHead.textContent = text('muster-orders');
+    const r = selected === 0 ? undefined : world.get(selected, Regiment);
+    if (r === undefined) { ordersLine.textContent = text('muster-orders-help'); orders.replaceChildren(); return; }
+    if (r.leader !== '') { ordersLine.textContent = text('muster-orders-leader'); orders.replaceChildren(); return; }
+    const unit = text(unitOf(world, r.type).name);
+    const goalName = (id: string): string => text(id === '' ? 'goal-none' : goalOf(world, id).name);
+    if (aiming !== '') ordersLine.textContent = text('muster-aim', { goal: goalName(aiming) });
+    else ordersLine.textContent = `${text('muster-orders-for', { unit, goal: goalName(r.goal) })} ${text(r.goal === '' ? 'goal-none-blurb' : goalOf(world, r.goal).blurb)}`;
+    orders.replaceChildren(...['', ...goalIds(world)].map((id) => {
+      const on = aiming !== '' ? id === aiming : id === r.goal;
+      const b = el('button', `wg-era-chip${on ? ' wg-on' : ''}`, goalName(id));
+      b.title = text(id === '' ? 'goal-none-blurb' : goalOf(world, id).blurb);
+      b.addEventListener('click', () => {
+        if (id === '') { aiming = ''; engine!.sim.send(SetGoal, { regiment: selected, goal: '', x: 0, z: 0 }); return; }
+        // Every goal has a point: the next click on the field sets it.
+        aiming = id;
+        picked = '';
+        refresh(true);
+      });
+      return b;
+    }));
+  }
+
+  // The chosen block's outline, while mustering.
+  const selection = new LineSegments(new EdgesGeometry(new BoxGeometry(1, 1, 1)), new LineBasicMaterial({ color: 0xffffff }));
+  selection.visible = false;
+
+  function showSelection(): void {
+    const world = engine?.world;
+    const at = world === undefined || selected === 0 ? undefined : world.get(selected, Transform);
+    const r = world === undefined || selected === 0 ? undefined : world.get(selected, Regiment);
+    if (!shown || at === undefined || r === undefined) { selection.visible = false; return; }
+    const f = footprint(unitOf(world!, r.type));
+    selection.scale.set(f.w + 0.6, 1, f.d + 0.6);
+    selection.position.set(at.position.x, at.position.y + 0.4, at.position.z);
+    selection.visible = true;
   }
 
   // Zones and the ghost block, drawn in the scene while mustering.
@@ -299,6 +353,7 @@ export function musterPanel(options: MusterOptions): Muster {
       zoneMeshes.push(line);
     }
     engine.scene.add(ghost);
+    engine.scene.add(selection);
   }
 
   function showScene(on: boolean): void {
@@ -324,6 +379,18 @@ export function musterPanel(options: MusterOptions): Muster {
     const g = pointerGround(ev);
     if (g === null) return;
     const world = engine!.world;
+    if (aiming !== '') {
+      // The click sets the point of the goal being aimed; a right-click puts the order away.
+      if (ev.button === 0) {
+        const x = round(g.x), z = round(g.z);
+        const why = goalProblem(world, aiming, x, z);
+        if (why !== '') { say(text(why)); return; }
+        engine!.sim.send(SetGoal, { regiment: selected, goal: aiming, x, z });
+      }
+      aiming = '';
+      refresh(true);
+      return;
+    }
     const block = blockAt(world, g.x, g.z);
     if (ev.button === 2) {
       if (block !== 0) engine!.sim.send(RemoveBlock, { regiment: block });
@@ -356,6 +423,11 @@ export function musterPanel(options: MusterOptions): Muster {
     groundLine.classList.toggle('wg-show', line !== '');
     if (g === null) { ghost.visible = false; return; }
     let type = picked, x = round(g.x), z = round(g.z), moving: Entity = 0, team = teamAt(g.z), leader = false;
+    if (aiming !== '') {
+      ghost.visible = false;
+      engine!.canvas.style.cursor = 'crosshair';
+      return;
+    }
     if (dragging !== 0) {
       const r = world.get(dragging, Regiment);
       if (r === undefined) { dragging = 0; return; }
@@ -381,7 +453,9 @@ export function musterPanel(options: MusterOptions): Muster {
     if (dragging === 0 || engine === undefined) return;
     const block = dragging;
     dragging = 0;
-    if (!dragMoved || !mustering()) return;
+    // A click on a block, without moving it, chooses it for orders.
+    if (!dragMoved) { selected = block; aiming = ''; refresh(true); return; }
+    if (!mustering()) return;
     const g = pointerGround(ev);
     if (g === null) return;
     const r = engine.world.get(block, Regiment);
@@ -398,6 +472,8 @@ export function musterPanel(options: MusterOptions): Muster {
     root,
     get side() { return side; },
     get picked() { return picked; },
+    get selected() { return selected; },
+    get aiming() { return aiming; },
     randomise() {
       if (engine === undefined) return;
       for (let t = 0; t < 2; t++) sendArmy(engine, t, randomArmy(engine.world, t, engine.level));
@@ -415,6 +491,8 @@ export function musterPanel(options: MusterOptions): Muster {
       const stop = e.sim.on(Refused, (r) => say(text(r.reason)));
       return {
         levelLoaded() {
+          selected = 0;
+          aiming = '';
           buildZones();
           refresh(true);
         },
@@ -427,6 +505,7 @@ export function musterPanel(options: MusterOptions): Muster {
             if (!on) { ghost.visible = false; canvas.style.cursor = 'default'; unitInfo.classList.remove('wg-show'); groundLine.classList.remove('wg-show'); }
           }
           if (on) refresh();
+          showSelection();
         },
         dispose() {
           stop();

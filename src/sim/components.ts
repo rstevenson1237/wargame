@@ -57,6 +57,18 @@ export const Regiment = defineComponent('Regiment', {
   repost: t.num(0).state(),
   /** Seconds its shooters have had no enemy in sight: long enough, and it moves up to find one. */
   blind: t.num(0).state(),
+  /** The captain's strategic goal (a `goal` id, or '' for none) and its point on the field. */
+  goal: t.str('').state(),
+  goalX: t.num(0).state(),
+  goalZ: t.num(0).state(),
+  /** A `flank` march has reached its point. */
+  reached: t.bool(false).state(),
+  /** The soldier who captains it, once the battle begins (a leader's retinue has none: the leader leads it). */
+  captain: t.entity().state(),
+  /** The pennon over the captain's shoulder. */
+  pennon: t.entity().state(),
+  /** The captain has fallen: the goal is gone, and away from its leader the regiment fights without purpose. */
+  lost: t.bool(false).state(),
 });
 
 /** One man, horse, gun or tank of a regiment. */
@@ -162,7 +174,14 @@ export const Battle = defineResource('Battle', {
 // Commands. Both players share one keyboard and mouse, so each muster command names its side.
 
 /** Place a block of `type` for `team` with its centre at (x, z). Refused outside the zone, over budget or overlapping. */
-export const Deploy = defineCommand('deploy', { team: t.int(0), type: t.str(''), x: t.num(0), z: t.num(0) });
+export const Deploy = defineCommand('deploy', {
+  team: t.int(0), type: t.str(''), x: t.num(0), z: t.num(0),
+  /** The captain's goal ('' for none) and its point, as `set-goal`. */
+  goal: t.str(''), gx: t.num(0), gz: t.num(0),
+});
+/** Give a block's captain a goal (a `goal` id, or '' for none) with its point (x, z). Refused for a leader's retinue,
+ * or a point off the field. */
+export const SetGoal = defineCommand('set-goal', { regiment: t.entity(), goal: t.str(''), x: t.num(0), z: t.num(0) });
 /** Move a block to (x, z), on the same terms. */
 export const MoveBlock = defineCommand('move-block', { regiment: t.entity(), x: t.num(0), z: t.num(0) });
 export const RemoveBlock = defineCommand('remove-block', { regiment: t.entity() });
@@ -182,6 +201,10 @@ export const Routed = defineEvent('routed', { regiment: t.entity(), team: t.int(
 export const Rallied = defineEvent('rallied', { regiment: t.entity(), team: t.int(0), type: t.str('') });
 export const Destroyed = defineEvent('destroyed', { regiment: t.entity(), team: t.int(0), type: t.str('') });
 export const LeaderFell = defineEvent('leader-fell', { team: t.int(0), leader: t.str('') });
+/** A regiment's captain fell (or fled the field): its goal is lost. */
+export const CaptainFell = defineEvent('captain-fell', { regiment: t.entity(), team: t.int(0), type: t.str(''), goal: t.str('') });
+/** A regiment reached its goal's point (a `hold` came to its ground, a `flank` march to its turn). */
+export const GoalReached = defineEvent('goal-reached', { regiment: t.entity(), team: t.int(0), type: t.str(''), goal: t.str('') });
 export const BattleOver = defineEvent('battle-over', { winner: t.int(-1), reason: t.str('') });
 /** A muster command that was refused, and why (a text id). */
 export const Refused = defineEvent('refused', { team: t.int(0), reason: t.str('') });

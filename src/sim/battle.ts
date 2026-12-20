@@ -12,11 +12,12 @@ import { Shape } from 'display-engine/scene';
 import { EffectRequested } from 'display-engine/effects/sim';
 import { SoundRequested } from 'display-engine/audio';
 import {
-  Battle, BattleBegun, BattleOver, Begin, Destroyed, Fallen, LeaderFell, Rallied, Regiment, Routed, SetSpeed, Shell,
-  Soldier,
+  Battle, BattleBegun, BattleOver, Begin, CaptainFell, Destroyed, Fallen, GoalReached, LeaderFell, Rallied, Regiment,
+  Routed, SetSpeed, Shell, Soldier,
 } from './components.ts';
 import {
-  dropChildren, facingOf, footprint, groundY, leaderOf, rulesOf, unitOf, type LeaderData, type RulesData, type UnitData,
+  captainSlot, dropChildren, facingOf, footprint, goalOf, groundY, leaderOf, rulesOf, unitOf, type LeaderData,
+  type RulesData, type UnitData,
 } from './muster.ts';
 import {
   canSee, forgetGround, groundOf, mobilityOf, type Mobility, pushOutOfBoxes, wallCover, type Footing, type GroundMap,
@@ -96,16 +97,29 @@ function begin(world: World): void {
     r.facing = facingOf(r.team);
     const worth = u.cost > 0 ? u.cost : RETINUE_WORTH * u.men;
     if (r.team === 0) battle.blueStart += worth; else battle.redStart += worth;
+    // Every regiment but a leader's retinue has a captain: a hardier man in the middle of it, under a pennon.
+    const captain = r.leader === '' ? captainSlot(u) : -1;
+    r.captain = r.pennon = 0;
+    r.lost = false;
+    // A regiment set to hold the ground it musters on is there already: no news of it.
+    r.reached = r.goal !== '' && goalOf(world, r.goal).does === 'hold' && sameHypot(r.goalX - r.deployX, r.goalZ - r.deployZ) <= rules.arrive;
     for (let slot = 0; slot < u.men; slot++) {
       slotOffset(u, slot, r.facing, at);
       // A place that falls in a building is moved out to its wall.
       pushOutOfBoxes(map, r.ax + at.x, r.az + at.z, u.radius, way);
       const x = way.x, z = way.z;
       const prefab = slot === 0 && r.leader !== '' ? leaderOf(world, r.leader).prefab : u.prefab;
-      world.instantiate(prefab,
+      const man = world.instantiate(prefab,
         Transform.with({ position: new Vector3(x, groundY(world, x, z), z), rotation: setYaw(new Quaternion(), r.facing) }),
         Shape.with({ color }),
-        Soldier.with({ regiment: e, team: r.team, type: r.type, slot, hp: u.hp, wait: world.random() * Math.max(u.reload, u.swing), look: slot % 8 }));
+        Soldier.with({
+          regiment: e, team: r.team, type: r.type, slot, hp: slot === captain ? u.hp * rules.captainHp : u.hp,
+          wait: world.random() * Math.max(u.reload, u.swing), look: slot % 8,
+        }));
+      if (slot === captain) {
+        r.captain = man;
+        r.pennon = world.instantiate(u.cavalry || u.vehicle ? 'captain-mounted' : 'captain', Parent.with({ entity: man }), Shape.with({ color }));
+      }
     }
     world.instantiate('banner', Parent.with({ entity: e }), Shape.with({ color }));
   }
@@ -179,6 +193,42 @@ function destroy(world: World, e: Entity, r: RegimentData): void {
   }
 }
 
+/**
+ * The regiment's captain has fallen or fled: its goal is lost with him, and the regiment is shaken. From now on, away
+ * from its leader's aura, it fights without purpose (see `regiments`).
+ */
+function loseCaptain(world: World, e: Entity, r: RegimentData, rules: RulesData): void {
+  r.lost = true;
+  if (world.isAlive(r.pennon)) world.despawn(r.pennon);
+  r.pennon = 0;
+  shake(world, r, rules.captainShock);
+  world.emit(CaptainFell, { regiment: e, team: r.team, type: r.type, goal: r.goal });
+}
+
+/** A regiment comes to its goal's point: once only. */
+function arrive(world: World, e: Entity, r: RegimentData): void {
+  r.reached = true;
+  world.emit(GoalReached, { regiment: e, team: r.team, type: r.type, goal: r.goal });
+}
+
+/** The fighting enemy regiment of `team` standing nearest (x, z), within `reach` metres, or 0. */
+function nearestTo(world: World, list: readonly Entity[], team: number, x: number, z: number, reach: number): Entity {
+  let best = 0, bestD = reach;
+  for (const o of list) {
+    const f = world.get(o, Regiment)!;
+    if (f.team === team || !fighting(f)) continue;
+    const d = sameHypot(f.cx - x, f.cz - z);
+    if (d <= bestD) { bestD = d; best = o; }
+  }
+  return best;
+}
+
+/** True while a regiment's captain is on the field and on his feet. */
+function captainStands(world: World, r: RegimentData): boolean {
+  const c = world.get(r.captain, Soldier);
+  return c !== undefined && c.hp > 0;
+}
+
 /** How much a regiment would rather fight `t` than its nearest enemy: lower is keener. */
 function preference(u: UnitData, tu: UnitData, t: RegimentData, doctrine: string): number {
   let w = 1;
@@ -201,6 +251,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     const t = cache.tally.get(e);
     r.alive = t?.all ?? 0;
     if (r.alive === 0) { destroy(world, e, r); continue; }
+    if (r.captain !== 0 && !r.lost && !captainStands(world, r)) loseCaptain(world, e, r, rules);
     if (t!.fighting > 0) {
       r.cx = t!.sx / t!.fighting;
       r.cz = t!.sz / t!.fighting;
@@ -225,7 +276,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     const top = u.morale + (r.inspired ? leader!.morale : 0);
 
     // Nearest enemy regiments: for fear, rallying and the target.
-    let best = 0, bestScore = Infinity, nearest = Infinity;
+    let best = 0, bestScore = Infinity, nearest = Infinity, nearestE = 0;
     // The nearest enemy that would close to fight (foot or horse, not shooters standing off): skirmishers fall back from it.
     let threat = Infinity, threatX = 0, threatZ = 0;
     for (const o of list) {
@@ -233,7 +284,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       if (f.team === r.team || !fighting(f)) continue;
       const dx = f.cx - r.cx, dz = f.cz - r.cz;
       const d = sameHypot(dx, dz);
-      nearest = Math.min(nearest, d);
+      if (d < nearest) { nearest = d; nearestE = o; }
       const fu = unitOf(world, f.type);
       if ((fu.ranged === 0 || fu.cavalry) && d < threat) { threat = d; threatX = f.cx; threatZ = f.cz; }
       if (fu.fearsome > 0 && d < 16 && r.status !== 'routing') shake(world, r, fu.fearsome * dt);
@@ -262,17 +313,54 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     if (r.quiet > 3) r.morale = Math.min(top, r.morale + (rules.recover + (r.inspired ? leader!.rally : 0)) * dt);
     if (r.morale <= 0) { rout(world, e, r, rules); continue; }
 
+    // The captain's goal, while he stands. Without him the goal is gone; inside the leader's aura the leader takes
+    // the regiment in hand and it fights by the army's doctrine, but away from it the regiment has no purpose.
+    const order = r.lost || r.goal === '' ? undefined : goalOf(world, r.goal);
+    /** Where the regiment goes instead of at an enemy: its goal's point, or the ground it stands on. */
+    let march: { x: number; z: number } | undefined;
+    const close = nearestE !== 0 && nearest < rules.engage + (footprint(u).d + footprint(unitOf(world, world.get(nearestE, Regiment)!.type)).d) / 2;
+    if (r.lost && !r.inspired) {
+      // Without purpose: they fight what comes close, the nearest first, and otherwise stand where they are.
+      best = nearest <= rules.aimlessReach ? nearestE : 0;
+      if (best === 0) march = { x: r.ax, z: r.az };
+    } else if (order !== undefined) {
+      const gpx = r.goalX, gpz = r.goalZ;
+      if (order.does === 'strike') {
+        // The enemy regiment nearest the point, whatever else is about.
+        best = nearestTo(world, list, r.team, gpx, gpz, Infinity);
+      } else if (order.does === 'hold') {
+        // Anyone on the ground it holds, then anyone at its throat; else to the ground, and stay there.
+        best = nearestTo(world, list, r.team, gpx, gpz, order.reach);
+        if (best === 0 && close) best = nearestE;
+        if (best === 0) march = { x: gpx, z: gpz };
+        if (!r.reached && sameHypot(r.cx - gpx, r.cz - gpz) <= rules.arrive) arrive(world, e, r);
+      } else {
+        // On the road to the point: fight only what blocks it. Once there, the regiment falls on the enemy.
+        if (!r.reached && sameHypot(r.cx - gpx, r.cz - gpz) <= order.reach) arrive(world, e, r);
+        if (!r.reached) march = close ? undefined : { x: gpx, z: gpz };
+        if (!r.reached && close) best = nearestE;
+      }
+    }
+
     r.target = best;
-    if (best === 0) { r.status = 'holding'; continue; }
-    const f = world.get(best, Regiment)!;
+    // What it faces: its target, or the nearest enemy while it marches or stands.
+    const look = best !== 0 ? best : march !== undefined ? nearestE : 0;
+    if (look === 0) { r.status = 'holding'; continue; }
+    const f = world.get(look, Regiment)!;
     const fu = unitOf(world, f.type);
-    const dx = f.cx - r.cx, dz = f.cz - r.cz;
+    let dx = f.cx - r.cx, dz = f.cz - r.cz;
     const d = Math.max(0.001, sameHypot(dx, dz));
     const contact = rules.engage + (footprint(u).d + footprint(fu).d) / 2;
     const doctrine = leader?.doctrine ?? 'steady';
     let gx = r.ax, gz = r.az;
 
-    if (r.leader !== '') {
+    if (march !== undefined) {
+      gx = march.x; gz = march.z;
+      const far = sameHypot(gx - r.cx, gz - r.cz) > rules.arrive;
+      r.status = far ? 'advancing' : 'holding';
+      // On the march it faces the way it goes; there, it faces the enemy.
+      if (far) { dx = gx - r.cx; dz = gz - r.cz; }
+    } else if (r.leader !== '') {
       // The leader keeps behind the army's middle, where the aura reaches most regiments.
       let sx = 0, sz = 0, n = 0;
       for (const o of list) {
@@ -310,7 +398,8 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         gx = r.cx; gz = r.cz;
       }
     } else {
-      const waiting = doctrine === 'steady' && !u.cavalry && !u.vehicle && battle.time < rules.steadyWait && d > 30 && r.quiet > 2;
+      // A regiment with a goal of its own does not wait for the enemy.
+      const waiting = order === undefined && doctrine === 'steady' && !u.cavalry && !u.vehicle && battle.time < rules.steadyWait && d > 30 && r.quiet > 2;
       if (waiting) {
         // Waiting for the enemy to come on: on the best ground near where it was set, a rise or a wood's edge.
         // Only where it was set: a regiment that has already marched off and fought holds where it is.

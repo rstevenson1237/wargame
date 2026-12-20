@@ -5,14 +5,16 @@ import { type Sim } from 'display-engine/core';
 import { contentOf, loadLevel } from 'display-engine/content';
 import { heightAt } from 'display-engine/procgen/gen';
 import { headlessGame } from './headless.ts';
-import { Battle, Begin, ChooseLeader, Deploy, Fallen, Refused, Regiment, Soldier } from './sim/components.ts';
+import {
+  Battle, Begin, CaptainFell, ChooseLeader, Deploy, Fallen, GoalReached, Refused, Regiment, SetGoal, Soldier,
+} from './sim/components.ts';
 import { armyCost, regimentCount, rulesOf } from './sim/muster.ts';
 import { ArmyList, Battlefield, UnitType } from './sim/kinds.ts';
 import { content } from './content.gen.ts';
 import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
 import { canSee, groundOf, insideBox, wallCover } from './sim/ground.ts';
 import { fieldMusic } from './sim/music.ts';
-import { Transform } from 'display-engine/core';
+import { Parent, Transform } from 'display-engine/core';
 import { deployProblem, unitOf } from './sim/muster.ts';
 
 type Army = [type: string, x: number, z: number][];
@@ -101,7 +103,7 @@ describe('grand fields', () => {
       const a = content.get(ArmyList, id);
       if (a.field !== field) continue;
       sim.send(ChooseLeader, { team: a.team, leader: a.leader, x: a.leaderX, z: a.leaderZ });
-      for (const r of a.regiments) sim.send(Deploy, { team: a.team, type: r.type, x: r.x, z: r.z });
+      for (const r of a.regiments) sim.send(Deploy, { team: a.team, type: r.type, x: r.x, z: r.z, goal: r.goal, gx: r.gx, gz: r.gz });
     }
     sim.tick(1);
     stop();
@@ -403,4 +405,186 @@ describe('ground and buildings', () => {
     expect(deployProblem(sim.world, 1, 'cannon', -91, -40)).toBe('refused-blocked');
     expect(deployProblem(sim.world, 1, 'cannon', -86, -42)).toBe('');
   });
+});
+
+describe('captains', () => {
+  /** The regiments of a side that are not the leader's retinue. */
+  function regimentsOf(sim: Sim, team: number): number[] {
+    return [...sim.world.query(Regiment)].filter((e) => {
+      const r = sim.world.get(e, Regiment)!;
+      return r.team === team && r.leader === '';
+    });
+  }
+  const at = (sim: Sim, e: number): { x: number; z: number } => {
+    const r = sim.world.get(e, Regiment)!;
+    return { x: r.cx, z: r.cz };
+  };
+
+  it('gives every regiment a hardier captain under a pennon, and the leader\'s retinue none', () => {
+    const sim = headlessGame();
+    muster(sim, LINE, [['tanks', 0, 30]]);
+    sim.send(Begin, {});
+    sim.tick(1);
+    const rules = rulesOf(sim.world);
+    for (const e of sim.world.query(Regiment)) {
+      const r = sim.world.get(e, Regiment)!;
+      if (r.leader !== '') { expect(r.captain).toBe(0); continue; }
+      const c = sim.world.get(r.captain, Soldier)!;
+      expect(c.regiment).toBe(e);
+      expect(c.hp).toBeCloseTo(unitOf(sim.world, r.type).hp * rules.captainHp);
+      expect(sim.world.get(r.pennon, Parent)!.entity).toBe(r.captain);
+    }
+  });
+
+  it('takes goals at the muster, and refuses one for the leader or off the field', () => {
+    const sim = headlessGame();
+    const refused: string[] = [];
+    sim.on(Refused, (r) => refused.push(r.reason));
+    sim.send(ChooseLeader, { team: 0, leader: 'strategos', x: 0, z: 0 });
+    sim.send(Deploy, { team: 0, type: 'hoplites', x: -14, z: 22, goal: 'hold', gx: 10, gz: 0 });
+    sim.send(Deploy, { team: 0, type: 'archers', x: 14, z: 26, goal: 'strike', gx: 0, gz: -400 });
+    sim.tick(1);
+    const [a, b] = regimentsOf(sim, 0).map((e) => sim.world.get(e, Regiment)!).sort((p, q) => p.deployX - q.deployX);
+    expect([a!.goal, a!.goalX, a!.goalZ]).toEqual(['hold', 10, 0]);
+    // Off the field: the block stands, without the goal.
+    expect(b!.goal).toBe('');
+    const leader = [...sim.world.query(Regiment)].find((e) => sim.world.get(e, Regiment)!.leader !== '')!;
+    sim.send(SetGoal, { regiment: leader, goal: 'hold', x: 0, z: 0 });
+    sim.send(SetGoal, { regiment: regimentsOf(sim, 0)[0]!, goal: 'flank', x: 30, z: 5 });
+    sim.tick(1);
+    expect(refused).toEqual(['refused-goal', 'refused-goal']);
+    expect(sim.world.get(leader, Regiment)!.goal).toBe('');
+  });
+
+  it('holds the ground it is sent to, and stays there while no enemy comes near it', () => {
+    const sim = headlessGame();
+    // Red's archers hold their own ground far off; blue's hoplites go to hold a point out on their right.
+    sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 0, z: 0 });
+    sim.send(ChooseLeader, { team: 1, leader: 'warlord', x: 0, z: 0 });
+    sim.send(Deploy, { team: 0, type: 'hoplites', x: -20, z: 30, goal: 'hold', gx: 30, gz: 20 });
+    sim.send(Deploy, { team: 1, type: 'archers', x: -30, z: -40, goal: 'hold', gx: -30, gz: -40 });
+    sim.tick(1);
+    const reached: string[] = [];
+    sim.on(GoalReached, (g) => reached.push(`${g.team} ${g.goal}`));
+    sim.send(Begin, {});
+    sim.tick(30 * 45);
+    const [blue] = regimentsOf(sim, 0), [red] = regimentsOf(sim, 1);
+    expect(Math.hypot(at(sim, blue!).x - 30, at(sim, blue!).z - 20)).toBeLessThan(5);
+    expect(Math.hypot(at(sim, red!).x + 30, at(sim, red!).z + 40)).toBeLessThan(5);
+    expect(sim.world.get(blue!, Regiment)!.status).toBe('holding');
+    expect(reached).toContain('0 hold');
+    expect(sim.world.query(Fallen).size).toBe(0);
+  }, 60_000);
+
+  it('strikes at the regiment nearest its point, not the nearest to itself', () => {
+    const sim = headlessGame();
+    sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 0, z: 0 });
+    sim.send(ChooseLeader, { team: 1, leader: 'strategos', x: 0, z: 0 });
+    sim.send(Deploy, { team: 0, type: 'knights', x: -30, z: 30, goal: 'strike', gx: 35, gz: -30 });
+    // Archers close by, which knights would go for by choice; legionaries far off by the point.
+    sim.send(Deploy, { team: 1, type: 'archers', x: -30, z: -25 });
+    sim.send(Deploy, { team: 1, type: 'legionaries', x: 35, z: -30 });
+    sim.tick(1);
+    sim.send(Begin, {});
+    sim.tick(30 * 2);
+    const knights = regimentsOf(sim, 0)[0]!;
+    const target = sim.world.get(sim.world.get(knights, Regiment)!.target, Regiment)!;
+    expect(target.type).toBe('legionaries');
+  }, 60_000);
+
+  it('goes round by its point before it turns on the enemy', () => {
+    const sim = headlessGame();
+    sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 0, z: 0 });
+    sim.send(ChooseLeader, { team: 1, leader: 'strategos', x: 0, z: 0 });
+    sim.send(Deploy, { team: 0, type: 'hussars', x: 0, z: 30, goal: 'flank', gx: 42, gz: -10 });
+    sim.send(Deploy, { team: 1, type: 'pikemen', x: 0, z: -30 });
+    sim.tick(1);
+    const reached: number[] = [];
+    sim.on(GoalReached, () => reached.push(sim.world.resource(Battle).time));
+    sim.send(Begin, {});
+    const hussars = regimentsOf(sim, 0)[0]!;
+    let mostX = 0, foughtBefore = false, foughtAfter = false;
+    for (let i = 0; i < 30 * 60; i++) {
+      sim.tick(1);
+      const r = sim.world.get(hussars, Regiment)!;
+      mostX = Math.max(mostX, r.cx);
+      if (!r.reached && r.losses + r.kills > 0) foughtBefore = true;
+      if (r.reached && r.status === 'engaged') foughtAfter = true;
+    }
+    expect(mostX).toBeGreaterThan(30);
+    expect(reached.length).toBe(1);
+    expect(foughtBefore).toBe(false);
+    expect(foughtAfter).toBe(true);
+  }, 60_000);
+
+  it('loses its goal with its captain, and stands without purpose away from its leader', () => {
+    const play = (killCaptain: boolean): { x: number; z: number; lost: boolean; fell: string[]; morale: number } => {
+      const sim = headlessGame();
+      sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 40, z: 44 });
+      sim.send(ChooseLeader, { team: 1, leader: 'strategos', x: 0, z: 0 });
+      sim.send(Deploy, { team: 0, type: 'hoplites', x: -30, z: 30, goal: 'hold', gx: -30, gz: -5 });
+      sim.send(Deploy, { team: 0, type: 'hoplites', x: 30, z: 20 });
+      sim.send(Deploy, { team: 1, type: 'archers', x: 35, z: -40, goal: 'hold', gx: 35, gz: -40 });
+      sim.tick(1);
+      const fell: string[] = [];
+      sim.on(CaptainFell, (c) => fell.push(c.goal));
+      sim.send(Begin, {});
+      sim.tick(30 * 3);
+      const blue = regimentsOf(sim, 0).find((e) => sim.world.get(e, Regiment)!.goal === 'hold')!;
+      const r = sim.world.get(blue, Regiment)!;
+      const morale = r.morale;
+      // The captain is carried off the field.
+      if (killCaptain) sim.world.despawn(r.captain);
+      sim.tick(1);
+      const shaken = morale - sim.world.get(blue, Regiment)!.morale;
+      sim.tick(30 * 30);
+      return { ...at(sim, blue), lost: sim.world.get(blue, Regiment)!.lost, fell, morale: shaken };
+    };
+    const kept = play(false), lost = play(true);
+    // With its captain it reaches the point it was sent to hold.
+    expect(kept.lost).toBe(false);
+    expect(Math.hypot(kept.x + 30, kept.z + 5)).toBeLessThan(5);
+    // Without him it stops where he fell, well short of the point, and is shaken.
+    expect(lost.lost).toBe(true);
+    expect(lost.fell).toEqual(['hold']);
+    expect(lost.z).toBeGreaterThan(15);
+    expect(lost.morale).toBeGreaterThan(5);
+  }, 60_000);
+
+  it('follows its leader\'s doctrine once the captain is gone, inside the leader\'s aura', () => {
+    const sim = headlessGame();
+    // A lone regiment: the warlord keeps close behind it, so it stays in the aura.
+    sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 0, z: 40 });
+    sim.send(ChooseLeader, { team: 1, leader: 'strategos', x: 0, z: 0 });
+    sim.send(Deploy, { team: 0, type: 'legionaries', x: 0, z: 28 });
+    sim.send(Deploy, { team: 1, type: 'hoplites', x: 0, z: -30 });
+    sim.tick(1);
+    sim.send(Begin, {});
+    sim.tick(1);
+    const blue = regimentsOf(sim, 0)[0]!;
+    sim.world.despawn(sim.world.get(blue, Regiment)!.captain);
+    sim.tick(30 * 6);
+    const r = sim.world.get(blue, Regiment)!;
+    expect(r.lost).toBe(true);
+    expect(r.inspired).toBe(true);
+    // The warlord is aggressive: it goes for the enemy.
+    expect(r.cz).toBeLessThan(20);
+  }, 60_000);
+
+  it('repeats exactly with goals given and captains lost', () => {
+    const play = (): string => {
+      const sim = headlessGame();
+      sim.send(ChooseLeader, { team: 0, leader: 'khan', x: 0, z: 0 });
+      sim.send(ChooseLeader, { team: 1, leader: 'iron', x: 0, z: 0 });
+      sim.send(Deploy, { team: 0, type: 'knights', x: -28, z: 26, goal: 'flank', gx: -40, gz: -10 });
+      sim.send(Deploy, { team: 0, type: 'archers', x: 14, z: 26, goal: 'hold', gx: 14, gz: 10 });
+      sim.send(Deploy, { team: 0, type: 'legionaries', x: 0, z: 22, goal: 'strike', gx: 20, gz: -25 });
+      sim.send(Deploy, { team: 1, type: 'hoplites', x: 0, z: -22, goal: 'hold', gx: 0, gz: -15 });
+      sim.send(Deploy, { team: 1, type: 'musketeers', x: 20, z: -25 });
+      sim.tick(1);
+      fight(sim, 90);
+      return sim.hash();
+    };
+    expect(play()).toBe(play());
+  }, 60_000);
 });

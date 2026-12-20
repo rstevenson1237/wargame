@@ -207,6 +207,22 @@ language "en" {
     text "refused-zone" "Place it inside your deployment zone."
     text "refused-overlap" "Too close to another block."
     text "refused-blocked" "Blocks cannot stand on buildings, cliffs or deep water."
+    text "refused-goal" "That order cannot be given there."
+
+    // Captains' goals, set at the muster.
+    text "muster-orders" "Captain's orders"
+    text "muster-orders-help" "Click one of your blocks to give its captain a goal."
+    text "muster-orders-for" "{unit}: {goal}"
+    text "muster-orders-leader" "The leader's retinue follows the leader."
+    text "muster-aim" "Click the field to set the point for: {goal}. Right-click to cancel."
+    text "goal-none" "No goal"
+    text "goal-none-blurb" "The captain fights as the army's leader would: no strategic goal of his own."
+    text "goal-hold" "Hold"
+    text "goal-hold-blurb" "Take the ground at the point and keep it, fighting only what comes near it."
+    text "goal-strike" "Strike"
+    text "goal-strike-blurb" "Go for the enemy regiment nearest the point, then the next, whatever else is about."
+    text "goal-flank" "Go round by"
+    text "goal-flank-blurb" "March by way of the point, fighting only what blocks the road, then turn on the enemy."
 
     // The battle.
     text "hud-time" "{time}"
@@ -216,6 +232,9 @@ language "en" {
     text "log-rallied" "{side} {unit} rally!"
     text "log-destroyed" "{side} {unit} are destroyed."
     text "log-leader" "{side}'s leader has fallen!"
+    text "log-captain" "{side} {unit} have lost their captain, and with him their purpose."
+    text "log-reached-hold" "{side} {unit} hold their ground."
+    text "log-reached-flank" "{side} {unit} have gone round, and turn on the enemy."
     text "log-over" "{side} wins the field!"
     text "log-draw" "Neither side holds the field."
 
@@ -248,4 +267,5 @@ language "en" {
     text "fate-block" "Held"
     text "fate-withdrawing" "Held"
     text "fate-held-of" "{held} of {count} held"
+    text "fate-aimless" "{fate}, captain lost"
 }

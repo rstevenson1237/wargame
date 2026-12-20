@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "a7953eeac9e1a7b6",
+  "hash": "9a18b5d40d91d1f2",
   "kinds": {
     "action": {
       "back": {
@@ -407,6 +407,9 @@
             "z": 56
           },
           {
+            "goal": "flank",
+            "gx": -135,
+            "gz": -15,
             "type": "knights",
             "x": -105,
             "z": 74
@@ -442,6 +445,9 @@
             "z": 74
           },
           {
+            "goal": "flank",
+            "gx": 135,
+            "gz": -15,
             "type": "knights",
             "x": 105,
             "z": 74
@@ -457,51 +463,81 @@
         "name": "army-saxons",
         "regiments": [
           {
+            "goal": "hold",
+            "gx": -65,
+            "gz": -40,
             "type": "huscarls",
             "x": -65,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": -50.6,
+            "gz": -40,
             "type": "huscarls",
             "x": -50.6,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": -36.1,
+            "gz": -40,
             "type": "huscarls",
             "x": -36.1,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": -21.7,
+            "gz": -40,
             "type": "huscarls",
             "x": -21.7,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": -7.2,
+            "gz": -40,
             "type": "huscarls",
             "x": -7.2,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": 7.2,
+            "gz": -40,
             "type": "huscarls",
             "x": 7.2,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": 21.7,
+            "gz": -40,
             "type": "huscarls",
             "x": 21.7,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": 36.1,
+            "gz": -40,
             "type": "huscarls",
             "x": 36.1,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": 50.6,
+            "gz": -40,
             "type": "huscarls",
             "x": 50.6,
             "z": -40
           },
           {
+            "goal": "hold",
+            "gx": 65,
+            "gz": -40,
             "type": "huscarls",
             "x": 65,
             "z": -40
@@ -837,11 +873,17 @@
         "name": "army-allies",
         "regiments": [
           {
+            "goal": "hold",
+            "gx": -88,
+            "gz": -36,
             "type": "grenadiers",
             "x": -88,
             "z": -36
           },
           {
+            "goal": "hold",
+            "gx": 4,
+            "gz": -32,
             "type": "light-infantry",
             "x": 4,
             "z": -32
@@ -3088,6 +3130,29 @@
         "startLevel": "meadow",
         "tickRate": 30,
         "title": "Wargame"
+      }
+    },
+    "goal": {
+      "flank": {
+        "blurb": "goal-flank-blurb",
+        "does": "flank",
+        "name": "goal-flank",
+        "order": 3,
+        "reach": 8
+      },
+      "hold": {
+        "blurb": "goal-hold-blurb",
+        "does": "hold",
+        "name": "goal-hold",
+        "order": 1,
+        "reach": 18
+      },
+      "strike": {
+        "blurb": "goal-strike-blurb",
+        "does": "strike",
+        "name": "goal-strike",
+        "order": 2,
+        "reach": 18
       }
     },
     "ground": {
@@ -8474,6 +8539,102 @@
           }
         }
       },
+      "captain": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 15129796,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  2.1,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.3,
+                  -1,
+                  0
+                ]
+              }
+            },
+            "name": "staff"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              0.6,
+              0.36,
+              0.04
+            ]
+          },
+          "Transform": {
+            "position": [
+              0.55,
+              2.55,
+              -0.1
+            ]
+          }
+        }
+      },
+      "captain-mounted": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 15129796,
+                "kind": "cylinder",
+                "size": [
+                  0.05,
+                  2.4,
+                  0.05
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.35,
+                  -1.1,
+                  0
+                ]
+              }
+            },
+            "name": "staff"
+          }
+        ],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 8421504,
+            "kind": "box",
+            "size": [
+              0.7,
+              0.42,
+              0.04
+            ]
+          },
+          "Transform": {
+            "position": [
+              0.6,
+              3.5,
+              -0.2
+            ]
+          }
+        }
+      },
       "church": {
         "children": [
           {
@@ -12889,12 +13050,16 @@
     },
     "rules": {
       "default": {
+        "aimlessReach": 12,
+        "arrive": 4,
         "blindFire": 0.5,
         "blindWait": 3,
         "blue": 3108822,
         "brace": 0.6,
         "breakAt": 0,
         "budget": 1500,
+        "captainHp": 2,
+        "captainShock": 15,
         "cell": 2,
         "chargeShock": 1,
         "cliff": 1.1,
@@ -12940,12 +13105,16 @@
         "zoneFront": 14
       },
       "grand": {
+        "aimlessReach": 18,
+        "arrive": 6,
         "blindFire": 0.5,
         "blindWait": 3,
         "blue": 3108822,
         "brace": 0.6,
         "breakAt": 0.2,
         "budget": 4500,
+        "captainHp": 2,
+        "captainShock": 15,
         "cell": 2,
         "chargeShock": 1,
         "cliff": 1.1,
@@ -14469,6 +14638,7 @@
       "era-renaissance": "Renaissance",
       "era-rifle": "Rifle age",
       "fate-advancing": "Held",
+      "fate-aimless": "{fate}, captain lost",
       "fate-block": "Held",
       "fate-destroyed": "Destroyed",
       "fate-engaged": "Held",
@@ -14491,6 +14661,14 @@
       "field-tours": "Grand battle. The Frankish foot formed a square on a wooded rise and the Umayyad cavalry broke on it all day. Red holds the rise.",
       "field-valley": "Skirmish. A bowl of low ground between the two armies.",
       "field-waterloo": "Grand battle. Wellington's line held the ridge and the farms in front of it until the Prussians came. Red holds the ridge; blue attacks.",
+      "goal-flank": "Go round by",
+      "goal-flank-blurb": "March by way of the point, fighting only what blocks the road, then turn on the enemy.",
+      "goal-hold": "Hold",
+      "goal-hold-blurb": "Take the ground at the point and keep it, fighting only what comes near it.",
+      "goal-none": "No goal",
+      "goal-none-blurb": "The captain fights as the army's leader would: no strategic goal of his own.",
+      "goal-strike": "Strike",
+      "goal-strike-blurb": "Go for the enemy regiment nearest the point, then the next, whatever else is about.",
       "ground-deep": "Deep water",
       "ground-desert": "Desert",
       "ground-field": "Fields",
@@ -14523,11 +14701,14 @@
       "leader-warlord": "The Warlord",
       "loading-title": "Loading",
       "log-begun": "The armies advance!",
+      "log-captain": "{side} {unit} have lost their captain, and with him their purpose.",
       "log-destroyed": "{side} {unit} are destroyed.",
       "log-draw": "Neither side holds the field.",
       "log-leader": "{side}'s leader has fallen!",
       "log-over": "{side} wins the field!",
       "log-rallied": "{side} {unit} rally!",
+      "log-reached-flank": "{side} {unit} have gone round, and turn on the enemy.",
+      "log-reached-hold": "{side} {unit} hold their ground.",
       "log-routed": "{side} {unit} break and run!",
       "main-controls": "Controls",
       "main-play": "Muster the armies",
@@ -14549,6 +14730,7 @@
       "map-tours": "Tours, 732",
       "map-valley": "The basin",
       "map-waterloo": "Waterloo, 1815",
+      "muster-aim": "Click the field to set the point for: {goal}. Right-click to cancel.",
       "muster-clear": "Clear",
       "muster-cost": "{cost} pts",
       "muster-count": "{count} / {most} regiments",
@@ -14559,6 +14741,10 @@
       "muster-men": "{men} men",
       "muster-need": "Both sides need at least one regiment.",
       "muster-no-history": "This field has no historic armies.",
+      "muster-orders": "Captain's orders",
+      "muster-orders-for": "{unit}: {goal}",
+      "muster-orders-help": "Click one of your blocks to give its captain a goal.",
+      "muster-orders-leader": "The leader's retinue follows the leader.",
       "muster-points": "{spent} / {budget} points",
       "muster-random": "Random army",
       "muster-start": "Start battle",
@@ -14573,6 +14759,7 @@
       "refused-blocked": "Blocks cannot stand on buildings, cliffs or deep water.",
       "refused-budget": "Not enough points.",
       "refused-count": "Too many regiments.",
+      "refused-goal": "That order cannot be given there.",
       "refused-overlap": "Too close to another block.",
       "refused-started": "The battle has started.",
       "refused-unknown": "Unknown unit.",
