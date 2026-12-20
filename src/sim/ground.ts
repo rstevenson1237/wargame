@@ -161,6 +161,13 @@ export class GroundMap {
     if (start < 0 || goal < 0) { out.x = bx; out.z = bz; return true; }
     if (start === goal) { out.x = bx; out.z = bz; return true; }
     const cost = this.cost[m];
+    // Starting inside a building or on ground it cannot cross: first, out to the nearest ground it can.
+    if (cost[start] === 0) {
+      const open = this.nearestOpen(m, start, 6);
+      if (open < 0) return false;
+      out.x = this.centerX(open); out.z = this.centerZ(open);
+      return true;
+    }
     if (cost[goal] === 0) goal = this.nearestOpen(m, goal, 6);
     if (goal < 0) return false;
     const stamp = ++this.#stamp;

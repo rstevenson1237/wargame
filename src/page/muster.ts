@@ -9,14 +9,18 @@ import { Transform, type Entity } from 'display-engine/core';
 import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { heightAt } from 'display-engine/procgen/gen';
 import { type UiPlugin } from 'display-engine/ui';
-import { Battle, Begin, ChooseLeader, MoveBlock, Refused, Regiment, RemoveBlock, SetGoal, TEAMS } from '../sim/components.ts';
+import { Battle, Begin, MoveBlock, Refused, Regiment, RemoveBlock, SetGoal, TEAMS } from '../sim/components.ts';
 import {
-  armyCost, deployProblem, footprint, goalIds, goalOf, goalProblem, leaderIds, leaderOf, regimentCount, rulesIdOf, rulesOf,
-  unitOf, unitTypes, zoneOf,
+  armyCost, budgetOf, deployProblem, footprint, goalIds, goalOf, goalProblem, leaderIds, leaderOf, regimentCount, rulesIdOf,
+  rulesOf, unitOf, unitTypes, zoneOf,
 } from '../sim/muster.ts';
+import { traitOf } from '../sim/command.ts';
+import { commanderOf, rollCommander } from './commanders.ts';
 import { Deploy } from '../sim/components.ts';
 import { blockAt, groundPoint } from './picking.ts';
-import { historicArmy, historicName, randomArmy, readArmy, rescaleArmy, sendArmy, type Army } from './armies.ts';
+import {
+  historicArmy, historicName, randomArmy, readArmy, readCommander, rescaleArmy, sendArmy, sendCommander, type Army,
+} from './armies.ts';
 import { el, hexColor } from './dom.ts';
 import { groundReadout } from './ground-info.ts';
 
@@ -48,8 +52,9 @@ export function musterPanel(options: MusterOptions): Muster {
   let engine: Engine | undefined;
   let side = 0;
   let picked = '';
-  /** The era the unit list shows, or '' for every era. */
+  /** The era the unit list shows, and the one the commander list shows, or '' for every era. */
   let era = '';
+  let commanderEra = '';
   let dragging: Entity = 0;
   let dragFrom = { x: 0, z: 0 };
   let dragMoved = false;
@@ -76,8 +81,10 @@ export function musterPanel(options: MusterOptions): Muster {
     return b;
   });
   const leaderHead = el('h2', 'wg-h2');
+  const leaderEras = el('div', 'wg-eras');
   const leaders = el('div', 'wg-leaders');
-  const leaderInfo = el('p', 'wg-info');
+  const rollButton = el('button', 'wg-button wg-roll');
+  const leaderInfo = el('div', 'wg-commander');
   const budget = el('div', 'wg-budget');
   const budgetBar = el('div', 'wg-bar');
   const budgetFill = el('div', 'wg-bar-fill');
@@ -100,7 +107,7 @@ export function musterPanel(options: MusterOptions): Muster {
   /** What the ground under the mouse does to the men on it. */
   const groundLine = el('div', 'wg-ground-line');
   const scroll = el('div', 'wg-scroll');
-  scroll.append(leaderHead, leaders, leaderInfo, budget, budgetBar, ordersHead, ordersLine, orders, unitHead, eras, units, help);
+  scroll.append(leaderHead, leaderEras, leaders, rollButton, leaderInfo, budget, budgetBar, ordersHead, ordersLine, orders, unitHead, eras, units, help);
   root.append(head, mapInfo, tabs, actions, scroll, startButton);
 
   randomButton.addEventListener('click', () => {
@@ -109,7 +116,12 @@ export function musterPanel(options: MusterOptions): Muster {
   });
   clearButton.addEventListener('click', () => {
     if (engine === undefined) return;
-    sendArmy(engine, side, { leader: readArmy(engine.world, side).leader, blocks: [] });
+    sendArmy(engine, side, { ...readCommander(engine.world, side), blocks: [] });
+  });
+  rollButton.addEventListener('click', () => {
+    if (engine === undefined) return;
+    const c = rollCommander(engine.world);
+    if (c.leader !== '') sendCommander(engine, side, c);
   });
   startButton.addEventListener('click', () => {
     if (engine === undefined || !ready()) return;
@@ -193,9 +205,11 @@ export function musterPanel(options: MusterOptions): Muster {
     const spent = armyCost(world, side);
     const count = regimentCount(world, side);
     const leader = side === 0 ? battle.blueLeader : battle.redLeader;
+    const roll = side === 0 ? `${battle.blueTraits}|${battle.blueName}` : `${battle.redTraits}|${battle.redName}`;
+    const most = budgetOf(world, side, engine.level);
     const sel = selected === 0 ? undefined : world.get(selected, Regiment);
     if (sel === undefined && selected !== 0) { selected = 0; aiming = ''; }
-    const key = [side, picked, era, spent, count, leader, regimentCount(world, 1 - side), engine.level, selected, aiming,
+    const key = [side, picked, era, commanderEra, spent, count, leader, roll, regimentCount(world, 1 - side), engine.level, selected, aiming,
       sel?.goal, sel?.goalX, sel?.goalZ].join('|');
     if (!force && key === refreshKey) return;
     refreshKey = key;
@@ -218,18 +232,26 @@ export function musterPanel(options: MusterOptions): Muster {
     });
     root.style.setProperty('--side', hexColor(side === 0 ? rules.blue : rules.red));
     leaderHead.textContent = text('muster-leader');
-    leaders.replaceChildren(...leaderIds(world).map((id) => {
+    const commanders = leaderIds(world);
+    const commanderEras = [...new Set(commanders.map((id) => leaderOf(world, id).era))];
+    leaderEras.replaceChildren(...['', ...commanderEras].map((id) => {
+      const b = el('button', `wg-era-chip${id === commanderEra ? ' wg-on' : ''}`, text(id === '' ? 'era-all' : id));
+      b.addEventListener('click', () => { commanderEra = id; refresh(true); });
+      return b;
+    }));
+    leaders.replaceChildren(...commanders.filter((id) => commanderEra === '' || leaderOf(world, id).era === commanderEra).map((id) => {
       const l = leaderOf(world, id);
       const b = el('button', `wg-leader${id === leader ? ' wg-on' : ''}`);
       b.append(el('b', '', text(l.name)), el('span', '', text(l.title)));
       b.title = text(l.blurb);
-      b.addEventListener('click', () => engine!.sim.send(ChooseLeader, { team: side, leader: id, x: 0, z: 0 }));
+      b.addEventListener('click', () => { if (engine !== undefined) sendCommander(engine, side, { leader: id }); });
       return b;
     }));
-    leaderInfo.textContent = leader === '' ? '' : text(leaderOf(world, leader).blurb);
-    budget.replaceChildren(el('span', '', text('muster-points', { spent, budget: rules.budget })),
+    rollButton.textContent = text('muster-roll');
+    showCommander();
+    budget.replaceChildren(el('span', '', text('muster-points', { spent, budget: most })),
       el('span', '', text('muster-count', { count, most: rules.regiments })));
-    budgetFill.style.width = `${Math.min(100, (spent / rules.budget) * 100)}%`;
+    budgetFill.style.width = `${Math.min(100, (spent / most) * 100)}%`;
     showOrders();
     unitHead.textContent = text('muster-units');
     const all = unitTypes(world);
@@ -242,7 +264,7 @@ export function musterPanel(options: MusterOptions): Muster {
     units.replaceChildren(...all.filter((type) => era === '' || unitOf(world, type).era === era).map((type) => {
       const u = unitOf(world, type);
       const b = el('button', `wg-unit${type === picked ? ' wg-on' : ''}`);
-      const affordable = spent + u.cost <= rules.budget && count < rules.regiments;
+      const affordable = spent + u.cost <= most && count < rules.regiments;
       if (!affordable) b.classList.add('wg-dim');
       b.append(el('b', '', text(u.name)), el('span', 'wg-era', text(u.era)), el('span', 'wg-cost', text('muster-cost', { cost: u.cost })));
       b.addEventListener('click', () => { picked = picked === type ? '' : type; refresh(true); });
@@ -258,6 +280,25 @@ export function musterPanel(options: MusterOptions): Muster {
     help.textContent = ready() ? text('muster-help') : `${text('muster-help')} ${text('muster-need')}`;
     startButton.textContent = text('muster-start');
     startButton.toggleAttribute('disabled', !ready());
+  }
+
+  /** The side's commander: name and epithet, a line about them, and each trait with what it does. */
+  function showCommander(): void {
+    const world = engine!.world;
+    const c = commanderOf(world, side, text);
+    if (c.name === '') { leaderInfo.replaceChildren(); return; }
+    const head = el('div', 'wg-commander-name');
+    head.append(el('b', '', c.name), el('span', '', c.title));
+    const list = el('ul', 'wg-traits');
+    list.append(...c.traits.map((id) => {
+      const tr = traitOf(world, id);
+      const row = el('li', `wg-trait wg-trait-${tr.group}`);
+      row.append(el('span', 'wg-trait-group', text(`trait-group-${tr.group}`)), el('b', '', text(tr.name)), el('p', 'wg-info', text(tr.blurb)));
+      return row;
+    }));
+    leaderInfo.replaceChildren(head, el('p', 'wg-info', c.blurb), list);
+    const extra = budgetOf(world, side, engine!.level) - rulesOf(world, engine!.level).budget;
+    if (extra > 0) leaderInfo.append(el('p', 'wg-info wg-bonus', text('muster-budget-bonus', { points: extra })));
   }
 
   /** The captain's orders of the chosen block: a button for each goal, and what the chosen one does. */

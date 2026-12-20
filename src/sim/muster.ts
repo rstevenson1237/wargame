@@ -11,6 +11,7 @@ import {
 } from './components.ts';
 import { Battlefield, Goal, Leader, Rules, UnitType } from './kinds.ts';
 import { forgetGround, groundOf, insideBox, mobilityOf } from './ground.ts';
+import { budgetWith, commandOf, rollProblem, splitTraits } from './command.ts';
 
 export type RulesData = ReturnType<typeof rulesOf>;
 export type UnitData = ReturnType<typeof unitOf>;
@@ -75,9 +76,22 @@ export function captainSlot(u: UnitData): number {
   return Math.min(u.men - 1, Math.floor(rows / 2) * cols + Math.floor((cols - 1) / 2));
 }
 
+/** Every commander a side may choose from the list, in muster order (the base of a rolled commander is not one). */
 export function leaderIds(world: World): string[] {
   const { content } = contentOf(world);
-  return content.ids(Leader).sort((a, b) => content.get(Leader, a).order - content.get(Leader, b).order);
+  return content.ids(Leader).filter((id) => !content.get(Leader, id).rolled)
+    .sort((a, b) => content.get(Leader, a).order - content.get(Leader, b).order);
+}
+
+/** The base record of a rolled commander, or '' if the content has none. */
+export function rolledLeader(world: World): string {
+  const { content } = contentOf(world);
+  return content.ids(Leader).find((id) => content.get(Leader, id).rolled) ?? '';
+}
+
+/** The points a side may spend: the map's budget and what its commander adds. */
+export function budgetOf(world: World, team: number, field = world.resource(Battle).field): number {
+  return budgetWith(rulesOf(world, field), commandOf(world, team));
 }
 
 /** The way a side faces: blue (0) north toward -z, red (1) south toward +z. */
@@ -146,7 +160,7 @@ export function deployProblem(
   const u = unitOf(world, type);
   if (!leader && moving === 0) {
     if (regimentCount(world, team) + pending[team * 2 + 1]! >= rules.regiments) return 'refused-count';
-    if (armyCost(world, team) + pending[team * 2]! + u.cost > rules.budget) return 'refused-budget';
+    if (armyCost(world, team) + pending[team * 2]! + u.cost > budgetOf(world, team)) return 'refused-budget';
   }
   const f = footprint(u);
   const zone = zoneOf(rules, team);
@@ -211,6 +225,17 @@ function leaderBlock(world: World, team: number): Entity {
   return 0;
 }
 
+/**
+ * Takes a block off the map. The despawn only applies when the system returns, so the block is also marked gone at
+ * once: blocks placed later in the same tick (a whole army sent again) neither overlap it nor count it.
+ */
+function unmuster(world: World, e: Entity): void {
+  const r = world.get(e, Regiment)!;
+  r.status = 'destroyed';
+  r.team = -1;
+  world.despawn(e);
+}
+
 export const musterSystem = defineSystem({
   name: 'muster',
   stage: 'before',
@@ -223,7 +248,7 @@ export const musterSystem = defineSystem({
         const p = world.get(e, Transform)!.position;
         p.y = groundY(world, p.x, p.z) - world.get(e, Grounded)!.sink;
       }
-      Object.assign(battle, { field: ev.level, blueStart: 0, redStart: 0, phase: 'muster', blueLeader: '', redLeader: '', time: 0, winner: -1, reason: '', speed: 1, blueLeaderFell: false, redLeaderFell: false });
+      Object.assign(battle, { field: ev.level, blueStart: 0, redStart: 0, phase: 'muster', blueLeader: '', redLeader: '', blueTraits: '', redTraits: '', blueName: '', redName: '', blueTitle: '', redTitle: '', time: 0, winner: -1, reason: '', speed: 1, blueLeaderFell: false, redLeaderFell: false, blueAdvanced: false, redAdvanced: false });
     }
     const placed: Rect[] = [];
     /** Cost and count of blocks placed this tick: blue's, then red's. */
@@ -234,13 +259,13 @@ export const musterSystem = defineSystem({
       if (battle.phase !== 'muster') continue;
       for (const e of world.query(Regiment)) {
         const r = world.get(e, Regiment)!;
-        if (r.team === c.data.team && r.leader === '') world.despawn(e);
+        if (r.team === c.data.team && r.leader === '') unmuster(world, e);
       }
     }
     for (const c of world.commands(RemoveBlock)) {
       const r = world.get(c.data.regiment, Regiment);
       if (battle.phase !== 'muster' || r === undefined || r.leader !== '') continue;
-      world.despawn(c.data.regiment);
+      unmuster(world, c.data.regiment);
     }
     for (const c of world.commands(ChooseLeader)) {
       const { team, leader } = c.data;
@@ -248,6 +273,16 @@ export const musterSystem = defineSystem({
       if (!contentOf(world).content.has(Leader, leader)) { refuse(team, 'refused-unknown'); continue; }
       const old = leaderBlock(world, team);
       const l = leaderOf(world, leader);
+      // A listed commander brings their own traits; a rolled one brings the roll, which must hold together.
+      let traits = l.traits.join(' '), name = '', title = '';
+      if (l.rolled) {
+        const list = splitTraits(c.data.traits);
+        const bad = rollProblem(world, list, c.data.name);
+        if (bad !== '') { refuse(team, bad); continue; }
+        traits = list.join(' ');
+        name = c.data.name.trim();
+        title = c.data.title;
+      }
       let x = c.data.x, z = c.data.z;
       const oldAt = old === 0 ? undefined : world.get(old, Transform)!.position;
       if (x === 0 && z === 0) {
@@ -263,7 +298,8 @@ export const musterSystem = defineSystem({
       spawnBlock(world, team, l.retinue, x, z, leader);
       const f = footprint(unitOf(world, l.retinue));
       placed.push({ x, z, w: f.w, d: f.d });
-      if (team === 0) battle.blueLeader = leader; else battle.redLeader = leader;
+      if (team === 0) Object.assign(battle, { blueLeader: leader, blueTraits: traits, blueName: name, blueTitle: title });
+      else Object.assign(battle, { redLeader: leader, redTraits: traits, redName: name, redTitle: title });
     }
     for (const c of world.commands(Deploy)) {
       const { team, type, x, z } = c.data;

@@ -77,13 +77,14 @@ prefab "farm" {
             position 0 -0.2 -8
         }
     }
+    // The yard opens to the south, west of the barn: wide enough that men, horses and guns never get shut in it.
     child "wall-s" {
         obstacle cover=0.5
         shape "box" color="#9a948a" batch=#true {
-            size 16 2 0.5
+            size 7 2 0.5
         }
         transform {
-            position 0 -0.2 8
+            position 4.5 -0.2 8
         }
     }
     child "wall-w" {
@@ -95,13 +96,15 @@ prefab "farm" {
             position -8 -0.2 0
         }
     }
+    // The gateway on the east, into the corner between the house and the barn: only a gatepost stands, so that corner
+    // is no trap either.
     child "gate-e" {
         obstacle cover=0.5
         shape "box" color="#9a948a" batch=#true {
-            size 0.5 2 5
+            size 0.5 2 1
         }
         transform {
-            position 8 -0.2 -5.5
+            position 8 -0.2 -7.5
         }
     }
 }

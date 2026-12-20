@@ -47,7 +47,19 @@
 .wg-tab.wg-side-1 { border-color: #c8392b; }
 .wg-tab.wg-side-0.wg-on { background: #2f6fd6; }
 .wg-tab.wg-side-1.wg-on { background: #c8392b; }
-.wg-leaders { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.wg-leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-height: 168px; overflow-y: auto; flex-shrink: 0; }
+.wg-roll { width: 100%; margin-top: 4px; }
+.wg-commander { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding: 6px 8px; border-left: 3px solid var(--side); background: #1b2026; border-radius: 4px; }
+.wg-commander-name { display: flex; flex-direction: column; }
+.wg-commander-name b { font-size: 14px; }
+.wg-commander-name span { font-size: 11.5px; color: var(--wg-muted); font-style: italic; }
+.wg-traits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.wg-trait { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: baseline; }
+.wg-trait b { font-size: 12px; }
+.wg-trait .wg-info { grid-column: 1 / -1; font-size: 11px; }
+.wg-trait-group { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--wg-edge); }
+.wg-trait-plan .wg-trait-group, .wg-trait-style .wg-trait-group { color: var(--side); filter: brightness(1.4); }
+.wg-bonus { color: var(--wg-edge); }
 .wg-leader, .wg-unit {
   font: inherit; text-align: left; cursor: pointer; color: var(--wg-text);
   background: #232931; border: 1px solid #3c434d; border-radius: 5px; padding: 4px 7px;

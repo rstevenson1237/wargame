@@ -5,11 +5,14 @@ import { type Entity } from 'display-engine/core';
 import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { type UiPlugin } from 'display-engine/ui';
 import {
-  Battle, BattleBegun, BattleOver, CaptainFell, Destroyed, GoalReached, LeaderFell, Rallied, Regiment, Routed, SetSpeed,
+  Battle, BattleBegun, BattleOver, CaptainFell, CaptainPromoted, Destroyed, GeneralAdvance, GoalReached, LeaderFell, OrdersGiven, Rallied,
+  Regiment, Routed, SetSpeed,
   TEAMS,
 } from '../sim/components.ts';
 import { strengthOf } from '../sim/battle.ts';
-import { goalOf, leaderOf, rulesOf, unitOf } from '../sim/muster.ts';
+import { goalOf, rulesOf, unitOf } from '../sim/muster.ts';
+import { commanderOf } from './commanders.ts';
+import { traitOf } from '../sim/command.ts';
 import { clock, el, hexColor } from './dom.ts';
 
 export interface HudOptions {
@@ -59,8 +62,8 @@ export function battleHud(options: HudOptions): Hud {
   reopen.addEventListener('click', () => { results.classList.add('wg-show'); reopen.classList.remove('wg-show'); resultsOpen = true; });
 
   const sideName = (t: number): string => text(`side-${t}`);
-  const regimentName = (world: Engine['world'], r: { type: string; leader: string }): string =>
-    r.leader !== '' ? text(leaderOf(world, r.leader).name) : text(unitOf(world, r.type).name);
+  const regimentName = (world: Engine['world'], r: { type: string; leader: string; team: number }): string =>
+    r.leader !== '' ? commanderOf(world, r.team, text).name : text(unitOf(world, r.type).name);
 
   function say(line: string, team = -1): void {
     lines.push(line);
@@ -206,7 +209,13 @@ export function battleHud(options: HudOptions): Hud {
         e.sim.on(GoalReached, (ev) => {
           if (ev.goal !== '') regimentEvent(`log-reached-${goalOf(e.world, ev.goal).does}`, ev);
         }),
-        e.sim.on(LeaderFell, (ev) => say(text('log-leader', { side: sideName(ev.team) }), ev.team)),
+        e.sim.on(CaptainPromoted, (ev) => regimentEvent('log-promoted', ev)),
+        e.sim.on(GeneralAdvance, (ev) => say(text('log-advance', { name: commanderOf(e.world, ev.team, text).name }), ev.team)),
+        e.sim.on(OrdersGiven, (ev) => {
+          const plan = commanderOf(e.world, ev.team, text).traits.find((id) => traitOf(e.world, id).plan === ev.plan);
+          say(text('log-orders', { name: commanderOf(e.world, ev.team, text).name, count: ev.count, plan: plan === undefined ? ev.plan : text(traitOf(e.world, plan).name) }), ev.team);
+        }),
+        e.sim.on(LeaderFell, (ev) => say(text('log-leader', { side: sideName(ev.team), name: commanderOf(e.world, ev.team, text).name }), ev.team)),
         e.sim.on(BattleOver, (ev) => {
           say(ev.winner === 2 ? text('log-draw') : text('log-over', { side: sideName(ev.winner) }), ev.winner);
           overAt = performance.now();
@@ -227,7 +236,7 @@ export function battleHud(options: HudOptions): Hud {
             const s = sides[t]!;
             const leader = t === 0 ? battle.blueLeader : battle.redLeader;
             const fell = t === 0 ? battle.blueLeaderFell : battle.redLeaderFell;
-            s.name.textContent = `${sideName(t)}${leader !== '' ? ` · ${text(leaderOf(world, leader).name)}${fell ? ' †' : ''}` : ''}`;
+            s.name.textContent = `${sideName(t)}${leader !== '' ? ` · ${commanderOf(world, t, text).name}${fell ? ' †' : ''}` : ''}`;
             s.fill.style.width = `${Math.max(0, Math.min(100, (strengthOf(world, t) / start[t]!) * 100))}%`;
             s.fill.style.background = hexColor(t === 0 ? rules.blue : rules.red);
           }

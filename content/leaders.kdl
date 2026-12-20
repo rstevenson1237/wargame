@@ -1,8 +1,104 @@
-// The leaders. Each brings a retinue to the field and an aura over the regiments near them; if they fall, the whole
-// army loses heart. Bonuses apply only inside the aura.
+// The commanders: named generals from history, and some imagined. What each does comes from their traits
+// (content/traits.kdl); the record gives who they are, their retinue, and how far their aura reaches (18 m unless
+// they say otherwise). If they fall, the whole army loses `loss` morale, and what their traits add.
 
-leader "strategos" name="leader-strategos" title="title-strategos" blurb="blurb-strategos" order=1 prefab="general" retinue="retinue" aura=26 morale=18 rally=3 accuracy=0.06 loss=22 doctrine="steady"
-leader "warlord" name="leader-warlord" title="title-warlord" blurb="blurb-warlord" order=2 prefab="general" retinue="retinue" aura=18 morale=8 rally=1 melee=1.3 speed=1.12 loss=30 doctrine="aggressive"
-leader "marshal" name="leader-marshal" title="title-marshal" blurb="blurb-marshal" order=3 prefab="general" retinue="retinue" aura=24 morale=10 rally=2 reload=0.75 accuracy=0.08 loss=25 doctrine="steady"
-leader "khan" name="leader-khan" title="title-khan" blurb="blurb-khan" order=4 prefab="general" retinue="retinue" aura=22 morale=8 rally=2 melee=1.1 speed=1.25 loss=25 doctrine="flanking"
-leader "iron" name="leader-iron" title="title-iron" blurb="blurb-iron" order=5 prefab="general" retinue="retinue" aura=20 morale=30 rally=5 loss=35 doctrine="steady"
+leader "alexander" name="leader-alexander" title="title-alexander" blurb="blurb-alexander" era="era-ancient" order=1 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-oblique" "front-line" "cavalryman" "inspiring"
+}
+leader "hannibal" name="leader-hannibal" title="title-hannibal" blurb="blurb-hannibal" era="era-ancient" order=2 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-envelop" "cavalryman" "trusted-officers" "beloved"
+}
+leader "scipio" name="leader-scipio" title="title-scipio" blurb="blurb-scipio" era="era-ancient" order=3 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-envelop" "iron-discipline" "staff"
+}
+leader "caesar" name="leader-caesar" title="title-caesar" blurb="blurb-caesar" era="era-ancient" order=4 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-assault" "swift" "iron-discipline" "inspiring"
+}
+leader "leonidas" name="leader-leonidas" title="title-leonidas" blurb="blurb-leonidas" era="era-ancient" order=5 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-defend" "shield-wall" "front-line" "unshakeable"
+}
+leader "charles-martel" name="leader-charles-martel" title="title-charles-martel" blurb="blurb-charles-martel" era="era-medieval" order=6 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-defend" "shield-wall" "iron-discipline"
+}
+leader "abd-al-rahman" name="leader-abd-al-rahman" title="title-abd-al-rahman" blurb="blurb-abd-al-rahman" era="era-medieval" order=7 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-assault" "cavalryman" "reckless"
+}
+leader "harold" name="leader-harold" title="title-harold" blurb="blurb-harold" era="era-medieval" order=8 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-defend" "shield-wall" "front-line" "swift"
+}
+leader "william" name="leader-william" title="title-william" blurb="blurb-william" era="era-medieval" order=9 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-concentrate" "cavalryman" "inspiring"
+}
+leader "genghis" name="leader-genghis" title="title-genghis" blurb="blurb-genghis" era="era-medieval" order=10 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-envelop" "dread" "swift" "pursuit"
+}
+leader "saladin" name="leader-saladin" title="title-saladin" blurb="blurb-saladin" era="era-medieval" order=11 prefab="general" retinue="retinue" aura=18 {
+    traits "style-flanking" "cavalryman" "beloved" "trusted-officers"
+}
+leader "henry-v" name="leader-henry-v" title="title-henry-v" blurb="blurb-henry-v" era="era-medieval" order=12 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-defend" "musketry" "inspiring"
+}
+leader "gustavus" name="leader-gustavus" title="title-gustavus" blurb="blurb-gustavus" era="era-renaissance" order=13 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-concentrate" "gunner" "musketry" "front-line"
+}
+leader "frederick" name="leader-frederick" title="title-frederick" blurb="blurb-frederick" era="era-renaissance" order=14 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-oblique" "iron-discipline" "swift"
+}
+leader "napoleon" name="leader-napoleon" title="title-napoleon" blurb="blurb-napoleon" era="era-napoleonic" order=15 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-concentrate" "gunner" "swift" "beloved"
+}
+leader "wellington" name="leader-wellington" title="title-wellington" blurb="blurb-wellington" era="era-napoleonic" order=16 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-defend" "cautious" "musketry" "staff"
+}
+leader "ney" name="leader-ney" title="title-ney" blurb="blurb-ney" era="era-napoleonic" order=17 prefab="general" retinue="retinue" aura=18 {
+    traits "style-aggressive" "front-line" "cavalryman" "reckless"
+}
+leader "grant" name="leader-grant" title="title-grant" blurb="blurb-grant" era="era-rifle" order=18 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-broad-front" "quartermaster" "grim" "staff"
+}
+leader "lee" name="leader-lee" title="title-lee" blurb="blurb-lee" era="era-rifle" order=19 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-assault" "beloved" "trusted-officers" "inspiring"
+}
+leader "meade" name="leader-meade" title="title-meade" blurb="blurb-meade" era="era-rifle" order=20 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-defend" "cautious" "staff"
+}
+leader "jackson" name="leader-jackson" title="title-jackson" blurb="blurb-jackson" era="era-rifle" order=21 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-envelop" "swift" "iron-discipline"
+}
+leader "patton" name="leader-patton" title="title-patton" blurb="blurb-patton" era="era-modern" order=22 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-assault" "tanker" "swift" "pursuit"
+}
+leader "rommel" name="leader-rommel" title="title-rommel" blurb="blurb-rommel" era="era-modern" order=23 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-envelop" "tanker" "front-line"
+}
+leader "zhukov" name="leader-zhukov" title="title-zhukov" blurb="blurb-zhukov" era="era-modern" order=24 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-broad-front" "gunner" "quartermaster" "grim"
+}
+leader "montgomery" name="leader-montgomery" title="title-montgomery" blurb="blurb-montgomery" era="era-modern" order=25 prefab="general" retinue="retinue" aura=18 {
+    traits "plan-concentrate" "cautious" "quartermaster" "gunner"
+}
+leader "strategos" name="leader-strategos" title="title-strategos" blurb="blurb-strategos" era="era-imagined" order=26 prefab="general" retinue="retinue" aura=18 {
+    traits "style-steady" "commanding" "inspiring" "steady-aim"
+}
+leader "warlord" name="leader-warlord" title="title-warlord" blurb="blurb-warlord" era="era-imagined" order=27 prefab="general" retinue="retinue" aura=18 {
+    traits "style-aggressive" "front-line" "reckless"
+}
+leader "marshal" name="leader-marshal" title="title-marshal" blurb="blurb-marshal" era="era-imagined" order=28 prefab="general" retinue="retinue" aura=18 {
+    traits "style-steady" "steady-aim" "gunner" "inspiring"
+}
+leader "khan" name="leader-khan" title="title-khan" blurb="blurb-khan" era="era-imagined" order=29 prefab="general" retinue="retinue" aura=18 {
+    traits "style-flanking" "cavalryman" "swift" "dread"
+}
+leader "iron" name="leader-iron" title="title-iron" blurb="blurb-iron" era="era-imagined" order=30 prefab="general" retinue="retinue" aura=18 {
+    traits "style-steady" "unshakeable" "iron-discipline"
+}
+
+// The base of an imagined commander rolled at the muster: the roll brings the name, the epithet and the traits.
+leader "imagined" name="leader-imagined" title="title-imagined" blurb="blurb-imagined" era="era-imagined" order=99 prefab="general" retinue="retinue" aura=18 rolled=#true
+
+// The parts imagined commanders' names are rolled from.
+name-pool "imagined" {
+    given "Aldric" "Bryn" "Casimir" "Darius" "Edda" "Fenwick" "Gideon" "Halvard" "Isolde" "Jory" "Kestrel" "Leontes" "Mira" "Nikandros" "Osric" "Petra" "Quintus" "Rurik" "Sabine" "Tamsin" "Ulric" "Valeria" "Wendel" "Ysolde" "Zoran"
+    family "Ashgrove" "Blackwater" "Corvane" "Dunmoor" "Everhart" "Falkenrath" "Greaves" "Hollins" "Ironsby" "Kettering" "Locke" "Marrow" "Northam" "Orlov" "Pellham" "Quarry" "Redfern" "Stroud" "Thorne" "Vasko" "Whitlock" "Yardley"
+    epithets "epithet-bold" "epithet-fox" "epithet-hammer" "epithet-iron" "epithet-lion" "epithet-old" "epithet-young" "epithet-unbroken" "epithet-cunning" "epithet-red" "epithet-just" "epithet-wolf" "epithet-patient" "epithet-swift"
+}

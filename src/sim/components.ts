@@ -69,6 +69,10 @@ export const Regiment = defineComponent('Regiment', {
   pennon: t.entity().state(),
   /** The captain has fallen: the goal is gone, and away from its leader the regiment fights without purpose. */
   lost: t.bool(false).state(),
+  /** Lieutenants left to take up a fallen captain's pennon (the commander's `lieutenants`). */
+  heirs: t.int(0).state(),
+  /** The goal is the commander's order from their plan, not the player's: a `hold` lapses in a general advance. */
+  planned: t.bool(false).state(),
 });
 
 /** One man, horse, gun or tank of a regiment. */
@@ -155,9 +159,16 @@ export const Battle = defineResource('Battle', {
   /** Each side's strength when the battle began, for the army break. */
   blueStart: t.num(0).state(),
   redStart: t.num(0).state(),
-  /** The leader each side chose. */
+  /** The commander each side chose (a `leader` id), their traits (`trait` ids, space between) and, for a rolled
+   * commander, their name and the text id of their epithet. */
   blueLeader: t.str('').state(),
   redLeader: t.str('').state(),
+  blueTraits: t.str('').state(),
+  redTraits: t.str('').state(),
+  blueName: t.str('').state(),
+  redName: t.str('').state(),
+  blueTitle: t.str('').state(),
+  redTitle: t.str('').state(),
   /** Seconds since the battle began. */
   time: t.num(0).state(),
   /** 0 blue, 1 red, 2 a draw, -1 none yet. */
@@ -169,6 +180,9 @@ export const Battle = defineResource('Battle', {
   /** Whether each side's leader has fallen. */
   blueLeaderFell: t.bool(false).state(),
   redLeaderFell: t.bool(false).state(),
+  /** Whether each side's commander has ordered a general advance (see `general-advance` in the rules). */
+  blueAdvanced: t.bool(false).state(),
+  redAdvanced: t.bool(false).state(),
 });
 
 // Commands. Both players share one keyboard and mouse, so each muster command names its side.
@@ -185,8 +199,13 @@ export const SetGoal = defineCommand('set-goal', { regiment: t.entity(), goal: t
 /** Move a block to (x, z), on the same terms. */
 export const MoveBlock = defineCommand('move-block', { regiment: t.entity(), x: t.num(0), z: t.num(0) });
 export const RemoveBlock = defineCommand('remove-block', { regiment: t.entity() });
-/** Choose a side's leader; their retinue's block goes at (x, z), or at the back of the zone when both are 0. */
-export const ChooseLeader = defineCommand('choose-leader', { team: t.int(0), leader: t.str(''), x: t.num(0), z: t.num(0) });
+/**
+ * Choose a side's commander; their retinue's block goes at (x, z), or at the back of the zone when both are 0. For a
+ * `rolled` commander the roll comes too: `traits` (ids, space between), `name` and `title` (an epithet's text id).
+ */
+export const ChooseLeader = defineCommand('choose-leader', {
+  team: t.int(0), leader: t.str(''), x: t.num(0), z: t.num(0), traits: t.str(''), name: t.str(''), title: t.str(''),
+});
 /** Take every block of a side off the map. */
 export const ClearArmy = defineCommand('clear-army', { team: t.int(0) });
 /** Start the battle. */
@@ -203,6 +222,12 @@ export const Destroyed = defineEvent('destroyed', { regiment: t.entity(), team: 
 export const LeaderFell = defineEvent('leader-fell', { team: t.int(0), leader: t.str('') });
 /** A regiment's captain fell (or fled the field): its goal is lost. */
 export const CaptainFell = defineEvent('captain-fell', { regiment: t.entity(), team: t.int(0), type: t.str(''), goal: t.str('') });
+/** A regiment's captain fell, and a lieutenant took up the pennon: the goal is kept. */
+export const CaptainPromoted = defineEvent('captain-promoted', { regiment: t.entity(), team: t.int(0), type: t.str('') });
+/** A commander's orders to hold have lapsed: the enemy is beaten down, and the whole army goes forward. */
+export const GeneralAdvance = defineEvent('general-advance', { team: t.int(0) });
+/** A commander's orders to a captain at the start of the battle, from their plan. */
+export const OrdersGiven = defineEvent('orders-given', { team: t.int(0), plan: t.str(''), count: t.int(0) });
 /** A regiment reached its goal's point (a `hold` came to its ground, a `flank` march to its turn). */
 export const GoalReached = defineEvent('goal-reached', { regiment: t.entity(), team: t.int(0), type: t.str(''), goal: t.str('') });
 export const BattleOver = defineEvent('battle-over', { winner: t.int(-1), reason: t.str('') });

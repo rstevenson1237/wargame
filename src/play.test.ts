@@ -6,10 +6,12 @@ import { contentOf, loadLevel } from 'display-engine/content';
 import { heightAt } from 'display-engine/procgen/gen';
 import { headlessGame } from './headless.ts';
 import {
-  Battle, Begin, CaptainFell, ChooseLeader, Deploy, Fallen, GoalReached, Refused, Regiment, SetGoal, Soldier,
+  Battle, Begin, CaptainFell, CaptainPromoted, ChooseLeader, ClearArmy, Deploy, Fallen, GeneralAdvance, GoalReached, OrdersGiven, Refused,
+  Regiment, SetGoal, Soldier,
 } from './sim/components.ts';
-import { armyCost, regimentCount, rulesOf } from './sim/muster.ts';
-import { ArmyList, Battlefield, UnitType } from './sim/kinds.ts';
+import { armyCost, budgetOf, regimentCount, rulesOf } from './sim/muster.ts';
+import { ArmyList, Battlefield, Leader, UnitType } from './sim/kinds.ts';
+import { commandOf, rollProblem } from './sim/command.ts';
 import { content } from './content.gen.ts';
 import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
 import { canSee, groundOf, insideBox, wallCover } from './sim/ground.ts';
@@ -51,6 +53,17 @@ describe('mustering', () => {
     sim.tick(1);
     expect(regimentCount(sim.world, 0)).toBe(5);
     expect(armyCost(sim.world, 1)).toBeLessThanOrEqual(1500);
+  });
+});
+
+describe('mustering again', () => {
+  it('takes an army sent again in one tick, as the Historic armies button does: the old blocks make way', () => {
+    const sim = headlessGame();
+    muster(sim, LINE, [['tanks', 0, 30]]);
+    sim.send(ClearArmy, { team: 0 });
+    for (const [type, x, z] of LINE) sim.send(Deploy, { team: 0, type, x, z });
+    sim.tick(1);
+    expect(regimentCount(sim.world, 0)).toBe(5);
   });
 });
 
@@ -187,7 +200,9 @@ describe('grand fields', () => {
     expect(battle.phase).toBe('over');
     expect(battle.winner).toBeGreaterThanOrEqual(0);
     expect(['break', 'rout']).toContain(battle.reason);
-  }, 60_000);
+    // Napoleon throws his army at one wing; Wellington holds, then advances once the French are spent.
+    expect(battle.winner).toBe(1);
+  }, 150_000);
 });
 
 describe('the music', () => {
@@ -588,3 +603,185 @@ describe('captains', () => {
     expect(play()).toBe(play());
   }, 60_000);
 });
+
+describe('commanders', () => {
+  /** A mixed line: foot, shooters and guns in the middle, horse on both wings, tanks behind. */
+  const MIXED: Army = [
+    ['legionaries', -14, 22], ['hoplites', 14, 22], ['musketeers', 0, 30], ['cannon', -18, 40],
+    ['knights', -36, 28], ['hussars', 36, 28], ['tanks', 22, 40],
+  ];
+  /** The orders each of blue's regiments takes from its commander when the battle begins: type → goal. */
+  function orders(leader: string): Record<string, string> {
+    const sim = headlessGame();
+    muster(sim, MIXED, [['pikemen', -20, 22], ['legionaries', 20, 22], ['archers', 0, 30]], [leader, 'strategos']);
+    sim.send(Begin, {});
+    sim.tick(1);
+    const out: Record<string, string> = {};
+    for (const e of sim.world.query(Regiment)) {
+      const r = sim.world.get(e, Regiment)!;
+      if (r.team === 0 && r.leader === '') out[r.type] = r.goal === '' ? '-' : `${r.goal}${r.planned ? '' : '!'}`;
+    }
+    return out;
+  }
+
+  it('give their captains orders from their plan, so different commanders fight different battles', () => {
+    // Patton: the foot strike straight across, horse and tanks drive for the rear; the shooters and guns fire.
+    expect(orders('patton')).toEqual({
+      legionaries: 'strike', hoplites: 'strike', musketeers: '-', cannon: '-', knights: 'strike', hussars: 'strike', tanks: 'strike',
+    });
+    // Hannibal: the foot step up and hold, the horse ride round both flanks.
+    expect(orders('hannibal')).toMatchObject({ legionaries: 'hold', hoplites: 'hold', knights: 'flank', hussars: 'flank' });
+    // Napoleon: everyone at the weak wing, horse round its end, the guns hold and fire.
+    expect(orders('napoleon')).toMatchObject({ legionaries: 'strike', musketeers: 'strike', cannon: 'hold', knights: 'flank', hussars: 'flank' });
+    // Grant: everyone straight across, the horse in reserve.
+    expect(orders('grant')).toMatchObject({ legionaries: 'strike', musketeers: 'strike', cannon: '-', knights: 'hold', hussars: 'hold' });
+    // A commander with only a style leaves the captains to their own judgment.
+    expect(Object.values(orders('warlord')).every((g) => g === '-')).toBe(true);
+  }, 60_000);
+
+  it('aim their plan: Patton\'s armour for the rear, Napoleon\'s army at one point, Hannibal\'s horse round both ends', () => {
+    const points = (leader: string): Record<string, [number, number]> => {
+      const sim = headlessGame();
+      muster(sim, MIXED, [['pikemen', -20, 22], ['legionaries', 20, 22], ['archers', 0, 34]], [leader, 'strategos']);
+      sim.send(Begin, {});
+      sim.tick(1);
+      const out: Record<string, [number, number]> = {};
+      for (const e of sim.world.query(Regiment)) {
+        const r = sim.world.get(e, Regiment)!;
+        if (r.team === 0 && r.goal !== '') out[r.type] = [r.goalX, r.goalZ];
+      }
+      return out;
+    };
+    const patton = points('patton');
+    // Red's rear is its archers, 34 m back; its front is 22 m.
+    expect(patton.tanks![1]).toBe(-34);
+    expect(patton.legionaries![1]).toBeGreaterThan(-35);
+    const napoleon = points('napoleon');
+    expect(napoleon.legionaries).toEqual(napoleon.hoplites);
+    const hannibal = points('hannibal');
+    expect(Math.sign(hannibal.knights![0])).toBe(-1);
+    expect(Math.sign(hannibal.hussars![0])).toBe(1);
+    expect(Math.abs(hannibal.knights![0])).toBeGreaterThan(30);
+  });
+
+  it('keep a goal the player gave, and lift their own holds in a general advance', () => {
+    const sim = headlessGame();
+    sim.send(ChooseLeader, { team: 0, leader: 'wellington', x: 0, z: 0 });
+    sim.send(ChooseLeader, { team: 1, leader: 'warlord', x: 0, z: 0 });
+    sim.send(Deploy, { team: 0, type: 'legionaries', x: -20, z: 22 });
+    sim.send(Deploy, { team: 0, type: 'legionaries', x: 0, z: 22 });
+    sim.send(Deploy, { team: 0, type: 'hoplites', x: 20, z: 22, goal: 'strike', gx: 0, gz: -30 });
+    sim.send(Deploy, { team: 1, type: 'slingers', x: 20, z: -30 });
+    sim.tick(1);
+    const advanced: number[] = [], ordered: number[] = [];
+    sim.on(GeneralAdvance, (a) => advanced.push(a.team));
+    sim.on(OrdersGiven, (o) => ordered.push(o.count));
+    sim.send(Begin, {});
+    sim.tick(30);
+    // Wellington holds: the two legions without orders are told to hold; the phalanx keeps the player's strike.
+    expect(ordered).toEqual([2]);
+    // Two legions and a phalanx against a band of slingers: the enemy is beaten down from the start, so the holds
+    // lapse at once, and the player's order stands.
+    expect(advanced).toEqual([0]);
+    expect(regiments(sim, 0).map((r) => `${r.goal}${r.planned ? '' : '!'}`).sort()).toEqual(['!', '!', 'strike!']);
+  });
+
+  it('change the army\'s numbers: Grant has more points, Patton pursues, Hannibal\'s officers step up', () => {
+    const sim = headlessGame();
+    muster(sim, [], [], ['grant', 'patton']);
+    const rules = rulesOf(sim.world);
+    expect(budgetOf(sim.world, 0)).toBeGreaterThan(rules.budget);
+    expect(budgetOf(sim.world, 1)).toBe(rules.budget);
+    expect(commandOf(sim.world, 1).pursuit).toBe(true);
+    expect(commandOf(sim.world, 0).shock).toBeLessThan(1);
+    // Patton's tanks go faster than Grant's anywhere on the field.
+    expect(commandOf(sim.world, 1).mods('tanks', false).speed).toBeGreaterThan(commandOf(sim.world, 0).mods('tanks', false).speed);
+    // A Grant army can buy more than the rules' budget: three tanks and a regiment of knights.
+    for (let i = 0; i < 3; i++) sim.send(Deploy, { team: 0, type: 'tanks', x: -36 + i * 24, z: 30 });
+    sim.send(Deploy, { team: 0, type: 'knights', x: 36, z: 22 });
+    sim.tick(1);
+    expect(armyCost(sim.world, 0)).toBeGreaterThan(rules.budget);
+  });
+
+  it('send a lieutenant to take up a fallen captain\'s pennon, and the goal with it', () => {
+    const sim = headlessGame();
+    sim.send(ChooseLeader, { team: 0, leader: 'hannibal', x: 0, z: 0 });
+    sim.send(ChooseLeader, { team: 1, leader: 'strategos', x: 0, z: 0 });
+    sim.send(Deploy, { team: 0, type: 'hoplites', x: -30, z: 30, goal: 'hold', gx: -30, gz: -5 });
+    sim.send(Deploy, { team: 1, type: 'archers', x: 35, z: -40 });
+    sim.tick(1);
+    const promoted: number[] = [], fell: string[] = [];
+    sim.on(CaptainPromoted, (c) => promoted.push(c.team));
+    sim.on(CaptainFell, (c) => fell.push(c.goal));
+    sim.send(Begin, {});
+    sim.tick(30 * 3);
+    const blue = regimentsOf0(sim)[0]!;
+    const first = sim.world.get(blue, Regiment)!.captain;
+    sim.world.despawn(first);
+    sim.tick(1);
+    const r = sim.world.get(blue, Regiment)!;
+    expect(promoted).toEqual([0]);
+    expect(r.lost).toBe(false);
+    expect(r.goal).toBe('hold');
+    expect(r.captain).not.toBe(first);
+    expect(sim.world.get(r.pennon, Parent)!.entity).toBe(r.captain);
+    // Hannibal's trusted officers step up once; the next captain's fall loses the goal.
+    sim.world.despawn(r.captain);
+    sim.tick(1);
+    expect(fell).toEqual(['hold']);
+    expect(sim.world.get(blue, Regiment)!.lost).toBe(true);
+  }, 60_000);
+
+  it('can be rolled from the pool of traits, within the rules for a roll', () => {
+    const sim = headlessGame();
+    const refused: string[] = [];
+    sim.on(Refused, (r) => refused.push(r.reason));
+    sim.send(ChooseLeader, { team: 0, leader: 'imagined', x: 0, z: 0, traits: 'plan-envelop dread staff', name: 'Kestrel Thorne', title: 'epithet-fox' });
+    sim.tick(1);
+    const b = sim.world.resource(Battle);
+    expect([b.blueLeader, b.blueTraits, b.blueName, b.blueTitle]).toEqual(['imagined', 'plan-envelop dread staff', 'Kestrel Thorne', 'epithet-fox']);
+    expect(commandOf(sim.world, 0).plan).toBe('envelop');
+    expect(commandOf(sim.world, 0).lieutenants).toBe(2);
+    // Two plans, one trait, an unknown trait, no name: all refused, and the commander stays as rolled.
+    for (const [traits, name] of [['plan-envelop plan-assault', 'A B'], ['staff', 'A B'], ['staff nonsense', 'A B'], ['staff dread', '']]) {
+      sim.send(ChooseLeader, { team: 0, leader: 'imagined', x: 0, z: 0, traits: traits!, name: name!, title: '' });
+    }
+    sim.tick(1);
+    expect(refused).toEqual(['refused-commander', 'refused-commander', 'refused-commander', 'refused-commander']);
+    expect(sim.world.resource(Battle).blueTraits).toBe('plan-envelop dread staff');
+    // A listed commander brings their own traits, whatever the command says.
+    sim.send(ChooseLeader, { team: 0, leader: 'patton', x: 0, z: 0, traits: 'staff', name: 'X', title: '' });
+    sim.tick(1);
+    expect(sim.world.resource(Battle).blueTraits).toBe('plan-assault tanker swift pursuit');
+    expect(sim.world.resource(Battle).blueName).toBe('');
+  });
+
+  it('every commander\'s traits hold together: known, no two alike, at most one plan or style', () => {
+    const sim = headlessGame();
+    sim.tick(1);
+    const { content } = contentOf(sim.world);
+    for (const id of content.ids(Leader)) {
+      const l = content.get(Leader, id);
+      if (l.rolled) continue;
+      expect({ id, problem: rollProblem(sim.world, l.traits, 'name') }).toEqual({ id, problem: '' });
+    }
+  });
+
+  it('repeats exactly with plans, pursuit and lieutenants', () => {
+    const play = (): string => {
+      const sim = headlessGame();
+      muster(sim, MIXED, [['pikemen', -20, 22], ['legionaries', 20, 22], ['archers', 0, 30], ['hussars', 36, 26]], ['patton', 'hannibal']);
+      fight(sim, 90);
+      return sim.hash();
+    };
+    expect(play()).toBe(play());
+  }, 60_000);
+});
+
+function regiments(sim: Sim, team: number) {
+  return [...sim.world.query(Regiment)].map((e) => sim.world.get(e, Regiment)!).filter((r) => r.team === team && r.leader === '');
+}
+
+function regimentsOf0(sim: Sim): number[] {
+  return [...sim.world.query(Regiment)].filter((e) => { const r = sim.world.get(e, Regiment)!; return r.team === 0 && r.leader === ''; });
+}

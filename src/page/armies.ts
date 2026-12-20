@@ -5,13 +5,14 @@ import { Transform, type World } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 import { type Engine } from 'display-engine/render';
 import { Battle, ChooseLeader, ClearArmy, Deploy, Regiment } from '../sim/components.ts';
-import { leaderIds, rulesOf, unitOf, unitTypes, zoneOf } from '../sim/muster.ts';
+import { leaderIds, leaderOf, rulesOf, unitOf, unitTypes, zoneOf } from '../sim/muster.ts';
+import { budgetWith, buildCommand, splitTraits } from '../sim/command.ts';
+import { rollCommander, type Commander } from './commanders.ts';
 import { ArmyList } from '../sim/kinds.ts';
 
 export interface Block { type: string; x: number; z: number; goal?: string; gx?: number; gz?: number }
 
-export interface Army {
-  leader: string;
+export interface Army extends Commander {
   /** Each block, with its captain's goal ('' for none) and the goal's point. */
   blocks: Block[];
   /** Where the leader's block stands, if it is to stand somewhere other than the back of the zone. */
@@ -60,20 +61,33 @@ export function rescaleArmy(world: World, army: Army, team: number, from: string
   const moveGoal = (blk: Block): Partial<Block> => (blk.goal === undefined || blk.goal === '' ? {} :
     { goal: blk.goal, gx: Math.round((blk.gx ?? 0) * across * 2) / 2, gz: Math.round((blk.gz ?? 0) * along * 2) / 2 });
   return {
-    leader: army.leader,
+    ...commanderPart(army),
     blocks: army.blocks.map((blk) => ({ type: blk.type, ...move(blk), ...moveGoal(blk) })),
     leaderAt: army.leaderAt === undefined ? undefined : move(army.leaderAt),
   };
 }
 
+/** Only the commander of an army: its record, and the roll of a rolled one. */
+export function commanderPart(army: Commander): Commander {
+  return { leader: army.leader, traits: army.traits, name: army.name, title: army.title };
+}
+
+/** The commander a side has now, with their roll if they were rolled. */
+export function readCommander(world: World, team: number): Commander {
+  const b = world.resource(Battle);
+  const leader = team === 0 ? b.blueLeader : b.redLeader;
+  if (leader === '' || !leaderOf(world, leader).rolled) return { leader };
+  return team === 0 ? { leader, traits: b.blueTraits, name: b.blueName, title: b.blueTitle }
+    : { leader, traits: b.redTraits, name: b.redName, title: b.redTitle };
+}
+
 /** The army a side has on the map now. */
 export function readArmy(world: World, team: number): Army {
-  const battle = world.resource(Battle);
-  const army: Army = { leader: team === 0 ? battle.blueLeader : battle.redLeader, blocks: [] };
+  const army: Army = { ...readCommander(world, team), blocks: [] };
   for (const e of world.query(Regiment, Transform)) {
     const r = world.get(e, Regiment)!;
     if (r.team !== team) continue;
-    if (r.leader !== '') { army.leader = r.leader; army.leaderAt = { x: r.deployX, z: r.deployZ }; continue; }
+    if (r.leader !== '') { army.leaderAt = { x: r.deployX, z: r.deployZ }; continue; }
     army.blocks.push({ type: r.type, x: r.deployX, z: r.deployZ, goal: r.goal, gx: r.goalX, gz: r.goalZ });
   }
   return army;
@@ -83,8 +97,13 @@ export function readArmy(world: World, team: number): Army {
 export function sendArmy(engine: Engine, team: number, army: Army): void {
   engine.sim.send(ClearArmy, { team });
   const at = army.leaderAt;
-  if (army.leader !== '') engine.sim.send(ChooseLeader, { team, leader: army.leader, x: at?.x ?? 0, z: at?.z ?? 0 });
+  if (army.leader !== '') sendCommander(engine, team, army, at?.x ?? 0, at?.z ?? 0);
   for (const b of army.blocks) engine.sim.send(Deploy, { team, type: b.type, x: b.x, z: b.z, goal: b.goal ?? '', gx: b.gx ?? 0, gz: b.gz ?? 0 });
+}
+
+/** Chooses a side's commander, with their roll; their retinue goes at (x, z), or where it stood when both are 0. */
+export function sendCommander(engine: Engine, team: number, c: Commander, x = 0, z = 0): void {
+  engine.sim.send(ChooseLeader, { team, leader: c.leader, x, z, traits: c.traits ?? '', name: c.name ?? '', title: c.title ?? '' });
 }
 
 const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!;
@@ -110,8 +129,11 @@ export function randomArmy(world: World, team: number, field: string): Army {
   for (let row = 0; row < rows; row++) free.push(cols.map((col) => ({ row, col })));
   const last = rows - 1;
   const types = unitTypes(world);
-  const army: Army = { leader: pick(leaderIds(world)), blocks: [] };
-  let budget = rules.budget;
+  // A commander from the list two times in three, else one rolled; the army is bought within what they allow.
+  const commander: Commander = Math.random() < 2 / 3 ? { leader: pick(leaderIds(world)) } : rollCommander(world);
+  const traits = commander.traits ?? (commander.leader === '' ? '' : leaderOf(world, commander.leader).traits.join(' '));
+  const army: Army = { ...commander, blocks: [] };
+  let budget = budgetWith(rules, buildCommand(world, commander.leader, splitTraits(traits)));
   let tries = 0;
   while (army.blocks.length < rules.regiments && tries++ < rules.regiments * 6) {
     const affordable = types.filter((t) => unitOf(world, t).cost <= budget);

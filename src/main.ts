@@ -27,7 +27,7 @@ import { Battlefield } from './sim/kinds.ts';
 import { strengthOf } from './sim/battle.ts';
 import { musterPanel } from './page/muster.ts';
 import { battleHud } from './page/hud.ts';
-import { readArmy, sendArmy, type Army } from './page/armies.ts';
+import { readArmy, readCommander, sendArmy, type Army } from './page/armies.ts';
 import { groundPoint } from './page/picking.ts';
 import { soundscape } from './page/soundscape.ts';
 import { battlegroundPlugin } from './page/ground-view.ts';
@@ -97,7 +97,7 @@ const hud = battleHud({
   },
   newBattle() {
     const e = engineRef!;
-    pending = [{ leader: readArmy(e.world, 0).leader, blocks: [] }, { leader: readArmy(e.world, 1).leader, blocks: [] }];
+    pending = [{ ...readCommander(e.world, 0), blocks: [] }, { ...readCommander(e.world, 1), blocks: [] }];
     void ui.restart();
   },
 });
@@ -120,7 +120,7 @@ const field: ClientPlugin = {
         // A historic field starts with its historic armies; any other with random ones.
         if (!muster.historic()) muster.randomise();
       } else {
-        // A fresh map with no armies: each side still gets a leader.
+        // A fresh map with no armies: each side still gets a commander.
         sendArmy(engine, 0, { leader: 'strategos', blocks: [] });
         sendArmy(engine, 1, { leader: 'warlord', blocks: [] });
       }
