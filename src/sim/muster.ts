@@ -7,14 +7,15 @@ import { contentOf, LevelLoaded } from 'display-engine/content';
 import { Shape } from 'display-engine/scene';
 import { heightAt } from 'display-engine/procgen/gen';
 import {
-  Battle, ChooseLeader, ClearArmy, Deploy, Grounded, MoveBlock, Refused, Regiment, RemoveBlock,
+  Battle, ChooseLeader, ClearArmy, Deploy, Grounded, MoveBlock, Refused, Regiment, RemoveBlock, SetGoal,
 } from './components.ts';
-import { Battlefield, Leader, Rules, UnitType } from './kinds.ts';
+import { Battlefield, Goal, Leader, Rules, UnitType } from './kinds.ts';
 import { forgetGround, groundOf, insideBox, mobilityOf } from './ground.ts';
 
 export type RulesData = ReturnType<typeof rulesOf>;
 export type UnitData = ReturnType<typeof unitOf>;
 export type LeaderData = ReturnType<typeof leaderOf>;
+export type GoalData = ReturnType<typeof goalOf>;
 
 /**
  * The rules of a map: by default the one the sim has loaded. The page passes the level it has just loaded, which the
@@ -43,6 +44,35 @@ export function unitTypes(world: World): string[] {
   const { content } = contentOf(world);
   return content.ids(UnitType).filter((id) => content.get(UnitType, id).cost > 0)
     .sort((a, b) => content.get(UnitType, a).order - content.get(UnitType, b).order);
+}
+
+export function goalOf(world: World, id: string) {
+  return contentOf(world).content.get(Goal, id);
+}
+
+/** Every goal a captain can be given, in muster order. */
+export function goalIds(world: World): string[] {
+  const { content } = contentOf(world);
+  return content.ids(Goal).sort((a, b) => content.get(Goal, a).order - content.get(Goal, b).order);
+}
+
+/**
+ * Why a regiment may not be given `goal` with its point at (x, z), as a text id, or '' when it may. No goal ('') is
+ * always allowed; otherwise the goal must exist, the point must be on the field, and a leader's retinue takes none.
+ */
+export function goalProblem(world: World, goal: string, x: number, z: number, leader = false): string {
+  if (goal === '') return '';
+  if (leader || !contentOf(world).content.has(Goal, goal)) return 'refused-goal';
+  const rules = rulesOf(world);
+  if (!Number.isFinite(x) || !Number.isFinite(z) || Math.abs(x) > rules.half || Math.abs(z) > rules.depth) return 'refused-goal';
+  return '';
+}
+
+/** The place in a regiment's formation its captain takes: the middle of the file, a rank back where there is one. */
+export function captainSlot(u: UnitData): number {
+  const cols = Math.max(1, Math.min(u.columns, u.men));
+  const rows = Math.ceil(u.men / cols);
+  return Math.min(u.men - 1, Math.floor(rows / 2) * cols + Math.floor((cols - 1) / 2));
 }
 
 export function leaderIds(world: World): string[] {
@@ -136,7 +166,7 @@ export function deployProblem(
 }
 
 /** Makes a block. Its mark (the unit's icon) stands on top of it. */
-export function spawnBlock(world: World, team: number, type: string, x: number, z: number, leader = ''): Entity {
+export function spawnBlock(world: World, team: number, type: string, x: number, z: number, leader = '', goal = '', gx = 0, gz = 0): Entity {
   const rules = rulesOf(world);
   const u = unitOf(world, type);
   const f = footprint(u);
@@ -145,7 +175,7 @@ export function spawnBlock(world: World, team: number, type: string, x: number, 
   const block = world.instantiate('block',
     Transform.with({ position: new Vector3(x, y, z), rotation }),
     Shape.with({ size: new Vector3(f.w, 0.6, f.d), color: team === 0 ? rules.blue : rules.red }),
-    Regiment.with({ team, type, leader, status: 'block', deployX: x, deployZ: z, ax: x, az: z, facing: facingOf(team) }));
+    Regiment.with({ team, type, leader, status: 'block', deployX: x, deployZ: z, ax: x, az: z, facing: facingOf(team), goal, goalX: gx, goalZ: gz }));
   // The mark on top is a figurine of one of its soldiers, larger than life, as on a tabletop.
   const icon = leader !== '' ? leaderOf(world, leader).prefab : u.icon !== '' ? u.icon : u.prefab;
   const big = u.vehicle ? 1.2 : 1.9;
@@ -167,6 +197,8 @@ function placeBlock(world: World, e: Entity, x: number, z: number): void {
   const r = world.get(e, Regiment)!;
   const at = world.get(e, Transform)!;
   at.position.set(x, groundY(world, x, z), z);
+  // A goal to hold the block's own ground moves with the block.
+  if (r.goal !== '' && r.goalX === r.deployX && r.goalZ === r.deployZ) { r.goalX = x; r.goalZ = z; }
   r.deployX = r.ax = x;
   r.deployZ = r.az = z;
 }
@@ -237,7 +269,11 @@ export const musterSystem = defineSystem({
       const { team, type, x, z } = c.data;
       const why = deployProblem(world, team, type, x, z, 0, placed, false, pending);
       if (why !== '') { refuse(team, why); continue; }
-      spawnBlock(world, team, type, x, z);
+      // A goal that cannot be given is refused on its own: the block still stands, with no goal.
+      let goal = c.data.goal;
+      const bad = goalProblem(world, goal, c.data.gx, c.data.gz);
+      if (bad !== '') { refuse(team, bad); goal = ''; }
+      spawnBlock(world, team, type, x, z, '', goal, goal === '' ? 0 : c.data.gx, goal === '' ? 0 : c.data.gz);
       pending[team * 2] = pending[team * 2]! + unitOf(world, type).cost;
       pending[team * 2 + 1] = pending[team * 2 + 1]! + 1;
       const f = footprint(unitOf(world, type));
@@ -249,6 +285,15 @@ export const musterSystem = defineSystem({
       const why = deployProblem(world, r.team, r.type, c.data.x, c.data.z, c.data.regiment, placed, r.leader !== '');
       if (why !== '') { refuse(r.team, why); continue; }
       placeBlock(world, c.data.regiment, c.data.x, c.data.z);
+    }
+    for (const c of world.commands(SetGoal)) {
+      const r = world.get(c.data.regiment, Regiment);
+      if (r === undefined || r.status !== 'block') continue;
+      const why = goalProblem(world, c.data.goal, c.data.x, c.data.z, r.leader !== '');
+      if (why !== '') { refuse(r.team, why); continue; }
+      r.goal = c.data.goal;
+      r.goalX = r.goal === '' ? 0 : c.data.x;
+      r.goalZ = r.goal === '' ? 0 : c.data.z;
     }
   },
 });

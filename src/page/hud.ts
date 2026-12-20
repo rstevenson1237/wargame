@@ -5,10 +5,11 @@ import { type Entity } from 'display-engine/core';
 import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { type UiPlugin } from 'display-engine/ui';
 import {
-  Battle, BattleBegun, BattleOver, Destroyed, LeaderFell, Rallied, Regiment, Routed, SetSpeed, TEAMS,
+  Battle, BattleBegun, BattleOver, CaptainFell, Destroyed, GoalReached, LeaderFell, Rallied, Regiment, Routed, SetSpeed,
+  TEAMS,
 } from '../sim/components.ts';
 import { strengthOf } from '../sim/battle.ts';
-import { leaderOf, rulesOf, unitOf } from '../sim/muster.ts';
+import { goalOf, leaderOf, rulesOf, unitOf } from '../sim/muster.ts';
 import { clock, el, hexColor } from './dom.ts';
 
 export interface HudOptions {
@@ -111,7 +112,11 @@ export function battleHud(options: HudOptions): Hud {
         const name = regimentName(world, r);
         const left = r.status === 'destroyed' ? 0 : r.alive;
         const broken = r.status === 'routing' || r.status === 'destroyed';
-        rows.push({ name, count: 1, held: broken ? 0 : 1, men: r.men, left, kills: r.kills, lost: r.losses, fled: r.fled, shots: r.shots, hits: r.hits, fate: text(`fate-${r.status}`) });
+        const fate = text(`fate-${r.status}`);
+        rows.push({
+          name, count: 1, held: broken ? 0 : 1, men: r.men, left, kills: r.kills, lost: r.losses, fled: r.fled, shots: r.shots,
+          hits: r.hits, fate: r.lost && !broken ? text('fate-aimless', { fate }) : fate,
+        });
         sum.men += r.men; sum.left += left; sum.kills += r.kills; sum.lost += r.losses; sum.fled += r.fled;
         sum.shots += r.shots; sum.hits += r.hits;
         if (best === undefined || r.kills > best.kills) best = { team: t, name, kills: r.kills };
@@ -191,6 +196,15 @@ export function battleHud(options: HudOptions): Hud {
           // A leader's retinue has its own line from LeaderFell.
           if (r !== undefined && r.leader !== '') return;
           regimentEvent('log-destroyed', ev);
+        }),
+        // A captain lost in a rout, as his men run, is no news.
+        e.sim.on(CaptainFell, (ev) => {
+          const r = e.world.get(ev.regiment, Regiment);
+          if (r === undefined || r.status === 'routing') return;
+          regimentEvent('log-captain', ev);
+        }),
+        e.sim.on(GoalReached, (ev) => {
+          if (ev.goal !== '') regimentEvent(`log-reached-${goalOf(e.world, ev.goal).does}`, ev);
         }),
         e.sim.on(LeaderFell, (ev) => say(text('log-leader', { side: sideName(ev.team) }), ev.team)),
         e.sim.on(BattleOver, (ev) => {

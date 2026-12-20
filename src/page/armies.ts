@@ -8,9 +8,12 @@ import { Battle, ChooseLeader, ClearArmy, Deploy, Regiment } from '../sim/compon
 import { leaderIds, rulesOf, unitOf, unitTypes, zoneOf } from '../sim/muster.ts';
 import { ArmyList } from '../sim/kinds.ts';
 
+export interface Block { type: string; x: number; z: number; goal?: string; gx?: number; gz?: number }
+
 export interface Army {
   leader: string;
-  blocks: { type: string; x: number; z: number }[];
+  /** Each block, with its captain's goal ('' for none) and the goal's point. */
+  blocks: Block[];
   /** Where the leader's block stands, if it is to stand somewhere other than the back of the zone. */
   leaderAt?: { x: number; z: number } | undefined;
 }
@@ -23,7 +26,7 @@ export function historicArmy(world: World, field: string, team: number): Army | 
     if (a.field !== field || a.team !== team) continue;
     return {
       leader: a.leader,
-      blocks: a.regiments.map((r) => ({ type: r.type, x: r.x, z: r.z })),
+      blocks: a.regiments.map((r) => ({ type: r.type, x: r.x, z: r.z, goal: r.goal, gx: r.gx, gz: r.gz })),
       leaderAt: a.leaderX === 0 && a.leaderZ === 0 ? undefined : { x: a.leaderX, z: a.leaderZ },
     };
   }
@@ -52,9 +55,13 @@ export function rescaleArmy(world: World, army: Army, team: number, from: string
   const across = b.half / a.half;
   const move = (p: { x: number; z: number }): { x: number; z: number } =>
     ({ x: Math.round(p.x * across * 2) / 2, z: Math.round((fb + (p.z - fa) * depth) * 2) / 2 });
+  // A goal's point may be anywhere on the field: it keeps its place across and along the field.
+  const along = b.depth / a.depth;
+  const moveGoal = (blk: Block): Partial<Block> => (blk.goal === undefined || blk.goal === '' ? {} :
+    { goal: blk.goal, gx: Math.round((blk.gx ?? 0) * across * 2) / 2, gz: Math.round((blk.gz ?? 0) * along * 2) / 2 });
   return {
     leader: army.leader,
-    blocks: army.blocks.map((blk) => ({ type: blk.type, ...move(blk) })),
+    blocks: army.blocks.map((blk) => ({ type: blk.type, ...move(blk), ...moveGoal(blk) })),
     leaderAt: army.leaderAt === undefined ? undefined : move(army.leaderAt),
   };
 }
@@ -67,7 +74,7 @@ export function readArmy(world: World, team: number): Army {
     const r = world.get(e, Regiment)!;
     if (r.team !== team) continue;
     if (r.leader !== '') { army.leader = r.leader; army.leaderAt = { x: r.deployX, z: r.deployZ }; continue; }
-    army.blocks.push({ type: r.type, x: r.deployX, z: r.deployZ });
+    army.blocks.push({ type: r.type, x: r.deployX, z: r.deployZ, goal: r.goal, gx: r.goalX, gz: r.goalZ });
   }
   return army;
 }
@@ -77,7 +84,7 @@ export function sendArmy(engine: Engine, team: number, army: Army): void {
   engine.sim.send(ClearArmy, { team });
   const at = army.leaderAt;
   if (army.leader !== '') engine.sim.send(ChooseLeader, { team, leader: army.leader, x: at?.x ?? 0, z: at?.z ?? 0 });
-  for (const b of army.blocks) engine.sim.send(Deploy, { team, type: b.type, x: b.x, z: b.z });
+  for (const b of army.blocks) engine.sim.send(Deploy, { team, type: b.type, x: b.x, z: b.z, goal: b.goal ?? '', gx: b.gx ?? 0, gz: b.gz ?? 0 });
 }
 
 const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!;

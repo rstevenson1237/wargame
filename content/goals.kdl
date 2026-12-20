@@ -1,0 +1,12 @@
+// The strategic goals a regiment's captain can be given at the muster, each with a point on the field. The regiment
+// drives toward its goal while the captain lives; if he falls, the goal dies with him (see `captain-*` and
+// `aimless-reach` in rules.kdl). `does` is how it is pursued; `reach` the metres round the point that count.
+
+// Take the ground at the point and keep it: fight what comes near it, and go back to it afterwards.
+goal "hold" name="goal-hold" blurb="goal-hold-blurb" order=1 does="hold" reach=18
+
+// Go for the enemy regiment standing nearest the point, then the next nearest, whatever else is about.
+goal "strike" name="goal-strike" blurb="goal-strike-blurb" order=2 does="strike" reach=18
+
+// March by way of the point, fighting only what blocks the road, then turn on the enemy from there.
+goal "flank" name="goal-flank" blurb="goal-flank-blurb" order=3 does="flank" reach=8

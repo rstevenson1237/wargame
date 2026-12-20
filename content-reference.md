@@ -668,6 +668,10 @@ Written `rules "<id>"`.
 | `post-walk` | a number | 0.12 | config | property |
 | `repost` | a number | 4 | config | property |
 | `post-reach` | a number | 8 | config | property |
+| `captain-hp` | a number | 2 | config | property |
+| `captain-shock` | a number | 15 | config | property |
+| `aimless-reach` | a number | 12 | config | property |
+| `arrive` | a number | 4 | config | property |
 
 ### `battlefield`
 
@@ -697,6 +701,9 @@ Written `army "<id>"`.
 | `regiment › type` | the id of a unit-type | "" | config | property, or argument 1 |
 | `regiment › x` | a number | 0 | config | property, or argument 2 |
 | `regiment › z` | a number | 0 | config | property, or argument 3 |
+| `regiment › goal` | text | "" | config | property |
+| `regiment › gx` | a number | 0 | config | property |
+| `regiment › gz` | a number | 0 | config | property |
 
 ### `ground`
 
@@ -735,6 +742,18 @@ Written `era "<id>"`.
 |---|---|---|---|---|
 | `order` | a whole number | 0 | config | property |
 | `ambience` | text | "" | config | property |
+
+### `goal`
+
+Written `goal "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `name` | text | "" | config | property |
+| `blurb` | text | "" | config | property |
+| `order` | a whole number | 0 | config | property |
+| `does` | one of "hold", "strike", "flank" | "hold" | config | property |
+| `reach` | a number | 18 | config | property |
 
 ## Components
 
@@ -940,6 +959,13 @@ No fields.
 | `pz` | a number | 0 | state | property |
 | `repost` | a number | 0 | state | property |
 | `blind` | a number | 0 | state | property |
+| `goal` | text | "" | state | property |
+| `goal-x` | a number | 0 | state | property |
+| `goal-z` | a number | 0 | state | property |
+| `reached` | #true or #false | #false | state | property |
+| `captain` | an entity's name | (none) | state | property |
+| `pennon` | an entity's name | (none) | state | property |
+| `lost` | #true or #false | #false | state | property |
 
 ### `soldier` (Soldier)
 
@@ -1255,6 +1281,24 @@ No fields.
 |---|---|---|---|---|
 | `team` | a whole number | 0 | config | property |
 | `reason` | text | "" | config | property |
+
+### `captain-fell`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `regiment` | an entity's name | (none) | state | property |
+| `team` | a whole number | 0 | config | property |
+| `type` | text | "" | config | property |
+| `goal` | text | "" | config | property |
+
+### `goal-reached`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `regiment` | an entity's name | (none) | state | property |
+| `team` | a whole number | 0 | config | property |
+| `type` | text | "" | config | property |
+| `goal` | text | "" | config | property |
 
 ## Actions
 

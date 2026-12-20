@@ -2,8 +2,8 @@
 // scale of field. Each battlefield (content/battlefields.kdl) names the record it uses.
 
 // Skirmish fields: a hundred metres square, ten regiments a side, fought to the last regiment.
-rules "default" budget=1500 regiments=10 half=50 depth=50 zone-front=14 zone-back=46 blue="#2f6fd6" red="#c8392b" time-limit=300 break-at=0 loss-shock=120 rout-shock=12 rout-radius=22 recover=1.5 flank=1.25 rear=1.6 rear-shock=0.6 rally-at=35 run-up=1.2 brace=0.6 height-aim=0.015 steady-wait=35 engage=9 slope-step=1.5
+rules "default" budget=1500 regiments=10 half=50 depth=50 zone-front=14 zone-back=46 blue="#2f6fd6" red="#c8392b" time-limit=300 break-at=0 loss-shock=120 rout-shock=12 rout-radius=22 recover=1.5 flank=1.25 rear=1.6 rear-shock=0.6 rally-at=35 run-up=1.2 brace=0.6 height-aim=0.015 steady-wait=35 engage=9 slope-step=1.5 captain-hp=2 captain-shock=15 aimless-reach=12 arrive=4
 
 // Grand fields: three hundred metres across, thirty regiments a side. An army with less than a fifth of its
 // strength still fighting quits the field.
-rules "grand" budget=4500 regiments=30 half=150 depth=110 zone-front=26 zone-back=102 blue="#2f6fd6" red="#c8392b" time-limit=720 break-at=0.2 loss-shock=120 rout-shock=12 rout-radius=26 recover=1.5 flank=1.25 rear=1.6 rear-shock=0.6 rally-at=35 run-up=1.2 brace=0.6 height-aim=0.015 steady-wait=60 engage=9 slope-step=2
+rules "grand" budget=4500 regiments=30 half=150 depth=110 zone-front=26 zone-back=102 blue="#2f6fd6" red="#c8392b" time-limit=720 break-at=0.2 loss-shock=120 rout-shock=12 rout-radius=26 recover=1.5 flank=1.25 rear=1.6 rear-shock=0.6 rally-at=35 run-up=1.2 brace=0.6 height-aim=0.015 steady-wait=60 engage=9 slope-step=2 captain-hp=2 captain-shock=15 aimless-reach=18 arrive=6
