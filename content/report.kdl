@@ -1,0 +1,2 @@
+// Where the page's "Report a bug" button files issues: a new issue on the game's repository, labelled as a bug.
+bug-report "github" issues="https://github.com/rstevenson1237/wargame/issues/new" labels="bug"

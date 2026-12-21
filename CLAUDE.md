@@ -43,6 +43,7 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `content/battlefields.kdl`, `content/armies.kdl` | Which levels are maps (rules, camera, blurb), and the historic armies |
 | `content/leaders.kdl`, `content/traits.kdl`, `src/sim/command.ts` | The commanders (historic and imagined, and the name pool rolled ones come from), their traits, and how traits fold into a side's aura, bonuses, doctrine and the plan that sends its captains orders |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
+| `src/page/bug-report.ts`, `src/report.ts`, `src/repro.ts` | The "Report a bug" button (a report with a replay code, copied or sent to a new GitHub issue), and `npm run repro -- <file>`, which plays a pasted report or a `.replay.json` again in Node and checks its hashes |
 | `src/page/` | The muster panel, the battle HUD and results, mouse picking; `ground-view.ts` draws the battlefield and its water |
 | `src/content.gen.*`, `content-reference.md`, `art.gen/` | Generated. Rebuild with `npm run content:build` or `npm run art:sync` |
 | `node_modules/display-engine/docs/reference/` | Every engine entry point: what it exports, with signatures and doc comments |

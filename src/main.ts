@@ -1,6 +1,9 @@
 // The page: starts the engine with the game's plugins, the muster panel, the battle HUD and the camera, boots the
 // menus and reports to checks through a test hook.
 //
+// The "Report a bug" button in the corner copies a report with a replay of the battle, or opens a GitHub issue with
+// it (src/page/bug-report.ts); `npm run repro -- <file>` plays the replay again in Node.
+//
 // Address options: `?debug=1` shows the frame budget and the replay panel. `?loop=manual` stops the clock so a check
 // steps the game itself through `__engineTest.step`; menus are then off unless `&menus=1`. `?map=` picks the map.
 // `?armies=random` fills both sides at random on load (the default when menus are on).
@@ -32,6 +35,7 @@ import { groundPoint } from './page/picking.ts';
 import { soundscape } from './page/soundscape.ts';
 import { battlegroundPlugin } from './page/ground-view.ts';
 import { goalsView } from './page/goals-view.ts';
+import { bugReport } from './page/bug-report.ts';
 
 /** What browser checks read (see CLAUDE.md, "Checks"). */
 interface TestHook {
@@ -71,6 +75,7 @@ const procgen = procgenPlugin({
   worker: () => new Worker(new URL('./gen.worker.ts', import.meta.url), { type: 'module', name: 'wargame-gen' }) as unknown as WorkerLike,
 });
 const audio = audioPlugin({ ui });
+const reporter = bugReport({ ui, panel, warnings: hook.warnings, game: HEADLESS.id });
 
 /** The armies to set on the next map loaded: for rematches and map changes. */
 let pending: [Army, Army] | undefined;
@@ -171,7 +176,7 @@ async function start(): Promise<void> {
     content,
     // Order matters: input before what reads it; the game's panels before the ui; audio after the ui, for its volume;
     // the soundscape after the audio it plays through.
-    plugins: [scenePlugin, budgets, panel, procgen, battlegroundPlugin, effects, game, input, field, muster, goalsView(), hud, ui, audio, soundscape(audio)],
+    plugins: [scenePlugin, budgets, panel, procgen, battlegroundPlugin, effects, game, input, field, muster, goalsView(), hud, reporter, ui, audio, soundscape(audio)],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,

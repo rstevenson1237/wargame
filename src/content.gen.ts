@@ -80,6 +80,11 @@ export const Budgets = {
 } as const;
 export type BudgetId = keyof typeof Budgets;
 
+export const BugReports = {
+  "github": "github",
+} as const;
+export type BugReportId = keyof typeof BugReports;
+
 export const CameraSettings = {
   "default": "default",
 } as const;
@@ -501,6 +506,19 @@ export const Texts = {
   "blurb-wellington": "blurb-wellington",
   "blurb-william": "blurb-william",
   "blurb-zhukov": "blurb-zhukov",
+  "bug-attach": "bug-attach",
+  "bug-button": "bug-button",
+  "bug-copied": "bug-copied",
+  "bug-copy": "bug-copy",
+  "bug-download": "bug-download",
+  "bug-failed": "bug-failed",
+  "bug-help": "bug-help",
+  "bug-issue": "bug-issue",
+  "bug-issue-title": "bug-issue-title",
+  "bug-opened": "bug-opened",
+  "bug-placeholder": "bug-placeholder",
+  "bug-saved": "bug-saved",
+  "bug-title": "bug-title",
   "common-back": "common-back",
   "controls-reset": "controls-reset",
   "controls-title": "controls-title",

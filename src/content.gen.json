@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "a08317a5db1f3829",
+  "hash": "4946c89289e93502",
   "kinds": {
     "action": {
       "back": {
@@ -1532,6 +1532,12 @@
         "textures": 8,
         "tickMs": 2,
         "triangles": 20000
+      }
+    },
+    "bug-report": {
+      "github": {
+        "issues": "https://github.com/rstevenson1237/wargame/issues/new",
+        "labels": "bug"
       }
     },
     "camera-settings": {
@@ -13664,6 +13670,7 @@
         "heightAim": 0.015,
         "heightRange": 0.02,
         "heightRangeMost": 0.3,
+        "keepTarget": 0.8,
         "lossShock": 120,
         "mark": 1.2,
         "postCover": 12,
@@ -13681,6 +13688,7 @@
         "routRadius": 22,
         "routShock": 12,
         "runUp": 1.2,
+        "settle": 3,
         "sightHeight": 2.4,
         "sightShare": 0.4,
         "slopeCost": 2,
@@ -13720,6 +13728,7 @@
         "heightAim": 0.015,
         "heightRange": 0.02,
         "heightRangeMost": 0.3,
+        "keepTarget": 0.8,
         "lossShock": 120,
         "mark": 1.2,
         "postCover": 12,
@@ -13737,6 +13746,7 @@
         "routRadius": 26,
         "routShock": 12,
         "runUp": 1.2,
+        "settle": 3,
         "sightHeight": 2.4,
         "sightShare": 0.4,
         "slopeCost": 2,
@@ -16082,6 +16092,19 @@
       "blurb-wellington": "Holds good ground, waits, and lets the musketry break the attack. A staff that never loses the thread.",
       "blurb-william": "Finds the weak wing and throws everything at it, his knights going round its end.",
       "blurb-zhukov": "Massed guns, a larger army and a broad front, careless of losses.",
+      "bug-attach": "The replay was too long for the address: it is saved as `{file}` in your downloads. Drag it into this issue.",
+      "bug-button": "Report a bug",
+      "bug-copied": "Copied. Paste it into the chat.",
+      "bug-copy": "Copy for chat",
+      "bug-download": "Download replay",
+      "bug-failed": "That did not work: {error}",
+      "bug-help": "Say what you saw and where to look. The report carries a replay of this battle, so it can be played again exactly as it went. The game waits while this is open.",
+      "bug-issue": "Open a GitHub issue",
+      "bug-issue-title": "Bug",
+      "bug-opened": "The issue is open in a new tab: check it and submit it there.",
+      "bug-placeholder": "What went wrong? For example: the pikemen on the left keep turning back and forth.",
+      "bug-saved": "The replay is saved in your downloads.",
+      "bug-title": "Report a bug",
       "common-back": "Back",
       "controls-reset": "Reset to the defaults",
       "controls-title": "Controls",

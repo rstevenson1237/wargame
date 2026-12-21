@@ -7,7 +7,7 @@ import { heightAt } from 'display-engine/procgen/gen';
 import { headlessGame } from './headless.ts';
 import {
   Battle, Begin, CaptainFell, CaptainPromoted, ChooseLeader, ClearArmy, Deploy, Fallen, GeneralAdvance, GoalReached, OrdersGiven, Refused,
-  Regiment, SetGoal, Soldier,
+  Regiment, SetGoal, SetSpeed, Soldier,
 } from './sim/components.ts';
 import { armyCost, budgetOf, regimentCount, rulesOf } from './sim/muster.ts';
 import { ArmyList, Battlefield, Leader, UnitType } from './sim/kinds.ts';
@@ -16,7 +16,9 @@ import { content } from './content.gen.ts';
 import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
 import { canSee, groundOf, insideBox, wallCover } from './sim/ground.ts';
 import { fieldMusic } from './sim/music.ts';
-import { Parent, Transform } from 'display-engine/core';
+import { Parent, Recorder, Transform } from 'display-engine/core';
+import { decodeReplay, encodeReplay, reportText } from './report.ts';
+import { reproduce } from './repro.ts';
 import { deployProblem, unitOf } from './sim/muster.ts';
 
 type Army = [type: string, x: number, z: number][];
@@ -203,6 +205,88 @@ describe('grand fields', () => {
     // Napoleon throws his army at one wing; Wellington holds, then advances once the French are spent.
     expect(battle.winner).toBe(1);
   }, 150_000);
+});
+
+describe('steadiness', () => {
+  it('keeps regiments to one mind and men from shaking in a press, through the first two and a half minutes of Waterloo', () => {
+    const sim = headlessGame('waterloo');
+    sim.tick(1);
+    const { content } = contentOf(sim.world);
+    for (const id of content.ids(ArmyList)) {
+      const a = content.get(ArmyList, id);
+      if (a.field !== 'waterloo') continue;
+      sim.send(ChooseLeader, { team: a.team, leader: a.leader, x: a.leaderX, z: a.leaderZ });
+      for (const r of a.regiments) sim.send(Deploy, { team: a.team, type: r.type, x: r.x, z: r.z, goal: r.goal, gx: r.gx, gz: r.gz });
+    }
+    sim.tick(1);
+    sim.send(Begin, {});
+    sim.tick(1);
+    const world = sim.world;
+    // A flicker: a regiment's status changes, and changes again within half a second. A shake: a man turns back
+    // on the way he moved, and does it again within four ticks.
+    const status = new Map<number, { status: string; at: number }>();
+    const walk = new Map<number, { x: number; z: number; vx: number; vz: number; turned: number }>();
+    let flickers = 0, shakes = 0;
+    for (let tick = 0; tick < 30 * 150 && world.resource(Battle).phase === 'battle'; tick++) {
+      sim.tick(1);
+      for (const e of world.query(Regiment)) {
+        const r = world.get(e, Regiment)!;
+        const was = status.get(e);
+        if (was === undefined) status.set(e, { status: r.status, at: tick });
+        else if (was.status !== r.status) {
+          if (tick - was.at < 15) flickers++;
+          was.status = r.status; was.at = tick;
+        }
+      }
+      for (const e of world.query(Soldier, Transform)) {
+        if (world.get(e, Soldier)!.hp <= 0) continue;
+        const p = world.get(e, Transform)!.position;
+        const w = walk.get(e);
+        if (w === undefined) { walk.set(e, { x: p.x, z: p.z, vx: 0, vz: 0, turned: -99 }); continue; }
+        const vx = p.x - w.x, vz = p.z - w.z;
+        const m = Math.hypot(vx, vz), pm = Math.hypot(w.vx, w.vz);
+        if (m > 0.02 && pm > 0.02 && (vx * w.vx + vz * w.vz) / (m * pm) < -0.5) {
+          if (tick - w.turned <= 4) shakes++;
+          w.turned = tick;
+        }
+        if (m > 0.02) { w.vx = vx; w.vz = vz; }
+        w.x = p.x; w.z = p.z;
+      }
+    }
+    // Before the fixes for wavering this field gave 66 flickers and 58 shakes in this time; after, 5 and 35.
+    expect(flickers).toBeLessThanOrEqual(10);
+    expect(shakes).toBeLessThanOrEqual(45);
+  }, 120_000);
+});
+
+describe('bug reports', () => {
+  it('carry a replay that plays the battle again to the same state hash', async () => {
+    const sim = headlessGame();
+    // As the page does: the recording starts when the map is loaded.
+    const recorder = new Recorder(sim, { every: 30 });
+    recorder.mark();
+    muster(sim, LINE, [['pikemen', -14, 22], ['riflemen', 0, 26], ['hussars', 26, 26]]);
+    sim.send(Begin, {});
+    for (let i = 0; i < 300; i++) { sim.tick(1); recorder.afterTicks(); }
+    sim.send(SetSpeed, { speed: 2 });
+    for (let i = 0; i < 150; i++) { sim.tick(1); recorder.afterTicks(); }
+    const bundle = recorder.bundle('wargame', 'the pikemen turn back and forth');
+    const code = await encodeReplay(bundle);
+    const report = reportText({
+      note: 'the pikemen turn back and forth', level: 'meadow', phase: 'battle', time: '0:20', speed: 2, tick: sim.world.tick,
+      sides: ['Blue: Strategos'], build: 'test', engine: '0.1.0', content: bundle.content, seed: bundle.seed, page: '/',
+      browser: 'node', warnings: [],
+    }, code, true);
+    // Small enough to paste, and read back whole from the middle of the text, code fence and all.
+    expect(report.length).toBeLessThan(60_000);
+    expect((await decodeReplay(report)).end).toEqual(bundle.end);
+    const again = await reproduce(`Here it is:\n\n${report}\n\nthanks`);
+    expect(again.matches).toBe(true);
+    expect(again.otherContent).toBe(false);
+    expect(again.sim.hash()).toBe(sim.hash());
+    // A downloaded bundle works as well as a pasted code.
+    expect((await reproduce(JSON.stringify(bundle))).matches).toBe(true);
+  });
 });
 
 describe('the music', () => {

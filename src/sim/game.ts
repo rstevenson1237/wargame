@@ -7,7 +7,7 @@ import {
   Rallied, Refused, Regiment, RemoveBlock, Routed, SetSpeed, Shell, Soldier, Woodland, Grounded, Obstacle, SetGoal,
   CaptainFell, CaptainPromoted, GeneralAdvance, GoalReached, OrdersGiven,
 } from './components.ts';
-import { ArmyList, Battlefield, Biome, Era, Goal, GroundType, Leader, NamePool, Rules, Trait, UnitType } from './kinds.ts';
+import { ArmyList, Battlefield, Biome, BugReport, Era, Goal, GroundType, Leader, NamePool, Rules, Trait, UnitType } from './kinds.ts';
 import { CommandCache } from './command.ts';
 import { musterSystem } from './muster.ts';
 import { BattleCache, battleSystem } from './battle.ts';
@@ -22,7 +22,7 @@ export const game: Plugin = {
   commands: [Deploy, MoveBlock, RemoveBlock, ChooseLeader, ClearArmy, Begin, SetSpeed, SetGoal],
   events: [BattleBegun, Routed, Rallied, Destroyed, LeaderFell, BattleOver, Refused, CaptainFell, GoalReached,
     CaptainPromoted, OrdersGiven, GeneralAdvance],
-  kinds: [UnitType, Leader, Rules, Battlefield, ArmyList, GroundType, Biome, Era, Goal, Trait, NamePool],
+  kinds: [UnitType, Leader, Rules, Battlefield, ArmyList, GroundType, Biome, Era, Goal, Trait, NamePool, BugReport],
   generators: [BattlefieldGen],
   systems: [musterSystem, battleSystem],
 };
