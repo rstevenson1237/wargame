@@ -234,6 +234,10 @@ export const Rules = defineKind('rules', {
   sightShare: t.num(0.4),
   /** Metres below its target at which a charge loses its weight, uphill. */
   uphillCharge: t.num(1.5),
+  /** Against wavering: metres further an enemy must go before a regiment that has closed with it, or is falling back
+   * from it, lets go; and the share of its present target's score a new target must beat to draw it away. */
+  settle: t.num(3),
+  keepTarget: t.num(0.8),
   /** Seconds between a regiment's looks for its way round obstacles. */
   replan: t.num(1),
   /** Choosing ground to stand on: worth per metre above the enemy (up to 8), per share of shots the ground's cover
@@ -344,4 +348,13 @@ export const Biome = defineKind('biome', {
   speckle: t.num(0.06),
   /** Colours for some grounds on this biome's maps: `tint "grass" "#9aa86a"`. */
   tints: t.list(t.struct({ ground: t.str(''), color: t.color('#5e8a3a') }, { args: ['ground', 'color'] }), { each: 'tint' }),
+});
+
+/**
+ * Where the page's "Report a bug" button files issues (content/report.kdl): the address of a new GitHub issue, and
+ * the labels it is given (commas between). The `github` record is the one used; without it there is no issue button.
+ */
+export const BugReport = defineKind('bug-report', {
+  issues: t.str(''),
+  labels: t.str(''),
 });

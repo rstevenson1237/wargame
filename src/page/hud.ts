@@ -31,7 +31,6 @@ export function battleHud(options: HudOptions): Hud {
   const { ui } = options;
   const text = (id: string, extra?: Record<string, string | number>): string => ui.text(id, extra);
   let engine: Engine | undefined;
-  let start = [1, 1];
   const lines: string[] = [];
   let resultsOpen = false;
 
@@ -186,7 +185,6 @@ export function battleHud(options: HudOptions): Hud {
       let overAt = -1;
       const stops = [
         e.sim.on(BattleBegun, () => {
-          start = [Math.max(1, strengthOf(e.world, 0)), Math.max(1, strengthOf(e.world, 1))];
           lines.length = 0;
           log.replaceChildren();
           say(text('log-begun'));
@@ -237,7 +235,9 @@ export function battleHud(options: HudOptions): Hud {
             const leader = t === 0 ? battle.blueLeader : battle.redLeader;
             const fell = t === 0 ? battle.blueLeaderFell : battle.redLeaderFell;
             s.name.textContent = `${sideName(t)}${leader !== '' ? ` · ${commanderOf(world, t, text).name}${fell ? ' †' : ''}` : ''}`;
-            s.fill.style.width = `${Math.max(0, Math.min(100, (strengthOf(world, t) / start[t]!) * 100))}%`;
+            // Against the strength the side began with, as the sim keeps it: right after a save is loaded too.
+            const start = Math.max(1, t === 0 ? battle.blueStart : battle.redStart);
+            s.fill.style.width = `${Math.max(0, Math.min(100, (strengthOf(world, t) / start) * 100))}%`;
             s.fill.style.background = hexColor(t === 0 ? rules.blue : rules.red);
           }
           time.textContent = clock(battle.time);

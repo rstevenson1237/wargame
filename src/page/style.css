@@ -188,3 +188,33 @@
   background: #22272e; color: var(--wg-muted); border: 1px solid #3a414b;
 }
 .wg-era-chip.wg-on { color: var(--wg-text); border-color: var(--side); background: #2c333c; }
+
+/* The "Report a bug" button, low in the right corner, and its panel over the field. */
+.wg-bug-button, .wg-bug {
+  position: fixed;
+  z-index: 30;
+  font-family: system-ui, sans-serif;
+  color: var(--wg-text);
+  display: none;
+}
+.wg-bug-button.wg-show { display: block; }
+.wg-bug.wg-show { display: flex; }
+.wg-bug-button {
+  right: 12px; bottom: 12px;
+  font-size: 11px; padding: 4px 9px; cursor: pointer; border-radius: 4px;
+  background: var(--wg-panel); color: var(--wg-muted); border: 1px solid #4a515c; opacity: 0.8;
+}
+.wg-bug-button:hover { opacity: 1; color: var(--wg-text); border-color: var(--wg-edge); }
+.wg-bug { inset: 0; align-items: center; justify-content: center; background: rgba(8, 10, 14, 0.55); }
+.wg-bug-panel {
+  width: min(560px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 10px; padding: 18px 20px;
+  background: var(--wg-panel); border: 1px solid var(--wg-edge); border-radius: 8px;
+}
+.wg-bug-title { margin: 0; font-family: var(--wg-serif); font-size: 20px; }
+.wg-bug-note {
+  font: inherit; font-size: 13px; resize: vertical; padding: 8px; border-radius: 5px;
+  background: #1a1f26; color: var(--wg-text); border: 1px solid #4a515c;
+}
+.wg-bug .wg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.wg-bug .wg-start { margin-top: 0; font-size: 15px; padding: 7px 12px; flex: 1.4; }
+.wg-bug-status { margin: 0; min-height: 1.2em; font-size: 12px; color: var(--wg-muted); }

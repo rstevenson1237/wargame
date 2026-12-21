@@ -16,7 +16,8 @@
     "content:check": "display-engine content check && display-engine art check",
     "content:build": "display-engine content build",
     "art:sync": "display-engine art sync && display-engine content build",
-    "feedback": "display-engine feedback"
+    "feedback": "display-engine feedback",
+    "repro": "node src/repro.ts"
   },
   "dependencies": {
     "artgen-mapgen": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.15.0/artgen-mapgen-0.14.1.tgz",

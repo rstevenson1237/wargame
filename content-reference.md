@@ -660,6 +660,8 @@ Written `rules "<id>"`.
 | `blind-wait` | a number | 3 | config | property |
 | `sight-share` | a number | 0.4 | config | property |
 | `uphill-charge` | a number | 1.5 | config | property |
+| `settle` | a number | 3 | config | property |
+| `keep-target` | a number | 0.8 | config | property |
 | `replan` | a number | 1 | config | property |
 | `post-height` | a number | 1 | config | property |
 | `post-cover` | a number | 12 | config | property |
@@ -795,6 +797,15 @@ Written `name-pool "<id>"`.
 | `given` | a list of text | (empty) | config | child node |
 | `family` | a list of text | (empty) | config | child node |
 | `epithets` | a list of text | (empty) | config | child node |
+
+### `bug-report`
+
+Written `bug-report "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `issues` | text | "" | config | property |
+| `labels` | text | "" | config | property |
 
 ## Components
 

@@ -98,6 +98,7 @@ function begin(world: World): void {
     r.cx = r.ax = r.wx = r.deployX;
     r.cz = r.az = r.wz = r.deployZ;
     r.px = r.deployX; r.pz = r.deployZ; r.repost = 0;
+    r.quiet = 0;
     r.facing = facingOf(r.team);
     const worth = u.cost > 0 ? u.cost : RETINUE_WORTH * u.men;
     if (r.team === 0) battle.blueStart += worth; else battle.redStart += worth;
@@ -343,7 +344,9 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       const fu = unitOf(world, f.type);
       if ((fu.ranged === 0 || fu.cavalry) && d < threat) { threat = d; threatX = f.cx; threatZ = f.cz; }
       if (fu.fearsome > 0 && d < 16 && r.status !== 'routing') shake(world, r, fu.fearsome * dt);
-      const score = d * preference(u, fu, f, command.doctrine);
+      // The regiment it is already going for keeps it unless another is clearly better: two of much the same worth
+      // would otherwise pull it this way and that, tick by tick.
+      const score = d * preference(u, fu, f, command.doctrine) * (o === r.target ? rules.keepTarget : 1);
       if (score < bestScore) { bestScore = score; best = o; }
     }
 
@@ -383,7 +386,12 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     const order = r.lost || r.goal === '' ? undefined : goalOf(world, r.goal);
     /** Where the regiment goes instead of at an enemy: its goal's point, or the ground it stands on. */
     let march: { x: number; z: number } | undefined;
-    const close = nearestE !== 0 && nearest < rules.engage + (footprint(u).d + footprint(unitOf(world, world.get(nearestE, Regiment)!.type)).d) / 2;
+    // A regiment already at grips, or falling back, counts the enemy as close a little further out, so that it does
+    // not turn back to its goal the moment the enemy is a step beyond the line, and round again the next.
+    const held = r.status === 'engaged' || r.status === 'withdrawing' ? rules.settle : 0;
+    const close = nearestE !== 0 && nearest < rules.engage + held + (footprint(u).d + footprint(unitOf(world, world.get(nearestE, Regiment)!.type)).d) / 2;
+    // Skirmishers falling back keep at it until the enemy is well away, rather than march back into it.
+    const fleeing = u.skirmish && u.ranged > 0 && threat < skirmishGap(u, r);
     if (r.lost && !r.inspired) {
       // Without purpose: they fight what comes close, the nearest first, and otherwise stand where they are.
       best = nearest <= rules.aimlessReach ? nearestE : 0;
@@ -395,15 +403,15 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         best = nearestTo(world, list, r.team, gpx, gpz, Infinity);
       } else if (order.does === 'hold') {
         // Anyone on the ground it holds, then anyone at its throat; else to the ground, and stay there.
-        best = nearestTo(world, list, r.team, gpx, gpz, order.reach);
-        if (best === 0 && close) best = nearestE;
+        best = nearestTo(world, list, r.team, gpx, gpz, order.reach + (r.target !== 0 && r.status !== 'holding' ? rules.settle : 0));
+        if (best === 0 && (close || fleeing)) best = nearestE;
         if (best === 0) march = { x: gpx, z: gpz };
         if (!r.reached && sameHypot(r.cx - gpx, r.cz - gpz) <= rules.arrive) arrive(world, e, r);
       } else {
         // On the road to the point: fight only what blocks it. Once there, the regiment falls on the enemy.
         if (!r.reached && sameHypot(r.cx - gpx, r.cz - gpz) <= order.reach) arrive(world, e, r);
-        if (!r.reached) march = close ? undefined : { x: gpx, z: gpz };
-        if (!r.reached && close) best = nearestE;
+        if (!r.reached) march = close || fleeing ? undefined : { x: gpx, z: gpz };
+        if (!r.reached && (close || fleeing)) best = nearestE;
       }
     }
 
@@ -415,7 +423,8 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     const fu = unitOf(world, f.type);
     let dx = f.cx - r.cx, dz = f.cz - r.cz;
     const d = Math.max(0.001, sameHypot(dx, dz));
-    const contact = rules.engage + (footprint(u).d + footprint(fu).d) / 2;
+    // Once at grips, it stays at grips until the enemy is a little further off than where it closed.
+    const contact = rules.engage + (footprint(u).d + footprint(fu).d) / 2 + (r.status === 'engaged' ? rules.settle : 0);
     const doctrine = command.doctrine;
     let gx = r.ax, gz = r.az;
 
@@ -436,7 +445,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       if (n > 0) { gx = sx / n; gz = sz / n + (r.team === 0 ? 9 : -9); }
       r.status = nearest < contact ? 'engaged' : 'holding';
     } else if (u.ranged > 0) {
-      if (u.skirmish && threat < u.range * (u.cavalry ? 0.6 : 0.45)) {
+      if (u.skirmish && threat < skirmishGap(u, r)) {
         // Fall back from it, shooting as they go, but not off the field.
         const ax = r.cx - threatX, az = r.cz - threatZ;
         const ad = Math.max(0.001, sameHypot(ax, az));
@@ -447,16 +456,19 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         if (Math.abs(gz - wantZ) > 3) gx = clamp(r.cx + (r.cx >= threatX ? 12 : -12), -rules.half + 6, rules.half - 6);
         if (Math.abs(gx - wantX) > 3) gz = clamp(r.cz + (r.cz >= threatZ ? 12 : -12), -rules.depth + 6, rules.depth - 6);
         r.status = 'withdrawing';
-      } else if (d > u.range * 0.9 || (r.status === 'advancing' && d > u.range * 0.5 && sameHypot(r.px - r.ax, r.pz - r.az) > 2)) {
+      } else if (d > u.range * (r.status === 'holding' ? 0.97 : 0.9) || (r.status === 'advancing' && d > u.range * 0.5 && sameHypot(r.px - r.ax, r.pz - r.az) > 2)) {
         // Out of range: march to a place to shoot from, on high ground or in cover where there is some, and on
-        // the way there until it is reached.
+        // the way there until it is reached. Once halted it stays halted until the enemy is nearly out of range,
+        // or it would step forward and back as the enemy's middle shifts about the line.
         if (r.repost <= 0) { firingPost(world, rules, r, u, f, fu); r.repost = rules.repost; }
         gx = r.px; gz = r.pz;
         r.status = 'advancing';
       } else if (!u.lobbed && r.blind > rules.blindWait && d > contact) {
         // In range but nobody in sight (behind a crest, a wood or a town): go for the enemy, round whatever is in
-        // the way, until someone comes in sight; then halt and shoot.
+        // the way, until someone comes in sight; then halt and shoot. The place it goes on from is its post now, so
+        // that once it sees it halts there, and does not march back to the old one where it saw no one.
         gx = f.cx; gz = f.cz;
+        r.px = r.ax; r.pz = r.az; r.repost = rules.repost;
         r.status = 'advancing';
       } else {
         r.status = d < contact && u.melee > 0 ? 'engaged' : 'holding';
@@ -464,7 +476,11 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       }
     } else {
       // A regiment with a goal of its own does not wait for the enemy.
-      const waiting = order === undefined && doctrine === 'steady' && !u.cavalry && !u.vehicle && battle.time < rules.steadyWait * command.steadyWait && d > 30 && r.quiet > 2;
+      // Hurt, it goes forward; and once it has gone forward it goes on: a lull in the shooting must not send it back
+      // to wait, and the next shot forward again. (`quiet` has run as long as the battle while it is unhurt.)
+      const steady = r.status === 'holding' && (r.quiet > 2 || r.quiet >= battle.time - 0.01);
+      const waiting = order === undefined && doctrine === 'steady' && !u.cavalry && !u.vehicle && steady
+        && battle.time < rules.steadyWait * command.steadyWait && d > 30;
       if (waiting) {
         // Waiting for the enemy to come on: on the best ground near where it was set, a rise or a wood's edge.
         // Only where it was set: a regiment that has already marched off and fought holds where it is.
@@ -520,6 +536,14 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     const lag = sameHypot(lx, lz);
     if (lag > 4) { r.ax = r.cx + (lx / lag) * 4; r.az = r.cz + (lz / lag) * 4; }
   }
+}
+
+/**
+ * How near the closest enemy that would come to blows must be before skirmishers fall back from it: further once they
+ * have begun, so they finish falling back instead of stepping in and out of the line.
+ */
+function skirmishGap(u: UnitData, r: RegimentData): number {
+  return u.range * (u.cavalry ? 0.6 : 0.45) * (r.status === 'withdrawing' ? 1.3 : 1);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -701,7 +725,8 @@ function fire(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity, d
   const a = world.get(e, Transform)!.position, b = world.get(t, Transform)!.position;
   const map = groundOf(world);
   // A flat shot needs its mark in sight: if it has gone behind a crest or a house, look for another.
-  if (!u.lobbed && !seen(world, map, rules, u, a, tu, b)) { s.look = 0; return; }
+  // The shot is not fired, so the reload is not spent.
+  if (!u.lobbed && !seen(world, map, rules, u, a, tu, b)) { s.look = 0; s.wait = 0; return; }
   let chance = u.accuracy * (1 - 0.55 * d / Math.max(1, u.range)) + rules.heightAim * (a.y - b.y) + mods.accuracy;
   chance *= map.footing(mobilityOf(tu), b.x, b.z, footing).cover * (1 - tu.dodge);
   // Flat shots are stopped by a wall in front of the target; lobbed ones drop behind it, but fly blind when the
@@ -865,9 +890,14 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
     // apart afterwards, in `separate`.
     const m = mobilityOf(u);
     if (move) {
+      // A detour is walked to its point (or for its second) before the straight line is tried again: a man at the
+      // corner of a building, where the line is clear one step and blocked the next, otherwise turns back and forth.
       if (s.detour > 0) {
         s.detour -= dt;
-        if (map.clearLine(m, p.x, p.z, gx, gz)) s.detour = 0; else { gx = s.wx; gz = s.wz; }
+        if (sameHypot(s.wx - p.x, s.wz - p.z) < 0.5) s.detour = 0;
+      }
+      if (s.detour > 0) {
+        gx = s.wx; gz = s.wz;
       } else if (sameHypot(gx - p.x, gz - p.z) > 1 && map.open(m, gx, gz) && !map.clearLine(m, p.x, p.z, gx, gz)) {
         // A place right against a wall is walked to straight; one beyond it, round it. A failed search is not
         // tried again for a second.
@@ -885,6 +915,13 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
         vx = (mx / md) * pace;
         vz = (mz / md) * pace;
       }
+    }
+    // A man does not walk into a comrade of his own regiment or an enemy standing against him: he walks up to them and
+    // stops, or slides by. Walking in, to be shoved back out by `separate`, set men in a press shaking every tick.
+    if (move && (vx !== 0 || vz !== 0)) {
+      vel.x = vx; vel.z = vz;
+      giveWay(world, cache.hashes, e, s, p, u, dt, vel);
+      vx = vel.x; vz = vel.z;
     }
     let pace = sameHypot(vx, vz);
     if (pace > 0.01) {
@@ -916,6 +953,39 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
     if (seeing || (r.status !== 'holding' && r.status !== 'advancing')) r.blind = 0;
     else if (r.status === 'holding') r.blind += dt;
   }
+}
+
+const vel = { x: 0, z: 0 };
+
+/**
+ * Takes out of a soldier's velocity `v` (metres a second) the part that would carry him, this step, into a man of his
+ * own regiment or an enemy already against him: he closes up to touching and no further, and keeps the part that
+ * slides past.
+ * Men are looked for where they stood at the start of the step (the side hashes of `tally`), and taken where they
+ * stand now.
+ */
+function giveWay(world: World, hashes: readonly SpatialHash[], e: Entity, me: SoldierData, p: Vector3, u: UnitData, dt: number, v: { x: number; z: number }): void {
+  const reach = u.radius + LARGEST + GAP + sameHypot(v.x, v.z) * dt + 0.5;
+  const each = (o: Entity): void => {
+    if (o === e) return;
+    const os = world.get(o, Soldier);
+    if (os === undefined || os.hp <= 0) return;
+    // Another regiment of his own side is shoved through, as before: lines pass through each other, and a column
+    // that waited for every friend in its road would jam at every farm and gap.
+    if (os.team === me.team && os.regiment !== me.regiment) return;
+    const q2 = world.get(o, Transform)!.position;
+    const dx = q2.x - p.x, dz = q2.z - p.z;
+    const d = sameHypot(dx, dz);
+    if (d < 1e-4) return;
+    const need = u.radius + unitOf(world, os.type).radius + GAP;
+    const toward = (v.x * dx + v.z * dz) / d;
+    const room = Math.max(0, d - need) / dt;
+    if (toward <= room) return;
+    v.x -= (toward - room) * dx / d;
+    v.z -= (toward - room) * dz / d;
+  };
+  hashes[0]!.near(p.x, p.z, reach, each);
+  hashes[1]!.near(p.x, p.z, reach, each);
 }
 
 /**
