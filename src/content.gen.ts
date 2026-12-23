@@ -102,18 +102,15 @@ export const Cues = {
   "break": "break",
   "cannon": "cannon",
   "clash": "clash",
+  "engines": "engines",
   "fanfare": "fanfare",
-  "field-battle": "field-battle",
-  "field-battle-modern": "field-battle-modern",
-  "field-battle-powder": "field-battle-powder",
-  "field-muster": "field-muster",
-  "field-muster-modern": "field-muster-modern",
-  "field-muster-powder": "field-muster-powder",
-  "field-over": "field-over",
   "horn": "horn",
   "musket": "musket",
   "rifle": "rifle",
+  "roar": "roar",
   "thud": "thud",
+  "volleys": "volleys",
+  "wind": "wind",
 } as const;
 export type CueId = keyof typeof Cues;
 
@@ -122,6 +119,11 @@ export const Displays = {
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
+
+export const Echos = {
+  "field": "field",
+} as const;
+export type EchoId = keyof typeof Echos;
 
 export const Effects = {
   "blast": "blast",
@@ -185,6 +187,13 @@ export const InputContexts = {
 } as const;
 export type InputContextId = keyof typeof InputContexts;
 
+export const Intensities = {
+  "calm": "calm",
+  "explore": "explore",
+  "fight": "fight",
+} as const;
+export type IntensityId = keyof typeof Intensities;
+
 export const Languages = {
   "en": "en",
 } as const;
@@ -247,13 +256,10 @@ export const Levels = {
 export type LevelId = keyof typeof Levels;
 
 export const Musics = {
-  "battle": "battle",
-  "battle-modern": "battle-modern",
-  "battle-powder": "battle-powder",
-  "muster": "muster",
-  "muster-modern": "muster-modern",
-  "muster-powder": "muster-powder",
-  "over": "over",
+  "after": "after",
+  "ancient": "ancient",
+  "modern": "modern",
+  "powder": "powder",
 } as const;
 export type MusicId = keyof typeof Musics;
 
@@ -281,8 +287,12 @@ export const Prefabs = {
   "church": "church",
   "crossbowman": "crossbowman",
   "cuirassier": "cuirassier",
+  "din-engines": "din-engines",
+  "din-roar": "din-roar",
+  "din-volleys": "din-volleys",
   "elephant": "elephant",
   "farm": "farm",
+  "field-air": "field-air",
   "fruit-tree": "fruit-tree",
   "general": "general",
   "grenadier": "grenadier",
@@ -360,6 +370,36 @@ export const Settings = {
 } as const;
 export type SettingId = keyof typeof Settings;
 
+export const Sounds = {
+  "body-blow": "body-blow",
+  "bow-loose": "bow-loose",
+  "cannon-shot": "cannon-shot",
+  "falling-horn": "falling-horn",
+  "field-engines": "field-engines",
+  "field-roar": "field-roar",
+  "field-volleys": "field-volleys",
+  "field-wind": "field-wind",
+  "musket-shot": "musket-shot",
+  "rifle-shot": "rifle-shot",
+  "shell-burst": "shell-burst",
+  "steel-clash": "steel-clash",
+  "victory-call": "victory-call",
+  "war-horn": "war-horn",
+} as const;
+export type SoundId = keyof typeof Sounds;
+
+export const SoundStyles = {
+  "default": "default",
+  "modern": "modern",
+  "powder": "powder",
+} as const;
+export type SoundStyleId = keyof typeof SoundStyles;
+
+export const Soundscapes = {
+  "default": "default",
+} as const;
+export type SoundscapeId = keyof typeof Soundscapes;
+
 export const StrategyCameras = {
   "field": "field",
   "grand": "grand",
@@ -405,6 +445,14 @@ export const Traits = {
   "unshakeable": "unshakeable",
 } as const;
 export type TraitId = keyof typeof Traits;
+
+export const Tunes = {
+  "aftermath": "aftermath",
+  "field-ancient": "field-ancient",
+  "field-modern": "field-modern",
+  "field-powder": "field-powder",
+} as const;
+export type TuneId = keyof typeof Tunes;
 
 export const UnitTypes = {
   "archers": "archers",

@@ -8,7 +8,7 @@ description: How to build this display-engine game - add a system, prefab, level
 The engine's reference is in `node_modules/display-engine/docs/`: `reference/<entry>.md` for each import path (what
 it exports, with signatures) and `content-reference.md` for every KDL record and component. This game's own records
 are in `content-reference.md` at the repo root. The engine repo's example games show each genre whole:
-<https://github.com/rstevenson1237/display_engine/tree/v0.1.0/examples>.
+<https://github.com/rstevenson1237/display_engine/tree/v0.2.0/examples>.
 
 ## The loop
 
@@ -48,7 +48,42 @@ reads commands with `world.commands(Type)`, queries entities with `world.query(A
 Screens, the HUD, settings, the theme and the flow are in `content/ui/`; every string is a text id in
 `content/text/en.kdl`. Menus move with input actions in the `menu` context that the `flow` record names. The page fills
 HUD values with `ui.values.set(name, value)` in a client plugin's `frameEnd`, listed before the ui plugin. Sound: list
-`audioContent` and `AUDIO_CONTENT` in `content.config.ts` and `audioPlugin({ ui })` in the page.
+`audioContent` and `AUDIO_CONTENT` in `content.config.ts` and `audioPlugin({ ui })` in the page. An entity's
+`sounds { on "<event>" "<cue>"; loop "<cue>" }` plays cues on its events and loops others where it stands; an entity with
+`echo-zone "cave" { size x y z }` makes that box echo. Cues that content names are rendered before the level starts.
+
+Sounds and music can be generated, with no audio files. A `sound` record is made of blocks (`strike`, `scatter`, `scrape`,
+`flow`, `tone`), and a cue plays it. A `tune` record has layers, and a `music` record plays it:
+
+```kdl
+sound-style "default" key="D" scale="minor"
+sound "sword-hit" variants=6 {
+    strike "metal" pitch=620 damp=0.75
+}
+cue "clash" bus="effects" volume=0.6 spatial=#true sound="sword-hit"
+tune "battle" tempo=120 chords="i VI iv v" {
+    layer "pad" instrument="pad" octave=3
+    layer "drums" from="fight" instrument="drum" pattern="x..xx..x"
+}
+music "battle" tune="battle" fade=2
+```
+
+In this game the music is not started by level rules. `src/page/soundscape.ts` plays the track of the latest age on the field
+(`era` records) and sets the intensity from the share of regiments in contact (`soundscape` record), and
+`src/sim/soundscape.ts` puts the wind, the echo and the battle's din on the field. A new troop's cue goes in the
+`soundscape` record's `cues` too, or its sound is made during the battle; `npm test` checks this. Keep every sound dark and
+muffled: the header of `content/audio.kdl` says how.
+
+In a level's rules, `play-music "battle"` starts it, and `music-intensity "fight"` brings in the layers that join at `fight`
+(`calm`, `explore` and `fight` are in `content/audio.kdl`: the released 0.2.0 package lacks the `AUDIO_CONTENT` folder that
+should bring them, see `feedback/`). `npm run content:check` finds mistakes. You cannot hear: ask the
+person to listen.
+
+They do that on the listening page, which `npm run dev` serves at `/listen/`: it plays every `sound` and `tune`, compares a changed
+one with the version last approved, and saves approvals and notes to `audio-approvals.json`. Commit that file, never write an
+approval into it yourself, and read the notes that `npm run content:check` prints. A person with no development server can use
+the published site's `listen/` once `content.config.ts` has `listen: true`: they send you lines, which
+`npm run audio:review -- <file>` saves.
 
 ## Use a genre kit
 
@@ -62,10 +97,19 @@ matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.c
 ## Art
 
 Without art, things are greybox shapes and the player is a capsule. For art, install artgen (once, from the repo root):
-`npx -y github:rstevenson1237/image_tools#artgen-dist-v0.15.0 init`, commit what it adds, and follow its own skills to
+`npx -y github:rstevenson1237/image_tools#artgen-dist-v0.16.0 init`, commit what it adds, and follow its own skills to
 set an art direction and make assets. `npm run art:sync` then exports into `public/assets` and writes `art.gen/art.kdl`;
 use a model in a prefab with `art-model "<model>"` and animate it with `animator`. Models come from recipes, so nothing
 binary is committed without a way to make it again.
+
+## artgen's sound skill
+
+artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their `soundgen` library,
+which the engine plays from KDL as above. Use that skill to design sounds and to make WAV files to listen to. Then write its
+JSON as KDL: each block is a child node named by its `kind`, and every other field keeps its name. A block's details depend on
+its place among the blocks, and the engine puts them in the order `strike`, `scatter`, `scrape`, `flow`, `tone`: keep that
+order in the JSON too, and the ids and style the same, so the game plays what the person heard. Skip the skill's "In the game"
+section: the engine does all of it, and code that calls `soundgen` itself would miss the volume settings and captions.
 
 ## Update artgen
 
