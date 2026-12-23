@@ -16,7 +16,7 @@ import { budgetOverlay, replayPanel } from 'display-engine/debug';
 import { createEngine, type ClientPlugin, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { uiPlugin } from 'display-engine/ui';
-import { procgenPlugin, type WorkerLike } from 'display-engine/procgen';
+import { procgenPlugin } from 'display-engine/procgen';
 import { effectsPlugin } from 'display-engine/effects';
 import { heightAt } from 'display-engine/procgen/gen';
 import { audioPlugin } from 'display-engine/audio';
@@ -69,12 +69,12 @@ const ui = uiPlugin({ input });
 const budgets = budgetOverlay();
 const panel = replayPanel({ game: HEADLESS.id });
 const effects = effectsPlugin();
-// The game's battlefield ground is made in its own worker, beside the engine's generators.
-// A DOM Worker's onmessage takes a full MessageEvent, so TypeScript will not take it as a WorkerLike unaided.
+// The game's battlefield ground is made in its own worker, beside the engine's generators. The same
+// workers make the sounds, while a map loads.
 const procgen = procgenPlugin({
-  worker: () => new Worker(new URL('./gen.worker.ts', import.meta.url), { type: 'module', name: 'wargame-gen' }) as unknown as WorkerLike,
+  worker: () => new Worker(new URL('./gen.worker.ts', import.meta.url), { type: 'module', name: 'wargame-gen' }),
 });
-const audio = audioPlugin({ ui });
+const audio = audioPlugin({ ui, procgen });
 const reporter = bugReport({ ui, panel, warnings: hook.warnings, game: HEADLESS.id });
 
 /** The armies to set on the next map loaded: for rematches and map changes. */

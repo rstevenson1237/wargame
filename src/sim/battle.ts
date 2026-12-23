@@ -11,6 +11,7 @@ import {
 import { Shape } from 'display-engine/scene';
 import { EffectRequested } from 'display-engine/effects/sim';
 import { SoundRequested } from 'display-engine/audio';
+import { soundscapeOf } from './soundscape.ts';
 import {
   Battle, BattleBegun, BattleOver, Begin, CaptainFell, CaptainPromoted, Destroyed, Fallen, GeneralAdvance, GoalReached, LeaderFell, OrdersGiven,
   Rallied, Regiment, Routed, SetSpeed, Shell, Soldier,
@@ -133,7 +134,7 @@ function begin(world: World): void {
   battle.time = 0;
   world.emit(BattleBegun, {});
   ordered.forEach((count, team) => { if (count > 0) world.emit(OrdersGiven, { team, plan: commandOf(world, team).plan, count }); });
-  world.emit(SoundRequested, { cue: 'horn', entity: 0 });
+  world.emit(SoundRequested, { cue: soundscapeOf(world).begin, entity: 0 });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -181,7 +182,7 @@ function rout(world: World, e: Entity, r: RegimentData, rules: RulesData): void 
     if (d.regiment === e) d.routing = true;
   }
   world.emit(Routed, { regiment: e, team: r.team, type: r.type });
-  world.emit(SoundRequested, { cue: 'break', entity: 0 });
+  world.emit(SoundRequested, { cue: soundscapeOf(world).rout, entity: 0 });
   for (const o of world.query(Regiment)) {
     const f = world.get(o, Regiment)!;
     if (o === e || f.team !== r.team || !fighting(f)) continue;
@@ -1160,7 +1161,7 @@ function victory(world: World, rules: RulesData): void {
   battle.winner = winner;
   battle.reason = reason;
   world.emit(BattleOver, { winner, reason });
-  world.emit(SoundRequested, { cue: 'fanfare', entity: 0 });
+  world.emit(SoundRequested, { cue: soundscapeOf(world).victory, entity: 0 });
 }
 
 // ---------------------------------------------------------------------------------------------------------------

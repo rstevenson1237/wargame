@@ -1,6 +1,6 @@
 # artgen-mapgen terrain uses Math.sin/pow, so generated ground may differ between browsers
 
-- Engine version: 0.1.0
+- Engine version: 0.1.0; still so in 0.2.0
 - Game: wargame
 - Date: 2026-12-18
 - Node: v22.23.5

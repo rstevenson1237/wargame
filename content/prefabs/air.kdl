@@ -1,0 +1,28 @@
+// The air of the battlefield: places with a sound and nothing to see. The game sets `field-air` on every map when it
+// loads, and one of the dins, by the age of the armies, from the start of a battle to its end (content/audio.kdl).
+
+// The wind, and the echo that rolls every shot and blow away over the hills. A zone of no size is everywhere.
+prefab "field-air" {
+    sounds {
+        loop "wind"
+    }
+    echo-zone "field"
+}
+prefab "din-roar" {
+    din
+    sounds {
+        loop "roar"
+    }
+}
+prefab "din-volleys" {
+    din
+    sounds {
+        loop "volleys"
+    }
+}
+prefab "din-engines" {
+    din
+    sounds {
+        loop "engines"
+    }
+}

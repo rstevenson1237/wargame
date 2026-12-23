@@ -60,10 +60,10 @@ export const UnitType = defineKind('unit-type', {
   /** Effects (content/effects.kdl) played when it fires, and where its shot lands. */
   fireEffect: t.str(''),
   impactEffect: t.str(''),
-  /** Sounds (content/audio.kdl) of a shot, of where it lands, and of a melee blow. */
-  fireSound: t.str(''),
-  impactSound: t.str(''),
-  strikeSound: t.str(''),
+  /** Cues (content/audio.kdl) of a shot, of where it lands, and of a melee blow. */
+  fireSound: t.ref('cue', ''),
+  impactSound: t.ref('cue', ''),
+  strikeSound: t.ref('cue', ''),
   cost: t.int(100),
 });
 
@@ -279,14 +279,33 @@ export const Goal = defineKind('goal', {
 });
 
 /**
- * An age of war (a unit type's `era`): its place in time, and the music its battles have. See `music` in
- * content/audio.kdl.
+ * An age of war (a unit type's `era`): its place in time, and how its battles sound. See content/audio.kdl.
  */
 export const Era = defineKind('era', {
   /** Later ages have higher numbers: a field with armies of two ages hears the later one. */
   order: t.int(0),
-  /** The music tracks' suffix, `<phase>-<ambience>`; empty for the plain tracks. */
-  ambience: t.str(''),
+  /** The music of its muster and battle, whose layers follow the fighting. */
+  music: t.ref('music', ''),
+  /** A prefab with the din of its battles, on the field from the start of a battle to its end. */
+  din: t.ref('prefab', ''),
+});
+
+/** How the battlefield sounds, whatever the age. The game reads the record `default` (content/audio.kdl). */
+export const Soundscape = defineKind('soundscape', {
+  /** A prefab set on every map when it loads: the wind, and the echo of the place. */
+  air: t.ref('prefab', ''),
+  /** Cues of the battle itself: it begins, a regiment breaks, and it is over. */
+  begin: t.ref('cue', ''),
+  rout: t.ref('cue', ''),
+  victory: t.ref('cue', ''),
+  /** The music once the battle is over. */
+  after: t.ref('music', ''),
+  /** The share of fighting regiments in contact at which the music rises to `fight`, and below which it falls back. */
+  fightAt: t.num(0.25),
+  fightUntil: t.num(0.12),
+  /** Every cue the troops use. The engine makes the sounds that a level's content leads to before the level starts, and
+   * nothing in a level says which troops the players will pick. */
+  cues: t.list(t.ref('cue', '')),
 });
 
 /** A map the players can fight on: its level has the same id. */

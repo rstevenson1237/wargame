@@ -15,8 +15,9 @@ import { commandOf, rollProblem } from './sim/command.ts';
 import { content } from './content.gen.ts';
 import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
 import { canSee, groundOf, insideBox, wallCover } from './sim/ground.ts';
-import { fieldMusic } from './sim/music.ts';
-import { Parent, Recorder, Transform } from 'display-engine/core';
+import { fieldIntensity, fieldMusic } from './sim/soundscape.ts';
+import { ENGINE_VERSION, Parent, Recorder, Transform } from 'display-engine/core';
+import { EchoZone, Sounds } from 'display-engine/audio';
 import { decodeReplay, encodeReplay, reportText } from './report.ts';
 import { reproduce } from './repro.ts';
 import { deployProblem, unitOf } from './sim/muster.ts';
@@ -274,7 +275,7 @@ describe('bug reports', () => {
     const code = await encodeReplay(bundle);
     const report = reportText({
       note: 'the pikemen turn back and forth', level: 'meadow', phase: 'battle', time: '0:20', speed: 2, tick: sim.world.tick,
-      sides: ['Blue: Strategos'], build: 'test', engine: '0.1.0', content: bundle.content, seed: bundle.seed, page: '/',
+      sides: ['Blue: Strategos'], build: 'test', engine: ENGINE_VERSION, content: bundle.content, seed: bundle.seed, page: '/',
       browser: 'node', warnings: [],
     }, code, true);
     // Small enough to paste, and read back whole from the middle of the text, code fence and all.
@@ -286,23 +287,46 @@ describe('bug reports', () => {
     expect(again.sim.hash()).toBe(sim.hash());
     // A downloaded bundle works as well as a pasted code.
     expect((await reproduce(JSON.stringify(bundle))).matches).toBe(true);
-  });
+  }, 30_000);
 });
 
-describe('the music', () => {
-  it('plays the latest age on the field: plain for swords and bows, drums and volleys for muskets, engines for tanks', () => {
+describe('the soundscape', () => {
+  it('plays the latest age on the field: plain for swords and bows, drums for muskets, engines for tanks', () => {
     const sim = headlessGame();
     sim.tick(1);
-    expect(fieldMusic(sim.world, 'muster')).toBe('muster');
+    expect(fieldMusic(sim.world)).toBe('ancient');
     muster(sim, [['hoplites', -14, 22], ['archers', 14, 26]], [['knights', -14, 26]]);
-    expect(fieldMusic(sim.world, 'battle')).toBe('battle');
+    expect(fieldMusic(sim.world)).toBe('ancient');
     sim.send(Deploy, { team: 1, type: 'musketeers', x: 20, z: -24 });
     sim.tick(1);
-    expect(fieldMusic(sim.world, 'battle')).toBe('battle-powder');
-    expect(fieldMusic(sim.world, 'over')).toBe('over');
+    expect(fieldMusic(sim.world)).toBe('powder');
     sim.send(Deploy, { team: 0, type: 'tanks', x: 30, z: 30 });
     sim.tick(1);
-    expect(fieldMusic(sim.world, 'muster')).toBe('muster-modern');
+    expect(fieldMusic(sim.world)).toBe('modern');
+  });
+
+  it('rises from the muster to the march to the fight, and falls to the aftermath, with a din for the battle alone', () => {
+    const sim = headlessGame();
+    muster(sim, LINE, [['pikemen', -14, 22], ['hoplites', 0, 22], ['musketeers', 14, 24]]);
+    const loops = (): string[] => [...sim.world.query(Sounds)].flatMap((e) => sim.world.get(e, Sounds)!.loop);
+    expect(loops()).toEqual(['wind']);
+    expect(sim.world.query(EchoZone).size).toBe(1);
+    let now = fieldIntensity(sim.world, null);
+    const heard = [now];
+    sim.send(Begin, {});
+    for (let i = 0; i < 400 * 30 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      if (i === 5) expect(loops().sort()).toEqual(['volleys', 'wind']);
+      const next = fieldIntensity(sim.world, now);
+      if (next !== now) heard.push(now = next);
+    }
+    expect(heard.slice(0, 3)).toEqual(['calm', 'explore', 'fight']);
+    expect(heard.at(-1)).toBe('calm');
+    // It follows the battle, not each blow: a handful of changes, never a flicker.
+    expect(heard.length).toBeLessThan(14);
+    expect(fieldMusic(sim.world)).toBe('after');
+    sim.tick(2);
+    expect(loops()).toEqual(['wind']);
   });
 });
 

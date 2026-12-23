@@ -1,6 +1,6 @@
 # Wargame
 
-A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.1.0.
+A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.2.0.
 
 Two armies of geometric blocks from any age, from slingers and war elephants to machine guns and tanks, meet on a
 terrain map. Press Start, the blocks
@@ -45,9 +45,17 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | `npm run content:check` | Checks every KDL file and that the generated files are current |
 | `npm run content:build` | Writes the generated content files |
 | `npm run art:sync` | Runs artgen's export (when installed) and writes the generated art layer |
+| `npm run audio:review -- <file>` | Saves the answers from the published listening page to `audio-approvals.json` |
 | `npm run feedback -- "<title>"` | Writes a report for the engine and prints the issue link |
 
 Add `?debug=1` to the address for the frame budget and the replay panel.
+
+## Sound
+
+Every sound and tune is generated from numbers in `content/audio.kdl` while a map loads; there are no audio files. The
+music's layers follow the fighting. `npm run dev` serves a listening page at `/listen/`, where you play each sound and tune
+and approve it or leave a note. The published site has it too, at `listen/`: copy the lines it gives you into a file and run
+`npm run audio:review -- <file>`.
 
 ## Publishing
 

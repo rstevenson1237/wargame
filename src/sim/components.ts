@@ -145,6 +145,9 @@ export const Obstacle = defineComponent('Obstacle', {
   cover: t.num(0.5),
 });
 
+/** Marks the din of a battle: a place with a sound, set on the field while the battle lasts (soundscape.ts). */
+export const Din = defineComponent('Din', {});
+
 /** Stands on the ground: a level's buildings and walls are set to the terrain's height when the level loads. */
 export const Grounded = defineComponent('Grounded', {
   /** Metres it sits below the ground, so a building on a slope shows no gap under it. */
