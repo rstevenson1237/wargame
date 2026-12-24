@@ -224,7 +224,7 @@ language "en" {
     text "trait-plan-broad-front" "Broad front"
     text "trait-plan-broad-front-blurb" "Captains without orders: foot and tanks strike straight across, all along the line; shooters fire from their own range; the horse wait in reserve."
     text "trait-plan-defend" "Defensive line"
-    text "trait-plan-defend-blurb" "Captains without orders hold the best ground by where they muster, and help each other. Hard to beat from the front, weaker from the side and behind."
+    text "trait-plan-defend-blurb" "Captains without orders hold the best ground by where they muster, and help each other; shooters who see nobody move to where they can. Hard to beat from the front, weaker from the side and behind."
     text "trait-plan-oblique" "Oblique order"
     text "trait-plan-oblique-blurb" "Captains without orders: the stronger wing strikes the enemy's flank, its horse round the end; the weaker wing holds back; shooters pick their own targets."
     text "trait-style-steady" "Patient"

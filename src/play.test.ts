@@ -599,6 +599,32 @@ describe('captains', () => {
     expect(sim.world.query(Fallen).size).toBe(0);
   }, 60_000);
 
+  it('steps out to find a view when shooters hold by the plan and see nobody, not when the player chose the ground', () => {
+    const play = (goal: string): { strayed: number; damage: number } => {
+      const sim = headlessGame();
+      sim.send(ChooseLeader, { team: 0, leader: 'wellington', x: 0, z: 44 });
+      sim.send(ChooseLeader, { team: 1, leader: 'warlord', x: 0, z: -44 });
+      // From where the tanks muster, the ground hides the riflemen across the field.
+      sim.send(Deploy, { team: 0, type: 'tanks', x: -34, z: 26, goal, gx: -34, gz: 26 });
+      for (const x of [-20, 0, 20]) sim.send(Deploy, { team: 1, type: 'riflemen', x, z: -20, goal: 'hold', gx: x, gz: -20 });
+      sim.tick(1);
+      sim.send(Begin, {});
+      const e = regimentsOf(sim, 0)[0]!;
+      let strayed = 0;
+      for (let i = 0; i < 25; i++) {
+        sim.tick(30);
+        strayed = Math.max(strayed, Math.hypot(at(sim, e).x + 34, at(sim, e).z - 26));
+      }
+      return { strayed, damage: sim.world.get(e, Regiment)!.damage };
+    };
+    const plan = play(''), player = play('hold');
+    expect(plan.damage).toBeGreaterThan(0);
+    expect(plan.strayed).toBeGreaterThan(6);
+    expect(plan.strayed).toBeLessThan(26);
+    expect(player.strayed).toBeLessThan(6);
+    expect(player.damage).toBe(0);
+  }, 60_000);
+
   it('meets a charge at its post, and loses fewer men there than a regiment with no orders', () => {
     const play = (goal: string): { losses: number; strayed: number } => {
       const sim = headlessGame();

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "3808784d88900717",
+  "hash": "a7798e22225061d2",
   "kinds": {
     "action": {
       "back": {
@@ -12506,6 +12506,7 @@
         "holdGuard": 0.7,
         "holdHeight": 0.08,
         "holdLeast": 0.35,
+        "holdLook": 24,
         "holdNear": 6,
         "holdPost": 4,
         "holdSlope": 12,
@@ -12575,6 +12576,7 @@
         "holdGuard": 0.7,
         "holdHeight": 0.08,
         "holdLeast": 0.35,
+        "holdLook": 24,
         "holdNear": 6,
         "holdPost": 4,
         "holdSlope": 12,
@@ -16172,7 +16174,7 @@
       "trait-plan-concentrate": "Concentration",
       "trait-plan-concentrate-blurb": "Captains without orders: the middle and near wing strike the enemy's weaker wing, while the far wing and the guns hold. Shooters and horse support the attack as they see fit.",
       "trait-plan-defend": "Defensive line",
-      "trait-plan-defend-blurb": "Captains without orders hold the best ground by where they muster, and help each other. Hard to beat from the front, weaker from the side and behind.",
+      "trait-plan-defend-blurb": "Captains without orders hold the best ground by where they muster, and help each other; shooters who see nobody move to where they can. Hard to beat from the front, weaker from the side and behind.",
       "trait-plan-envelop": "Double envelopment",
       "trait-plan-envelop-blurb": "Captains without orders: the foot step forward and hold; the horse ride round both flanks and fall on the enemy from behind.",
       "trait-plan-oblique": "Oblique order",
