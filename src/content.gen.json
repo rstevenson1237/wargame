@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "ebd95a85aafe6750",
+  "hash": "3808784d88900717",
   "kinds": {
     "action": {
       "back": {
@@ -16176,7 +16176,7 @@
       "trait-plan-envelop": "Double envelopment",
       "trait-plan-envelop-blurb": "Captains without orders: the foot step forward and hold; the horse ride round both flanks and fall on the enemy from behind.",
       "trait-plan-oblique": "Oblique order",
-      "trait-plan-oblique-blurb": "Captains without orders: the stronger wing strikes the enemy's flank, its horse round the end; the weaker wing holds back.",
+      "trait-plan-oblique-blurb": "Captains without orders: the stronger wing strikes the enemy's flank, its horse round the end; the weaker wing holds back; shooters pick their own targets.",
       "trait-pursuit": "Ruthless pursuit",
       "trait-pursuit-blurb": "Horse and armour ride down regiments that break, and move a little faster.",
       "trait-quartermaster": "Quartermaster",

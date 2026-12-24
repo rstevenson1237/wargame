@@ -806,6 +806,10 @@ describe('commanders', () => {
     expect(orders('napoleon')).toMatchObject({ legionaries: 'strike', hoplites: 'hold', musketeers: '-', cannon: 'hold', knights: '-', hussars: '-' });
     // Grant: the foot straight across, the horse in reserve, the shooters at their own range.
     expect(orders('grant')).toMatchObject({ legionaries: 'strike', musketeers: '-', cannon: '-', knights: 'hold', hussars: 'hold' });
+    // Frederick: one wing strikes, the other holds back, and the shooters keep their own range.
+    const frederick = orders('frederick');
+    expect(frederick).toMatchObject({ musketeers: '-', cannon: 'hold' });
+    expect(Object.values(frederick)).toEqual(expect.arrayContaining(['strike', 'flank', 'hold']));
     // A commander with only a style leaves the captains to their own judgment.
     expect(Object.values(orders('warlord')).every((g) => g === '-')).toBe(true);
   }, 60_000);
