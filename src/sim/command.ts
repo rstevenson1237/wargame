@@ -176,11 +176,13 @@ const regimentOf = (world: World, e: number) => world.get(e, Regiment);
  * The commander's orders, at the start of the battle: every captain left without a goal at the muster gets one from
  * the commander's plan. A goal the player gave stands. Returns how many orders were given (the battle tells the page
  * with `OrdersGiven`).
- * - `assault`: the foot strike what stands across from them; horse and armour drive through to the enemy's rear.
+ * - `assault`: the foot strike what stands across from them; armour drives through to the enemy's rear; the shooters and
+ *   horse are left to their own judgment.
  * - `envelop`: the foot step forward and hold; the horse ride round both flanks and fall on the enemy from behind.
  * - `concentrate`: the foot and armour in the middle and on that side strike the enemy's weaker wing; the far wing and
  *   the guns hold; the shooters and horse are left to their own judgment, to support the blow.
- * - `broad-front`: foot, shooters and armour strike straight across, all along the line; the horse wait in reserve.
+ * - `broad-front`: foot and armour strike straight across, all along the line; the shooters follow at their own range;
+ *   the horse wait in reserve.
  * - `defend`: everyone holds the ground they muster on.
  * - `oblique`: the stronger wing strikes the enemy's flank, its horse round the end; the weaker wing holds back.
  */
@@ -239,8 +241,9 @@ export function issueOrders(world: World, team: number, rules: RulesData, unitOf
     const far = (x - ox) * weak < -ownHalf / 3;
     switch (c.plan) {
       case 'assault':
-        if (horse || armour) give(b, 'strike', (x + ex) / 2, back);
-        else if (!shooters && !guns) give(b, 'strike', x, ez);
+        // Tanks drive through to the rear. Horse sent there arrive before the foot and are broken alone, so they are free.
+        if (armour) give(b, 'strike', (x + ex) / 2, back);
+        else if (!horse && !shooters && !guns) give(b, 'strike', x, ez);
         break;
       case 'envelop':
         if (horse) give(b, 'flank', ex + side * wide, ez + fwd * 12);
@@ -254,8 +257,9 @@ export function issueOrders(world: World, team: number, rules: RulesData, unitOf
         else if (!shooters) give(b, 'strike', wx, wz);
         break;
       case 'broad-front':
+        // The horse are the reserve. Shooters keep their own range: told to strike, they walk into the enemy's fire.
         if (horse) give(b, 'hold', x, z);
-        else if (!guns) give(b, 'strike', x, ez);
+        else if (!shooters && !guns) give(b, 'strike', x, ez);
         break;
       case 'defend':
         give(b, 'hold', x, z);

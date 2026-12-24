@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "3eb5c3e59f0a8d49",
+  "hash": "ebd95a85aafe6750",
   "kinds": {
     "action": {
       "back": {
@@ -16166,9 +16166,9 @@
       "trait-musketry": "Musketry drill",
       "trait-musketry-blurb": "Every regiment of shooters aims better and reloads 10% faster.",
       "trait-plan-assault": "Assault",
-      "trait-plan-assault-blurb": "Captains without orders: the foot strike what stands across from them; horse and armour drive through to the enemy's rear.",
+      "trait-plan-assault-blurb": "Captains without orders: the foot strike what stands across from them; tanks drive through to the enemy's rear; shooters and horse pick their own targets.",
       "trait-plan-broad-front": "Broad front",
-      "trait-plan-broad-front-blurb": "Captains without orders: foot, shooters and armour strike straight across, all along the line; the horse wait in reserve.",
+      "trait-plan-broad-front-blurb": "Captains without orders: foot and tanks strike straight across, all along the line; shooters fire from their own range; the horse wait in reserve.",
       "trait-plan-concentrate": "Concentration",
       "trait-plan-concentrate-blurb": "Captains without orders: the middle and near wing strike the enemy's weaker wing, while the far wing and the guns hold. Shooters and horse support the attack as they see fit.",
       "trait-plan-defend": "Defensive line",
