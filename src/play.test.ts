@@ -796,16 +796,16 @@ describe('commanders', () => {
   }
 
   it('give their captains orders from their plan, so different commanders fight different battles', () => {
-    // Patton: the foot strike straight across, horse and tanks drive for the rear; the shooters and guns fire.
+    // Patton: the foot strike straight across, the tanks drive for the rear; shooters and horse choose for themselves.
     expect(orders('patton')).toEqual({
-      legionaries: 'strike', hoplites: 'strike', musketeers: '-', cannon: '-', knights: 'strike', hussars: 'strike', tanks: 'strike',
+      legionaries: 'strike', hoplites: 'strike', musketeers: '-', cannon: '-', knights: '-', hussars: '-', tanks: 'strike',
     });
     // Hannibal: the foot step up and hold, the horse ride round both flanks.
     expect(orders('hannibal')).toMatchObject({ legionaries: 'hold', hoplites: 'hold', knights: 'flank', hussars: 'flank' });
     // Napoleon: the near wing at the enemy's weak wing, the far wing and the guns hold, shooters and horse support.
     expect(orders('napoleon')).toMatchObject({ legionaries: 'strike', hoplites: 'hold', musketeers: '-', cannon: 'hold', knights: '-', hussars: '-' });
-    // Grant: everyone straight across, the horse in reserve.
-    expect(orders('grant')).toMatchObject({ legionaries: 'strike', musketeers: 'strike', cannon: '-', knights: 'hold', hussars: 'hold' });
+    // Grant: the foot straight across, the horse in reserve, the shooters at their own range.
+    expect(orders('grant')).toMatchObject({ legionaries: 'strike', musketeers: '-', cannon: '-', knights: 'hold', hussars: 'hold' });
     // A commander with only a style leaves the captains to their own judgment.
     expect(Object.values(orders('warlord')).every((g) => g === '-')).toBe(true);
   }, 60_000);
