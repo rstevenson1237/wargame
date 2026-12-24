@@ -220,7 +220,7 @@ language "en" {
     text "trait-plan-envelop" "Double envelopment"
     text "trait-plan-envelop-blurb" "Captains without orders: the foot step forward and hold; the horse ride round both flanks and fall on the enemy from behind."
     text "trait-plan-concentrate" "Concentration"
-    text "trait-plan-concentrate-blurb" "Captains without orders: everyone strikes the enemy's weaker wing, the horse round its end, while the guns hold and fire."
+    text "trait-plan-concentrate-blurb" "Captains without orders: the middle and near wing strike the enemy's weaker wing, while the far wing and the guns hold. Shooters and horse support the attack as they see fit."
     text "trait-plan-broad-front" "Broad front"
     text "trait-plan-broad-front-blurb" "Captains without orders: foot, shooters and armour strike straight across, all along the line; the horse wait in reserve."
     text "trait-plan-defend" "Defensive line"
@@ -388,7 +388,7 @@ language "en" {
     text "goal-hold" "Hold"
     text "goal-hold-blurb" "Take the ground at the point and keep it. Men at their post are hard to beat from the front, most of all uphill, in woods or behind a wall. They help a neighbour under attack, then go back."
     text "goal-strike" "Strike"
-    text "goal-strike-blurb" "Go for the enemy regiment nearest the point, then the next, whatever else is about."
+    text "goal-strike-blurb" "Go for the enemy regiment nearest the point, then the next, leaving others be unless they close in."
     text "goal-flank" "Go round by"
     text "goal-flank-blurb" "March by way of the point, fighting only what blocks the road, then turn on the enemy."
 

@@ -458,6 +458,8 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       if (order.does === 'strike') {
         // The enemy regiment nearest the point, whatever else is about.
         best = nearestTo(world, list, r.team, gpx, gpz, Infinity);
+        // But an enemy at its throat on the way there is fought first, not marched past.
+        if (close && best !== nearestE && u.ranged === 0) best = nearestE;
       } else if (order.does === 'hold') {
         // Anyone on the ground it holds, then anyone at its throat; else to the ground, and stay there.
         best = nearestTo(world, list, r.team, gpx, gpz, order.reach + (r.target !== 0 && r.status !== 'holding' ? rules.settle : 0));

@@ -771,6 +771,16 @@ describe('commanders', () => {
     ['legionaries', -14, 22], ['hoplites', 14, 22], ['musketeers', 0, 30], ['cannon', -18, 40],
     ['knights', -36, 28], ['hussars', 36, 28], ['tanks', 22, 40],
   ];
+  it('leave archers free to come into range: they are not guns, though their shots fly high too', () => {
+    const sim = headlessGame();
+    muster(sim, [['archers', 0, 30], ['cannon', 14, 40], ['legionaries', -14, 22]], [['pikemen', -20, 22]], ['napoleon', 'strategos']);
+    sim.send(Begin, {});
+    sim.tick(1);
+    const goals = regiments(sim, 0).map((r) => `${r.type} ${r.goal}`);
+    expect(goals).toContain('archers ');
+    expect(goals).toContain('cannon hold');
+  }, 60_000);
+
   /** The orders each of blue's regiments takes from its commander when the battle begins: type → goal. */
   function orders(leader: string): Record<string, string> {
     const sim = headlessGame();
@@ -792,15 +802,15 @@ describe('commanders', () => {
     });
     // Hannibal: the foot step up and hold, the horse ride round both flanks.
     expect(orders('hannibal')).toMatchObject({ legionaries: 'hold', hoplites: 'hold', knights: 'flank', hussars: 'flank' });
-    // Napoleon: everyone at the weak wing, horse round its end, the guns hold and fire.
-    expect(orders('napoleon')).toMatchObject({ legionaries: 'strike', musketeers: 'strike', cannon: 'hold', knights: 'flank', hussars: 'flank' });
+    // Napoleon: the near wing at the enemy's weak wing, the far wing and the guns hold, shooters and horse support.
+    expect(orders('napoleon')).toMatchObject({ legionaries: 'strike', hoplites: 'hold', musketeers: '-', cannon: 'hold', knights: '-', hussars: '-' });
     // Grant: everyone straight across, the horse in reserve.
     expect(orders('grant')).toMatchObject({ legionaries: 'strike', musketeers: 'strike', cannon: '-', knights: 'hold', hussars: 'hold' });
     // A commander with only a style leaves the captains to their own judgment.
     expect(Object.values(orders('warlord')).every((g) => g === '-')).toBe(true);
   }, 60_000);
 
-  it('aim their plan: Patton\'s armour for the rear, Napoleon\'s army at one point, Hannibal\'s horse round both ends', () => {
+  it('aim their plan: Patton\'s armour for the rear, Napoleon\'s blow at the weak wing, Hannibal\'s horse round both ends', () => {
     const points = (leader: string): Record<string, [number, number]> => {
       const sim = headlessGame();
       muster(sim, MIXED, [['pikemen', -20, 22], ['legionaries', 20, 22], ['archers', 0, 34]], [leader, 'strategos']);
@@ -818,7 +828,9 @@ describe('commanders', () => {
     expect(patton.tanks![1]).toBe(-34);
     expect(patton.legionaries![1]).toBeGreaterThan(-35);
     const napoleon = points('napoleon');
-    expect(napoleon.legionaries).toEqual(napoleon.hoplites);
+    // The enemy's weaker wing is its pikemen, on the left; the hoplites, on the right, keep their own ground.
+    expect(napoleon.legionaries).toEqual([-20, -22]);
+    expect(napoleon.hoplites).toEqual([14, 22]);
     const hannibal = points('hannibal');
     expect(Math.sign(hannibal.knights![0])).toBe(-1);
     expect(Math.sign(hannibal.hussars![0])).toBe(1);
