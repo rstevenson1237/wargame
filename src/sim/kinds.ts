@@ -270,6 +270,11 @@ export const Rules = defineKind('rules', {
   holdNear: t.num(6),
   /** How far from the point it was given a regiment moves to stand on better ground. */
   holdPost: t.num(4),
+  /**
+   * The same for shooters holding by their commander's plan who have seen nobody for `blind-wait` seconds: they step
+   * out this far to find a view. Ground the player told them to hold they keep to, view or no view.
+   */
+  holdLook: t.num(24),
   /** Metres from its point within which a holding regiment goes to help a friend at grips with an enemy, and how many
    * times further the horse go. */
   support: t.num(26),

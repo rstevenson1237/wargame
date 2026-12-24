@@ -806,6 +806,7 @@ Written `rules "<id>"`.
 | `hold-slope` | a number | 12 | config | property |
 | `hold-near` | a number | 6 | config | property |
 | `hold-post` | a number | 4 | config | property |
+| `hold-look` | a number | 24 | config | property |
 | `support` | a number | 26 | config | property |
 | `support-horse` | a number | 1.6 | config | property |
 | `arrive` | a number | 4 | config | property |

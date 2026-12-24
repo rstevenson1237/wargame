@@ -450,8 +450,9 @@ function regiments(world: World, dt: number, rules: RulesData): void {
     // Skirmishers falling back keep at it until the enemy is well away, rather than march back into it.
     const fleeing = u.skirmish && u.ranged > 0 && threat < skirmishGap(u, r);
     if (r.lost && !r.inspired) {
-      // Without purpose: they fight what comes close, the nearest first, and otherwise stand where they are.
-      best = nearest <= rules.aimlessReach ? nearestE : 0;
+      // Without purpose: they fight what comes close, the nearest first, and otherwise stand where they are. Once at it
+      // they let the enemy get a little further off before they stop, or they would start and stop at the edge.
+      best = nearest <= rules.aimlessReach + held ? nearestE : 0;
       if (best === 0) march = { x: r.ax, z: r.az };
     } else if (order !== undefined) {
       const gpx = r.goalX, gpz = r.goalZ;
@@ -478,9 +479,13 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         if (best === 0 && u.ranged === 0 && (inReach === 0 || u.cavalry)) best = neighbourInNeed(world, rules, list, r, u);
         if (best === 0) {
           // It stands on the best ground by its point: a rise, a wood's edge, behind a wall.
-          if (sameHypot(r.px - gpx, r.pz - gpz) > rules.holdPost + 0.1) { r.px = gpx; r.pz = gpz; r.repost = 0; }
-          if (r.repost <= 0 && nearestE !== 0) {
-            waitingPost(world, rules, r, u, world.get(nearestE, Regiment)!, gpx, gpz, rules.holdPost);
+          // Shooters with nobody in sight step out further, to where they can see the enemy, and stay there while it
+          // serves; but not from ground the player chose for them.
+          const looks = r.planned && u.ranged > 0 && !u.lobbed;
+          if (sameHypot(r.px - gpx, r.pz - gpz) > (looks ? rules.holdLook : rules.holdPost) + 0.1) { r.px = gpx; r.pz = gpz; r.repost = 0; }
+          const out = looks && r.blind <= rules.blindWait && sameHypot(r.px - gpx, r.pz - gpz) > rules.holdPost + 0.1;
+          if (r.repost <= 0 && nearestE !== 0 && !out) {
+            waitingPost(world, rules, r, u, world.get(nearestE, Regiment)!, gpx, gpz, looks && r.blind > rules.blindWait ? rules.holdLook : rules.holdPost);
             r.repost = rules.repost;
           }
           march = { x: r.px, z: r.pz };
@@ -539,7 +544,8 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         // Out of range: march to a place to shoot from, on high ground or in cover where there is some, and on
         // the way there until it is reached. Once halted it stays halted until the enemy is nearly out of range,
         // or it would step forward and back as the enemy's middle shifts about the line.
-        if (r.repost <= 0) { firingPost(world, rules, r, u, f, fu); r.repost = rules.repost; }
+        // One that holds its ground goes on to the post it has chosen there.
+        if (r.repost <= 0 && order?.does !== 'hold') { firingPost(world, rules, r, u, f, fu); r.repost = rules.repost; }
         gx = r.px; gz = r.pz;
         r.status = 'advancing';
       } else if (!u.lobbed && r.blind > rules.blindWait && d > contact) {
@@ -683,7 +689,7 @@ function waitingPost(world: World, rules: RulesData, r: RegimentData, u: UnitDat
   // Where it stands now wins a tie, so it does not wander between places of the same worth.
   let best = postWorth(map, rules, m, r.px, r.pz, f, homeX, homeZ) + 0.5;
   if (best === -Infinity) { r.px = homeX; r.pz = homeZ; best = postWorth(map, rules, m, r.px, r.pz, f, homeX, homeZ); }
-  for (const share of [0.5, 1]) {
+  for (const share of reach > rules.postReach ? WIDE_RINGS : RINGS) {
     for (let k = 0; k < 8; k++) {
       const x = homeX + DIRS[k]![0] * reach * share;
       const z = homeZ + DIRS[k]![1] * reach * share;
@@ -694,6 +700,8 @@ function waitingPost(world: World, rules: RulesData, r: RegimentData, u: UnitDat
   }
 }
 
+/** The rings, as shares of the reach, that `waitingPost` looks at: more of them when it looks far. */
+const RINGS = [0.5, 1], WIDE_RINGS = [0.25, 0.5, 0.75, 1];
 /** Eight ways round a point, each a metre long. */
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7071, 0.7071], [0.7071, -0.7071], [-0.7071, 0.7071], [-0.7071, -0.7071]] as const;
 
