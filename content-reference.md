@@ -793,10 +793,21 @@ Written `rules "<id>"`.
 | `post-cover` | a number | 12 | config | property |
 | `post-walk` | a number | 0.12 | config | property |
 | `repost` | a number | 4 | config | property |
+| `post-sight` | a number | 12 | config | property |
 | `post-reach` | a number | 8 | config | property |
 | `captain-hp` | a number | 2 | config | property |
 | `captain-shock` | a number | 15 | config | property |
 | `aimless-reach` | a number | 12 | config | property |
+| `hold-guard` | a number | 0.8 | config | property |
+| `hold-height` | a number | 0.05 | config | property |
+| `hold-cover` | a number | 0.5 | config | property |
+| `hold-least` | a number | 0.4 | config | property |
+| `hold-flank` | a number | 0.5 | config | property |
+| `hold-slope` | a number | 12 | config | property |
+| `hold-near` | a number | 6 | config | property |
+| `hold-post` | a number | 4 | config | property |
+| `support` | a number | 26 | config | property |
+| `support-horse` | a number | 1.6 | config | property |
 | `arrive` | a number | 4 | config | property |
 | `general-advance` | a number | 0.6 | config | property |
 

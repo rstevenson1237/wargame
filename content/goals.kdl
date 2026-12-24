@@ -2,7 +2,9 @@
 // drives toward its goal while the captain lives; if he falls, the goal dies with him (see `captain-*` and
 // `aimless-reach` in rules.kdl). `does` is how it is pursued; `reach` the metres round the point that count.
 
-// Take the ground at the point and keep it: fight what comes near it, and go back to it afterwards.
+// Take the ground at the point and keep it: fight what comes near it, help a neighbour under attack, and go back to it
+// afterwards. At its post the regiment is hard to hurt from the front, more so on high ground, in cover or behind a wall
+// (`hold-*` and `support` in rules.kdl).
 goal "hold" name="goal-hold" blurb="goal-hold-blurb" order=1 does="hold" reach=18
 
 // Go for the enemy regiment standing nearest the point, then the next nearest, whatever else is about.

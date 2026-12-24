@@ -21,6 +21,8 @@ regiment's kills, losses and accuracy.
   a goal, then click the field for its point: **Hold** that ground, **Strike** the enemy nearest it, or **Go round by**
   it and then attack. Lines show each goal. If the captain falls, the goal is lost and the regiment is shaken. Inside its
   leader's aura it then fights the army's way; anywhere else it stands and fights only what comes close.
+- **Defence.** A regiment that holds takes less harm from the front, much less on high ground, in woods or behind a wall,
+  and helps neighbours under attack. Go round it: the side is weaker and the rear has no protection.
 - **Start battle.** Watch at 1x, 2x or 4x speed. WASD pans, Q/E turn, the wheel zooms.
 - **Results.** Rematch with the same armies, start a new battle, or look over the field.
 

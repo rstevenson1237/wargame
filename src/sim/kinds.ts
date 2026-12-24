@@ -247,6 +247,8 @@ export const Rules = defineKind('rules', {
   postCover: t.num(12),
   postWalk: t.num(0.12),
   repost: t.num(4),
+  /** What seeing the enemy is worth to shooters who have seen nobody for `blind-wait` seconds. */
+  postSight: t.num(12),
   postReach: t.num(8),
   /** Captains (see `goal` in content/goals.kdl): a captain's health, times his men's; the morale his regiment loses
    * when he falls; and how close an enemy must come before a regiment without a captain, out of its leader's aura,
@@ -254,6 +256,24 @@ export const Rules = defineKind('rules', {
   captainHp: t.num(2),
   captainShock: t.num(15),
   aimlessReach: t.num(12),
+  /** Holding ground (`hold`): the share of a blow or flat shot from the front that lands on a regiment at its post,
+   * less `hold-height` for each metre it stands above the enemy and `hold-cover` times the share of shots its cover or
+   * a wall stops, but never below `hold-least`; and how near its post it must be. */
+  holdGuard: t.num(0.8),
+  holdHeight: t.num(0.05),
+  holdCover: t.num(0.5),
+  holdLeast: t.num(0.4),
+  /** The part of that protection that counts against a blow from the side; from behind, none does. */
+  holdFlank: t.num(0.5),
+  /** Metres before the regiment, toward the enemy, at which the ground is compared with its own for `hold-height`. */
+  holdSlope: t.num(12),
+  holdNear: t.num(6),
+  /** How far from the point it was given a regiment moves to stand on better ground. */
+  holdPost: t.num(4),
+  /** Metres from its point within which a holding regiment goes to help a friend at grips with an enemy, and how many
+   * times further the horse go. */
+  support: t.num(26),
+  supportHorse: t.num(1.6),
   /** Metres from its goal's point at which a regiment counts as there. */
   arrive: t.num(4),
   /** A commander's own orders to hold lapse, and the army advances, once the enemy's strength still fighting falls
@@ -264,7 +284,8 @@ export const Rules = defineKind('rules', {
 /**
  * A strategic goal a regiment's captain can be given at the muster, with a point on the field. It holds while the
  * captain lives; when he falls the regiment forgets it. `does` is how the regiment pursues it:
- * - `hold`: march to the point and keep it, fighting only enemies that come within `reach` metres of it.
+ * - `hold`: march to the point and keep the best ground by it, fighting enemies that come within `reach` metres of it
+ *   and helping friends attacked close by. At its post it is hard to hurt from the front (the rules' `hold-*`).
  * - `strike`: go for whichever enemy regiment stands nearest the point, and on to the next nearest when it is gone.
  * - `flank`: march by way of the point, fighting only what blocks the road, then fall on the enemy from there.
  */
