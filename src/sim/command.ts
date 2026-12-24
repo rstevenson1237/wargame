@@ -184,7 +184,8 @@ const regimentOf = (world: World, e: number) => world.get(e, Regiment);
  * - `broad-front`: foot and armour strike straight across, all along the line; the shooters follow at their own range;
  *   the horse wait in reserve.
  * - `defend`: everyone holds the ground they muster on.
- * - `oblique`: the stronger wing strikes the enemy's flank, its horse round the end; the weaker wing holds back.
+ * - `oblique`: the stronger wing strikes the enemy's flank, its horse round the end; the weaker wing holds back; the
+ *   shooters are left to their own judgment.
  */
 export function issueOrders(world: World, team: number, rules: RulesData, unitOf: (type: string) => UnitData): number {
   const c = commandOf(world, team);
@@ -265,6 +266,8 @@ export function issueOrders(world: World, team: number, rules: RulesData, unitOf
         give(b, 'hold', x, z);
         break;
       case 'oblique':
+        // Told to strike, shooters walk into the enemy's fire; told to hold, they stand out of range.
+        if (shooters) break;
         if (side !== strong) give(b, 'hold', x, z);
         else if (horse) give(b, 'flank', ex + strong * wide, ez + fwd * 6);
         else if (!guns) give(b, 'strike', ex + strong * half, ez);
