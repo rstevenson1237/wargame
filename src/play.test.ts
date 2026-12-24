@@ -599,6 +599,59 @@ describe('captains', () => {
     expect(sim.world.query(Fallen).size).toBe(0);
   }, 60_000);
 
+  it('meets a charge at its post, and loses fewer men there than a regiment with no orders', () => {
+    const play = (goal: string): { losses: number; strayed: number } => {
+      const sim = headlessGame();
+      sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 40, z: 44 });
+      sim.send(ChooseLeader, { team: 1, leader: 'warlord', x: 40, z: -44 });
+      sim.send(Deploy, { team: 0, type: 'huscarls', x: 0, z: 20, goal, gx: 0, gz: 20 });
+      sim.send(Deploy, { team: 1, type: 'hoplites', x: 0, z: -20, goal: 'strike', gx: 0, gz: 20 });
+      sim.tick(1);
+      sim.send(Begin, {});
+      const e = regimentsOf(sim, 0)[0]!;
+      let strayed = 0;
+      for (let i = 0; i < 30 * 60 && sim.world.resource(Battle).phase !== 'over'; i++) {
+        sim.tick(1);
+        const r = sim.world.get(e, Regiment);
+        if (r === undefined || r.lost || r.status === 'routing' || r.status === 'destroyed') break;
+        strayed = Math.max(strayed, Math.hypot(r.cx, r.cz - 20));
+      }
+      return { losses: sim.world.get(e, Regiment)?.losses ?? 99, strayed };
+    };
+    const held = play('hold'), free = play('');
+    expect(held.strayed).toBeLessThan(10);
+    expect(free.strayed).toBeGreaterThan(10);
+    expect(held.losses).toBeLessThan(free.losses);
+  }, 60_000);
+
+  it('goes to help a neighbour under attack while it holds', () => {
+    const sim = headlessGame();
+    sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 40, z: 44 });
+    sim.send(ChooseLeader, { team: 1, leader: 'warlord', x: 40, z: -44 });
+    sim.send(Deploy, { team: 0, type: 'huscarls', x: -10, z: 20, goal: 'hold', gx: -10, gz: 20 });
+    // Out of the enemy's way by more than the 18 m a hold keeps, but near enough to help.
+    sim.send(Deploy, { team: 0, type: 'legionaries', x: 14, z: 20, goal: 'hold', gx: 14, gz: 20 });
+    sim.send(Deploy, { team: 1, type: 'men-at-arms', x: -10, z: -20, goal: 'strike', gx: -10, gz: 20 });
+    sim.tick(1);
+    sim.send(Begin, {});
+    const helper = regimentsOf(sim, 0).find((e) => sim.world.get(e, Regiment)!.type === 'legionaries')!;
+    let kills = 0;
+    for (let i = 0; i < 30 * 60 && sim.world.resource(Battle).phase !== 'over'; i++) { sim.tick(1); kills = sim.world.get(helper, Regiment)?.kills ?? kills; }
+    expect(kills).toBeGreaterThan(0);
+  }, 60_000);
+
+  it('aims the guns of a regiment that holds at an enemy anywhere in range', () => {
+    const sim = headlessGame();
+    sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 0, z: 0 });
+    sim.send(ChooseLeader, { team: 1, leader: 'warlord', x: 0, z: 0 });
+    sim.send(Deploy, { team: 0, type: 'cannon', x: 0, z: 30, goal: 'hold', gx: 0, gz: 30 });
+    sim.send(Deploy, { team: 1, type: 'pikemen', x: 0, z: -30, goal: 'hold', gx: 0, gz: -30 });
+    sim.tick(1);
+    sim.send(Begin, {});
+    sim.tick(30 * 15);
+    expect(sim.world.get(regimentsOf(sim, 0)[0]!, Regiment)!.shots).toBeGreaterThan(0);
+  }, 60_000);
+
   it('strikes at the regiment nearest its point, not the nearest to itself', () => {
     const sim = headlessGame();
     sim.send(ChooseLeader, { team: 0, leader: 'warlord', x: 0, z: 0 });

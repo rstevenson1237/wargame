@@ -263,6 +263,62 @@ function nearestTo(world: World, list: readonly Entity[], team: number, x: numbe
   return best;
 }
 
+/**
+ * For a regiment that holds its ground: the nearest enemy at grips with a friend, within the rules' `support` metres
+ * of the point it holds (horse, who are the reserve, go further), or 0.
+ */
+function neighbourInNeed(world: World, rules: RulesData, list: readonly Entity[], r: RegimentData, u: UnitData): Entity {
+  const reach = rules.support * (u.cavalry ? rules.supportHorse : 1) + (r.target !== 0 && r.status !== 'holding' ? rules.settle : 0);
+  let best = 0, bestD = Infinity;
+  for (const o of list) {
+    const f = world.get(o, Regiment)!;
+    if (f.team === r.team || !fighting(f) || sameHypot(f.cx - r.goalX, f.cz - r.goalZ) > reach) continue;
+    const d = sameHypot(f.cx - r.cx, f.cz - r.cz);
+    if (d >= bestD) continue;
+    const fd = footprint(unitOf(world, f.type)).d;
+    const attacked = list.some((g) => {
+      const m = world.get(g, Regiment)!;
+      return m !== r && m.team === r.team && fighting(m)
+        && sameHypot(m.cx - f.cx, m.cz - f.cz) < rules.engage + (fd + footprint(unitOf(world, m.type)).d) / 2;
+    });
+    if (attacked) { bestD = d; best = o; }
+  }
+  return best;
+}
+
+/** True for a regiment that has its ground to hold and has reached it, under a captain who still stands. */
+const atPost = (world: World, r: RegimentData): boolean =>
+  r.goal !== '' && !r.lost && r.reached && fighting(r) && goalOf(world, r.goal).does === 'hold';
+
+/**
+ * True for foot who meet an enemy at the post they hold: they keep their ranks there and strike at who comes within
+ * reach, and do not run out, down the hill or round the wall, to meet him.
+ */
+function receives(world: World, rules: RulesData, r: RegimentData, u: UnitData): boolean {
+  if (u.ranged > 0 || u.cavalry || !atPost(world, r) || sameHypot(r.cx - r.px, r.cz - r.pz) > rules.holdNear) return false;
+  const f = world.get(r.target, Regiment);
+  return f === undefined || unitOf(world, f.type).ranged === 0;
+}
+
+/**
+ * The share of a blow or flat shot that lands on a man (at b) of a regiment holding its ground against
+ * an enemy (at a). A regiment that keeps its point under its captain has had time to make ready, and the ground adds
+ * to it: height above the enemy, the cover it stands in, a wall before it (`sheltered`). It counts in full
+ * from the front, in part (`hold-flank`) from the side and not at all from behind (`bonus` says which), so going round
+ * such a regiment is the way to beat it; nor does it count once the regiment leaves its post.
+ */
+function holdGuard(world: World, rules: RulesData, r: RegimentData, u: UnitData, a: Vector3, b: Vector3, sheltered: boolean, bonus: number): number {
+  if (bonus >= rules.rear || !atPost(world, r) || sameHypot(r.cx - r.px, r.cz - r.pz) > rules.holdNear) return 1;
+  const cover = 1 - groundOf(world).footing(mobilityOf(u), b.x, b.z, footing).cover;
+  // The rise is taken from the ground the enemy comes up from, not from the man a step below.
+  const dx = a.x - b.x, dz = a.z - b.z;
+  const k = Math.max(1, rules.holdSlope / Math.max(0.001, sameHypot(dx, dz)));
+  const rise = clamp(b.y - Math.min(a.y, groundY(world, b.x + dx * k, b.z + dz * k)), 0, 8);
+  const guard = rules.holdGuard - rules.holdHeight * rise - rules.holdCover * Math.max(cover, sheltered ? 0.5 : 0);
+  const most = clamp(guard, rules.holdLeast, 1);
+  return bonus > 1 ? 1 - (1 - most) * rules.holdFlank : most;
+}
+
 /** True while a regiment's captain is on the field and on his feet. */
 function captainStands(world: World, r: RegimentData): boolean {
   const c = world.get(r.captain, Soldier);
@@ -405,9 +461,29 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       } else if (order.does === 'hold') {
         // Anyone on the ground it holds, then anyone at its throat; else to the ground, and stay there.
         best = nearestTo(world, list, r.team, gpx, gpz, order.reach + (r.target !== 0 && r.status !== 'holding' ? rules.settle : 0));
-        if (best === 0 && (close || fleeing)) best = nearestE;
-        if (best === 0) march = { x: gpx, z: gpz };
-        if (!r.reached && sameHypot(r.cx - gpx, r.cz - gpz) <= rules.arrive) arrive(world, e, r);
+        // Foot let an enemy who means to close come to them, and meet the blow at their post; they go out only against
+        // one who stands off and shoots.
+        const inReach = best;
+        // An enemy across a wall is not at grips yet: they stay behind it.
+        const near = close && (u.ranged > 0 || groundOf(world).clearLine(mobilityOf(u), r.cx, r.cz, world.get(nearestE, Regiment)!.cx, world.get(nearestE, Regiment)!.cz));
+        if (best !== 0 && !near && u.ranged === 0 && !u.cavalry && unitOf(world, world.get(best, Regiment)!.type).ranged === 0) best = 0;
+        if (best === 0 && (near || fleeing)) best = nearestE;
+        // Shooters who hold fire together at the nearest enemy in range, from where they stand. Ones who see nobody keep
+        // to their post, and look for a better one close by.
+        if (best === 0 && u.ranged > 0 && nearest <= u.range * 0.95 && (u.lobbed || r.blind <= rules.blindWait)
+          && sameHypot(r.cx - r.px, r.cz - r.pz) <= rules.holdNear) best = nearestE;
+        // Nobody on its own ground: it goes to help a neighbour who is attacked, and comes back afterwards.
+        if (best === 0 && u.ranged === 0 && (inReach === 0 || u.cavalry)) best = neighbourInNeed(world, rules, list, r, u);
+        if (best === 0) {
+          // It stands on the best ground by its point: a rise, a wood's edge, behind a wall.
+          if (sameHypot(r.px - gpx, r.pz - gpz) > rules.holdPost + 0.1) { r.px = gpx; r.pz = gpz; r.repost = 0; }
+          if (r.repost <= 0 && nearestE !== 0) {
+            waitingPost(world, rules, r, u, world.get(nearestE, Regiment)!, gpx, gpz, rules.holdPost);
+            r.repost = rules.repost;
+          }
+          march = { x: r.px, z: r.pz };
+        }
+        if (!r.reached && (sameHypot(r.cx - gpx, r.cz - gpz) <= rules.arrive || sameHypot(r.cx - r.px, r.cz - r.pz) <= rules.arrive && sameHypot(r.px - gpx, r.pz - gpz) <= rules.holdPost + 0.1)) arrive(world, e, r);
       } else {
         // On the road to the point: fight only what blocks it. Once there, the regiment falls on the enemy.
         if (!r.reached && sameHypot(r.cx - gpx, r.cz - gpz) <= order.reach) arrive(world, e, r);
@@ -487,12 +563,12 @@ function regiments(world: World, dt: number, rules: RulesData): void {
         // Only where it was set: a regiment that has already marched off and fought holds where it is.
         r.status = 'holding';
         if (sameHypot(r.ax - r.deployX, r.az - r.deployZ) <= rules.postReach + 1) {
-          if (r.repost <= 0) { waitingPost(world, rules, r, u, f); r.repost = rules.repost; }
+          if (r.repost <= 0) { waitingPost(world, rules, r, u, f, r.deployX, r.deployZ, rules.postReach); r.repost = rules.repost; }
           gx = r.px; gz = r.pz;
         }
       } else if (d < contact) {
         r.status = 'engaged';
-        gx = f.cx; gz = f.cz;
+        if (receives(world, rules, r, u)) { gx = r.px; gz = r.pz; } else { gx = f.cx; gz = f.cz; }
       } else {
         r.status = 'advancing';
         gx = f.cx; gz = f.cz;
@@ -557,12 +633,12 @@ const POST_RANGES = [0.84, 0.72, 0.6] as const;
 
 /**
  * What a place to stand is worth to a regiment of mobility `m`: height above the enemy, the cover of its ground and
- * woods, less the walk from (fromX, fromZ). A place it cannot enter, or off the field, is worth nothing.
+ * woods or of a wall before it, less the walk from (fromX, fromZ). A place it cannot enter, or off the field, is worth nothing.
  */
-function postWorth(map: GroundMap, rules: RulesData, m: Mobility, x: number, z: number, enemyY: number, fromX: number, fromZ: number): number {
+function postWorth(map: GroundMap, rules: RulesData, m: Mobility, x: number, z: number, f: RegimentData, fromX: number, fromZ: number): number {
   if (Math.abs(x) > rules.half - 4 || Math.abs(z) > rules.depth - 4 || !map.open(m, x, z)) return -Infinity;
-  const rise = clamp(map.heightAt(x, z) - enemyY, -8, 8);
-  const cover = map.footing(m, x, z, footing).cover;
+  const rise = clamp(map.heightAt(x, z) - map.heightAt(f.cx, f.cz), -8, 8);
+  const cover = map.footing(m, x, z, footing).cover * wallCover(map, f.cx, f.cz, x, z, rules.wallReach);
   return rules.postHeight * rise + rules.postCover * (1 - cover) - rules.postWalk * sameHypot(x - fromX, z - fromZ);
 }
 
@@ -585,7 +661,7 @@ function firingPost(world: World, rules: RulesData, r: RegimentData, u: UnitData
     for (const turn of POST_TURNS) {
       const x = f.cx + sameSin(bearing + turn) * u.range * share;
       const z = f.cz + sameCos(bearing + turn) * u.range * share;
-      const worth = postWorth(map, rules, m, x, z, enemyY, r.cx, r.cz);
+      const worth = postWorth(map, rules, m, x, z, f, r.cx, r.cz);
       if (worth <= best) continue;
       if (!canSee(map, rules, x, map.heightAt(x, z) + eye, z, f.cx, mark, f.cz)) continue;
       best = worth; r.px = x; r.pz = z;
@@ -593,19 +669,24 @@ function firingPost(world: World, rules: RulesData, r: RegimentData, u: UnitData
   }
 }
 
-/** Where a regiment waiting for the enemy stands: the best place, by `postWorth`, within reach of where it was set. */
-function waitingPost(world: World, rules: RulesData, r: RegimentData, u: UnitData, f: RegimentData): void {
+/** Where a regiment waiting for the enemy stands: the best place, by `postWorth`, within `reach` metres of (homeX, homeZ). */
+function waitingPost(world: World, rules: RulesData, r: RegimentData, u: UnitData, f: RegimentData, homeX: number, homeZ: number, reach: number): void {
   const map = groundOf(world);
   const m = mobilityOf(u);
-  const enemyY = map.heightAt(f.cx, f.cz);
+  // Shooters who have seen nobody for a while would rather see than be sheltered.
+  const blind = u.ranged > 0 && !u.lobbed && r.blind > rules.blindWait;
+  const fu = unitOf(world, f.type);
+  const eye = u.cavalry || u.vehicle ? rules.eyeMounted : rules.eye;
+  const mark = map.heightAt(f.cx, f.cz) + (fu.cavalry || fu.vehicle ? rules.eyeMounted : rules.mark);
   // Where it stands now wins a tie, so it does not wander between places of the same worth.
-  let best = postWorth(map, rules, m, r.px, r.pz, enemyY, r.deployX, r.deployZ) + 0.5;
-  if (best === -Infinity) { r.px = r.deployX; r.pz = r.deployZ; best = postWorth(map, rules, m, r.px, r.pz, enemyY, r.deployX, r.deployZ); }
+  let best = postWorth(map, rules, m, r.px, r.pz, f, homeX, homeZ) + 0.5;
+  if (best === -Infinity) { r.px = homeX; r.pz = homeZ; best = postWorth(map, rules, m, r.px, r.pz, f, homeX, homeZ); }
   for (const share of [0.5, 1]) {
     for (let k = 0; k < 8; k++) {
-      const x = r.deployX + DIRS[k]![0] * rules.postReach * share;
-      const z = r.deployZ + DIRS[k]![1] * rules.postReach * share;
-      const worth = postWorth(map, rules, m, x, z, enemyY, r.deployX, r.deployZ);
+      const x = homeX + DIRS[k]![0] * reach * share;
+      const z = homeZ + DIRS[k]![1] * reach * share;
+      let worth = postWorth(map, rules, m, x, z, f, homeX, homeZ);
+      if (blind && canSee(map, rules, x, map.heightAt(x, z) + eye, z, f.cx, mark, f.cz)) worth += rules.postSight;
       if (worth > best) { best = worth; r.px = x; r.pz = z; }
     }
   }
@@ -706,6 +787,7 @@ function strike(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity,
   dmg *= bonus * (1 + clamp((a.y - b.y) * 0.08, -0.2, 0.2));
   // A man behind a wall is hard to reach over it.
   if (sheltered) dmg *= rules.wallMelee;
+  dmg *= holdGuard(world, rules, tr, tu, a, b, sheltered, bonus);
   // One blow in four is heard: enough for the din of a melee without drowning everything else.
   if (u.strikeSound !== '' && world.random() < 0.25) world.emit(SoundRequested, { cue: u.strikeSound, entity: e });
   hurt(world, t, dmg, u.piercing, s.regiment, rules);
@@ -742,12 +824,14 @@ function fire(world: World, e: Entity, s: SoldierData, u: UnitData, t: Entity, d
     toZ += (world.random() - 0.5) * 2 * miss;
   }
   const bonus = flankBonus(world, tr, a.x, a.z, b.x, b.z, rules);
+  // Men who hold their ground are hard to hurt from the front; a lobbed shot comes down on them from above.
+  const guard = u.lobbed ? 1 : holdGuard(world, rules, tr, tu, a, b, wallCover(map, a.x, a.z, b.x, b.z, rules.wallReach) < 1, bonus);
   const fromY = a.y + (u.vehicle ? 1.6 : 1.2);
   r.shots++;
   world.instantiate(`shot-${u.shot}`,
     Transform.with({ position: new Vector3(a.x, fromY, a.z), rotation: setYaw(new Quaternion(), sameAtan2(b.x - a.x, b.z - a.z)) }),
     Shell.with({
-      team: s.team, type: s.type, regiment: s.regiment, target: t, hit, bonus,
+      team: s.team, type: s.type, regiment: s.regiment, target: t, hit, bonus: bonus * guard,
       fromX: a.x, fromY, fromZ: a.z, toX, toY: groundY(world, toX, toZ) + (hit ? 1 : 0), toZ,
       time: Math.max(0.05, d / u.shotSpeed), arc: u.lobbed ? d * 0.22 : 0,
     }));
@@ -838,7 +922,7 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
       }
     } else {
       s.wait -= dt;
-      const engaged = r.status === 'engaged' || r.leader !== '';
+      const engaged = (r.status === 'engaged' && !receives(world, rules, r, u)) || r.leader !== '';
       if (--s.look <= 0 || world.get(s.target, Soldier) === undefined || world.get(s.target, Soldier)!.hp <= 0) {
         s.look = 8 + (s.slot % 5);
         const radius = u.ranged > 0 ? Math.max(u.range * (1 + rules.heightRangeMost), 6) : engaged ? 16 : 4.5;
@@ -874,7 +958,8 @@ function soldiers(world: World, dt: number, rules: RulesData): void {
             s.wait = u.reload * mods.reload * (0.85 + world.random() * 0.3);
             fire(world, e, s, u, s.target, d, rules);
           }
-        } else if (u.melee > 0 && (engaged || d < 5) && !(u.ranged > 0 && canShoot)) {
+        } else if (u.melee > 0 && (engaged || d < 5) && !(u.ranged > 0 && canShoot)
+          && (engaged || !atPost(world, r) || map.clearLine(mobilityOf(u), p.x, p.z, tp.x, tp.z))) {
           gx = tp.x - (dx / Math.max(d, 0.001)) * reach * 0.8;
           gz = tp.z - (dz / Math.max(d, 0.001)) * reach * 0.8;
         } else {
