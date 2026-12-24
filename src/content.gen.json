@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "ea12ad1b42f658e5",
+  "hash": "3eb5c3e59f0a8d49",
   "kinds": {
     "action": {
       "back": {
@@ -15942,7 +15942,7 @@
       "goal-none": "No goal",
       "goal-none-blurb": "The captain takes his orders from the commander's plan when the battle begins; with no plan, he fights as the commander would.",
       "goal-strike": "Strike",
-      "goal-strike-blurb": "Go for the enemy regiment nearest the point, then the next, whatever else is about.",
+      "goal-strike-blurb": "Go for the enemy regiment nearest the point, then the next, leaving others be unless they close in.",
       "ground-deep": "Deep water",
       "ground-desert": "Desert",
       "ground-field": "Fields",
@@ -16170,7 +16170,7 @@
       "trait-plan-broad-front": "Broad front",
       "trait-plan-broad-front-blurb": "Captains without orders: foot, shooters and armour strike straight across, all along the line; the horse wait in reserve.",
       "trait-plan-concentrate": "Concentration",
-      "trait-plan-concentrate-blurb": "Captains without orders: everyone strikes the enemy's weaker wing, the horse round its end, while the guns hold and fire.",
+      "trait-plan-concentrate-blurb": "Captains without orders: the middle and near wing strike the enemy's weaker wing, while the far wing and the guns hold. Shooters and horse support the attack as they see fit.",
       "trait-plan-defend": "Defensive line",
       "trait-plan-defend-blurb": "Captains without orders hold the best ground by where they muster, and help each other. Hard to beat from the front, weaker from the side and behind.",
       "trait-plan-envelop": "Double envelopment",

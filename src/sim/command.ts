@@ -178,7 +178,8 @@ const regimentOf = (world: World, e: number) => world.get(e, Regiment);
  * with `OrdersGiven`).
  * - `assault`: the foot strike what stands across from them; horse and armour drive through to the enemy's rear.
  * - `envelop`: the foot step forward and hold; the horse ride round both flanks and fall on the enemy from behind.
- * - `concentrate`: everyone strikes the enemy's weaker wing, the horse round its end; the guns hold and fire.
+ * - `concentrate`: the foot and armour in the middle and on that side strike the enemy's weaker wing; the far wing and
+ *   the guns hold; the shooters and horse are left to their own judgment, to support the blow.
  * - `broad-front`: foot, shooters and armour strike straight across, all along the line; the horse wait in reserve.
  * - `defend`: everyone holds the ground they muster on.
  * - `oblique`: the stronger wing strikes the enemy's flank, its horse round the end; the weaker wing holds back.
@@ -214,6 +215,7 @@ export function issueOrders(world: World, team: number, rules: RulesData, unitOf
   const weak = cost(foe, -1, ex) <= cost(foe, 1, ex) ? -1 : 1;
   const weakWing = foe.filter((b) => Math.sign(b.r.deployX - ex || 1) === weak);
   const wx = mean(weakWing, (b) => b.r.deployX), wz = mean(weakWing, (b) => b.r.deployZ);
+  const ownHalf = own.reduce((m, b) => Math.max(m, Math.abs(b.r.deployX - ox)), 0);
   const strong = cost(own, -1, ox) > cost(own, 1, ox) ? -1 : 1;
 
   const ids = { hold: goalDoing(world, 'hold'), strike: goalDoing(world, 'strike'), flank: goalDoing(world, 'flank') };
@@ -230,9 +232,11 @@ export function issueOrders(world: World, team: number, rules: RulesData, unitOf
   for (const b of own) {
     if (b.r.goal !== '') continue;
     const u = b.u, x = b.r.deployX, z = b.r.deployZ;
-    const horse = u.cavalry, armour = u.vehicle && !u.lobbed, guns = u.lobbed;
+    const horse = u.cavalry, armour = u.vehicle && !u.lobbed, guns = u.lobbed && u.vehicle;
     const shooters = !horse && !armour && !guns && u.ranged > 0;
     const side = Math.sign(x - ox) || 1;
+    /** On the far side of the line from the enemy's weaker wing. */
+    const far = (x - ox) * weak < -ownHalf / 3;
     switch (c.plan) {
       case 'assault':
         if (horse || armour) give(b, 'strike', (x + ex) / 2, back);
@@ -244,9 +248,10 @@ export function issueOrders(world: World, team: number, rules: RulesData, unitOf
         else if (armour) give(b, 'strike', x, ez);
         break;
       case 'concentrate':
-        if (horse) give(b, 'flank', ex + weak * wide, ez + fwd * 6);
-        else if (guns) give(b, 'hold', x, z);
-        else give(b, 'strike', wx, wz);
+        // The horse are left to pick their moment: sent ahead, they reach the enemy alone.
+        if (horse) break;
+        if (guns || (far && !shooters)) give(b, 'hold', x, z);
+        else if (!shooters) give(b, 'strike', wx, wz);
         break;
       case 'broad-front':
         if (horse) give(b, 'hold', x, z);
