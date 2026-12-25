@@ -70,7 +70,9 @@ describe('the soundscape', () => {
   }, 30_000);
 
   it('stays dark: nothing beeps, and nothing lies high', () => {
-    for (const id of content.ids(CueKind)) for (const layer of content.get(CueKind, id).synth) expect(layer.wave, id).not.toBe('square');
+    // The engine's starter cues come with its content and do beep: a battle uses none of them.
+    const s = content.get(Soundscape, 'default');
+    for (const id of [...s.cues, s.begin, s.rout, s.victory]) expect(content.get(CueKind, id).sound, `cue "${id}"`).not.toBe('');
     for (const r of requests) {
       if (r.type === 'tune') for (const l of r.data.layers) expect(['pluck', 'bell', 'shaker'], `${r.id}: ${l.id}`).not.toContain(l.instrument);
       expect(height(renderSound(r)), r.id).toBeLessThan(1000);

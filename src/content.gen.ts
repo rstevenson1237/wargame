@@ -97,18 +97,31 @@ export const CameraShakes = {
 export type CameraShakeId = keyof typeof CameraShakes;
 
 export const Cues = {
+  "alarm": "alarm",
   "blast": "blast",
   "bow": "bow",
   "break": "break",
   "cannon": "cannon",
+  "chime": "chime",
   "clash": "clash",
   "engines": "engines",
+  "explosion": "explosion",
   "fanfare": "fanfare",
+  "hit": "hit",
   "horn": "horn",
+  "hum": "hum",
+  "jump": "jump",
+  "land": "land",
+  "laser": "laser",
   "musket": "musket",
+  "pickup": "pickup",
   "rifle": "rifle",
   "roar": "roar",
+  "step": "step",
   "thud": "thud",
+  "ui-accept": "ui-accept",
+  "ui-back": "ui-back",
+  "ui-move": "ui-move",
   "volleys": "volleys",
   "wind": "wind",
 } as const;
@@ -121,7 +134,10 @@ export const Displays = {
 export type DisplayId = keyof typeof Displays;
 
 export const Echos = {
+  "cave": "cave",
   "field": "field",
+  "hall": "hall",
+  "room": "room",
 } as const;
 export type EchoId = keyof typeof Echos;
 
