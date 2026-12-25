@@ -1,0 +1,1482 @@
+{
+  "format": 1,
+  "sound": {
+    "body-blow": {
+      "approved": {
+        "key": "sound-77aa29433f547e67",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 6,
+          "loop": 0,
+          "level": -18,
+          "blocks": [
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 0.25,
+              "vary": 0.3,
+              "material": "flesh",
+              "size": 1.6,
+              "pitch": 0,
+              "force": 0.4,
+              "damp": 1
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.7,
+              "wave": "noise",
+              "pitch": 17,
+              "slide": 0,
+              "attack": 0.002,
+              "hold": 0,
+              "decay": 0.15,
+              "cutoff": 280,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.45,
+              "vary": 0.6,
+              "wave": "sine",
+              "pitch": 85,
+              "slide": -40,
+              "attack": 0.002,
+              "hold": 0,
+              "decay": 0.1,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "bow-loose": {
+      "approved": {
+        "key": "sound-b46606098d30ece3",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 6,
+          "loop": 0,
+          "level": -20,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 0.2,
+              "low": 250,
+              "high": 1100,
+              "sway": 0.6,
+              "sway-rate": 3,
+              "attack": 0.01,
+              "decay": 0.17
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.35,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 118,
+              "slide": -26,
+              "attack": 0.003,
+              "hold": 0,
+              "decay": 0.16,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "cannon-shot": {
+      "approved": {
+        "key": "sound-29d7263f77683ac8",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 5,
+          "loop": 0,
+          "level": -14,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1.6,
+              "vary": 0.3,
+              "length": 2.4,
+              "low": 60,
+              "high": 300,
+              "sway": 0.6,
+              "sway-rate": 2.5,
+              "attack": 0.01,
+              "decay": 2.2
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 38,
+              "slide": -12,
+              "attack": 0.004,
+              "hold": 0,
+              "decay": 1.4,
+              "cutoff": 260,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 48,
+              "slide": -20,
+              "attack": 0.003,
+              "hold": 0,
+              "decay": 1,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.7,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 110,
+              "slide": 0,
+              "attack": 0.002,
+              "hold": 0,
+              "decay": 0.16,
+              "cutoff": 900,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "falling-horn": {
+      "approved": {
+        "key": "sound-7136634de466bfc0",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 3,
+          "loop": 0,
+          "level": -16,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 0.25,
+              "vary": 0.3,
+              "length": 1.7,
+              "low": 220,
+              "high": 800,
+              "sway": 0.7,
+              "sway-rate": 2,
+              "attack": 0.3,
+              "decay": 1.2
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.7,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 220,
+              "slide": -70,
+              "attack": 0.15,
+              "hold": 0.3,
+              "decay": 0.9,
+              "cutoff": 700,
+              "vibrato": 0.01,
+              "vibrato-rate": 5,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 165,
+              "slide": -50,
+              "attack": 0.18,
+              "hold": 0.3,
+              "decay": 0.9,
+              "cutoff": 600,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "field-engines": {
+      "approved": {
+        "key": "sound-ab2ce9b6150130d6",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 1,
+          "loop": 20,
+          "level": -19,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 20,
+              "low": 45,
+              "high": 150,
+              "sway": 0.3,
+              "sway-rate": 0.35,
+              "attack": 0.05,
+              "decay": 0.3
+            },
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 0.6,
+              "vary": 0.3,
+              "length": 20,
+              "low": 130,
+              "high": 360,
+              "sway": 0.6,
+              "sway-rate": 0.15,
+              "attack": 0.05,
+              "decay": 0.3
+            },
+            {
+              "kind": "tone",
+              "delay": 1,
+              "gain": 0.55,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 42,
+              "slide": -20,
+              "attack": 0.006,
+              "hold": 0,
+              "decay": 2.2,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 1.1,
+              "gain": 0.55,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 9,
+              "slide": 0,
+              "attack": 0.02,
+              "hold": 0,
+              "decay": 2.2,
+              "cutoff": 100,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 7.3,
+              "gain": 0.4,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 40,
+              "slide": -18,
+              "attack": 0.006,
+              "hold": 0,
+              "decay": 2.2,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 7.5,
+              "gain": 0.45,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 9,
+              "slide": 0,
+              "attack": 0.03,
+              "hold": 0,
+              "decay": 2.4,
+              "cutoff": 90,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 13.1,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 42,
+              "slide": -20,
+              "attack": 0.006,
+              "hold": 0,
+              "decay": 2.2,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 13.2,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 9,
+              "slide": 0,
+              "attack": 0.02,
+              "hold": 0,
+              "decay": 2.2,
+              "cutoff": 100,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "field-roar": {
+      "approved": {
+        "key": "sound-fbfac96450c0e5f2",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 1,
+          "loop": 20,
+          "level": -20,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 20,
+              "low": 30,
+              "high": 190,
+              "sway": 0.5,
+              "sway-rate": 0.15,
+              "attack": 0.05,
+              "decay": 0.3
+            },
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 0.25,
+              "vary": 0.3,
+              "length": 20,
+              "low": 200,
+              "high": 620,
+              "sway": 0.9,
+              "sway-rate": 0.25,
+              "attack": 0.05,
+              "decay": 0.3
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "field-volleys": {
+      "approved": {
+        "key": "sound-4d80d798405547fc",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 1,
+          "loop": 22,
+          "level": -19,
+          "blocks": [
+            {
+              "kind": "scatter",
+              "delay": 0,
+              "gain": 0.9,
+              "vary": 0.3,
+              "material": "dirt",
+              "count": 130,
+              "over": 22,
+              "size": 1.2,
+              "spread": 0.7,
+              "force": 0.5,
+              "fall": 0.5
+            },
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 22,
+              "low": 30,
+              "high": 190,
+              "sway": 0.5,
+              "sway-rate": 0.15,
+              "attack": 0.05,
+              "decay": 0.3
+            },
+            {
+              "kind": "tone",
+              "delay": 2.5,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 50,
+              "slide": -25,
+              "attack": 0.006,
+              "hold": 0,
+              "decay": 1.6,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 2.6,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 10,
+              "slide": 0,
+              "attack": 0.02,
+              "hold": 0,
+              "decay": 1.8,
+              "cutoff": 120,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 9.4,
+              "gain": 0.35,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 46,
+              "slide": -20,
+              "attack": 0.006,
+              "hold": 0,
+              "decay": 1.6,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 9.5,
+              "gain": 0.4,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 9,
+              "slide": 0,
+              "attack": 0.02,
+              "hold": 0,
+              "decay": 1.8,
+              "cutoff": 110,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 16.8,
+              "gain": 0.45,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 48,
+              "slide": -22,
+              "attack": 0.006,
+              "hold": 0,
+              "decay": 1.6,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 16.9,
+              "gain": 0.45,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 10,
+              "slide": 0,
+              "attack": 0.02,
+              "hold": 0,
+              "decay": 1.8,
+              "cutoff": 120,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "field-wind": {
+      "approved": {
+        "key": "sound-f0d3ebec820d1093",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 1,
+          "loop": 24,
+          "level": -20,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 24,
+              "low": 90,
+              "high": 480,
+              "sway": 0.8,
+              "sway-rate": 0.125,
+              "attack": 0.05,
+              "decay": 0.3
+            },
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 0.3,
+              "vary": 0.3,
+              "length": 24,
+              "low": 380,
+              "high": 1000,
+              "sway": 1,
+              "sway-rate": 0.21,
+              "attack": 0.05,
+              "decay": 0.3
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "musket-shot": {
+      "approved": {
+        "key": "sound-e84b8d98e1700387",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 8,
+          "loop": 0,
+          "level": -16,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 0.9,
+              "vary": 0.3,
+              "length": 0.55,
+              "low": 60,
+              "high": 420,
+              "sway": 0.3,
+              "sway-rate": 3,
+              "attack": 0.003,
+              "decay": 0.5
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.6,
+              "wave": "noise",
+              "pitch": 90,
+              "slide": -55,
+              "attack": 0.002,
+              "hold": 0,
+              "decay": 0.2,
+              "cutoff": 700,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.4,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 62,
+              "slide": -26,
+              "attack": 0.003,
+              "hold": 0,
+              "decay": 0.3,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "rifle-shot": {
+      "approved": {
+        "key": "sound-1dc2046b6aa71059",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 8,
+          "loop": 0,
+          "level": -16,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 0.35,
+              "low": 100,
+              "high": 620,
+              "sway": 0.3,
+              "sway-rate": 3,
+              "attack": 0.002,
+              "decay": 0.32
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.8,
+              "vary": 0.6,
+              "wave": "noise",
+              "pitch": 120,
+              "slide": -75,
+              "attack": 0.002,
+              "hold": 0,
+              "decay": 0.13,
+              "cutoff": 480,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "shell-burst": {
+      "approved": {
+        "key": "sound-af126d69756a75ba",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 5,
+          "loop": 0,
+          "level": -14,
+          "blocks": [
+            {
+              "kind": "scatter",
+              "delay": 0.08,
+              "gain": 0.5,
+              "vary": 0.3,
+              "material": "dirt",
+              "count": 45,
+              "over": 1.1,
+              "size": 0.5,
+              "spread": 0.8,
+              "force": 0.6,
+              "fall": 0.8
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 48,
+              "slide": -20,
+              "attack": 0.003,
+              "hold": 0,
+              "decay": 1,
+              "cutoff": 420,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.7,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 40,
+              "slide": -15,
+              "attack": 0.003,
+              "hold": 0,
+              "decay": 0.6,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "steel-clash": {
+      "approved": {
+        "key": "sound-930867c1e7a35916",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 8,
+          "loop": 0,
+          "level": -20,
+          "blocks": [
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 0.3,
+              "vary": 0.8,
+              "material": "metal",
+              "size": 1,
+              "pitch": 430,
+              "force": 0.5,
+              "damp": 0.12
+            },
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.7,
+              "material": "wood",
+              "size": 1.6,
+              "pitch": 0,
+              "force": 0.8,
+              "damp": 1
+            },
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 0.5,
+              "vary": 0.3,
+              "material": "dirt",
+              "size": 1.5,
+              "pitch": 0,
+              "force": 1,
+              "damp": 1
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "victory-call": {
+      "approved": {
+        "key": "sound-efd51432e8bf8c9b",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 1,
+          "loop": 0,
+          "level": -11,
+          "blocks": [
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 196,
+              "slide": 0,
+              "attack": 0.06,
+              "hold": 0.25,
+              "decay": 0.2,
+              "cutoff": 1000,
+              "vibrato": 0.004,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0.45,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 261.6,
+              "slide": 0,
+              "attack": 0.06,
+              "hold": 0.25,
+              "decay": 0.2,
+              "cutoff": 1000,
+              "vibrato": 0.004,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0.9,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 329.6,
+              "slide": 0,
+              "attack": 0.06,
+              "hold": 0.2,
+              "decay": 0.2,
+              "cutoff": 1000,
+              "vibrato": 0.004,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 1.35,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 392,
+              "slide": 0,
+              "attack": 0.12,
+              "hold": 1.6,
+              "decay": 1.4,
+              "cutoff": 1200,
+              "vibrato": 0.008,
+              "vibrato-rate": 5,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 1.35,
+              "gain": 0.7,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 293.7,
+              "slide": 0,
+              "attack": 0.14,
+              "hold": 1.6,
+              "decay": 1.4,
+              "cutoff": 1000,
+              "vibrato": 0.006,
+              "vibrato-rate": 5,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 1.35,
+              "gain": 0.7,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 196,
+              "slide": 0,
+              "attack": 0.16,
+              "hold": 1.6,
+              "decay": 1.4,
+              "cutoff": 800,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 1.35,
+              "gain": 0.8,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 98,
+              "slide": -10,
+              "attack": 0.004,
+              "hold": 0,
+              "decay": 1.1,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 1.35,
+              "gain": 0.6,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 14,
+              "slide": 0,
+              "attack": 0.003,
+              "hold": 0,
+              "decay": 0.5,
+              "cutoff": 200,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    },
+    "war-horn": {
+      "approved": {
+        "key": "sound-15296817bce86b3c",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "variants": 1,
+          "loop": 0,
+          "level": -9,
+          "blocks": [
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 98,
+              "slide": 0,
+              "attack": 0.45,
+              "hold": 1.4,
+              "decay": 1.1,
+              "cutoff": 560,
+              "vibrato": 0.006,
+              "vibrato-rate": 4.5,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.6,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 98.7,
+              "slide": 0,
+              "attack": 0.5,
+              "hold": 1.4,
+              "decay": 1.1,
+              "cutoff": 480,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 49,
+              "slide": 0,
+              "attack": 0.45,
+              "hold": 1.4,
+              "decay": 1.1,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 3.2,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 130.8,
+              "slide": 0,
+              "attack": 0.4,
+              "hold": 1.8,
+              "decay": 1.6,
+              "cutoff": 600,
+              "vibrato": 0.007,
+              "vibrato-rate": 4.5,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 3.2,
+              "gain": 0.6,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 131.6,
+              "slide": 0,
+              "attack": 0.45,
+              "hold": 1.8,
+              "decay": 1.6,
+              "cutoff": 500,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 3.2,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 65.4,
+              "slide": 0,
+              "attack": 0.4,
+              "hold": 1.8,
+              "decay": 1.6,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 3.2,
+              "gain": 0.7,
+              "vary": 0.3,
+              "wave": "sine",
+              "pitch": 62,
+              "slide": -22,
+              "attack": 0.005,
+              "hold": 0,
+              "decay": 0.5,
+              "cutoff": 0,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 4,
+              "gap": 0.45
+            },
+            {
+              "kind": "tone",
+              "delay": 3.2,
+              "gain": 0.6,
+              "vary": 0.3,
+              "wave": "noise",
+              "pitch": 12,
+              "slide": 0,
+              "attack": 0.002,
+              "hold": 0,
+              "decay": 0.3,
+              "cutoff": 170,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 4,
+              "gap": 0.65
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8
+        }
+      }
+    }
+  },
+  "tune": {
+    "aftermath": {
+      "approved": {
+        "key": "tune-b204b0d14abeee51",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "tempo": 50,
+          "beats": 4,
+          "bars": 6,
+          "chords": "i i iv i VII i",
+          "level": -20,
+          "layers": [
+            {
+              "id": "drone",
+              "from": "",
+              "instrument": "drone",
+              "pattern": "x",
+              "notes": "root",
+              "octave": 2,
+              "gain": 0.7,
+              "pan": 0
+            },
+            {
+              "id": "pad",
+              "from": "",
+              "instrument": "pad",
+              "pattern": "x",
+              "notes": "chord",
+              "octave": 2,
+              "gain": 0.35,
+              "pan": 0
+            },
+            {
+              "id": "lament",
+              "from": "",
+              "instrument": "lead",
+              "pattern": "x...",
+              "notes": "5 4 3 . 1 .",
+              "octave": 3,
+              "gain": 0.5,
+              "pan": 0.15
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8,
+          "key": "D",
+          "scale": "dorian",
+          "echo": 0.5
+        }
+      }
+    },
+    "field-ancient": {
+      "approved": {
+        "key": "tune-cbaec00c38988f4f",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "tempo": 60,
+          "beats": 4,
+          "bars": 8,
+          "chords": "i i VII i iv i VII i",
+          "level": -16,
+          "layers": [
+            {
+              "id": "drone",
+              "from": "",
+              "instrument": "drone",
+              "pattern": "x",
+              "notes": "root",
+              "octave": 2,
+              "gain": 1.6,
+              "pan": 0
+            },
+            {
+              "id": "far-drum",
+              "from": "",
+              "instrument": "drum",
+              "pattern": "x.......",
+              "notes": "chord",
+              "octave": 4,
+              "gain": 0.6,
+              "pan": -0.3
+            },
+            {
+              "id": "pad",
+              "from": "explore",
+              "instrument": "pad",
+              "pattern": "x",
+              "notes": "chord",
+              "octave": 2,
+              "gain": 0.7,
+              "pan": 0
+            },
+            {
+              "id": "march",
+              "from": "explore",
+              "instrument": "drum",
+              "pattern": "X...x.x.",
+              "notes": "chord",
+              "octave": 4,
+              "gain": 0.5,
+              "pan": 0
+            },
+            {
+              "id": "horns",
+              "from": "fight",
+              "instrument": "lead",
+              "pattern": "X...",
+              "notes": "1 . 5 4 1 . 3 1",
+              "octave": 2,
+              "gain": 0.9,
+              "pan": 0.25
+            },
+            {
+              "id": "war-drums",
+              "from": "fight",
+              "instrument": "drum",
+              "pattern": "X.xxX.xx",
+              "notes": "chord",
+              "octave": 4,
+              "gain": 0.55,
+              "pan": 0.1
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8,
+          "key": "D",
+          "scale": "dorian",
+          "echo": 0.5
+        }
+      }
+    },
+    "field-modern": {
+      "approved": {
+        "key": "tune-c00d644e025ca273",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "tempo": 60,
+          "beats": 4,
+          "bars": 8,
+          "chords": "i i II i i i II i",
+          "level": -17,
+          "layers": [
+            {
+              "id": "drone",
+              "from": "",
+              "instrument": "drone",
+              "pattern": "x",
+              "notes": "root",
+              "octave": 2,
+              "gain": 1.5,
+              "pan": 0
+            },
+            {
+              "id": "pad",
+              "from": "explore",
+              "instrument": "pad",
+              "pattern": "x",
+              "notes": "chord",
+              "octave": 2,
+              "gain": 0.7,
+              "pan": -0.2
+            },
+            {
+              "id": "pulse",
+              "from": "explore",
+              "instrument": "bass",
+              "pattern": "x.x.x.x.",
+              "notes": "root",
+              "octave": 2,
+              "gain": 0.35,
+              "pan": 0
+            },
+            {
+              "id": "strokes",
+              "from": "fight",
+              "instrument": "drum",
+              "pattern": "X.....x.",
+              "notes": "chord",
+              "octave": 4,
+              "gain": 0.6,
+              "pan": 0
+            },
+            {
+              "id": "drive",
+              "from": "fight",
+              "instrument": "bass",
+              "pattern": "X.xxX.xx",
+              "notes": "root",
+              "octave": 2,
+              "gain": 0.5,
+              "pan": 0.2
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.1,
+          "roughness": 0.7,
+          "ring": 0.8,
+          "key": "C",
+          "scale": "phrygian",
+          "echo": 0.6
+        }
+      }
+    },
+    "field-powder": {
+      "approved": {
+        "key": "tune-f0ab2d6345bd7e02",
+        "date": "2026-12-25",
+        "rate": 24000,
+        "spec": {
+          "tempo": 72,
+          "beats": 4,
+          "bars": 8,
+          "chords": "i i VI VII i iv v i",
+          "level": -17,
+          "layers": [
+            {
+              "id": "drone",
+              "from": "",
+              "instrument": "drone",
+              "pattern": "x",
+              "notes": "root",
+              "octave": 2,
+              "gain": 1.6,
+              "pan": 0
+            },
+            {
+              "id": "far-drum",
+              "from": "",
+              "instrument": "drum",
+              "pattern": "x...x.xx",
+              "notes": "chord",
+              "octave": 4,
+              "gain": 0.4,
+              "pan": -0.35
+            },
+            {
+              "id": "pad",
+              "from": "explore",
+              "instrument": "pad",
+              "pattern": "x",
+              "notes": "chord",
+              "octave": 2,
+              "gain": 0.7,
+              "pan": 0
+            },
+            {
+              "id": "bass",
+              "from": "explore",
+              "instrument": "bass",
+              "pattern": "x...x...",
+              "notes": "root",
+              "octave": 2,
+              "gain": 0.5,
+              "pan": 0
+            },
+            {
+              "id": "cadence",
+              "from": "fight",
+              "instrument": "drum",
+              "pattern": "X..xX.xxX..xXxxx",
+              "notes": "chord",
+              "octave": 4,
+              "gain": 0.55,
+              "pan": 0.15
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.15,
+          "roughness": 0.5,
+          "ring": 0.8,
+          "key": "G",
+          "scale": "minor",
+          "echo": 0.45
+        }
+      }
+    }
+  }
+}
