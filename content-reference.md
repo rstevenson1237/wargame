@@ -681,6 +681,7 @@ Written `unit-type "<id>"`.
 | `order` | a whole number | 0 | config | property |
 | `prefab` | the id of a prefab | "" | config | property |
 | `icon` | the id of a prefab | "" | config | property |
+| `figure` | the id of a figure | "foot" | config | property |
 | `men` | a whole number | 16 | config | property |
 | `columns` | a whole number | 8 | config | property |
 | `spacing` | a number | 1.2 | config | property |
@@ -715,7 +716,28 @@ Written `unit-type "<id>"`.
 | `fire-sound` | the id of a cue | "" | config | property |
 | `impact-sound` | the id of a cue | "" | config | property |
 | `strike-sound` | the id of a cue | "" | config | property |
+| `cry-sound` | the id of a cue | "" | config | property |
+| `tread` | the id of a prefab | "" | config | property |
 | `cost` | a whole number | 100 | config | property |
+
+### `figure`
+
+Written `figure "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pace` | a number | 1.5 | config | property |
+| `full` | a number | 2 | config | property |
+| `bob` | a number | 0 | config | property |
+| `roll` | an angle in degrees | 0 | config | property |
+| `pitch` | an angle in degrees | 0 | config | property |
+| `lean` | an angle in degrees | 0 | config | property |
+| `blow` | a number | 0.4 | config | property |
+| `lunge` | a number | 0 | config | property |
+| `nod` | an angle in degrees | 0 | config | property |
+| `fall` | a number | 0.5 | config | property |
+| `dust` | a number | 0 | config | property |
+| `dust-at` | a number | 3 | config | property |
 
 ### `leader`
 
@@ -857,6 +879,14 @@ Written `ground "<id>"`.
 | `horse` | a number | 1 | config | property |
 | `wheels` | a number | 1 | config | property |
 | `hides` | #true or #false | #false | config | property |
+| `dress` | a list of a child node | (empty) | config | one `dress` child node per item |
+| `dress › kind` | one of "blade", "stone", "flower" | "blade" | config | property, or argument 1 |
+| `dress › density` | a number | 5 | config | property |
+| `dress › width` | a number | 0.3 | config | property |
+| `dress › height` | a number | 0.5 | config | property |
+| `dress › shade` | a number | -0.06 | config | property |
+| `dress › color` | a colour written "#rrggbb" or #null | #null | config | property |
+| `dress › row` | a number | 0 | config | property |
 
 ### `biome`
 
@@ -869,6 +899,10 @@ Written `biome "<id>"`.
 | `clarity` | a number | 0.25 | config | property |
 | `lift` | a number | 0.12 | config | property |
 | `speckle` | a number | 0.06 | config | property |
+| `patches` | a number | 0.05 | config | property |
+| `woods` | one of "crown", "fir" | "crown" | config | property |
+| `woods-color` | a colour written "#rrggbb" | "#44803a" | config | property |
+| `dust` | text | "dust" | config | property |
 | `tints` | a list of a child node | (empty) | config | one `tint` child node per item |
 | `tint › ground` | text | "" | config | property, or argument 1 |
 | `tint › color` | a colour written "#rrggbb" | "#5e8a3a" | config | property, or argument 2 |
@@ -956,6 +990,12 @@ Written `soundscape "<id>"`.
 | `begin` | the id of a cue | "" | config | property |
 | `rout` | the id of a cue | "" | config | property |
 | `victory` | the id of a cue | "" | config | property |
+| `rally` | the id of a cue | "" | config | property |
+| `advance` | the id of a cue | "" | config | property |
+| `leader-fell` | the id of a cue | "" | config | property |
+| `press` | the id of a cue | "" | config | property |
+| `place` | the id of a cue | "" | config | property |
+| `refuse` | the id of a cue | "" | config | property |
 | `after` | the id of a music | "" | config | property |
 | `fight-at` | a number | 0.25 | config | property |
 | `fight-until` | a number | 0.12 | config | property |
@@ -1182,6 +1222,7 @@ No fields.
 | `px` | a number | 0 | state | property |
 | `pz` | a number | 0 | state | property |
 | `repost` | a number | 0 | state | property |
+| `cried` | #true or #false | #false | state | property |
 | `blind` | a number | 0 | state | property |
 | `goal` | text | "" | state | property |
 | `goal-x` | a number | 0 | state | property |
@@ -1268,6 +1309,26 @@ No fields.
 | `biome` | text | "temperate" | config | property |
 
 ### `din` (Din)
+
+No fields.
+
+### `facet` (Facet)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `kind` | one of "blob", "spike", "crown", "fir" | "blob" | config | property, or argument 1 |
+| `size` | 3 numbers | 1 1 1 | config | child node |
+| `color` | a colour written "#rrggbb" | "#a0a0a0" | config | property |
+| `cast-shadow` | #true or #false | #true | config | property |
+
+### `growth` (Growth)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `size` | a number | 0 | config | property |
+| `lean` | a number | 0 | config | property |
+
+### `tread` (Tread)
 
 No fields.
 

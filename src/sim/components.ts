@@ -55,6 +55,8 @@ export const Regiment = defineComponent('Regiment', {
   px: t.num(0).state(),
   pz: t.num(0).state(),
   repost: t.num(0).state(),
+  /** It has raised its cry: once a battle, when it first comes to blows. */
+  cried: t.bool(false).state(),
   /** Seconds its shooters have had no enemy in sight: long enough, and it moves up to find one. */
   blind: t.num(0).state(),
   /** The captain's strategic goal (a `goal` id, or '' for none) and its point on the field. */
@@ -147,6 +149,30 @@ export const Obstacle = defineComponent('Obstacle', {
 
 /** Marks the din of a battle: a place with a sound, set on the field while the battle lasts (soundscape.ts). */
 export const Din = defineComponent('Din', {});
+
+/**
+ * A low-poly shape with fewer or other faces than the engine's `shape` has: a lumpy `blob` for a stone or a
+ * face, a seven-sided `spike`, a leafy tree's `crown` and a `fir`'s three tiers. Only drawn (src/page/facets.ts): nothing in the sim
+ * reads it. As a `shape` does, it stands on its origin and fills `size`.
+ */
+export const Facet = defineComponent('Facet', {
+  kind: t.oneOf('blob', 'spike', 'crown', 'fir'),
+  size: t.vec3(1, 1, 1),
+  color: t.color('#a0a0a0'),
+  castShadow: t.bool(true),
+}, { args: ['kind'] });
+
+/**
+ * How a plant or a stone is drawn a little differently wherever it stands: each is up to `size` larger or smaller, and
+ * leans `lean` radians in the wind. Only drawn (src/page/motion.ts).
+ */
+export const Growth = defineComponent('Growth', {
+  size: t.num(0),
+  lean: t.num(0),
+});
+
+/** The sound of a regiment on the move, carried in its midst while it marches (soundscape.ts). */
+export const Tread = defineComponent('Tread', {});
 
 /** Stands on the ground: a level's buildings and walls are set to the terrain's height when the level loads. */
 export const Grounded = defineComponent('Grounded', {

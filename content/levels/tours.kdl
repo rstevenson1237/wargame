@@ -1,10 +1,10 @@
 // Tours, 732: the Frankish foot waits on a wooded rise in the north; the Umayyad army comes up from the south.
 level "tours" {
-    environment background="#b8c8d4" {
-        fog "#b8c8d4" near=260 far=700
-        ambient "#b4bccc" intensity=1.2
-        sun "#ffeacc" intensity=1.3 {
-            direction -0.45 -1 -0.3
+    environment background="#c4d2dc" {
+        fog "#c4d2dc" near=260 far=700
+        ambient "#a9b8d4" intensity=1.3
+        sun "#ffe2b8" intensity=2.5 {
+            direction -0.7 -0.85 -0.35
         }
     }
     generate "battlefield" seed=109 size=340 cells=170 biome="autumn" height=4 relief=0.3 roughness=0.4 moisture=0.55 feature=80 farmland=0.3 plot=32 {
@@ -42,7 +42,7 @@ level "tours" {
         at -125 0 -62
         woodland radius=24
     }
-    generate "scatter" seed=110 prefab="tree" density=7 spacing=2.6 radius=24 {
+    generate "scatter" seed=110 prefab="tree-gold" density=7 spacing=2.6 radius=24 {
         at -125 0 -62
     }
     spawn "woods" {
@@ -56,14 +56,14 @@ level "tours" {
         at -60 0 -95
         woodland radius=18
     }
-    generate "scatter" seed=112 prefab="tree" density=6 spacing=2.6 radius=18 {
+    generate "scatter" seed=112 prefab="tree-russet" density=6 spacing=2.6 radius=18 {
         at -60 0 -95
     }
     spawn "woods" {
         at 55 0 -98
         woodland radius=18
     }
-    generate "scatter" seed=113 prefab="tree" density=6 spacing=2.6 radius=18 {
+    generate "scatter" seed=113 prefab="tree-gold" density=6 spacing=2.6 radius=18 {
         at 55 0 -98
     }
     spawn "woods" {
@@ -77,7 +77,7 @@ level "tours" {
         at 142 0 0
         woodland radius=14
     }
-    generate "scatter" seed=115 prefab="tree" density=6 spacing=2.6 radius=14 {
+    generate "scatter" seed=115 prefab="tree-russet" density=6 spacing=2.6 radius=14 {
         at 142 0 0
     }
     spawn "woods" {

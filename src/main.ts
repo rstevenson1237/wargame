@@ -34,6 +34,8 @@ import { readArmy, readCommander, sendArmy, type Army } from './page/armies.ts';
 import { groundPoint } from './page/picking.ts';
 import { soundscape } from './page/soundscape.ts';
 import { battlegroundPlugin } from './page/ground-view.ts';
+import { facetsPlugin } from './page/facets.ts';
+import { motionPlugin } from './page/motion.ts';
 import { goalsView } from './page/goals-view.ts';
 import { bugReport } from './page/bug-report.ts';
 
@@ -144,7 +146,7 @@ function report(engine: Engine): void {
     const g = world.get(e, Regiment)!;
     regiments.push({
       entity: e, team: g.team, type: g.type, leader: g.leader, status: g.status, alive: g.alive, morale: r(g.morale), kills: g.kills,
-      x: r(g.deployX), z: r(g.deployZ), goal: g.goal, goalX: g.goalX, goalZ: g.goalZ, captain: g.captain, lost: g.lost,
+      x: r(g.deployX), z: r(g.deployZ), cx: r(g.cx), cz: r(g.cz), goal: g.goal, goalX: g.goalX, goalZ: g.goalZ, captain: g.captain, lost: g.lost,
     });
   }
   hook.info = {
@@ -176,7 +178,7 @@ async function start(): Promise<void> {
     content,
     // Order matters: input before what reads it; the game's panels before the ui; audio after the ui, for its volume;
     // the soundscape after the audio it plays through.
-    plugins: [scenePlugin, budgets, panel, procgen, battlegroundPlugin, effects, game, input, field, muster, goalsView(), hud, reporter, ui, audio, soundscape(audio)],
+    plugins: [scenePlugin, budgets, panel, procgen, battlegroundPlugin, effects, game, facetsPlugin, motionPlugin(effects), input, field, muster, goalsView(), hud, reporter, ui, audio, soundscape(audio)],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,

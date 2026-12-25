@@ -1,18 +1,42 @@
 // The grounds of a generated battlefield (src/sim/terrain.ts makes them; `groundTypeAt` names the one at a point)
 // and the biomes that colour them. `slow` is the share of their pace men keep on the ground, `cover` the share of
-// shots that still hit them there: open ground is 1 and 1.
+// shots that still hit them there: open ground is 1 and 1. A `dress` line is what grows or lies on it, for the look alone.
 
-ground "grass" name="ground-grass" color="#6a9a43" slow=1 cover=1
-ground "meadow" name="ground-meadow" color="#8bb256" slow=1 cover=1
-ground "field" name="ground-field" color="#d4bf62" slow=0.95 cover=0.9
-ground "scrub" name="ground-scrub" color="#84984c" slow=0.85 cover=0.85 horse=0.9
-ground "forest" name="ground-forest" color="#3e6c34" slow=0.6 cover=0.55 horse=0.8 wheels=0.6 hides=#true
-ground "marsh" name="ground-marsh" color="#5e7d5a" slow=0.45 cover=1 horse=0.7 wheels=0.5
-ground "sand" name="ground-sand" color="#dcc690" slow=0.8 cover=1 wheels=0.7
-ground "desert" name="ground-desert" color="#cba56a" slow=0.9 cover=1
-ground "rock" name="ground-rock" color="#8b8781" slow=0.7 cover=0.8 horse=0.6 wheels=0.4
-ground "snow" name="ground-snow" color="#eef2f5" slow=0.7 cover=1 wheels=0.8
-ground "road" name="ground-road" color="#a68e68" slow=1.15 cover=1
+ground "grass" name="ground-grass" color="#6a9a43" slow=1 cover=1 {
+    dress "blade" density=18 width=0.34 height=0.5 shade=0.06
+}
+ground "meadow" name="ground-meadow" color="#8bb256" slow=1 cover=1 {
+    dress "blade" density=18 width=0.32 height=0.6 shade=0.06
+    dress "flower" density=1.6 width=0.17 height=0.3 color="#f0e6b0"
+    dress "flower" density=0.7 width=0.17 height=0.3 color="#d8607a"
+}
+ground "field" name="ground-field" color="#d4bf62" slow=0.95 cover=0.9 {
+    dress "blade" density=42 width=0.42 height=0.8 shade=0.05 row=1.5
+}
+ground "scrub" name="ground-scrub" color="#84984c" slow=0.85 cover=0.85 horse=0.9 {
+    dress "blade" density=14 width=0.6 height=0.5 shade=0.03
+    dress "stone" density=0.8 width=0.4 height=0.3 color="#9a968c"
+}
+ground "forest" name="ground-forest" color="#3e6c34" slow=0.6 cover=0.55 horse=0.8 wheels=0.6 hides=#true {
+    dress "blade" density=14 width=0.5 height=0.45 shade=0.05
+}
+ground "marsh" name="ground-marsh" color="#5e7d5a" slow=0.45 cover=1 horse=0.7 wheels=0.5 {
+    dress "blade" density=22 width=0.2 height=1.15 shade=0.07
+}
+ground "sand" name="ground-sand" color="#dcc690" slow=0.8 cover=1 wheels=0.7 {
+    dress "stone" density=0.4 width=0.35 height=0.25 shade=-0.12
+}
+ground "desert" name="ground-desert" color="#cba56a" slow=0.9 cover=1 {
+    dress "blade" density=1 width=0.5 height=0.4 color="#8f8a52"
+    dress "stone" density=1.4 width=0.45 height=0.3 shade=-0.1
+}
+ground "rock" name="ground-rock" color="#949082" slow=0.7 cover=0.8 horse=0.6 wheels=0.4 {
+    dress "stone" density=6 width=0.7 height=0.5 shade=0.03
+}
+ground "snow" name="ground-snow" color="#eef2f5" slow=0.7 cover=1 wheels=0.8 {
+    dress "blade" density=0.8 width=0.25 height=0.4 color="#a39a78"
+}
+ground "road" name="ground-road" color="#b39d70" slow=1.15 cover=1
 ground "ford" name="ground-ford" color="#7aa7b4" slow=0.5 cover=1 wheels=0.8
 ground "water" name="ground-water" color="#3f7fa0" slow=0.35 cover=1 horse=0.8 wheels=0
 ground "deep" name="ground-deep" color="#24557a" slow=0 cover=1
@@ -29,16 +53,16 @@ biome "harvest" lift=0.1 {
 }
 
 // October: browning grass and woods turning.
-biome "autumn" lift=0.1 {
-    tint "grass" "#7f9a4a"
-    tint "meadow" "#9aa95a"
+biome "autumn" woods-color="#b07a30" lift=0.1 {
+    tint "grass" "#76994a"
+    tint "meadow" "#8caa58"
     tint "field" "#b9a05e"
-    tint "scrub" "#949150"
-    tint "forest" "#8a6a2e"
+    tint "scrub" "#8f9f55"
+    tint "forest" "#7c7236"
 }
 
 // Dry hills round the Mediterranean: olive scrub, pale stone, sunburnt grass.
-biome "arid" lift=0.14 {
+biome "arid" woods="fir" woods-color="#3f6636" dust="sand-dust" lift=0.14 {
     tint "grass" "#a1ad66"
     tint "meadow" "#b6b877"
     tint "scrub" "#87924f"
@@ -48,7 +72,7 @@ biome "arid" lift=0.14 {
 }
 
 // Sand sea and gravel plain: water is the rare green of an oasis.
-biome "desert" shallow="#4fa3a0" deep="#2a6d78" lift=0.08 {
+biome "desert" dust="sand-dust" shallow="#4fa3a0" deep="#2a6d78" lift=0.08 {
     tint "grass" "#8fa257"
     tint "desert" "#dac79a"
     tint "sand" "#e9dbaf"
@@ -58,7 +82,7 @@ biome "desert" shallow="#4fa3a0" deep="#2a6d78" lift=0.08 {
 }
 
 // Moor and mountain: heather, bracken and grey stone.
-biome "highland" shallow="#4d7f93" deep="#1d4561" lift=0.16 {
+biome "highland" woods="fir" woods-color="#2c5c36" shallow="#4d7f93" deep="#1d4561" lift=0.16 {
     tint "grass" "#6c8f4c"
     tint "meadow" "#84985a"
     tint "scrub" "#7f8a64"
@@ -67,7 +91,7 @@ biome "highland" shallow="#4d7f93" deep="#1d4561" lift=0.16 {
 }
 
 // Fen and water meadow: rich green, reed beds and pools.
-biome "wetland" shallow="#4f8a8a" deep="#24525e" clarity=0.2 {
+biome "wetland" dust="" shallow="#4f8a8a" deep="#24525e" clarity=0.2 {
     tint "grass" "#5f9147"
     tint "meadow" "#79a552"
     tint "marsh" "#6b8a70"
@@ -75,7 +99,7 @@ biome "wetland" shallow="#4f8a8a" deep="#24525e" clarity=0.2 {
 }
 
 // Snow over everything, dark pines and grey ice.
-biome "winter" shallow="#6a93a8" deep="#2c5470" lift=0.04 speckle=0.03 {
+biome "winter" woods="fir" woods-color="#3a5a4a" dust="snow-dust" shallow="#6a93a8" deep="#2c5470" lift=0.04 speckle=0.03 {
     tint "grass" "#e6ecef"
     tint "meadow" "#dfe7eb"
     tint "field" "#d8dfe2"

@@ -26,3 +26,35 @@ prefab "din-engines" {
         loop "engines"
     }
 }
+
+// The tread of a regiment on the march, by what it marches on (`tread` in content/units.kdl). It goes when the regiment halts.
+prefab "tread-foot" {
+    tread
+    sounds {
+        loop "feet"
+    }
+}
+prefab "tread-horse" {
+    tread
+    sounds {
+        loop "hooves"
+    }
+}
+prefab "tread-heavy" {
+    tread
+    sounds {
+        loop "heavy-feet"
+    }
+}
+prefab "tread-wheels" {
+    tread
+    sounds {
+        loop "wheels"
+    }
+}
+prefab "tread-engine" {
+    tread
+    sounds {
+        loop "tracks"
+    }
+}

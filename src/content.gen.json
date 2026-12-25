@@ -1149,7 +1149,7 @@
     "audio-settings": {
       "default": {
         "captionTime": 2.5,
-        "loops": 8,
+        "loops": 12,
         "sampleRate": 24000,
         "voices": 40
       }
@@ -1308,7 +1308,9 @@
       "arid": {
         "clarity": 0.25,
         "deep": 2051955,
+        "dust": "sand-dust",
         "lift": 0.14,
+        "patches": 0.05,
         "shallow": 5214120,
         "speckle": 0.06,
         "tints": [
@@ -1336,21 +1338,25 @@
             "color": 6057532,
             "ground": "forest"
           }
-        ]
+        ],
+        "woods": "fir",
+        "woodsColor": 4154934
       },
       "autumn": {
         "clarity": 0.25,
         "deep": 2051955,
+        "dust": "dust",
         "lift": 0.1,
+        "patches": 0.05,
         "shallow": 5214120,
         "speckle": 0.06,
         "tints": [
           {
-            "color": 8362570,
+            "color": 7772490,
             "ground": "grass"
           },
           {
-            "color": 10135898,
+            "color": 9218648,
             "ground": "meadow"
           },
           {
@@ -1358,19 +1364,23 @@
             "ground": "field"
           },
           {
-            "color": 9736528,
+            "color": 9412437,
             "ground": "scrub"
           },
           {
-            "color": 9071150,
+            "color": 8155702,
             "ground": "forest"
           }
-        ]
+        ],
+        "woods": "crown",
+        "woodsColor": 11565616
       },
       "desert": {
         "clarity": 0.25,
         "deep": 2780536,
+        "dust": "sand-dust",
         "lift": 0.08,
+        "patches": 0.05,
         "shallow": 5219232,
         "speckle": 0.06,
         "tints": [
@@ -1398,12 +1408,16 @@
             "color": 13021322,
             "ground": "road"
           }
-        ]
+        ],
+        "woods": "crown",
+        "woodsColor": 4489274
       },
       "harvest": {
         "clarity": 0.25,
         "deep": 2051955,
+        "dust": "dust",
         "lift": 0.1,
+        "patches": 0.05,
         "shallow": 5214120,
         "speckle": 0.06,
         "tints": [
@@ -1419,12 +1433,16 @@
             "color": 14467678,
             "ground": "field"
           }
-        ]
+        ],
+        "woods": "crown",
+        "woodsColor": 4489274
       },
       "highland": {
         "clarity": 0.25,
         "deep": 1918305,
+        "dust": "dust",
         "lift": 0.16,
+        "patches": 0.05,
         "shallow": 5078931,
         "speckle": 0.06,
         "tints": [
@@ -1448,20 +1466,28 @@
             "color": 3102010,
             "ground": "forest"
           }
-        ]
+        ],
+        "woods": "fir",
+        "woodsColor": 2907190
       },
       "temperate": {
         "clarity": 0.25,
         "deep": 2051955,
+        "dust": "dust",
         "lift": 0.12,
+        "patches": 0.05,
         "shallow": 5214120,
         "speckle": 0.06,
-        "tints": []
+        "tints": [],
+        "woods": "crown",
+        "woodsColor": 4489274
       },
       "wetland": {
         "clarity": 0.2,
         "deep": 2380382,
+        "dust": "",
         "lift": 0.12,
+        "patches": 0.05,
         "shallow": 5212810,
         "speckle": 0.06,
         "tints": [
@@ -1481,12 +1507,16 @@
             "color": 8163151,
             "ground": "scrub"
           }
-        ]
+        ],
+        "woods": "crown",
+        "woodsColor": 4489274
       },
       "winter": {
         "clarity": 0.25,
         "deep": 2905200,
+        "dust": "snow-dust",
         "lift": 0.04,
+        "patches": 0.05,
         "shallow": 6984616,
         "speckle": 0.03,
         "tints": [
@@ -1522,7 +1552,9 @@
             "color": 12175044,
             "ground": "marsh"
           }
-        ]
+        ],
+        "woods": "fir",
+        "woodsColor": 3824202
       }
     },
     "budget": {
@@ -1558,6 +1590,21 @@
       }
     },
     "cue": {
+      "advance": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "advance-call",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.75
+      },
       "alarm": {
         "bus": "effects",
         "caption": "",
@@ -1753,6 +1800,36 @@
         "voices": 1,
         "volume": 1
       },
+      "feet": {
+        "bus": "effects",
+        "caption": "",
+        "far": 170,
+        "near": 26,
+        "sound": "many-feet",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 3,
+        "volume": 0.8
+      },
+      "heavy-feet": {
+        "bus": "effects",
+        "caption": "",
+        "far": 230,
+        "near": 32,
+        "sound": "heavy-feet",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.75
+      },
       "hit": {
         "bus": "effects",
         "caption": "",
@@ -1785,6 +1862,21 @@
         "voices": 4,
         "volume": 0.6
       },
+      "hooves": {
+        "bus": "effects",
+        "caption": "",
+        "far": 230,
+        "near": 32,
+        "sound": "many-hooves",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 3,
+        "volume": 0.75
+      },
       "horn": {
         "bus": "effects",
         "caption": "",
@@ -1799,6 +1891,21 @@
         },
         "voices": 1,
         "volume": 0.8
+      },
+      "horse-cry": {
+        "bus": "effects",
+        "caption": "",
+        "far": 340,
+        "near": 40,
+        "sound": "horse-charge",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.2
+        },
+        "voices": 3,
+        "volume": 0.6
       },
       "hum": {
         "bus": "music",
@@ -1918,6 +2025,21 @@
         "voices": 4,
         "volume": 0.35
       },
+      "leader-fell": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "commander-falls",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.9
+      },
       "musket": {
         "bus": "effects",
         "caption": "",
@@ -1963,6 +2085,66 @@
         },
         "voices": 2,
         "volume": 0.4
+      },
+      "place": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "piece-down",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.15
+        },
+        "voices": 3,
+        "volume": 0.5
+      },
+      "press": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "table-tap",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0.05,
+          "volume": 0.15
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "rally": {
+        "bus": "effects",
+        "caption": "",
+        "far": 420,
+        "near": 60,
+        "sound": "rally-call",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "refuse": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "piece-refused",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
       },
       "rifle": {
         "bus": "effects",
@@ -2031,6 +2213,36 @@
         },
         "voices": 4,
         "volume": 0.36
+      },
+      "tracks": {
+        "bus": "effects",
+        "caption": "",
+        "far": 260,
+        "near": 34,
+        "sound": "tank-tracks",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.7
+      },
+      "trumpet": {
+        "bus": "effects",
+        "caption": "",
+        "far": 380,
+        "near": 45,
+        "sound": "elephant-blast",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.15
+        },
+        "voices": 2,
+        "volume": 0.55
       },
       "ui-accept": {
         "bus": "interface",
@@ -2121,6 +2333,36 @@
         "voices": 1,
         "volume": 0.85
       },
+      "war-cry": {
+        "bus": "effects",
+        "caption": "",
+        "far": 320,
+        "near": 40,
+        "sound": "men-shout",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.25
+        },
+        "voices": 4,
+        "volume": 0.6
+      },
+      "wheels": {
+        "bus": "effects",
+        "caption": "",
+        "far": 170,
+        "near": 26,
+        "sound": "gun-wheels",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.8
+      },
       "wind": {
         "bus": "music",
         "caption": "",
@@ -2206,6 +2448,19 @@
         "scale": 1,
         "sprite": ""
       },
+      "dust": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "dust",
+        "scale": 1,
+        "sprite": ""
+      },
       "flash": {
         "anchor": "",
         "every": 0,
@@ -2232,6 +2487,19 @@
         "scale": 1,
         "sprite": ""
       },
+      "sand-dust": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "sand-dust",
+        "scale": 1,
+        "sprite": ""
+      },
       "smoke": {
         "anchor": "",
         "every": 0,
@@ -2242,6 +2510,19 @@
           0
         ],
         "particles": "smoke",
+        "scale": 1,
+        "sprite": ""
+      },
+      "snow-dust": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "snow-dust",
         "scale": 1,
         "sprite": ""
       }
@@ -2281,6 +2562,106 @@
         "din": "din-volleys",
         "music": "powder",
         "order": 5
+      }
+    },
+    "figure": {
+      "elephant": {
+        "blow": 0.9,
+        "bob": 0.12,
+        "dust": 2,
+        "dustAt": 1.5,
+        "fall": 1.1,
+        "full": 3.5,
+        "lean": 0,
+        "lunge": 0.7,
+        "nod": 0.20943951023931953,
+        "pace": 3.6,
+        "pitch": 0.05235987755982988,
+        "roll": 0.08726646259971647
+      },
+      "foot": {
+        "blow": 0.45,
+        "bob": 0.09,
+        "dust": 0,
+        "dustAt": 3,
+        "fall": 0.45,
+        "full": 1.8,
+        "lean": 0.08726646259971647,
+        "lunge": 0.4,
+        "nod": 0.3490658503988659,
+        "pace": 1.5,
+        "pitch": 0,
+        "roll": 0.08726646259971647
+      },
+      "gun": {
+        "blow": 0.9,
+        "bob": 0.02,
+        "dust": 0,
+        "dustAt": 3,
+        "fall": 0.3,
+        "full": 1.2,
+        "lean": 0,
+        "lunge": -0.7,
+        "nod": -0.06981317007977318,
+        "pace": 2,
+        "pitch": 0,
+        "roll": 0.010471975511965976
+      },
+      "horse": {
+        "blow": 0.5,
+        "bob": 0.28,
+        "dust": 1.6,
+        "dustAt": 3.5,
+        "fall": 0.6,
+        "full": 5,
+        "lean": 0.03490658503988659,
+        "lunge": 0.5,
+        "nod": 0.15707963267948966,
+        "pace": 3.2,
+        "pitch": 0.12217304763960307,
+        "roll": 0
+      },
+      "horse-shooter": {
+        "blow": 0.35,
+        "bob": 0.28,
+        "dust": 1.6,
+        "dustAt": 3.5,
+        "fall": 0.6,
+        "full": 5,
+        "lean": 0.03490658503988659,
+        "lunge": 0,
+        "nod": -0.06981317007977318,
+        "pace": 3.2,
+        "pitch": 0.12217304763960307,
+        "roll": 0
+      },
+      "shooter": {
+        "blow": 0.35,
+        "bob": 0.09,
+        "dust": 0,
+        "dustAt": 3,
+        "fall": 0.45,
+        "full": 1.8,
+        "lean": 0.08726646259971647,
+        "lunge": -0.12,
+        "nod": -0.15707963267948966,
+        "pace": 1.5,
+        "pitch": 0,
+        "roll": 0.08726646259971647
+      },
+      "tank": {
+        "blow": 0.6,
+        "bob": 0.02,
+        "dust": 3,
+        "dustAt": 1.2,
+        "fall": 0.3,
+        "full": 3,
+        "lean": 0,
+        "lunge": -0.3,
+        "nod": -0.05235987755982988,
+        "pace": 2.4,
+        "pitch": 0.013962634015954637,
+        "roll": 0
       }
     },
     "flow": {
@@ -2341,6 +2722,7 @@
       "deep": {
         "color": 2381178,
         "cover": 1,
+        "dress": [],
         "hides": false,
         "horse": 1,
         "name": "ground-deep",
@@ -2350,6 +2732,22 @@
       "desert": {
         "color": 13346154,
         "cover": 1,
+        "dress": [
+          {
+            "color": 9407058,
+            "density": 1,
+            "height": 0.4,
+            "kind": "blade",
+            "width": 0.5
+          },
+          {
+            "density": 1.4,
+            "height": 0.3,
+            "kind": "stone",
+            "shade": -0.1,
+            "width": 0.45
+          }
+        ],
         "hides": false,
         "horse": 1,
         "name": "ground-desert",
@@ -2359,6 +2757,16 @@
       "field": {
         "color": 13942626,
         "cover": 0.9,
+        "dress": [
+          {
+            "density": 42,
+            "height": 0.8,
+            "kind": "blade",
+            "row": 1.5,
+            "shade": 0.05,
+            "width": 0.42
+          }
+        ],
         "hides": false,
         "horse": 1,
         "name": "ground-field",
@@ -2368,6 +2776,7 @@
       "ford": {
         "color": 8038324,
         "cover": 1,
+        "dress": [],
         "hides": false,
         "horse": 1,
         "name": "ground-ford",
@@ -2377,6 +2786,15 @@
       "forest": {
         "color": 4090932,
         "cover": 0.55,
+        "dress": [
+          {
+            "density": 14,
+            "height": 0.45,
+            "kind": "blade",
+            "shade": 0.05,
+            "width": 0.5
+          }
+        ],
         "hides": true,
         "horse": 0.8,
         "name": "ground-forest",
@@ -2386,6 +2804,15 @@
       "grass": {
         "color": 6986307,
         "cover": 1,
+        "dress": [
+          {
+            "density": 18,
+            "height": 0.5,
+            "kind": "blade",
+            "shade": 0.06,
+            "width": 0.34
+          }
+        ],
         "hides": false,
         "horse": 1,
         "name": "ground-grass",
@@ -2395,6 +2822,7 @@
       "ice": {
         "color": 13887214,
         "cover": 1,
+        "dress": [],
         "hides": false,
         "horse": 1,
         "name": "ground-ice",
@@ -2404,6 +2832,15 @@
       "marsh": {
         "color": 6192474,
         "cover": 1,
+        "dress": [
+          {
+            "density": 22,
+            "height": 1.15,
+            "kind": "blade",
+            "shade": 0.07,
+            "width": 0.2
+          }
+        ],
         "hides": false,
         "horse": 0.7,
         "name": "ground-marsh",
@@ -2413,6 +2850,29 @@
       "meadow": {
         "color": 9155158,
         "cover": 1,
+        "dress": [
+          {
+            "density": 18,
+            "height": 0.6,
+            "kind": "blade",
+            "shade": 0.06,
+            "width": 0.32
+          },
+          {
+            "color": 15787696,
+            "density": 1.6,
+            "height": 0.3,
+            "kind": "flower",
+            "width": 0.17
+          },
+          {
+            "color": 14180474,
+            "density": 0.7,
+            "height": 0.3,
+            "kind": "flower",
+            "width": 0.17
+          }
+        ],
         "hides": false,
         "horse": 1,
         "name": "ground-meadow",
@@ -2420,8 +2880,9 @@
         "wheels": 1
       },
       "road": {
-        "color": 10915432,
+        "color": 11771248,
         "cover": 1,
+        "dress": [],
         "hides": false,
         "horse": 1,
         "name": "ground-road",
@@ -2429,8 +2890,17 @@
         "wheels": 1
       },
       "rock": {
-        "color": 9144193,
+        "color": 9736322,
         "cover": 0.8,
+        "dress": [
+          {
+            "density": 6,
+            "height": 0.5,
+            "kind": "stone",
+            "shade": 0.03,
+            "width": 0.7
+          }
+        ],
         "hides": false,
         "horse": 0.6,
         "name": "ground-rock",
@@ -2440,6 +2910,15 @@
       "sand": {
         "color": 14468752,
         "cover": 1,
+        "dress": [
+          {
+            "density": 0.4,
+            "height": 0.25,
+            "kind": "stone",
+            "shade": -0.12,
+            "width": 0.35
+          }
+        ],
         "hides": false,
         "horse": 1,
         "name": "ground-sand",
@@ -2449,6 +2928,22 @@
       "scrub": {
         "color": 8689740,
         "cover": 0.85,
+        "dress": [
+          {
+            "density": 14,
+            "height": 0.5,
+            "kind": "blade",
+            "shade": 0.03,
+            "width": 0.6
+          },
+          {
+            "color": 10131084,
+            "density": 0.8,
+            "height": 0.3,
+            "kind": "stone",
+            "width": 0.4
+          }
+        ],
         "hides": false,
         "horse": 0.9,
         "name": "ground-scrub",
@@ -2458,6 +2953,15 @@
       "snow": {
         "color": 15659765,
         "cover": 1,
+        "dress": [
+          {
+            "color": 10721912,
+            "density": 0.8,
+            "height": 0.4,
+            "kind": "blade",
+            "width": 0.25
+          }
+        ],
         "hides": false,
         "horse": 1,
         "name": "ground-snow",
@@ -2467,6 +2971,7 @@
       "water": {
         "color": 4161440,
         "cover": 1,
+        "dress": [],
         "hides": false,
         "horse": 0.8,
         "name": "ground-water",
@@ -3120,23 +3625,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11844812,
-              "intensity": 1.25
+              "color": 11124704,
+              "intensity": 1.35
             },
-            "background": 11454168,
+            "background": 11849956,
             "fog": {
-              "color": 11454168,
+              "color": 11849956,
               "far": 280,
               "near": 130
             },
             "sun": {
-              "color": 16773848,
+              "color": 16773328,
               "direction": [
-                -0.45,
+                -0.6,
                 -1,
-                -0.3
+                -0.35
               ],
-              "intensity": 1.25
+              "intensity": 2.4
             }
           }
         },
@@ -3351,23 +3856,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 14207152,
-              "intensity": 1.3
+              "color": 12630204,
+              "intensity": 1.35
             },
-            "background": 14865074,
+            "background": 15588536,
             "fog": {
-              "color": 14865074,
+              "color": 15588536,
               "far": 760,
               "near": 280
             },
             "sun": {
-              "color": 16774884,
+              "color": 16773330,
               "direction": [
-                -0.5,
-                -0.9,
-                -0.2
+                -0.65,
+                -0.85,
+                -0.25
               ],
-              "intensity": 1.35
+              "intensity": 2.5
             }
           }
         },
@@ -3490,7 +3995,7 @@
               ],
               "clear": 10,
               "density": 3,
-              "prefab": "tree",
+              "prefab": "palm",
               "radius": 18,
               "seed": 252,
               "spacing": 4
@@ -3533,23 +4038,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 14207152,
-              "intensity": 1.3
+              "color": 12630204,
+              "intensity": 1.35
             },
-            "background": 14996660,
+            "background": 15588536,
             "fog": {
-              "color": 14996660,
+              "color": 15588536,
               "far": 320,
               "near": 140
             },
             "sun": {
-              "color": 16774884,
+              "color": 16773330,
               "direction": [
-                -0.5,
-                -0.9,
-                -0.2
+                -0.65,
+                -0.85,
+                -0.25
               ],
-              "intensity": 1.35
+              "intensity": 2.5
             }
           }
         },
@@ -3636,7 +4141,7 @@
               ],
               "clear": 7,
               "density": 3,
-              "prefab": "tree",
+              "prefab": "palm",
               "radius": 11,
               "seed": 212,
               "spacing": 4
@@ -3676,23 +4181,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11582652,
-              "intensity": 1.2
+              "color": 11058368,
+              "intensity": 1.5
             },
-            "background": 11846336,
+            "background": 12175814,
             "fog": {
-              "color": 11846336,
+              "color": 12175814,
               "far": 240,
               "near": 90
             },
             "sun": {
-              "color": 16051416,
+              "color": 16510674,
               "direction": [
-                -0.3,
-                -1,
-                0.3
+                -0.5,
+                -0.9,
+                0.35
               ],
-              "intensity": 1.1
+              "intensity": 1.9
             }
           }
         },
@@ -3869,23 +4374,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11057328,
-              "intensity": 1.2
+              "color": 10534068,
+              "intensity": 1.4
             },
-            "background": 10467496,
+            "background": 11126452,
             "fog": {
-              "color": 10467496,
+              "color": 11126452,
               "far": 250,
               "near": 110
             },
             "sun": {
-              "color": 16773328,
+              "color": 16773324,
               "direction": [
-                -0.3,
+                -0.5,
                 -1,
-                0.4
+                0.45
               ],
-              "intensity": 1.2
+              "intensity": 2.3
             }
           }
         },
@@ -4162,23 +4667,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 13160668,
-              "intensity": 1.35
+              "color": 11058396,
+              "intensity": 1.4
             },
-            "background": 13950694,
+            "background": 14082796,
             "fog": {
-              "color": 13950694,
+              "color": 14082796,
               "far": 280,
               "near": 110
             },
             "sun": {
-              "color": 15791359,
+              "color": 16773856,
               "direction": [
-                -0.4,
-                -0.8,
-                -0.4
+                -0.6,
+                -0.7,
+                -0.45
               ],
-              "intensity": 1.15
+              "intensity": 2
             }
           }
         },
@@ -4294,7 +4799,7 @@
                 -24
               ],
               "density": 7,
-              "prefab": "pine",
+              "prefab": "pine-snow",
               "radius": 10,
               "seed": 242,
               "spacing": 2.5
@@ -4309,7 +4814,7 @@
                 22
               ],
               "density": 7,
-              "prefab": "pine",
+              "prefab": "pine-snow",
               "radius": 10,
               "seed": 243,
               "spacing": 2.5
@@ -4382,23 +4887,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11844812,
-              "intensity": 1.2
+              "color": 11123932,
+              "intensity": 1.25
             },
-            "background": 11847900,
+            "background": 12375274,
             "fog": {
-              "color": 11847900,
+              "color": 12375274,
               "far": 700,
               "near": 260
             },
             "sun": {
-              "color": 16773328,
+              "color": 16773324,
               "direction": [
-                -0.45,
+                -0.5,
                 -1,
-                -0.3
+                -0.35
               ],
-              "intensity": 1.35
+              "intensity": 2.7
             }
           }
         },
@@ -5169,23 +5674,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 12106952,
-              "intensity": 1.2
+              "color": 11319504,
+              "intensity": 1.35
             },
-            "background": 12897492,
+            "background": 13620956,
             "fog": {
-              "color": 12897492,
+              "color": 13620956,
               "far": 700,
               "near": 260
             },
             "sun": {
-              "color": 16773340,
+              "color": 16770240,
               "direction": [
-                -0.45,
-                -1,
-                -0.3
+                -0.7,
+                -0.8,
+                -0.35
               ],
-              "intensity": 1.2
+              "intensity": 2.3
             }
           }
         },
@@ -5350,7 +5855,7 @@
                 -55
               ],
               "density": 7,
-              "prefab": "tree",
+              "prefab": "tree-russet",
               "radius": 28,
               "seed": 119,
               "spacing": 2.6
@@ -5365,7 +5870,7 @@
                 -50
               ],
               "density": 7,
-              "prefab": "tree",
+              "prefab": "tree-gold",
               "radius": 26,
               "seed": 120,
               "spacing": 2.6
@@ -5395,7 +5900,7 @@
                 60
               ],
               "density": 6,
-              "prefab": "tree",
+              "prefab": "tree-russet",
               "radius": 18,
               "seed": 122,
               "spacing": 2.6
@@ -5410,7 +5915,7 @@
                 70
               ],
               "density": 6,
-              "prefab": "tree",
+              "prefab": "tree-gold",
               "radius": 18,
               "seed": 123,
               "spacing": 2.6
@@ -5553,23 +6058,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11844812,
-              "intensity": 1.25
+              "color": 11124704,
+              "intensity": 1.35
             },
-            "background": 11125980,
+            "background": 11785194,
             "fog": {
-              "color": 11125980,
+              "color": 11785194,
               "far": 280,
               "near": 130
             },
             "sun": {
-              "color": 16773848,
+              "color": 16773328,
               "direction": [
-                -0.45,
+                -0.6,
                 -1,
-                -0.3
+                -0.35
               ],
-              "intensity": 1.25
+              "intensity": 2.5
             }
           }
         },
@@ -5732,23 +6237,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 12371152,
-              "intensity": 1.2
+              "color": 10795224,
+              "intensity": 1.3
             },
-            "background": 12767452,
+            "background": 12834534,
             "fog": {
-              "color": 12767452,
+              "color": 12834534,
               "far": 320,
               "near": 140
             },
             "sun": {
-              "color": 16771788,
+              "color": 16771268,
               "direction": [
-                0.5,
+                0.7,
                 -0.9,
-                -0.3
+                -0.35
               ],
-              "intensity": 1.35
+              "intensity": 2.6
             }
           }
         },
@@ -5933,23 +6438,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11844812,
-              "intensity": 1.2
+              "color": 11124704,
+              "intensity": 1.3
             },
-            "background": 11125980,
+            "background": 11785194,
             "fog": {
-              "color": 11125980,
+              "color": 11785194,
               "far": 700,
               "near": 260
             },
             "sun": {
-              "color": 16773848,
+              "color": 16773328,
               "direction": [
-                -0.45,
+                -0.6,
                 -1,
-                -0.3
+                -0.35
               ],
-              "intensity": 1.3
+              "intensity": 2.5
             }
           }
         },
@@ -6653,23 +7158,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 12370120,
-              "intensity": 1.2
+              "color": 11123928,
+              "intensity": 1.3
             },
-            "background": 13161692,
+            "background": 13359588,
             "fog": {
-              "color": 13161692,
+              "color": 13359588,
               "far": 290,
               "near": 130
             },
             "sun": {
-              "color": 16771272,
+              "color": 16770752,
               "direction": [
-                0.5,
+                0.65,
                 -0.9,
-                -0.35
+                -0.4
               ],
-              "intensity": 1.35
+              "intensity": 2.5
             }
           }
         },
@@ -6768,23 +7273,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11844812,
-              "intensity": 1.2
+              "color": 11122900,
+              "intensity": 1.3
             },
-            "background": 12110036,
+            "background": 12899036,
             "fog": {
-              "color": 12110036,
+              "color": 12899036,
               "far": 700,
               "near": 260
             },
             "sun": {
-              "color": 16771788,
+              "color": 16769720,
               "direction": [
-                -0.45,
-                -1,
-                -0.3
+                -0.7,
+                -0.85,
+                -0.35
               ],
-              "intensity": 1.3
+              "intensity": 2.5
             }
           }
         },
@@ -6959,7 +7464,7 @@
                 -62
               ],
               "density": 7,
-              "prefab": "tree",
+              "prefab": "tree-gold",
               "radius": 24,
               "seed": 110,
               "spacing": 2.6
@@ -6989,7 +7494,7 @@
                 -95
               ],
               "density": 6,
-              "prefab": "tree",
+              "prefab": "tree-russet",
               "radius": 18,
               "seed": 112,
               "spacing": 2.6
@@ -7004,7 +7509,7 @@
                 -98
               ],
               "density": 6,
-              "prefab": "tree",
+              "prefab": "tree-gold",
               "radius": 18,
               "seed": 113,
               "spacing": 2.6
@@ -7034,7 +7539,7 @@
                 0
               ],
               "density": 6,
-              "prefab": "tree",
+              "prefab": "tree-russet",
               "radius": 14,
               "seed": 115,
               "spacing": 2.6
@@ -7249,23 +7754,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 13155496,
-              "intensity": 1.25
+              "color": 12170168,
+              "intensity": 1.3
             },
-            "background": 14207144,
+            "background": 14996398,
             "fog": {
-              "color": 14207144,
+              "color": 14996398,
               "far": 300,
               "near": 140
             },
             "sun": {
-              "color": 16769200,
+              "color": 16768164,
               "direction": [
-                -0.6,
                 -0.8,
-                -0.2
+                -0.8,
+                -0.25
               ],
-              "intensity": 1.3
+              "intensity": 2.6
             }
           }
         },
@@ -7331,23 +7836,23 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11843780,
-              "intensity": 1.2
+              "color": 11056332,
+              "intensity": 1.4
             },
-            "background": 12371148,
+            "background": 12831956,
             "fog": {
-              "color": 12371148,
+              "color": 12831956,
               "far": 700,
               "near": 260
             },
             "sun": {
-              "color": 16770760,
+              "color": 16770240,
               "direction": [
-                0.4,
-                -0.9,
-                -0.4
+                0.6,
+                -0.85,
+                -0.45
               ],
-              "intensity": 1.2
+              "intensity": 2.2
             }
           }
         },
@@ -7925,47 +8430,69 @@
     "particles": {
       "big-smoke": {
         "blend": "normal",
-        "color": 15790316,
-        "colorEnd": 11053220,
-        "count": 14,
+        "color": 16053488,
+        "colorEnd": 11843256,
+        "count": 16,
         "direction": [
           0,
           0.3,
           1
         ],
-        "gravity": 0.3,
-        "life": 2.2,
+        "gravity": 0.1,
+        "life": 5,
         "lifeSpread": 0.4,
-        "max": 2048,
-        "opacity": 0.6,
+        "max": 3072,
+        "opacity": 0.5,
         "radius": 0,
-        "size": 0.9,
-        "sizeEnd": 2.6,
-        "speed": 1.6,
-        "speedSpread": 0.5,
+        "size": 1,
+        "sizeEnd": 4.6,
+        "speed": 1.8,
+        "speedSpread": 0.6,
         "spread": 0.6108652381980153
       },
       "blast": {
         "blend": "normal",
-        "color": 16764784,
-        "colorEnd": 4864554,
-        "count": 26,
+        "color": 15251560,
+        "colorEnd": 5917240,
+        "count": 30,
         "direction": [
           0,
           1,
           0
         ],
-        "gravity": -8,
-        "life": 0.9,
-        "lifeSpread": 0.4,
-        "max": 2048,
-        "opacity": 0.9,
+        "gravity": -9,
+        "life": 1.3,
+        "lifeSpread": 0.5,
+        "max": 3072,
+        "opacity": 0.85,
         "radius": 0,
         "size": 0.6,
-        "sizeEnd": 1.6,
-        "speed": 6,
-        "speedSpread": 0.5,
-        "spread": 0.9599310885968813
+        "sizeEnd": 2,
+        "speed": 7,
+        "speedSpread": 0.6,
+        "spread": 0.8377580409572781
+      },
+      "dust": {
+        "blend": "normal",
+        "color": 12101252,
+        "colorEnd": 13155488,
+        "count": 2,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0.15,
+        "life": 1.8,
+        "lifeSpread": 0.4,
+        "max": 3072,
+        "opacity": 0.32,
+        "radius": 0,
+        "size": 0.6,
+        "sizeEnd": 2.2,
+        "speed": 0.5,
+        "speedSpread": 0.6,
+        "spread": 1.2217304763960306
       },
       "flash": {
         "blend": "add",
@@ -7983,7 +8510,7 @@
         "max": 2048,
         "opacity": 1,
         "radius": 0,
-        "size": 0.35,
+        "size": 0.4,
         "sizeEnd": 0.05,
         "speed": 2,
         "speedSpread": 0.3,
@@ -7992,7 +8519,7 @@
       "puff": {
         "blend": "normal",
         "color": 10521188,
-        "colorEnd": 8022608,
+        "colorEnd": 9075296,
         "count": 5,
         "direction": [
           0,
@@ -8000,38 +8527,82 @@
           0
         ],
         "gravity": -3,
-        "life": 0.5,
+        "life": 0.7,
         "lifeSpread": 0.3,
         "max": 4096,
         "opacity": 0.7,
         "radius": 0,
         "size": 0.25,
-        "sizeEnd": 0.5,
+        "sizeEnd": 0.7,
         "speed": 1.6,
         "speedSpread": 0.3,
         "spread": 1.0471975511965976
       },
-      "smoke": {
+      "sand-dust": {
         "blend": "normal",
-        "color": 15263972,
-        "colorEnd": 12105908,
-        "count": 7,
+        "color": 14863512,
+        "colorEnd": 15391928,
+        "count": 3,
         "direction": [
           0,
-          0.4,
-          1
+          1,
+          0
         ],
-        "gravity": 0.4,
-        "life": 1.6,
+        "gravity": 0.15,
+        "life": 2.4,
         "lifeSpread": 0.4,
         "max": 4096,
-        "opacity": 0.55,
+        "opacity": 0.36,
+        "radius": 0,
+        "size": 0.7,
+        "sizeEnd": 2.9,
+        "speed": 0.6,
+        "speedSpread": 0.6,
+        "spread": 1.2217304763960306
+      },
+      "smoke": {
+        "blend": "normal",
+        "color": 15921902,
+        "colorEnd": 12895942,
+        "count": 6,
+        "direction": [
+          0,
+          0.3,
+          1
+        ],
+        "gravity": 0.12,
+        "life": 3.4,
+        "lifeSpread": 0.4,
+        "max": 6144,
+        "opacity": 0.5,
         "radius": 0,
         "size": 0.5,
-        "sizeEnd": 1.4,
-        "speed": 0.9,
-        "speedSpread": 0.5,
-        "spread": 0.6981317007977318
+        "sizeEnd": 2.2,
+        "speed": 1.1,
+        "speedSpread": 0.6,
+        "spread": 0.6108652381980153
+      },
+      "snow-dust": {
+        "blend": "normal",
+        "color": 16777215,
+        "colorEnd": 15660282,
+        "count": 3,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -1.6,
+        "life": 1.1,
+        "lifeSpread": 0.4,
+        "max": 3072,
+        "opacity": 0.5,
+        "radius": 0,
+        "size": 0.4,
+        "sizeEnd": 1.2,
+        "speed": 1.1,
+        "speedSpread": 0.6,
+        "spread": 1.0471975511965976
       }
     },
     "prefab": {
@@ -8054,7 +8625,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.32,
+                  1.52,
                   0
                 ]
               }
@@ -8084,6 +8655,29 @@
               }
             },
             "name": "bow"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.29,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -8109,15 +8703,15 @@
                 "color": 15129796,
                 "kind": "cylinder",
                 "size": [
-                  0.08,
-                  4.1,
-                  0.08
+                  0.09,
+                  4.6,
+                  0.09
                 ]
               },
               "Transform": {
                 "position": [
-                  -0.55,
-                  -3.4,
+                  -0.85,
+                  -3.5,
                   0
                 ]
               }
@@ -8139,8 +8733,8 @@
               },
               "Transform": {
                 "position": [
-                  -0.55,
-                  0.7,
+                  -0.85,
+                  1.05,
                   0
                 ]
               }
@@ -8154,15 +8748,15 @@
             "color": 8421504,
             "kind": "box",
             "size": [
-              1.1,
-              0.7,
+              1.7,
+              1.05,
               0.06
             ]
           },
           "Transform": {
             "position": [
-              0.55,
-              3.4,
+              0.85,
+              3.5,
               0
             ]
           }
@@ -8531,7 +9125,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.36,
+                  1.56,
                   0
                 ]
               }
@@ -8555,7 +9149,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.4,
+                  1.6,
                   0
                 ]
               }
@@ -8633,6 +9227,29 @@
               }
             },
             "name": "pavise"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.33,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -8762,7 +9379,7 @@
               "Transform": {
                 "position": [
                   0,
-                  2.05,
+                  2.25,
                   -0.15
                 ]
               }
@@ -8786,7 +9403,7 @@
               "Transform": {
                 "position": [
                   0,
-                  2.18,
+                  2.38,
                   -0.2
                 ]
               }
@@ -8822,6 +9439,29 @@
               }
             },
             "name": "sword"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  2.02,
+                  -0.15
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -9331,6 +9971,101 @@
               }
             },
             "name": "gate-e"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.6,
+                  4.5,
+                  -3.4
+                ]
+              }
+            },
+            "name": "house-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  1,
+                  2,
+                  5.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3,
+                  0,
+                  -4
+                ]
+              }
+            },
+            "name": "house-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  5.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -5.4,
+                  1.476,
+                  -4
+                ]
+              }
+            },
+            "name": "house-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  5.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.6,
+                  1.476,
+                  -4
+                ]
+              }
+            },
+            "name": "house-window-right"
           }
         ],
         "components": {
@@ -9361,10 +10096,9 @@
           {
             "children": [],
             "components": {
-              "Shape": {
-                "batch": true,
-                "color": 6261306,
-                "kind": "sphere",
+              "Facet": {
+                "color": 7641418,
+                "kind": "blob",
                 "size": [
                   2.2,
                   1.9,
@@ -9383,6 +10117,10 @@
           }
         ],
         "components": {
+          "Growth": {
+            "lean": 0.03,
+            "size": 0.15
+          },
           "Shape": {
             "batch": true,
             "color": 5980199,
@@ -9461,7 +10199,7 @@
               "Transform": {
                 "position": [
                   0,
-                  2.1,
+                  2.3,
                   -0.15
                 ]
               }
@@ -9515,6 +10253,53 @@
               }
             },
             "name": "standard"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  2.07,
+                  -0.15
+                ]
+              }
+            },
+            "name": "face"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 15920870,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  0.55,
+                  0.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.45,
+                  -1
+                ]
+              }
+            },
+            "name": "tail"
           }
         ],
         "components": {
@@ -9603,7 +10388,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.45,
+                  1.65,
                   0
                 ]
               }
@@ -9657,6 +10442,29 @@
               }
             },
             "name": "bayonet"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.42,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -9738,12 +10546,59 @@
               "Transform": {
                 "position": [
                   0,
-                  2,
+                  2.2,
                   -0.15
                 ]
               }
             },
             "name": "plume"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.97,
+                  -0.15
+                ]
+              }
+            },
+            "name": "face"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 15261904,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  0.55,
+                  0.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.45,
+                  -1
+                ]
+              }
+            },
+            "name": "tail"
           }
         ],
         "components": {
@@ -9778,7 +10633,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.35,
+                  1.55,
                   0
                 ]
               }
@@ -9838,6 +10693,29 @@
               }
             },
             "name": "spear"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.32,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -9943,7 +10821,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.88,
+                  2.08,
                   -0.1
                 ]
               }
@@ -10009,6 +10887,29 @@
               }
             },
             "name": "quiver"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.85,
+                  -0.1
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -10079,6 +10980,101 @@
               }
             },
             "name": "house-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  1.8,
+                  4.19,
+                  0.54
+                ]
+              }
+            },
+            "name": "house-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  1,
+                  2,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "name": "house-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -1.8,
+                  1.38,
+                  0
+                ]
+              }
+            },
+            "name": "house-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  1.8,
+                  1.38,
+                  0
+                ]
+              }
+            },
+            "name": "house-window-right"
           }
         ],
         "components": {
@@ -10104,7 +11100,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.32,
+                  1.52,
                   0
                 ]
               }
@@ -10188,6 +11184,29 @@
               }
             },
             "name": "axe"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.29,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -10269,7 +11288,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.85,
+                  2.05,
                   -0.1
                 ]
               }
@@ -10305,6 +11324,53 @@
               }
             },
             "name": "sabre"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.82,
+                  -0.1
+                ]
+              }
+            },
+            "name": "face"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 3942942,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  0.55,
+                  0.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.45,
+                  -1
+                ]
+              }
+            },
+            "name": "tail"
           }
         ],
         "components": {
@@ -10422,6 +11488,30 @@
               }
             },
             "name": "lance"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5914672,
+                "kind": "box",
+                "size": [
+                  0.12,
+                  0.55,
+                  0.12
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.45,
+                  -1
+                ]
+              }
+            },
+            "name": "tail"
           }
         ],
         "components": {
@@ -10456,7 +11546,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.4,
+                  1.6,
                   0
                 ]
               }
@@ -10480,7 +11570,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.7,
+                  1.9,
                   0
                 ]
               }
@@ -10510,6 +11600,29 @@
               }
             },
             "name": "shield"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.37,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -10568,7 +11681,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.4,
+                  1.6,
                   0
                 ]
               }
@@ -10592,7 +11705,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.7,
+                  1.9,
                   0.1
                 ]
               }
@@ -10622,6 +11735,29 @@
               }
             },
             "name": "rifle"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.37,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -11156,7 +12292,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.42,
+                  1.62,
                   0
                 ]
               }
@@ -11186,6 +12322,29 @@
               }
             },
             "name": "musket"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.39,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -11212,6 +12371,200 @@
           }
         }
       },
+      "palm": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 6126902,
+                "kind": "box",
+                "size": [
+                  0.42,
+                  0.06,
+                  2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.13,
+                  2.965,
+                  0.737
+                ],
+                "rotation": [
+                  0.324329269337734,
+                  0.08240737373806623,
+                  -0.02837513431669779,
+                  0.9419205919592986
+                ]
+              }
+            },
+            "name": "frond-1"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 7311166,
+                "kind": "box",
+                "size": [
+                  0.42,
+                  0.06,
+                  2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.816,
+                  3.164,
+                  0.297
+                ],
+                "rotation": [
+                  0.17031128656494837,
+                  0.561042415054222,
+                  -0.11925324669497091,
+                  0.8012516067574694
+                ]
+              }
+            },
+            "name": "frond-2"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 6126902,
+                "kind": "box",
+                "size": [
+                  0.42,
+                  0.06,
+                  2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.573,
+                  2.965,
+                  -0.481
+                ],
+                "rotation": [
+                  0.1375910475148111,
+                  0.8569308478534622,
+                  -0.2950649535956719,
+                  0.39959341686332533
+                ]
+              }
+            },
+            "name": "frond-3"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 7311166,
+                "kind": "box",
+                "size": [
+                  0.42,
+                  0.06,
+                  2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.151,
+                  3.164,
+                  -0.855
+                ],
+                "rotation": [
+                  -0.01812069783914329,
+                  0.9744254538021786,
+                  -0.2071205240639421,
+                  -0.08525118065879468
+                ]
+              }
+            },
+            "name": "frond-4"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 6126902,
+                "kind": "box",
+                "size": [
+                  0.42,
+                  0.06,
+                  2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.703,
+                  2.965,
+                  -0.256
+                ],
+                "rotation": [
+                  -0.1867382218229229,
+                  0.7745234741153959,
+                  -0.26668981927897417,
+                  -0.5423271750959733
+                ]
+              }
+            },
+            "name": "frond-5"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 7311166,
+                "kind": "box",
+                "size": [
+                  0.42,
+                  0.06,
+                  2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.665,
+                  3.164,
+                  0.558
+                ],
+                "rotation": [
+                  -0.18843198440409165,
+                  0.4133830387479567,
+                  -0.08786727736897121,
+                  -0.886502787416264
+                ]
+              }
+            },
+            "name": "frond-6"
+          }
+        ],
+        "components": {
+          "Growth": {
+            "lean": 0.04,
+            "size": 0.2
+          },
+          "Shape": {
+            "batch": true,
+            "color": 9071172,
+            "kind": "cylinder",
+            "size": [
+              0.3,
+              3.7,
+              0.3
+            ]
+          }
+        }
+      },
       "pikeman": {
         "children": [
           {
@@ -11231,7 +12584,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.38,
+                  1.58,
                   0
                 ]
               }
@@ -11267,6 +12620,29 @@
               }
             },
             "name": "pike"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.35,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -11287,28 +12663,129 @@
           {
             "children": [],
             "components": {
-              "Shape": {
-                "batch": true,
-                "color": 2050604,
-                "kind": "cone",
+              "Facet": {
+                "color": 2578741,
+                "kind": "fir",
                 "size": [
-                  1.8,
-                  5,
-                  1.8
+                  2.5,
+                  4.8,
+                  2.5
                 ]
               },
               "Transform": {
                 "position": [
                   0,
-                  0.9,
+                  0.7,
                   0
                 ]
               }
             },
-            "name": "crown"
+            "name": "boughs"
           }
         ],
         "components": {
+          "Growth": {
+            "lean": 0.025,
+            "size": 0.25
+          },
+          "Shape": {
+            "batch": true,
+            "color": 4863008,
+            "kind": "cylinder",
+            "size": [
+              0.3,
+              1.2,
+              0.3
+            ]
+          }
+        }
+      },
+      "pine-snow": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "color": 2838848,
+                "kind": "spike",
+                "size": [
+                  2.5,
+                  2.7,
+                  2.5
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0.7,
+                  0
+                ]
+              }
+            },
+            "name": "skirt"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "color": 9414822,
+                "kind": "spike",
+                "size": [
+                  1.9,
+                  2.4,
+                  1.9
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  2.1,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.21643961393810288,
+                  0,
+                  0.9762960071199334
+                ]
+              }
+            },
+            "name": "middle"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "color": 15660022,
+                "kind": "spike",
+                "size": [
+                  1.2,
+                  2,
+                  1.2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  3.5,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.42261826174069944,
+                  0,
+                  0.9063077870366499
+                ]
+              }
+            },
+            "name": "tip"
+          }
+        ],
+        "components": {
+          "Growth": {
+            "lean": 0.025,
+            "size": 0.25
+          },
           "Shape": {
             "batch": true,
             "color": 4863008,
@@ -11340,7 +12817,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.4,
+                  1.6,
                   -0.03
                 ]
               }
@@ -11364,7 +12841,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.42,
+                  1.62,
                   0.17
                 ]
               }
@@ -11448,6 +12925,29 @@
               }
             },
             "name": "bayonet"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.37,
+                  -0.03
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -11617,12 +13117,35 @@
               "Transform": {
                 "position": [
                   0.9,
-                  1.38,
+                  1.58,
                   -0.9
                 ]
               }
             },
             "name": "kepi"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0.9,
+                  1.35,
+                  -0.9
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -11705,15 +13228,17 @@
       "rock": {
         "children": [],
         "components": {
-          "Shape": {
-            "batch": true,
-            "color": 9079428,
-            "kind": "sphere",
+          "Facet": {
+            "color": 9407878,
+            "kind": "blob",
             "size": [
-              1.6,
-              0.9,
-              1.3
+              1.8,
+              1.2,
+              1.5
             ]
+          },
+          "Growth": {
+            "size": 0.4
           }
         }
       },
@@ -11736,7 +13261,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.38,
+                  1.58,
                   0
                 ]
               }
@@ -11760,7 +13285,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.4,
+                  1.6,
                   0
                 ]
               }
@@ -11814,6 +13339,29 @@
               }
             },
             "name": "scope"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.35,
+                  0
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -12603,6 +14151,766 @@
               }
             },
             "name": "house7-roof"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -10.2,
+                  3.99,
+                  -8.46
+                ]
+              }
+            },
+            "name": "house0-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  1,
+                  2,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -12,
+                  0,
+                  -9
+                ]
+              }
+            },
+            "name": "house0-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -13.8,
+                  1.284,
+                  -9
+                ]
+              }
+            },
+            "name": "house0-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -10.2,
+                  1.284,
+                  -9
+                ]
+              }
+            },
+            "name": "house0-window-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.9,
+                  4.79,
+                  -10.46
+                ]
+              }
+            },
+            "name": "house1-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  1,
+                  2,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3,
+                  0,
+                  -11
+                ]
+              }
+            },
+            "name": "house1-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -5.1,
+                  1.668,
+                  -11
+                ]
+              }
+            },
+            "name": "house1-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -0.9,
+                  1.668,
+                  -11
+                ]
+              }
+            },
+            "name": "house1-window-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  8.4,
+                  3.99,
+                  -9.46
+                ]
+              }
+            },
+            "name": "house2-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  1,
+                  2,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  6,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "name": "house2-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  3.6,
+                  1.284,
+                  -10
+                ]
+              }
+            },
+            "name": "house2-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  8.4,
+                  1.284,
+                  -10
+                ]
+              }
+            },
+            "name": "house2-window-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13.54,
+                  4.79,
+                  -1.2
+                ]
+              }
+            },
+            "name": "house3-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  2,
+                  1
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13,
+                  0,
+                  -3
+                ]
+              }
+            },
+            "name": "house3-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  0.8,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13,
+                  1.668,
+                  -4.8
+                ]
+              }
+            },
+            "name": "house3-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  0.8,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13,
+                  1.668,
+                  -1.2
+                ]
+              }
+            },
+            "name": "house3-window-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -13.46,
+                  3.99,
+                  4.1
+                ]
+              }
+            },
+            "name": "house4-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  2,
+                  1
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -14,
+                  0,
+                  2
+                ]
+              }
+            },
+            "name": "house4-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  0.8,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -14,
+                  1.284,
+                  -0.1
+                ]
+              }
+            },
+            "name": "house4-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  0.8,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -14,
+                  1.284,
+                  4.1
+                ]
+              }
+            },
+            "name": "house4-window-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13.54,
+                  4.79,
+                  9.4
+                ]
+              }
+            },
+            "name": "house5-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  2,
+                  1
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13,
+                  0,
+                  7
+                ]
+              }
+            },
+            "name": "house5-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  0.8,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13,
+                  1.668,
+                  4.6
+                ]
+              }
+            },
+            "name": "house5-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  4.62,
+                  0.8,
+                  0.8
+                ]
+              },
+              "Transform": {
+                "position": [
+                  13,
+                  1.668,
+                  9.4
+                ]
+              }
+            },
+            "name": "house5-window-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -4.2,
+                  3.99,
+                  11.54
+                ]
+              }
+            },
+            "name": "house6-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  1,
+                  2,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -6,
+                  0,
+                  11
+                ]
+              }
+            },
+            "name": "house6-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -7.8,
+                  1.284,
+                  11
+                ]
+              }
+            },
+            "name": "house6-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -4.2,
+                  1.284,
+                  11
+                ]
+              }
+            },
+            "name": "house6-window-right"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "color": 9075308,
+                "kind": "box",
+                "size": [
+                  0.7,
+                  1.9,
+                  0.7
+                ]
+              },
+              "Transform": {
+                "position": [
+                  6.1,
+                  4.79,
+                  12.54
+                ]
+              }
+            },
+            "name": "house7-chimney"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 5913896,
+                "kind": "box",
+                "size": [
+                  1,
+                  2,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  4,
+                  0,
+                  12
+                ]
+              }
+            },
+            "name": "house7-door"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  1.9,
+                  1.668,
+                  12
+                ]
+              }
+            },
+            "name": "house7-window-left"
+          },
+          {
+            "children": [],
+            "components": {
+              "Shape": {
+                "batch": true,
+                "castShadow": false,
+                "color": 4872294,
+                "kind": "box",
+                "size": [
+                  0.8,
+                  0.8,
+                  4.62
+                ]
+              },
+              "Transform": {
+                "position": [
+                  6.1,
+                  1.668,
+                  12
+                ]
+              }
+            },
+            "name": "house7-window-right"
           }
         ],
         "components": {
@@ -12615,25 +14923,79 @@
           }
         }
       },
+      "tread-engine": {
+        "children": [],
+        "components": {
+          "Sounds": {
+            "loop": [
+              "tracks"
+            ]
+          },
+          "Tread": {}
+        }
+      },
+      "tread-foot": {
+        "children": [],
+        "components": {
+          "Sounds": {
+            "loop": [
+              "feet"
+            ]
+          },
+          "Tread": {}
+        }
+      },
+      "tread-heavy": {
+        "children": [],
+        "components": {
+          "Sounds": {
+            "loop": [
+              "heavy-feet"
+            ]
+          },
+          "Tread": {}
+        }
+      },
+      "tread-horse": {
+        "children": [],
+        "components": {
+          "Sounds": {
+            "loop": [
+              "hooves"
+            ]
+          },
+          "Tread": {}
+        }
+      },
+      "tread-wheels": {
+        "children": [],
+        "components": {
+          "Sounds": {
+            "loop": [
+              "wheels"
+            ]
+          },
+          "Tread": {}
+        }
+      },
       "tree": {
         "children": [
           {
             "children": [],
             "components": {
-              "Shape": {
-                "batch": true,
-                "color": 3103274,
-                "kind": "cone",
+              "Facet": {
+                "color": 4620856,
+                "kind": "crown",
                 "size": [
-                  2.4,
-                  4.2,
-                  2.4
+                  3.1,
+                  3.6,
+                  3.1
                 ]
               },
               "Transform": {
                 "position": [
                   0,
-                  1.1,
+                  1,
                   0
                 ]
               }
@@ -12642,14 +15004,102 @@
           }
         ],
         "components": {
+          "Growth": {
+            "lean": 0.03,
+            "size": 0.22
+          },
           "Shape": {
             "batch": true,
             "color": 5980199,
             "kind": "cylinder",
             "size": [
-              0.35,
-              1.4,
-              0.35
+              0.36,
+              1.7,
+              0.36
+            ]
+          }
+        }
+      },
+      "tree-gold": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "color": 12950072,
+                "kind": "crown",
+                "size": [
+                  3.1,
+                  3.6,
+                  3.1
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            },
+            "name": "crown"
+          }
+        ],
+        "components": {
+          "Growth": {
+            "lean": 0.03,
+            "size": 0.22
+          },
+          "Shape": {
+            "batch": true,
+            "color": 5980199,
+            "kind": "cylinder",
+            "size": [
+              0.36,
+              1.7,
+              0.36
+            ]
+          }
+        }
+      },
+      "tree-russet": {
+        "children": [
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "color": 11428393,
+                "kind": "crown",
+                "size": [
+                  3.1,
+                  3.6,
+                  3.1
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            },
+            "name": "crown"
+          }
+        ],
+        "components": {
+          "Growth": {
+            "lean": 0.03,
+            "size": 0.22
+          },
+          "Shape": {
+            "batch": true,
+            "color": 5980199,
+            "kind": "cylinder",
+            "size": [
+              0.36,
+              1.7,
+              0.36
             ]
           }
         }
@@ -12744,7 +15194,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.88,
+                  2.08,
                   -0.12
                 ]
               }
@@ -12768,7 +15218,7 @@
               "Transform": {
                 "position": [
                   0,
-                  1.9,
+                  2.1,
                   -0.12
                 ]
               }
@@ -12804,6 +15254,29 @@
               }
             },
             "name": "carbine"
+          },
+          {
+            "children": [],
+            "components": {
+              "Facet": {
+                "castShadow": false,
+                "color": 14069382,
+                "kind": "blob",
+                "size": [
+                  0.3,
+                  0.34,
+                  0.3
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.85,
+                  -0.12
+                ]
+              }
+            },
+            "name": "face"
           }
         ],
         "components": {
@@ -12835,7 +15308,7 @@
         "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 1,
-        "shadowDistance": 150,
+        "shadowDistance": 360,
         "shadowMapSize": 4096
       },
       "low": {
@@ -12853,8 +15326,8 @@
         "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 1,
-        "shadowDistance": 110,
-        "shadowMapSize": 2048
+        "shadowDistance": 260,
+        "shadowMapSize": 4096
       }
     },
     "render-settings": {
@@ -13237,6 +15710,80 @@
       }
     },
     "sound": {
+      "advance-call": {
+        "flow": [],
+        "level": -11,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.005,
+            "decay": 0.4,
+            "gain": 0.7,
+            "gap": 0.25,
+            "pitch": 64,
+            "repeat": 8,
+            "slide": -22,
+            "vary": 0.1
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 190,
+            "decay": 0.22,
+            "gain": 0.55,
+            "gap": 0.25,
+            "pitch": 13,
+            "repeat": 8,
+            "vary": 0.1,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.12,
+            "cutoff": 600,
+            "decay": 0.3,
+            "delay": 0.5,
+            "hold": 0.3,
+            "pitch": 98,
+            "vibrato": 0.005,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.12,
+            "cutoff": 640,
+            "decay": 0.3,
+            "delay": 1,
+            "hold": 0.3,
+            "pitch": 130.8,
+            "vibrato": 0.005,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.16,
+            "cutoff": 720,
+            "decay": 1.3,
+            "delay": 1.5,
+            "hold": 1.3,
+            "pitch": 146.8,
+            "vibrato": 0.007,
+            "vibrato-rate": 4.5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.2,
+            "cutoff": 480,
+            "decay": 1.3,
+            "delay": 1.5,
+            "gain": 0.6,
+            "hold": 1.3,
+            "pitch": 98.5,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
       "body-blow": {
         "flow": [],
         "level": -18,
@@ -13346,6 +15893,113 @@
           }
         ],
         "variants": 5
+      },
+      "commander-falls": {
+        "flow": [],
+        "level": -12,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.006,
+            "decay": 1.3,
+            "gain": 1,
+            "gap": 1.1,
+            "pitch": 52,
+            "repeat": 2,
+            "slide": -20,
+            "vary": 0.05
+          },
+          {
+            "attack": 0.004,
+            "cutoff": 150,
+            "decay": 0.8,
+            "gain": 0.7,
+            "gap": 1.1,
+            "pitch": 10,
+            "repeat": 2,
+            "vary": 0.05,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.35,
+            "cutoff": 520,
+            "decay": 1.2,
+            "delay": 0.5,
+            "gain": 0.7,
+            "hold": 0.7,
+            "pitch": 146.8,
+            "slide": -16,
+            "vibrato": 0.008,
+            "vibrato-rate": 4,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.4,
+            "cutoff": 420,
+            "decay": 1.8,
+            "delay": 1.4,
+            "gain": 0.7,
+            "hold": 0.8,
+            "pitch": 98,
+            "slide": -11,
+            "vibrato": 0.006,
+            "vibrato-rate": 4,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "elephant-blast": {
+        "flow": [
+          {
+            "attack": 0.06,
+            "decay": 0.6,
+            "gain": 0.4,
+            "high": 900,
+            "length": 1.3,
+            "low": 240,
+            "sway": 0.5,
+            "sway-rate": 9
+          }
+        ],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.07,
+            "cutoff": 920,
+            "decay": 0.6,
+            "hold": 0.5,
+            "pitch": 215,
+            "slide": 95,
+            "vary": 0.4,
+            "vibrato": 0.05,
+            "vibrato-rate": 17,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.09,
+            "cutoff": 560,
+            "decay": 0.6,
+            "gain": 0.7,
+            "hold": 0.5,
+            "pitch": 108,
+            "slide": 46,
+            "vary": 0.4,
+            "vibrato": 0.05,
+            "vibrato-rate": 17,
+            "wave": "saw"
+          }
+        ],
+        "variants": 3
       },
       "falling-horn": {
         "flow": [
@@ -13606,6 +16260,334 @@
         "tone": [],
         "variants": 1
       },
+      "gun-wheels": {
+        "flow": [
+          {
+            "gain": 0.8,
+            "high": 210,
+            "length": 6,
+            "low": 50,
+            "sway": 0.4,
+            "sway-rate": 0.5
+          }
+        ],
+        "level": -23,
+        "loop": 6,
+        "scatter": [
+          {
+            "count": 26,
+            "fall": 0,
+            "force": 0.2,
+            "gain": 0.12,
+            "material": "wood",
+            "over": 6,
+            "size": 4,
+            "spread": 0.4
+          },
+          {
+            "count": 120,
+            "fall": 0,
+            "force": 0.25,
+            "gain": 0.3,
+            "material": "dirt",
+            "over": 6,
+            "size": 2.4,
+            "spread": 0.5
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "heavy-feet": {
+        "flow": [],
+        "level": -19,
+        "loop": 6,
+        "scatter": [
+          {
+            "count": 60,
+            "fall": 0,
+            "force": 0.5,
+            "gain": 0.5,
+            "material": "dirt",
+            "over": 6,
+            "size": 1.8,
+            "spread": 0.5
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.012,
+            "decay": 0.4,
+            "gain": 1,
+            "gap": 1,
+            "pitch": 46,
+            "repeat": 6,
+            "slide": -18,
+            "vary": 0.3
+          },
+          {
+            "attack": 0.01,
+            "cutoff": 150,
+            "decay": 0.35,
+            "gain": 0.8,
+            "gap": 1,
+            "pitch": 8,
+            "repeat": 6,
+            "vary": 0.3,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.012,
+            "decay": 0.4,
+            "delay": 0.42,
+            "gain": 0.7,
+            "gap": 1,
+            "pitch": 42,
+            "repeat": 6,
+            "slide": -15,
+            "vary": 0.3
+          }
+        ],
+        "variants": 1
+      },
+      "horse-charge": {
+        "flow": [
+          {
+            "attack": 0.1,
+            "decay": 0.9,
+            "gain": 0.55,
+            "high": 860,
+            "length": 1.3,
+            "low": 280,
+            "sway": 0.6,
+            "sway-rate": 5,
+            "vary": 0.5
+          }
+        ],
+        "level": -16,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 60,
+            "fall": 0.3,
+            "force": 0.25,
+            "gain": 0.35,
+            "material": "dirt",
+            "over": 1.5,
+            "size": 2.6,
+            "spread": 0.4
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.005,
+            "decay": 0.13,
+            "gain": 0.8,
+            "gap": 0.16,
+            "pitch": 74,
+            "repeat": 9,
+            "slide": -28,
+            "vary": 0.5
+          },
+          {
+            "attack": 0.1,
+            "cutoff": 720,
+            "decay": 0.7,
+            "gain": 0.3,
+            "hold": 0.35,
+            "pitch": 165,
+            "slide": 34,
+            "vary": 0.6,
+            "vibrato": 0.035,
+            "vibrato-rate": 6,
+            "wave": "saw"
+          }
+        ],
+        "variants": 4
+      },
+      "many-feet": {
+        "flow": [
+          {
+            "gain": 0.35,
+            "high": 420,
+            "length": 6,
+            "low": 90,
+            "sway": 0.5,
+            "sway-rate": 1.6667
+          }
+        ],
+        "level": -22,
+        "loop": 6,
+        "scatter": [
+          {
+            "count": 150,
+            "fall": 0,
+            "force": 0.25,
+            "gain": 0.4,
+            "material": "dirt",
+            "over": 6,
+            "size": 2,
+            "spread": 0.5
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.012,
+            "cutoff": 230,
+            "decay": 0.2,
+            "gain": 0.9,
+            "gap": 0.6,
+            "pitch": 11,
+            "repeat": 10,
+            "vary": 0.35,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.01,
+            "decay": 0.13,
+            "gain": 0.35,
+            "gap": 0.6,
+            "pitch": 70,
+            "repeat": 10,
+            "slide": -24,
+            "vary": 0.35
+          }
+        ],
+        "variants": 1
+      },
+      "many-hooves": {
+        "flow": [],
+        "level": -20,
+        "loop": 6,
+        "scatter": [
+          {
+            "count": 190,
+            "fall": 0,
+            "force": 0.25,
+            "gain": 0.35,
+            "material": "dirt",
+            "over": 6,
+            "size": 2.4,
+            "spread": 0.5
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.005,
+            "decay": 0.12,
+            "gain": 0.6,
+            "gap": 0.5,
+            "pitch": 78,
+            "repeat": 12,
+            "slide": -30,
+            "vary": 0.4
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.12,
+            "delay": 0.13,
+            "gain": 0.5,
+            "gap": 0.5,
+            "pitch": 70,
+            "repeat": 12,
+            "slide": -28,
+            "vary": 0.4
+          },
+          {
+            "attack": 0.004,
+            "cutoff": 260,
+            "decay": 0.16,
+            "delay": 0.25,
+            "gain": 0.9,
+            "gap": 0.5,
+            "pitch": 13,
+            "repeat": 12,
+            "vary": 0.4,
+            "wave": "noise"
+          }
+        ],
+        "variants": 1
+      },
+      "men-shout": {
+        "flow": [
+          {
+            "attack": 0.14,
+            "decay": 1.1,
+            "gain": 0.9,
+            "high": 820,
+            "length": 1.7,
+            "low": 260,
+            "sway": 0.6,
+            "sway-rate": 4,
+            "vary": 0.5
+          }
+        ],
+        "level": -17,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.12,
+            "cutoff": 640,
+            "decay": 0.9,
+            "gain": 0.4,
+            "hold": 0.45,
+            "pitch": 128,
+            "slide": 26,
+            "vary": 0.6,
+            "vibrato": 0.03,
+            "vibrato-rate": 6,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.16,
+            "cutoff": 700,
+            "decay": 0.9,
+            "delay": 0.05,
+            "gain": 0.35,
+            "hold": 0.4,
+            "pitch": 151,
+            "slide": 22,
+            "vary": 0.6,
+            "vibrato": 0.04,
+            "vibrato-rate": 5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.14,
+            "cutoff": 760,
+            "decay": 0.8,
+            "delay": 0.1,
+            "gain": 0.3,
+            "hold": 0.35,
+            "pitch": 173,
+            "slide": 30,
+            "vary": 0.6,
+            "vibrato": 0.035,
+            "vibrato-rate": 7,
+            "wave": "saw"
+          }
+        ],
+        "variants": 5
+      },
       "musket-shot": {
         "flow": [
           {
@@ -13644,6 +16626,106 @@
           }
         ],
         "variants": 8
+      },
+      "piece-down": {
+        "flow": [],
+        "level": -20,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 2,
+            "force": 0.6,
+            "material": "wood",
+            "size": 2.6,
+            "vary": 0.9
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.003,
+            "decay": 0.1,
+            "gain": 0.5,
+            "pitch": 92,
+            "slide": -30,
+            "vary": 0.8
+          }
+        ],
+        "variants": 3
+      },
+      "piece-refused": {
+        "flow": [],
+        "level": -20,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 2.5,
+            "force": 0.4,
+            "material": "wood",
+            "size": 3
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.004,
+            "decay": 0.13,
+            "gain": 0.8,
+            "gap": 0.15,
+            "pitch": 104,
+            "repeat": 2,
+            "slide": -24,
+            "vary": 0.05
+          }
+        ],
+        "variants": 1
+      },
+      "rally-call": {
+        "flow": [],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.08,
+            "cutoff": 760,
+            "decay": 0.25,
+            "hold": 0.22,
+            "pitch": 146.8,
+            "vibrato": 0.005,
+            "vibrato-rate": 5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.1,
+            "cutoff": 820,
+            "decay": 0.9,
+            "delay": 0.42,
+            "hold": 0.7,
+            "pitch": 196,
+            "vibrato": 0.007,
+            "vibrato-rate": 5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.14,
+            "cutoff": 560,
+            "decay": 0.9,
+            "delay": 0.44,
+            "gain": 0.5,
+            "hold": 0.7,
+            "pitch": 147.4,
+            "wave": "saw"
+          }
+        ],
+        "variants": 2
       },
       "rifle-shot": {
         "flow": [
@@ -13746,6 +16828,67 @@
         "style": "",
         "tone": [],
         "variants": 8
+      },
+      "table-tap": {
+        "flow": [],
+        "level": -24,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 2,
+            "force": 0.35,
+            "material": "wood",
+            "size": 1.4
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 3
+      },
+      "tank-tracks": {
+        "flow": [
+          {
+            "gain": 1,
+            "high": 190,
+            "length": 6,
+            "low": 40,
+            "sway": 0.35,
+            "sway-rate": 1.5
+          }
+        ],
+        "level": -19,
+        "loop": 6,
+        "scatter": [
+          {
+            "count": 90,
+            "fall": 0,
+            "force": 0.2,
+            "gain": 0.12,
+            "material": "metal",
+            "over": 6,
+            "size": 2.6,
+            "spread": 0.4
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.02,
+            "cutoff": 210,
+            "decay": 0.12,
+            "gain": 0.6,
+            "gap": 0.125,
+            "pitch": 41,
+            "repeat": 48,
+            "vary": 0.2,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
       },
       "victory-call": {
         "flow": [],
@@ -13955,6 +17098,7 @@
     },
     "soundscape": {
       "default": {
+        "advance": "advance",
         "after": "after",
         "air": "field-air",
         "begin": "horn",
@@ -13965,10 +17109,23 @@
           "cannon",
           "blast",
           "clash",
-          "thud"
+          "thud",
+          "war-cry",
+          "horse-cry",
+          "trumpet",
+          "feet",
+          "hooves",
+          "heavy-feet",
+          "wheels",
+          "tracks"
         ],
         "fightAt": 0.25,
         "fightUntil": 0.12,
+        "leaderFell": "leader-fell",
+        "place": "place",
+        "press": "press",
+        "rally": "rally",
+        "refuse": "refuse",
         "rout": "break",
         "victory": "fanfare"
       }
@@ -15079,10 +18236,12 @@
         "charge": 1,
         "columns": 8,
         "cost": 110,
+        "crySound": "war-cry",
         "discipline": 0.4,
         "dodge": 0,
         "era": "era-medieval",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "",
         "fireSound": "bow",
         "hp": 8,
@@ -15111,6 +18270,7 @@
         "splash": 0,
         "strikeSound": "thud",
         "swing": 1.2,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "cannon": {
@@ -15122,10 +18282,12 @@
         "charge": 1,
         "columns": 3,
         "cost": 180,
+        "crySound": "",
         "discipline": 0.5,
         "dodge": 0.3,
         "era": "era-napoleonic",
         "fearsome": 0,
+        "figure": "gun",
         "fireEffect": "cannon-smoke",
         "fireSound": "cannon",
         "hp": 30,
@@ -15154,6 +18316,7 @@
         "splash": 2.8,
         "strikeSound": "thud",
         "swing": 1.5,
+        "tread": "tread-wheels",
         "vehicle": true
       },
       "crossbowmen": {
@@ -15165,10 +18328,12 @@
         "charge": 1,
         "columns": 8,
         "cost": 130,
+        "crySound": "war-cry",
         "discipline": 0.5,
         "dodge": 0,
         "era": "era-medieval",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "",
         "fireSound": "bow",
         "hp": 9,
@@ -15197,6 +18362,7 @@
         "splash": 0,
         "strikeSound": "thud",
         "swing": 1.2,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "cuirassiers": {
@@ -15208,10 +18374,12 @@
         "charge": 2.4,
         "columns": 5,
         "cost": 230,
+        "crySound": "horse-cry",
         "discipline": 0.65,
         "dodge": 0,
         "era": "era-napoleonic",
         "fearsome": 0,
+        "figure": "horse",
         "fireEffect": "",
         "fireSound": "",
         "hp": 22,
@@ -15240,6 +18408,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-horse",
         "vehicle": false
       },
       "elephants": {
@@ -15251,10 +18420,12 @@
         "charge": 2,
         "columns": 4,
         "cost": 260,
+        "crySound": "trumpet",
         "discipline": 0.5,
         "dodge": 0,
         "era": "era-ancient",
         "fearsome": 3,
+        "figure": "elephant",
         "fireEffect": "",
         "fireSound": "",
         "hp": 100,
@@ -15283,6 +18454,7 @@
         "splash": 1.8,
         "strikeSound": "thud",
         "swing": 1.4,
+        "tread": "tread-heavy",
         "vehicle": false
       },
       "grenadiers": {
@@ -15294,10 +18466,12 @@
         "charge": 1,
         "columns": 10,
         "cost": 180,
+        "crySound": "war-cry",
         "discipline": 0.85,
         "dodge": 0,
         "era": "era-napoleonic",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "smoke",
         "fireSound": "musket",
         "hp": 12,
@@ -15326,6 +18500,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "hoplites": {
@@ -15337,10 +18512,12 @@
         "charge": 1,
         "columns": 10,
         "cost": 120,
+        "crySound": "war-cry",
         "discipline": 0.7,
         "dodge": 0,
         "era": "era-ancient",
         "fearsome": 0,
+        "figure": "foot",
         "fireEffect": "",
         "fireSound": "",
         "hp": 12,
@@ -15369,6 +18546,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "horse-archers": {
@@ -15380,10 +18558,12 @@
         "charge": 1.3,
         "columns": 5,
         "cost": 170,
+        "crySound": "horse-cry",
         "discipline": 0.5,
         "dodge": 0.2,
         "era": "era-medieval",
         "fearsome": 0,
+        "figure": "horse-shooter",
         "fireEffect": "",
         "fireSound": "bow",
         "hp": 13,
@@ -15412,6 +18592,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-horse",
         "vehicle": false
       },
       "huscarls": {
@@ -15423,10 +18604,12 @@
         "charge": 1,
         "columns": 9,
         "cost": 160,
+        "crySound": "war-cry",
         "discipline": 0.85,
         "dodge": 0,
         "era": "era-medieval",
         "fearsome": 0,
+        "figure": "foot",
         "fireEffect": "",
         "fireSound": "",
         "hp": 13,
@@ -15455,6 +18638,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.2,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "hussars": {
@@ -15466,10 +18650,12 @@
         "charge": 1.9,
         "columns": 6,
         "cost": 140,
+        "crySound": "horse-cry",
         "discipline": 0.45,
         "dodge": 0,
         "era": "era-napoleonic",
         "fearsome": 0,
+        "figure": "horse",
         "fireEffect": "",
         "fireSound": "",
         "hp": 14,
@@ -15498,6 +18684,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1,
+        "tread": "tread-horse",
         "vehicle": false
       },
       "knights": {
@@ -15509,10 +18696,12 @@
         "charge": 2.6,
         "columns": 5,
         "cost": 200,
+        "crySound": "horse-cry",
         "discipline": 0.6,
         "dodge": 0,
         "era": "era-medieval",
         "fearsome": 0,
+        "figure": "horse",
         "fireEffect": "",
         "fireSound": "",
         "hp": 22,
@@ -15541,6 +18730,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.2,
+        "tread": "tread-horse",
         "vehicle": false
       },
       "legionaries": {
@@ -15552,10 +18742,12 @@
         "charge": 1,
         "columns": 10,
         "cost": 150,
+        "crySound": "war-cry",
         "discipline": 0.85,
         "dodge": 0,
         "era": "era-ancient",
         "fearsome": 0,
+        "figure": "foot",
         "fireEffect": "",
         "fireSound": "",
         "hp": 13,
@@ -15584,6 +18776,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 0.9,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "light-infantry": {
@@ -15595,10 +18788,12 @@
         "charge": 1,
         "columns": 7,
         "cost": 140,
+        "crySound": "war-cry",
         "discipline": 0.55,
         "dodge": 0.35,
         "era": "era-napoleonic",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "smoke",
         "fireSound": "musket",
         "hp": 9,
@@ -15627,6 +18822,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "machine-guns": {
@@ -15638,10 +18834,12 @@
         "charge": 1,
         "columns": 4,
         "cost": 220,
+        "crySound": "",
         "discipline": 0.7,
         "dodge": 0.3,
         "era": "era-modern",
         "fearsome": 0,
+        "figure": "gun",
         "fireEffect": "flash",
         "fireSound": "rifle",
         "hp": 40,
@@ -15670,6 +18868,7 @@
         "splash": 0,
         "strikeSound": "thud",
         "swing": 1.2,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "men-at-arms": {
@@ -15681,10 +18880,12 @@
         "charge": 1,
         "columns": 8,
         "cost": 190,
+        "crySound": "war-cry",
         "discipline": 0.75,
         "dodge": 0,
         "era": "era-medieval",
         "fearsome": 0,
+        "figure": "foot",
         "fireEffect": "",
         "fireSound": "",
         "hp": 15,
@@ -15713,6 +18914,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "mortars": {
@@ -15724,10 +18926,12 @@
         "charge": 1,
         "columns": 3,
         "cost": 200,
+        "crySound": "",
         "discipline": 0.55,
         "dodge": 0.3,
         "era": "era-modern",
         "fearsome": 0,
+        "figure": "gun",
         "fireEffect": "cannon-smoke",
         "fireSound": "cannon",
         "hp": 30,
@@ -15756,6 +18960,7 @@
         "splash": 4,
         "strikeSound": "thud",
         "swing": 1.5,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "musketeers": {
@@ -15767,10 +18972,12 @@
         "charge": 1,
         "columns": 10,
         "cost": 150,
+        "crySound": "war-cry",
         "discipline": 0.65,
         "dodge": 0,
         "era": "era-napoleonic",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "smoke",
         "fireSound": "musket",
         "hp": 9,
@@ -15799,6 +19006,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "pikemen": {
@@ -15810,10 +19018,12 @@
         "charge": 1,
         "columns": 8,
         "cost": 120,
+        "crySound": "war-cry",
         "discipline": 0.6,
         "dodge": 0,
         "era": "era-renaissance",
         "fearsome": 0,
+        "figure": "foot",
         "fireEffect": "",
         "fireSound": "",
         "hp": 9,
@@ -15842,6 +19052,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.2,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "retinue": {
@@ -15853,10 +19064,12 @@
         "charge": 1.6,
         "columns": 5,
         "cost": 0,
+        "crySound": "horse-cry",
         "discipline": 0.9,
         "dodge": 0,
         "era": "era-any",
         "fearsome": 0,
+        "figure": "horse",
         "fireEffect": "",
         "fireSound": "",
         "hp": 24,
@@ -15885,6 +19098,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-horse",
         "vehicle": false
       },
       "rifle-infantry": {
@@ -15896,10 +19110,12 @@
         "charge": 1,
         "columns": 10,
         "cost": 170,
+        "crySound": "war-cry",
         "discipline": 0.65,
         "dodge": 0,
         "era": "era-rifle",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "smoke",
         "fireSound": "musket",
         "hp": 9,
@@ -15928,6 +19144,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1.1,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "rifled-guns": {
@@ -15939,10 +19156,12 @@
         "charge": 1,
         "columns": 3,
         "cost": 220,
+        "crySound": "",
         "discipline": 0.55,
         "dodge": 0.3,
         "era": "era-rifle",
         "fearsome": 0,
+        "figure": "gun",
         "fireEffect": "cannon-smoke",
         "fireSound": "cannon",
         "hp": 40,
@@ -15971,6 +19190,7 @@
         "splash": 3,
         "strikeSound": "thud",
         "swing": 1.5,
+        "tread": "tread-wheels",
         "vehicle": true
       },
       "riflemen": {
@@ -15982,10 +19202,12 @@
         "charge": 1,
         "columns": 6,
         "cost": 210,
+        "crySound": "war-cry",
         "discipline": 0.6,
         "dodge": 0.35,
         "era": "era-modern",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "flash",
         "fireSound": "rifle",
         "hp": 10,
@@ -16014,6 +19236,7 @@
         "splash": 0,
         "strikeSound": "thud",
         "swing": 1,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "sharpshooters": {
@@ -16025,10 +19248,12 @@
         "charge": 1,
         "columns": 5,
         "cost": 160,
+        "crySound": "war-cry",
         "discipline": 0.55,
         "dodge": 0.4,
         "era": "era-rifle",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "flash",
         "fireSound": "rifle",
         "hp": 9,
@@ -16057,6 +19282,7 @@
         "splash": 0,
         "strikeSound": "thud",
         "swing": 1.1,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "slingers": {
@@ -16068,10 +19294,12 @@
         "charge": 1,
         "columns": 8,
         "cost": 80,
+        "crySound": "war-cry",
         "discipline": 0.3,
         "dodge": 0.35,
         "era": "era-ancient",
         "fearsome": 0,
+        "figure": "shooter",
         "fireEffect": "",
         "fireSound": "bow",
         "hp": 7,
@@ -16100,6 +19328,7 @@
         "splash": 0,
         "strikeSound": "thud",
         "swing": 1.2,
+        "tread": "tread-foot",
         "vehicle": false
       },
       "tanks": {
@@ -16111,10 +19340,12 @@
         "charge": 1,
         "columns": 2,
         "cost": 450,
+        "crySound": "",
         "discipline": 0.9,
         "dodge": 0,
         "era": "era-modern",
         "fearsome": 4,
+        "figure": "tank",
         "fireEffect": "cannon-smoke",
         "fireSound": "cannon",
         "hp": 140,
@@ -16143,6 +19374,7 @@
         "splash": 3.2,
         "strikeSound": "thud",
         "swing": 1.5,
+        "tread": "tread-engine",
         "vehicle": true
       },
       "troopers": {
@@ -16154,10 +19386,12 @@
         "charge": 1.6,
         "columns": 6,
         "cost": 180,
+        "crySound": "horse-cry",
         "discipline": 0.55,
         "dodge": 0,
         "era": "era-rifle",
         "fearsome": 0,
+        "figure": "horse-shooter",
         "fireEffect": "flash",
         "fireSound": "rifle",
         "hp": 14,
@@ -16186,6 +19420,7 @@
         "splash": 0,
         "strikeSound": "clash",
         "swing": 1,
+        "tread": "tread-horse",
         "vehicle": false
       }
     }

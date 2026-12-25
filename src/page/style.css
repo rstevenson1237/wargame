@@ -140,14 +140,14 @@
 .wg-speed { font: inherit; font-size: 11px; padding: 2px 7px; cursor: pointer; border-radius: 4px; background: #2a3038; color: var(--wg-text); border: 1px solid #4a515c; }
 .wg-speed.wg-on { background: var(--wg-edge); color: #1a1408; }
 
-.wg-log { left: 12px; bottom: 12px; flex-direction: column; gap: 4px; pointer-events: none; }
+.wg-log { left: 12px; bottom: 12px; flex-direction: column; align-items: flex-start; gap: 3px; pointer-events: none; }
 .wg-log-line {
-  background: rgba(20, 24, 30, 0.85); padding: 5px 10px; border-radius: 4px; font-size: 14px;
-  border-left: 4px solid var(--wg-edge); transition: opacity 1.5s;
+  background: rgba(20, 24, 30, 0.72); padding: 3px 9px; border-radius: 3px; font-size: 12.5px; line-height: 1.35;
+  border-left: 3px solid var(--wg-edge); transition: opacity 1.5s;
 }
 .wg-log-0 { border-left-color: #2f6fd6; }
 .wg-log-1 { border-left-color: #c8392b; }
-.wg-log-line.wg-fade { opacity: 0.35; }
+.wg-log-line.wg-fade { opacity: 0; }
 
 .wg-results {
   --win: #c9a45a;

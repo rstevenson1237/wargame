@@ -1,10 +1,10 @@
 // Hastings, 1066: the Saxon shield wall holds the crest of Senlac Hill in the north; the Normans attack from Telham Hill.
 level "hastings" {
-    environment background="#c4ccd4" {
-        fog "#c4ccd4" near=260 far=700
-        ambient "#b8bcc8" intensity=1.2
-        sun "#fff0dc" intensity=1.2 {
-            direction -0.45 -1 -0.3
+    environment background="#cfd6dc" {
+        fog "#cfd6dc" near=260 far=700
+        ambient "#acb8d0" intensity=1.35
+        sun "#ffe4c0" intensity=2.3 {
+            direction -0.7 -0.8 -0.35
         }
     }
     generate "battlefield" seed=118 size=340 cells=170 biome="autumn" height=3 relief=0.25 roughness=0.4 moisture=0.6 feature=70 farmland=0.15 {
@@ -41,14 +41,14 @@ level "hastings" {
         at -120 0 -55
         woodland radius=28
     }
-    generate "scatter" seed=119 prefab="tree" density=7 spacing=2.6 radius=28 {
+    generate "scatter" seed=119 prefab="tree-russet" density=7 spacing=2.6 radius=28 {
         at -120 0 -55
     }
     spawn "woods" {
         at 120 0 -50
         woodland radius=26
     }
-    generate "scatter" seed=120 prefab="tree" density=7 spacing=2.6 radius=26 {
+    generate "scatter" seed=120 prefab="tree-gold" density=7 spacing=2.6 radius=26 {
         at 120 0 -50
     }
     spawn "woods" {
@@ -62,14 +62,14 @@ level "hastings" {
         at -130 0 60
         woodland radius=18
     }
-    generate "scatter" seed=122 prefab="tree" density=6 spacing=2.6 radius=18 {
+    generate "scatter" seed=122 prefab="tree-russet" density=6 spacing=2.6 radius=18 {
         at -130 0 60
     }
     spawn "woods" {
         at 130 0 70
         woodland radius=18
     }
-    generate "scatter" seed=123 prefab="tree" density=6 spacing=2.6 radius=18 {
+    generate "scatter" seed=123 prefab="tree-gold" density=6 spacing=2.6 radius=18 {
         at 130 0 70
     }
     spawn "church" {

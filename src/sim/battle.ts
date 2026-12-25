@@ -57,6 +57,11 @@ export function slotOffset(u: UnitData, slot: number, facing: number, out = { x:
   return out;
 }
 
+/** Asks for a cue, at an entity when one is given; nothing for ''. */
+function sound(world: World, cue: string, entity: Entity = 0): void {
+  if (cue !== '') world.emit(SoundRequested, { cue, entity });
+}
+
 const fighting = (r: RegimentData): boolean => r.status !== 'routing' && r.status !== 'destroyed' && r.status !== 'block';
 const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
 
@@ -134,7 +139,7 @@ function begin(world: World): void {
   battle.time = 0;
   world.emit(BattleBegun, {});
   ordered.forEach((count, team) => { if (count > 0) world.emit(OrdersGiven, { team, plan: commandOf(world, team).plan, count }); });
-  world.emit(SoundRequested, { cue: soundscapeOf(world).begin, entity: 0 });
+  sound(world, soundscapeOf(world).begin);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -182,7 +187,7 @@ function rout(world: World, e: Entity, r: RegimentData, rules: RulesData): void 
     if (d.regiment === e) d.routing = true;
   }
   world.emit(Routed, { regiment: e, team: r.team, type: r.type });
-  world.emit(SoundRequested, { cue: soundscapeOf(world).rout, entity: 0 });
+  sound(world, soundscapeOf(world).rout);
   for (const o of world.query(Regiment)) {
     const f = world.get(o, Regiment)!;
     if (o === e || f.team !== r.team || !fighting(f)) continue;
@@ -200,6 +205,7 @@ function destroy(world: World, e: Entity, r: RegimentData): void {
   if (r.leader === '') return;
   if (r.team === 0) battle.blueLeaderFell = true; else battle.redLeaderFell = true;
   world.emit(LeaderFell, { team: r.team, leader: r.leader });
+  sound(world, soundscapeOf(world).leaderFell);
   const loss = commandOf(world, r.team).loss;
   for (const o of world.query(Regiment)) {
     const f = world.get(o, Regiment)!;
@@ -421,6 +427,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
           }
           world.instantiate('banner', Parent.with({ entity: e }), Shape.with({ color: r.team === 0 ? rules.blue : rules.red }));
           world.emit(Rallied, { regiment: e, team: r.team, type: r.type });
+          sound(world, soundscapeOf(world).rally, e);
         }
       }
       continue;
@@ -438,6 +445,7 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       if (!(r.team === 0 ? battle.blueAdvanced : battle.redAdvanced)) {
         if (r.team === 0) battle.blueAdvanced = true; else battle.redAdvanced = true;
         world.emit(GeneralAdvance, { team: r.team });
+        sound(world, soundscapeOf(world).advance);
       }
     }
     const order = r.lost || r.goal === '' ? undefined : goalOf(world, r.goal);
@@ -589,6 +597,10 @@ function regiments(world: World, dt: number, rules: RulesData): void {
       }
     }
 
+    if (r.status === 'engaged' && !r.cried) {
+      r.cried = true;
+      sound(world, u.crySound, e);
+    }
     // Turn toward the enemy while not locked in a fight.
     if (r.status !== 'engaged') {
       const want = sameAtan2(dx, dz);
@@ -727,9 +739,12 @@ function fall(world: World, e: Entity, s: SoldierData, u: UnitData): void {
   if (shape !== undefined) shape.color = darken(shape.color);
 }
 
+/** A fallen man's colour: his side's still, but dull and dark, as cloth in the mud. */
 function darken(c: number): number {
   const r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
-  return (Math.floor(r * 0.45) << 16) | (Math.floor(g * 0.45) << 8) | Math.floor(b * 0.45);
+  const grey = (r + g + b) / 3;
+  const dull = (v: number): number => Math.floor((v * 0.6 + grey * 0.4) * 0.62);
+  return (dull(r) << 16) | (dull(g) << 8) | dull(b);
 }
 
 /** Hurts a soldier. Returns true when it falls. */

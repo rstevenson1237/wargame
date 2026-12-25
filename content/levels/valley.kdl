@@ -1,10 +1,10 @@
 // The basin: a level floor in the middle and rising ground round the edges, with nowhere to hide.
 level "valley" {
-    environment background="#d8c8a8" {
-        fog "#d8c8a8" near=140 far=300
-        ambient "#c8bca8" intensity=1.25
-        sun "#ffe0b0" intensity=1.3 {
-            direction -0.6 -0.8 -0.2
+    environment background="#e4d3ae" {
+        fog "#e4d3ae" near=140 far=300
+        ambient "#b9b3b8" intensity=1.3
+        sun "#ffdca4" intensity=2.6 {
+            direction -0.8 -0.8 -0.25
         }
     }
     generate "battlefield" seed=73 size=150 cells=100 biome="arid" height=10 relief=0.45 roughness=0.45 moisture=0.35 feature=40 map-cell=2.5 {

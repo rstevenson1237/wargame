@@ -1,10 +1,10 @@
 // Gettysburg, 1863: the Union army holds Cemetery Ridge in the south, from Cemetery Hill to the Round Tops, behind a stone wall; the Confederates wait on wooded Seminary Ridge in the north.
 level "gettysburg" {
-    environment background="#b4c8dc" {
-        fog "#b4c8dc" near=260 far=700
-        ambient "#b4bccc" intensity=1.2
-        sun "#fff0d0" intensity=1.35 {
-            direction -0.45 -1 -0.3
+    environment background="#bcd4ea" {
+        fog "#bcd4ea" near=260 far=700
+        ambient "#a9bcdc" intensity=1.25
+        sun "#fff0cc" intensity=2.7 {
+            direction -0.5 -1 -0.35
         }
     }
     generate "battlefield" seed=133 size=340 cells=170 biome="harvest" height=3 relief=0.25 roughness=0.35 moisture=0.5 feature=80 farmland=0.7 plot=34 {

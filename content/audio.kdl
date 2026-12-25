@@ -12,7 +12,7 @@
 
 // The mixer: a grand battle has many reports ringing at once, and a voice cut short ends a sound abruptly, so allow
 // more than the engine's 24. Every sound here is muffled, so 24 kHz is plenty, and it halves the memory the music takes.
-audio-settings "default" voices=40 sample-rate=24000
+audio-settings "default" voices=40 loops=12 sample-rate=24000
 
 // Dark and rough: cold iron and earth. The scale is for the tunes.
 sound-style "default" brightness=0.15 roughness=0.5 ring=0.8 key="D" scale="dorian" echo=0.5
@@ -127,6 +127,128 @@ sound "falling-horn" variants=3 level=-16 {
 }
 cue "break" bus="effects" volume=0.7 voices=2 sound="falling-horn"
 
+// The other calls stand apart from the rout by their shape: a rally rises, the general advance is a drummed summons, and the
+// commander's fall is two slow strokes and a note that sinks.
+sound "rally-call" variants=2 level=-15 {
+    tone wave="saw" pitch=146.8 attack=0.08 hold=0.22 decay=0.25 cutoff=760 vibrato=0.005 vibrato-rate=5
+    tone wave="saw" pitch=196 delay=0.42 attack=0.1 hold=0.7 decay=0.9 cutoff=820 vibrato=0.007 vibrato-rate=5
+    tone wave="saw" pitch=147.4 delay=0.44 attack=0.14 hold=0.7 decay=0.9 cutoff=560 gain=0.5
+}
+cue "rally" bus="effects" volume=0.6 spatial=#true near=60 far=420 voices=2 sound="rally-call"
+sound "advance-call" level=-11 {
+    tone pitch=64 slide=-22 attack=0.005 decay=0.4 gain=0.7 repeat=8 gap=0.25 vary=0.1
+    tone wave="noise" pitch=13 attack=0.002 decay=0.22 cutoff=190 gain=0.55 repeat=8 gap=0.25 vary=0.1
+    tone wave="saw" pitch=98 delay=0.5 attack=0.12 hold=0.3 decay=0.3 cutoff=600 vibrato=0.005
+    tone wave="saw" pitch=130.8 delay=1 attack=0.12 hold=0.3 decay=0.3 cutoff=640 vibrato=0.005
+    tone wave="saw" pitch=146.8 delay=1.5 attack=0.16 hold=1.3 decay=1.3 cutoff=720 vibrato=0.007 vibrato-rate=4.5
+    tone wave="saw" pitch=98.5 delay=1.5 attack=0.2 hold=1.3 decay=1.3 cutoff=480 gain=0.6
+}
+cue "advance" bus="effects" volume=0.75 voices=1 sound="advance-call"
+sound "commander-falls" level=-12 {
+    tone pitch=52 slide=-20 attack=0.006 decay=1.3 gain=1 repeat=2 gap=1.1 vary=0.05
+    tone wave="noise" pitch=10 attack=0.004 decay=0.8 cutoff=150 gain=0.7 repeat=2 gap=1.1 vary=0.05
+    tone wave="saw" pitch=146.8 slide=-16 delay=0.5 attack=0.35 hold=0.7 decay=1.2 cutoff=520 vibrato=0.008 vibrato-rate=4 gain=0.7
+    tone wave="saw" pitch=98 slide=-11 delay=1.4 attack=0.4 hold=0.8 decay=1.8 cutoff=420 vibrato=0.006 vibrato-rate=4 gain=0.7
+}
+cue "leader-fell" bus="effects" volume=0.9 voices=1 sound="commander-falls"
+
+// ---------------------------------------------------------------------------------------------------------------
+// Cries: a regiment raises one when it first comes to blows. Many rough voices, heard as one from the hill.
+
+sound "men-shout" variants=5 level=-17 {
+    flow length=1.7 low=260 high=820 sway=0.6 sway-rate=4 attack=0.14 decay=1.1 gain=0.9 vary=0.5
+    tone wave="saw" pitch=128 slide=26 attack=0.12 hold=0.45 decay=0.9 cutoff=640 vibrato=0.03 vibrato-rate=6 gain=0.4 vary=0.6
+    tone wave="saw" pitch=151 slide=22 delay=0.05 attack=0.16 hold=0.4 decay=0.9 cutoff=700 vibrato=0.04 vibrato-rate=5 gain=0.35 vary=0.6
+    tone wave="saw" pitch=173 slide=30 delay=0.1 attack=0.14 hold=0.35 decay=0.8 cutoff=760 vibrato=0.035 vibrato-rate=7 gain=0.3 vary=0.6
+}
+cue "war-cry" bus="effects" volume=0.6 spatial=#true near=40 far=320 voices=4 sound="men-shout" {
+    vary pitch=0.08 volume=0.25
+}
+// Horse going in: a shorter shout over the drumming of hooves.
+sound "horse-charge" variants=4 level=-16 {
+    scatter "dirt" count=60 over=1.5 size=2.6 spread=0.4 force=0.25 fall=0.3 gain=0.35
+    flow length=1.3 low=280 high=860 sway=0.6 sway-rate=5 attack=0.1 decay=0.9 gain=0.55 vary=0.5
+    tone pitch=74 slide=-28 attack=0.005 decay=0.13 gain=0.8 repeat=9 gap=0.16 vary=0.5
+    tone wave="saw" pitch=165 slide=34 attack=0.1 hold=0.35 decay=0.7 cutoff=720 vibrato=0.035 vibrato-rate=6 gain=0.3 vary=0.6
+}
+cue "horse-cry" bus="effects" volume=0.6 spatial=#true near=40 far=340 voices=3 sound="horse-charge" {
+    vary pitch=0.08 volume=0.2
+}
+// An elephant: a rough blast that climbs and breaks.
+sound "elephant-blast" variants=3 level=-15 {
+    tone wave="saw" pitch=215 slide=95 attack=0.07 hold=0.5 decay=0.6 cutoff=920 vibrato=0.05 vibrato-rate=17 vary=0.4
+    tone wave="saw" pitch=108 slide=46 attack=0.09 hold=0.5 decay=0.6 cutoff=560 vibrato=0.05 vibrato-rate=17 gain=0.7 vary=0.4
+    flow length=1.3 low=240 high=900 sway=0.5 sway-rate=9 attack=0.06 decay=0.6 gain=0.4
+}
+cue "trumpet" bus="effects" volume=0.55 spatial=#true near=45 far=380 voices=2 sound="elephant-blast" {
+    vary pitch=0.08 volume=0.15
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Treads: loops that go with a regiment while it marches (content/prefabs/air.kdl). Only the nearest few of each are heard,
+// so coming down close to a column brings its feet or hooves up out of the din.
+
+// Many feet, not quite together, and the rustle of gear.
+sound "many-feet" loop=6 level=-22 {
+    scatter "dirt" count=150 over=6 size=2 spread=0.5 force=0.25 fall=0 gain=0.4
+    flow length=6 low=90 high=420 sway=0.5 sway-rate=1.6667 gain=0.35
+    tone wave="noise" pitch=11 attack=0.012 decay=0.2 cutoff=230 gain=0.9 repeat=10 gap=0.6 vary=0.35
+    tone pitch=70 slide=-24 attack=0.01 decay=0.13 gain=0.35 repeat=10 gap=0.6 vary=0.35
+}
+cue "feet" bus="effects" volume=0.8 spatial=#true near=26 far=170 voices=3 sound="many-feet"
+// Hooves on turf: three beats and a rest, many times over.
+sound "many-hooves" loop=6 level=-20 {
+    scatter "dirt" count=190 over=6 size=2.4 spread=0.5 force=0.25 fall=0 gain=0.35
+    tone pitch=78 slide=-30 attack=0.005 decay=0.12 gain=0.6 repeat=12 gap=0.5 vary=0.4
+    tone pitch=70 slide=-28 delay=0.13 attack=0.005 decay=0.12 gain=0.5 repeat=12 gap=0.5 vary=0.4
+    tone wave="noise" pitch=13 delay=0.25 attack=0.004 decay=0.16 cutoff=260 gain=0.9 repeat=12 gap=0.5 vary=0.4
+}
+cue "hooves" bus="effects" volume=0.75 spatial=#true near=32 far=230 voices=3 sound="many-hooves"
+// Elephants: few feet, and heavy.
+sound "heavy-feet" loop=6 level=-19 {
+    tone pitch=46 slide=-18 attack=0.012 decay=0.4 gain=1 repeat=6 gap=1 vary=0.3
+    tone wave="noise" pitch=8 attack=0.01 decay=0.35 cutoff=150 gain=0.8 repeat=6 gap=1 vary=0.3
+    tone pitch=42 slide=-15 delay=0.42 attack=0.012 decay=0.4 gain=0.7 repeat=6 gap=1 vary=0.3
+    scatter "dirt" count=60 over=6 size=1.8 spread=0.5 force=0.5 fall=0 gain=0.5
+}
+cue "heavy-feet" bus="effects" volume=0.75 spatial=#true near=32 far=230 voices=2 sound="heavy-feet"
+// Guns on their carriages: creak of wood and rumble of wheels.
+sound "gun-wheels" loop=6 level=-23 {
+    scatter "wood" count=26 over=6 size=4 spread=0.4 force=0.2 fall=0 gain=0.12
+    scatter "dirt" count=120 over=6 size=2.4 spread=0.5 force=0.25 fall=0 gain=0.3
+    flow length=6 low=50 high=210 sway=0.4 sway-rate=0.5 gain=0.8
+}
+cue "wheels" bus="effects" volume=0.8 spatial=#true near=26 far=170 voices=2 sound="gun-wheels"
+// A tank: the engine's throb under the grind of its tracks.
+sound "tank-tracks" loop=6 level=-19 {
+    scatter "metal" count=90 over=6 size=2.6 spread=0.4 force=0.2 fall=0 gain=0.12
+    flow length=6 low=40 high=190 sway=0.35 sway-rate=1.5 gain=1
+    tone wave="saw" pitch=41 attack=0.02 decay=0.12 cutoff=210 gain=0.6 repeat=48 gap=0.125 vary=0.2
+}
+cue "tracks" bus="effects" volume=0.7 spatial=#true near=34 far=260 voices=2 sound="tank-tracks"
+
+// ---------------------------------------------------------------------------------------------------------------
+// The muster table: wood on wood, as pieces set down on a map.
+
+sound "table-tap" variants=3 level=-24 {
+    strike "wood" size=1.4 force=0.35 damp=2
+}
+cue "press" bus="interface" volume=0.4 voices=2 sound="table-tap" {
+    vary pitch=0.05 volume=0.15
+}
+sound "piece-down" variants=3 level=-20 {
+    strike "wood" size=2.6 force=0.6 damp=2 vary=0.9
+    tone pitch=92 slide=-30 attack=0.003 decay=0.1 gain=0.5 vary=0.8
+}
+cue "place" bus="interface" volume=0.5 voices=3 sound="piece-down" {
+    vary pitch=0.08 volume=0.15
+}
+sound "piece-refused" level=-20 {
+    tone pitch=104 slide=-24 attack=0.004 decay=0.13 gain=0.8 repeat=2 gap=0.15 vary=0.05
+    strike "wood" size=3 force=0.4 damp=2.5
+}
+cue "refuse" bus="interface" volume=0.5 voices=1 sound="piece-refused"
+
 // ---------------------------------------------------------------------------------------------------------------
 // The air of the field: loops that prefabs of the sound-scape hold (content/prefabs/air.kdl). They are on the music bus, so
 // the music volume covers them and the field's echo does not smear them.
@@ -228,6 +350,6 @@ era "era-modern" order=6 music="modern" din="din-engines"
 // How the battle sounds as a whole: the air over every field, the calls the battle itself makes, the music once it is
 // over, and the share of regiments in contact at which the music rises to `fight`, and falls back from it. `cues` lists the
 // sounds of the troops (their `fire-sound` and so on in units.kdl), so they are made before a battle starts, not during it.
-soundscape "default" air="field-air" begin="horn" rout="break" victory="fanfare" after="after" fight-at=0.25 fight-until=0.12 {
-    cues "bow" "musket" "rifle" "cannon" "blast" "clash" "thud"
+soundscape "default" air="field-air" begin="horn" rout="break" victory="fanfare" rally="rally" advance="advance" leader-fell="leader-fell" press="press" place="place" refuse="refuse" after="after" fight-at=0.25 fight-until=0.12 {
+    cues "bow" "musket" "rifle" "cannon" "blast" "clash" "thud" "war-cry" "horse-cry" "trumpet" "feet" "hooves" "heavy-feet" "wheels" "tracks"
 }
