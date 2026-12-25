@@ -1,10 +1,10 @@
 // The dunes: sand and gravel under a hard sun, a rocky outcrop on one flank and an oasis between the lines.
 level "dunes" {
-    environment background="#e4d4b4" {
-        fog "#e4d4b4" near=140 far=320
-        ambient "#d8c8b0" intensity=1.3
-        sun "#fff6e4" intensity=1.35 {
-            direction -0.5 -0.9 -0.2
+    environment background="#eddcb8" {
+        fog "#eddcb8" near=140 far=320
+        ambient "#c0b8bc" intensity=1.35
+        sun "#fff0d2" intensity=2.5 {
+            direction -0.65 -0.85 -0.25
         }
     }
     generate "battlefield" seed=211 size=150 cells=100 biome="desert" height=6 relief=0.4 roughness=0.5 moisture=0.04 feature=30 map-cell=2.5 noise=0.9 cliff=0.8 {
@@ -19,7 +19,7 @@ level "dunes" {
         paint "grass" -20 4 radius=13
         paint "water" -20 4 radius=7 depth=1.2
     }
-    generate "scatter" seed=212 prefab="tree" density=3 spacing=4 radius=11 clear=7 {
+    generate "scatter" seed=212 prefab="palm" density=3 spacing=4 radius=11 clear=7 {
         at -20 0 4
     }
     generate "scatter" seed=213 prefab="rock" density=0.6 spacing=4 radius=14 {

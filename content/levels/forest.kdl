@@ -1,10 +1,10 @@
 // A forest clearing: woods on every side and in the middle, slow going and cover from shot.
 level "forest" {
-    environment background="#9fb8a8" {
-        fog "#9fb8a8" near=110 far=250
-        ambient "#a8b8b0" intensity=1.2
-        sun "#fff0d0" intensity=1.2 {
-            direction -0.3 -1 0.4
+    environment background="#a9c6b4" {
+        fog "#a9c6b4" near=110 far=250
+        ambient "#a0bcb4" intensity=1.4
+        sun "#fff0cc" intensity=2.3 {
+            direction -0.5 -1 0.45
         }
     }
     generate "battlefield" seed=57 size=150 cells=100 biome="temperate" height=4 relief=0.3 roughness=0.5 moisture=0.7 feature=40 map-cell=2.5 {

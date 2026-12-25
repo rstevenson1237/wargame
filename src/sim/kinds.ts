@@ -3,6 +3,30 @@
 
 import { defineKind, t } from 'display-engine/core';
 
+/**
+ * How a soldier moves to the eye (src/page/motion.ts): how a man walks, a horse gallops or a gun kicks. The battle does
+ * not read it. Angles are in degrees.
+ */
+export const Figure = defineKind('figure', {
+  /** Metres to a pace, and the speed, in metres a second, at which the walk is at its fullest. */
+  pace: t.num(1.5),
+  full: t.num(2),
+  /** At each pace: metres it rises, how far it rocks from side to side and from front to back, and its lean into the run. */
+  bob: t.num(0),
+  roll: t.angle(0),
+  pitch: t.angle(0),
+  lean: t.angle(0),
+  /** At a blow or a shot: seconds it takes, metres forward (below 0: back) and how far it tips with it. */
+  blow: t.num(0.4),
+  lunge: t.num(0),
+  nod: t.angle(0),
+  /** Seconds it takes to go down when it falls. */
+  fall: t.num(0.5),
+  /** Puffs of dust a second it raises, above a speed of `dust-at`. */
+  dust: t.num(0),
+  dustAt: t.num(3),
+});
+
 /** A kind of regiment: how many men it has, how they look, fight, move and hold their nerve, and what it costs. */
 export const UnitType = defineKind('unit-type', {
   /** Text ids for the muster panel. */
@@ -14,6 +38,7 @@ export const UnitType = defineKind('unit-type', {
   /** The prefab of one soldier, and of the mark on top of the block before battle. */
   prefab: t.ref('prefab', ''),
   icon: t.ref('prefab', ''),
+  figure: t.ref('figure', 'foot'),
   men: t.int(16),
   columns: t.int(8),
   /** Metres between soldiers in formation. */
@@ -64,6 +89,9 @@ export const UnitType = defineKind('unit-type', {
   fireSound: t.ref('cue', ''),
   impactSound: t.ref('cue', ''),
   strikeSound: t.ref('cue', ''),
+  /** Cues of the regiment as a whole: the cry it raises when it first comes to blows, and its tread, heard while it marches. */
+  crySound: t.ref('cue', ''),
+  tread: t.ref('prefab', ''),
   cost: t.int(100),
 });
 
@@ -324,6 +352,14 @@ export const Soundscape = defineKind('soundscape', {
   begin: t.ref('cue', ''),
   rout: t.ref('cue', ''),
   victory: t.ref('cue', ''),
+  /** A regiment rallies, an army goes forward as one, and a commander falls. */
+  rally: t.ref('cue', ''),
+  advance: t.ref('cue', ''),
+  leaderFell: t.ref('cue', ''),
+  /** The page's own: a button pressed, a block set down, and an order refused. */
+  press: t.ref('cue', ''),
+  place: t.ref('cue', ''),
+  refuse: t.ref('cue', ''),
   /** The music once the battle is over. */
   after: t.ref('music', ''),
   /** The share of fighting regiments in contact at which the music rises to `fight`, and below which it falls back. */
@@ -377,6 +413,15 @@ export const GroundType = defineKind('ground', {
   wheels: t.num(1),
   /** Whether it blocks sight, as a forest does. */
   hides: t.bool(false),
+  /**
+   * What grows or lies on it, only for the look (src/page/dressing.ts): `density` plants or stones in 100 square metres, each
+   * about `width` by `height` metres, lighter or darker than the ground by `shade`, or of a colour of their own.
+   * `row` sets them in rows that many metres apart, as crops stand.
+   */
+  dress: t.list(t.struct({
+    kind: t.oneOf('blade', 'stone', 'flower'), density: t.num(5), width: t.num(0.3), height: t.num(0.5), shade: t.num(-0.06),
+    color: t.maybe(t.color()), row: t.num(0),
+  }, { args: ['kind'] }), { each: 'dress' }),
 });
 
 /**
@@ -391,6 +436,13 @@ export const Biome = defineKind('biome', {
   /** How much lighter the high ground is drawn, and how much each facet's colour may vary, from 0 to 1. */
   lift: t.num(0.12),
   speckle: t.num(0.06),
+  /** How much broad patches of the ground differ in lightness, from 0 to 1. */
+  patches: t.num(0.05),
+  /** The trees of the woods beyond the field's edge, which only the eye reaches: their crowns' shape and colour. */
+  woods: t.oneOf('crown', 'fir'),
+  woodsColor: t.color('#44803a'),
+  /** The effect (content/effects.kdl) that running horses and wheels raise from the ground. */
+  dust: t.str('dust'),
   /** Colours for some grounds on this biome's maps: `tint "grass" "#9aa86a"`. */
   tints: t.list(t.struct({ ground: t.str(''), color: t.color('#5e8a3a') }, { args: ['ground', 'color'] }), { each: 'tint' }),
 });

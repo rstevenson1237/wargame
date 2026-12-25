@@ -12,17 +12,17 @@ prefab "block" {
 // A regiment's banner, carried over the middle of its men. It goes when the regiment breaks.
 prefab "banner" {
     shape "box" color="#808080" cast-shadow=#false {
-        size 1.1 0.7 0.06
+        size 1.7 1.05 0.06
     }
     transform {
-        position 0.55 3.4 0
+        position 0.85 3.5 0
     }
     child "pole" {
         shape "cylinder" color="#e6dcc4" cast-shadow=#false {
-            size 0.08 4.1 0.08
+            size 0.09 4.6 0.09
         }
         transform {
-            position -0.55 -3.4 0
+            position -0.85 -3.5 0
         }
     }
     child "finial" {
@@ -30,7 +30,7 @@ prefab "banner" {
             size 0.22 0.22 0.22
         }
         transform {
-            position -0.55 0.7 0
+            position -0.85 1.05 0
         }
     }
 }
@@ -79,7 +79,7 @@ prefab "hoplite" {
             size 0.42 0.45 0.42
         }
         transform {
-            position 0 1.35 0
+            position 0 1.55 0
         }
     }
     child "shield" {
@@ -99,6 +99,14 @@ prefab "hoplite" {
             position 0.3 0.1 0.1
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.32 0
+        }
+    }
 }
 
 prefab "legionary" {
@@ -110,7 +118,7 @@ prefab "legionary" {
             size 0.36 0.36 0.36
         }
         transform {
-            position 0 1.4 0
+            position 0 1.6 0
         }
     }
     child "crest" {
@@ -118,7 +126,7 @@ prefab "legionary" {
             size 0.06 0.16 0.34
         }
         transform {
-            position 0 1.7 0
+            position 0 1.9 0
         }
     }
     child "shield" {
@@ -127,6 +135,14 @@ prefab "legionary" {
         }
         transform {
             position 0 0.3 0.28
+        }
+    }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.37 0
         }
     }
 }
@@ -140,7 +156,7 @@ prefab "pikeman" {
             size 0.4 0.3 0.4
         }
         transform {
-            position 0 1.38 0
+            position 0 1.58 0
         }
     }
     child "pike" {
@@ -150,6 +166,14 @@ prefab "pikeman" {
         transform {
             position 0.26 0.9 -0.4
             rotation 30 0 0
+        }
+    }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.35 0
         }
     }
 }
@@ -163,7 +187,7 @@ prefab "archer" {
             size 0.44 0.5 0.44
         }
         transform {
-            position 0 1.32 0
+            position 0 1.52 0
         }
     }
     child "bow" {
@@ -172,6 +196,14 @@ prefab "archer" {
         }
         transform {
             position -0.3 0.3 0.12
+        }
+    }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.29 0
         }
     }
 }
@@ -193,7 +225,7 @@ prefab "musketeer" {
             size 0.36 0.42 0.36
         }
         transform {
-            position 0 1.42 0
+            position 0 1.62 0
         }
     }
     child "musket" {
@@ -202,6 +234,14 @@ prefab "musketeer" {
         }
         transform {
             position 0.27 0.35 0.08
+        }
+    }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.39 0
         }
     }
 }
@@ -265,6 +305,14 @@ prefab "knight" {
             rotation 75 0 0
         }
     }
+    child "tail" {
+        shape "box" color="#5a4030" batch=#true cast-shadow=#false {
+            size 0.12 0.55 0.12
+        }
+        transform {
+            position 0 0.45 -1
+        }
+    }
 }
 
 prefab "hussar" {
@@ -292,7 +340,7 @@ prefab "hussar" {
             size 0.32 0.5 0.32
         }
         transform {
-            position 0 1.85 -0.1
+            position 0 2.05 -0.1
         }
     }
     child "sabre" {
@@ -302,6 +350,22 @@ prefab "hussar" {
         transform {
             position 0.3 1.3 0.1
             rotation 30 0 0
+        }
+    }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.82 -0.1
+        }
+    }
+    child "tail" {
+        shape "box" color="#3c2a1e" batch=#true cast-shadow=#false {
+            size 0.12 0.55 0.12
+        }
+        transform {
+            position 0 0.45 -1
         }
     }
 }
@@ -411,12 +475,29 @@ prefab "guard" {
             size 0.3 0.6 0.3
         }
         transform {
-            position 0 2.0 -0.15
+            position 0 2.2 -0.15
+        }
+    }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.97 -0.15
+        }
+    }
+    child "tail" {
+        shape "box" color="#e8e0d0" batch=#true cast-shadow=#false {
+            size 0.12 0.55 0.12
+        }
+        transform {
+            position 0 0.45 -1
         }
     }
 }
 
 // The leader: a gilded rider on a white horse under a great standard.
+
 prefab "general" {
     shape "box" color="#808080" batch=#true {
         size 0.8 1.1 2.0
@@ -442,7 +523,7 @@ prefab "general" {
             size 0.5 0.4 0.5
         }
         transform {
-            position 0 2.1 -0.15
+            position 0 2.3 -0.15
         }
     }
     child "staff" {
@@ -461,9 +542,26 @@ prefab "general" {
             position -1.15 4.8 -0.5
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 2.07 -0.15
+        }
+    }
+    child "tail" {
+        shape "box" color="#f2eee6" batch=#true cast-shadow=#false {
+            size 0.12 0.55 0.12
+        }
+        transform {
+            position 0 0.45 -1
+        }
+    }
 }
 
 // Shots in flight. Each is turned along its path as it flies.
+
 prefab "shot-arrow" {
     shape "box" color="#efe4c4" batch=#true cast-shadow=#false {
         size 0.05 0.05 0.9

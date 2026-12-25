@@ -1,10 +1,10 @@
 // How a battle sounds, as far as the world decides it: the air over the field (wind and echo), the din of a battle,
-// and which music plays and how tense it is. The numbers and names are in content/audio.kdl (`soundscape`, `era`). The
+// the tread of regiments on the march, and which music plays and how tense it is. The numbers and names are in content/audio.kdl (`soundscape`, `era`). The
 // system here only sets places with a sound on the field; the page's soundscape (src/page/soundscape.ts) plays the music.
 
-import { defineSystem, type DataOf, type World } from 'display-engine/core';
+import { defineSystem, Parent, type DataOf, type Entity, type World } from 'display-engine/core';
 import { contentOf, LevelLoaded } from 'display-engine/content';
-import { Battle, Din, Regiment } from './components.ts';
+import { Battle, Din, Regiment, Tread } from './components.ts';
 import { Era, Soundscape } from './kinds.ts';
 import { unitOf } from './muster.ts';
 
@@ -61,7 +61,25 @@ export function fieldIntensity(world: World, now: string | null): 'calm' | 'expl
   return contactShare(world) >= (now === 'fight' ? fightUntil : fightAt) ? 'fight' : 'explore';
 }
 
-/** Sets the air on a map when it loads, and the din of the latest age from the start of a battle to its end. */
+/** Ticks between looks at which regiments are on the move: a step or two of quiet at a halt is no loss. */
+const TREAD_EVERY = 10;
+
+/** Gives each regiment on the march the sound of its feet, hooves or engines, and takes it from those that have stopped. */
+function treads(world: World): void {
+  const has = new Map<Entity, Entity>();
+  for (const e of world.query(Tread)) has.set(world.get(e, Parent)!.entity, e);
+  const battle = world.resource(Battle).phase === 'battle';
+  for (const e of world.query(Regiment)) {
+    const r = world.get(e, Regiment)!;
+    const { tread } = unitOf(world, r.type);
+    const moves = battle && tread !== '' && (r.status === 'advancing' || r.status === 'withdrawing');
+    const at = has.get(e);
+    if (moves && at === undefined) world.instantiate(tread, Parent.with({ entity: e }));
+    else if (!moves && at !== undefined) world.despawn(at);
+  }
+}
+
+/** Sets the air on a map when it loads, the tread of the regiments that march, and the din of the latest age from the start of a battle to its end. */
 export const soundscapeSystem = defineSystem({
   name: 'soundscape',
   stage: 'after',
@@ -75,5 +93,6 @@ export const soundscapeSystem = defineSystem({
     } else if (!wanted) {
       for (const e of dins) world.despawn(e);
     }
+    if (!wanted || world.tick % TREAD_EVERY === 0) treads(world);
   },
 });

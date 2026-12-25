@@ -128,7 +128,7 @@ prefab "huscarl" {
             size 0.4 0.5 0.4
         }
         transform {
-            position 0 1.32 0
+            position 0 1.52 0
         }
     }
     child "shield" {
@@ -156,9 +156,18 @@ prefab "huscarl" {
             position 0.32 1.95 0.16
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.29 0
+        }
+    }
 }
 
 // A man-at-arms on foot: plate armour under a tabard, a visored helm and a poleaxe.
+
 prefab "man-at-arms" {
     shape "box" color="#808080" batch=#true {
         size 0.52 1.45 0.42
@@ -215,7 +224,7 @@ prefab "crossbowman" {
             size 0.6 0.06 0.6
         }
         transform {
-            position 0 1.36 0
+            position 0 1.56 0
         }
     }
     child "crown" {
@@ -223,7 +232,7 @@ prefab "crossbowman" {
             size 0.34 0.24 0.34
         }
         transform {
-            position 0 1.4 0
+            position 0 1.6 0
         }
     }
     child "stock" {
@@ -250,9 +259,18 @@ prefab "crossbowman" {
             position -0.2 0.2 -0.3
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.33 0
+        }
+    }
 }
 
 // A horse archer of the steppe: a fast horse, a fur cap and a short bow.
+
 prefab "horse-archer" {
     shape "box" color="#808080" batch=#true {
         size 0.68 1.0 1.75
@@ -286,7 +304,7 @@ prefab "horse-archer" {
             size 0.38 0.42 0.38
         }
         transform {
-            position 0 1.88 -0.1
+            position 0 2.08 -0.1
         }
     }
     child "bow" {
@@ -307,11 +325,20 @@ prefab "horse-archer" {
             rotation 20 0 0
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.85 -0.1
+        }
+    }
 }
 
 // Napoleonic.
 
 // A grenadier: the tallest men of the line in bearskin caps, with white cross belts.
+
 prefab "grenadier" {
     shape "cylinder" color="#808080" batch=#true {
         size 0.48 1.5 0.48
@@ -338,7 +365,7 @@ prefab "grenadier" {
             size 0.4 0.62 0.4
         }
         transform {
-            position 0 1.45 0
+            position 0 1.65 0
         }
     }
     child "musket" {
@@ -357,9 +384,18 @@ prefab "grenadier" {
             position 0.28 1.9 0.08
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.42 0
+        }
+    }
 }
 
 // A light infantryman: a skirmisher in a short shako with a rifled musket, fighting in loose order.
+
 prefab "light-infantry" {
     shape "cylinder" color="#808080" batch=#true {
         size 0.42 1.4 0.42
@@ -377,7 +413,7 @@ prefab "light-infantry" {
             size 0.34 0.32 0.34
         }
         transform {
-            position 0 1.4 0
+            position 0 1.6 0
         }
     }
     child "plume" {
@@ -385,7 +421,7 @@ prefab "light-infantry" {
             size 0.06 0.22 0.06
         }
         transform {
-            position 0 1.7 0.1
+            position 0 1.9 0.1
         }
     }
     child "rifle" {
@@ -396,9 +432,18 @@ prefab "light-infantry" {
             position 0.25 0.4 0.1
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.37 0
+        }
+    }
 }
 
 // A cuirassier: heavy cavalry with a steel breastplate, a crested helmet and a straight sword.
+
 prefab "cuirassier" {
     shape "box" color="#808080" batch=#true {
         size 0.8 1.1 1.95
@@ -440,7 +485,7 @@ prefab "cuirassier" {
             size 0.36 0.36 0.36
         }
         transform {
-            position 0 2.05 -0.15
+            position 0 2.25 -0.15
         }
     }
     child "crest" {
@@ -448,7 +493,7 @@ prefab "cuirassier" {
             size 0.06 0.26 0.4
         }
         transform {
-            position 0 2.18 -0.2
+            position 0 2.38 -0.2
         }
     }
     child "sword" {
@@ -460,11 +505,20 @@ prefab "cuirassier" {
             rotation 35 0 0
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 2.02 -0.15
+        }
+    }
 }
 
 // The rifle age: the 1860s.
 
 // A rifle-musket infantryman: a kepi, a bedroll over the shoulder and a long rifle with its bayonet.
+
 prefab "rifle-infantry" {
     shape "cylinder" color="#808080" batch=#true {
         size 0.44 1.45 0.44
@@ -474,7 +528,7 @@ prefab "rifle-infantry" {
             size 0.32 0.26 0.32
         }
         transform {
-            position 0 1.4 -0.03
+            position 0 1.6 -0.03
         }
     }
     child "visor" {
@@ -482,7 +536,7 @@ prefab "rifle-infantry" {
             size 0.28 0.04 0.14
         }
         transform {
-            position 0 1.42 0.17
+            position 0 1.62 0.17
         }
     }
     child "bedroll" {
@@ -510,9 +564,18 @@ prefab "rifle-infantry" {
             position 0.27 1.9 0.1
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.37 -0.03
+        }
+    }
 }
 
 // A sharpshooter: a slouch hat and a long rifle with a telescope, picking off officers from far away.
+
 prefab "sharpshooter" {
     shape "cylinder" color="#808080" batch=#true {
         size 0.42 1.4 0.42
@@ -522,7 +585,7 @@ prefab "sharpshooter" {
             size 0.62 0.05 0.62
         }
         transform {
-            position 0 1.38 0
+            position 0 1.58 0
         }
     }
     child "crown" {
@@ -530,7 +593,7 @@ prefab "sharpshooter" {
             size 0.34 0.2 0.34
         }
         transform {
-            position 0 1.4 0
+            position 0 1.6 0
         }
     }
     child "rifle" {
@@ -549,9 +612,18 @@ prefab "sharpshooter" {
             position 0.25 1.65 0.16
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.35 0
+        }
+    }
 }
 
 // A cavalry trooper of the 1860s: a slouch hat, a carbine and a sabre.
+
 prefab "trooper" {
     shape "box" color="#808080" batch=#true {
         size 0.7 1.0 1.8
@@ -585,7 +657,7 @@ prefab "trooper" {
             size 0.58 0.05 0.58
         }
         transform {
-            position 0 1.88 -0.12
+            position 0 2.08 -0.12
         }
     }
     child "crown" {
@@ -593,7 +665,7 @@ prefab "trooper" {
             size 0.32 0.2 0.32
         }
         transform {
-            position 0 1.9 -0.12
+            position 0 2.1 -0.12
         }
     }
     child "carbine" {
@@ -605,9 +677,18 @@ prefab "trooper" {
             rotation 20 0 0
         }
     }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0 1.85 -0.12
+        }
+    }
 }
 
 // A rifled field gun: a longer, thinner barrel than the smoothbores, and a limber behind.
+
 prefab "rifled-gun" {
     shape "box" color="#808080" batch=#true {
         size 0.85 0.45 1.5
@@ -660,7 +741,15 @@ prefab "rifled-gun" {
             size 0.3 0.24 0.3
         }
         transform {
-            position 0.9 1.38 -0.9
+            position 0.9 1.58 -0.9
+        }
+    }
+    child "face" {
+        facet "blob" color="#d6ae86" cast-shadow=#false {
+            size 0.3 0.34 0.3
+        }
+        transform {
+            position 0.9 1.35 -0.9
         }
     }
 }
@@ -668,6 +757,7 @@ prefab "rifled-gun" {
 // Modern.
 
 // A machine-gun team: the gun on its tripod behind sandbags, a gunner crouched at it.
+
 prefab "machine-gun" {
     shape "box" color="#808080" batch=#true {
         size 1.4 0.55 0.5

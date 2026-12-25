@@ -1,19 +1,29 @@
-// Small touches: powder smoke where guns fire, dust where shots land.
-particles "smoke" count=7 max=4096 life=1.6 life-spread=0.4 speed=0.9 speed-spread=0.5 spread=40 gravity=0.4 size=0.5 size-end=1.4 color="#e8e8e4" color-end="#b8b8b4" opacity=0.55 blend="normal" {
-    direction 0 0.4 1
+// Small touches: powder smoke that hangs over a line that has fired, flashes, dust where shots land and horses run.
+// `gravity` above 0 lifts: smoke rises as it thins.
+particles "smoke" count=6 max=6144 life=3.4 life-spread=0.4 speed=1.1 speed-spread=0.6 spread=35 gravity=0.12 size=0.5 size-end=2.2 color="#f2f2ee" color-end="#c4c6c6" opacity=0.5 blend="normal" {
+    direction 0 0.3 1
 }
 effect "smoke" particles="smoke"
 
-particles "big-smoke" count=14 max=2048 life=2.2 life-spread=0.4 speed=1.6 speed-spread=0.5 spread=35 gravity=0.3 size=0.9 size-end=2.6 color="#f0f0ec" color-end="#a8a8a4" opacity=0.6 blend="normal" {
+particles "big-smoke" count=16 max=3072 life=5 life-spread=0.4 speed=1.8 speed-spread=0.6 spread=35 gravity=0.1 size=1 size-end=4.6 color="#f4f4f0" color-end="#b4b6b8" opacity=0.5 blend="normal" {
     direction 0 0.3 1
 }
 effect "cannon-smoke" particles="big-smoke"
 
-particles "flash" count=4 max=2048 life=0.12 life-spread=0.3 speed=2 spread=25 gravity=0 size=0.35 size-end=0.05 color="#fff6c0" color-end="#ff9040" blend="add"
+particles "flash" count=4 max=2048 life=0.12 life-spread=0.3 speed=2 spread=25 gravity=0 size=0.4 size-end=0.05 color="#fff6c0" color-end="#ff9040" blend="add"
 effect "flash" particles="flash"
 
-particles "puff" count=5 max=4096 life=0.5 life-spread=0.3 speed=1.6 spread=60 gravity=-3 size=0.25 size-end=0.5 color="#a08a64" color-end="#7a6a50" opacity=0.7 blend="normal"
+particles "puff" count=5 max=4096 life=0.7 life-spread=0.3 speed=1.6 spread=60 gravity=-3 size=0.25 size-end=0.7 color="#a08a64" color-end="#8a7a60" opacity=0.7 blend="normal"
 effect "puff" particles="puff"
 
-particles "blast" count=26 max=2048 life=0.9 life-spread=0.4 speed=6 speed-spread=0.5 spread=55 gravity=-8 size=0.6 size-end=1.6 color="#ffcf70" color-end="#4a3a2a" opacity=0.9 blend="normal"
+// Earth thrown up where a shell or a ball lands.
+particles "blast" count=30 max=3072 life=1.3 life-spread=0.5 speed=7 speed-spread=0.6 spread=48 gravity=-9 size=0.6 size-end=2 color="#e8b868" color-end="#5a4a38" opacity=0.85 blend="normal"
 effect "blast" particles="blast"
+
+// What horses and wheels raise: earth, sand or snow, as the biome says.
+particles "dust" count=2 max=3072 life=1.8 life-spread=0.4 speed=0.5 speed-spread=0.6 spread=70 gravity=0.15 size=0.6 size-end=2.2 color="#b8a684" color-end="#c8bca0" opacity=0.32 blend="normal"
+effect "dust" particles="dust"
+particles "sand-dust" count=3 max=4096 life=2.4 life-spread=0.4 speed=0.6 speed-spread=0.6 spread=70 gravity=0.15 size=0.7 size-end=2.9 color="#e2cc98" color-end="#eadcb8" opacity=0.36 blend="normal"
+effect "sand-dust" particles="sand-dust"
+particles "snow-dust" count=3 max=3072 life=1.1 life-spread=0.4 speed=1.1 speed-spread=0.6 spread=60 gravity=-1.6 size=0.4 size-end=1.2 color="#ffffff" color-end="#eef4fa" opacity=0.5 blend="normal"
+effect "snow-dust" particles="snow-dust"

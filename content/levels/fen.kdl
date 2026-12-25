@@ -1,10 +1,10 @@
 // The fen: wet ground, pools and reed beds either side of a causeway; mud swallows a charge.
 level "fen" {
-    environment background="#b4c2c0" {
-        fog "#b4c2c0" near=90 far=240
-        ambient "#b0bcbc" intensity=1.2
-        sun "#f4ecd8" intensity=1.1 {
-            direction -0.3 -1 0.3
+    environment background="#b9c9c6" {
+        fog "#b9c9c6" near=90 far=240
+        ambient "#a8bcc0" intensity=1.5
+        sun "#fbeed2" intensity=1.9 {
+            direction -0.5 -0.9 0.35
         }
     }
     generate "battlefield" seed=231 size=150 cells=100 biome="wetland" height=2 relief=0.15 roughness=0.4 moisture=0.9 feature=30 map-cell=2.5 valley=6 {

@@ -97,6 +97,7 @@ export const CameraShakes = {
 export type CameraShakeId = keyof typeof CameraShakes;
 
 export const Cues = {
+  "advance": "advance",
   "alarm": "alarm",
   "blast": "blast",
   "bow": "bow",
@@ -107,22 +108,35 @@ export const Cues = {
   "engines": "engines",
   "explosion": "explosion",
   "fanfare": "fanfare",
+  "feet": "feet",
+  "heavy-feet": "heavy-feet",
   "hit": "hit",
+  "hooves": "hooves",
   "horn": "horn",
+  "horse-cry": "horse-cry",
   "hum": "hum",
   "jump": "jump",
   "land": "land",
   "laser": "laser",
+  "leader-fell": "leader-fell",
   "musket": "musket",
   "pickup": "pickup",
+  "place": "place",
+  "press": "press",
+  "rally": "rally",
+  "refuse": "refuse",
   "rifle": "rifle",
   "roar": "roar",
   "step": "step",
   "thud": "thud",
+  "tracks": "tracks",
+  "trumpet": "trumpet",
   "ui-accept": "ui-accept",
   "ui-back": "ui-back",
   "ui-move": "ui-move",
   "volleys": "volleys",
+  "war-cry": "war-cry",
+  "wheels": "wheels",
   "wind": "wind",
 } as const;
 export type CueId = keyof typeof Cues;
@@ -144,9 +158,12 @@ export type EchoId = keyof typeof Echos;
 export const Effects = {
   "blast": "blast",
   "cannon-smoke": "cannon-smoke",
+  "dust": "dust",
   "flash": "flash",
   "puff": "puff",
+  "sand-dust": "sand-dust",
   "smoke": "smoke",
+  "snow-dust": "snow-dust",
 } as const;
 export type EffectId = keyof typeof Effects;
 
@@ -160,6 +177,17 @@ export const Eras = {
   "era-rifle": "era-rifle",
 } as const;
 export type EraId = keyof typeof Eras;
+
+export const Figures = {
+  "elephant": "elephant",
+  "foot": "foot",
+  "gun": "gun",
+  "horse": "horse",
+  "horse-shooter": "horse-shooter",
+  "shooter": "shooter",
+  "tank": "tank",
+} as const;
+export type FigureId = keyof typeof Figures;
 
 export const Flows = {
   "default": "default",
@@ -287,9 +315,12 @@ export type NamePoolId = keyof typeof NamePools;
 export const Particles = {
   "big-smoke": "big-smoke",
   "blast": "blast",
+  "dust": "dust",
   "flash": "flash",
   "puff": "puff",
+  "sand-dust": "sand-dust",
   "smoke": "smoke",
+  "snow-dust": "snow-dust",
 } as const;
 export type ParticlesId = keyof typeof Particles;
 
@@ -326,8 +357,10 @@ export const Prefabs = {
   "mortar": "mortar",
   "musketeer": "musketeer",
   "orchard": "orchard",
+  "palm": "palm",
   "pikeman": "pikeman",
   "pine": "pine",
+  "pine-snow": "pine-snow",
   "rifle-infantry": "rifle-infantry",
   "rifled-gun": "rifled-gun",
   "rifleman": "rifleman",
@@ -343,7 +376,14 @@ export const Prefabs = {
   "stone-wall": "stone-wall",
   "tank": "tank",
   "town": "town",
+  "tread-engine": "tread-engine",
+  "tread-foot": "tread-foot",
+  "tread-heavy": "tread-heavy",
+  "tread-horse": "tread-horse",
+  "tread-wheels": "tread-wheels",
   "tree": "tree",
+  "tree-gold": "tree-gold",
+  "tree-russet": "tree-russet",
   "trooper": "trooper",
   "woods": "woods",
 } as const;
@@ -387,18 +427,32 @@ export const Settings = {
 export type SettingId = keyof typeof Settings;
 
 export const Sounds = {
+  "advance-call": "advance-call",
   "body-blow": "body-blow",
   "bow-loose": "bow-loose",
   "cannon-shot": "cannon-shot",
+  "commander-falls": "commander-falls",
+  "elephant-blast": "elephant-blast",
   "falling-horn": "falling-horn",
   "field-engines": "field-engines",
   "field-roar": "field-roar",
   "field-volleys": "field-volleys",
   "field-wind": "field-wind",
+  "gun-wheels": "gun-wheels",
+  "heavy-feet": "heavy-feet",
+  "horse-charge": "horse-charge",
+  "many-feet": "many-feet",
+  "many-hooves": "many-hooves",
+  "men-shout": "men-shout",
   "musket-shot": "musket-shot",
+  "piece-down": "piece-down",
+  "piece-refused": "piece-refused",
+  "rally-call": "rally-call",
   "rifle-shot": "rifle-shot",
   "shell-burst": "shell-burst",
   "steel-clash": "steel-clash",
+  "table-tap": "table-tap",
+  "tank-tracks": "tank-tracks",
   "victory-call": "victory-call",
   "war-horn": "war-horn",
 } as const;

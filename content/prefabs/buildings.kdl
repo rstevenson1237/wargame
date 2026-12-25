@@ -4,6 +4,7 @@
 // low one (a field or courtyard wall) shelters the men behind it. Box shapes stand on their origin; roofs are square boxes turned 45 degrees.
 // A roof box of side b turned 45 degrees has its middle 0.354 b above and beside its pivot, so the pivot sits that far
 // below the eaves and that far to the other side of the ridge line.
+// A door or a window is one box right through the house, so it shows on both sides.
 
 // One house.
 prefab "house" {
@@ -24,6 +25,38 @@ prefab "house" {
         transform {
             position 0 1.933 -1.267
             rotation 45 0 0
+        }
+    }
+    child "house-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position 1.8 4.19 0.54
+        }
+    }
+    child "house-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 1 2 4.62
+        }
+        transform {
+            position 0 0 0
+        }
+    }
+    child "house-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position -1.8 1.38 0
+        }
+    }
+    child "house-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position 1.8 1.38 0
         }
     }
 }
@@ -105,6 +138,38 @@ prefab "farm" {
         }
         transform {
             position 8 -0.2 -7.5
+        }
+    }
+    child "house-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position -0.6 4.5 -3.4
+        }
+    }
+    child "house-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 1 2 5.12
+        }
+        transform {
+            position -3 0 -4
+        }
+    }
+    child "house-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 5.12
+        }
+        transform {
+            position -5.4 1.476 -4
+        }
+    }
+    child "house-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 5.12
+        }
+        transform {
+            position -0.6 1.476 -4
         }
     }
 }
@@ -297,6 +362,262 @@ prefab "town" {
             rotation 45 0 0
         }
     }
+    child "house0-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position -10.2 3.99 -8.46
+        }
+    }
+    child "house0-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 1 2 4.62
+        }
+        transform {
+            position -12 0 -9
+        }
+    }
+    child "house0-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position -13.8 1.284 -9
+        }
+    }
+    child "house0-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position -10.2 1.284 -9
+        }
+    }
+    child "house1-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position -0.9 4.79 -10.46
+        }
+    }
+    child "house1-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 1 2 4.62
+        }
+        transform {
+            position -3 0 -11
+        }
+    }
+    child "house1-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position -5.1 1.668 -11
+        }
+    }
+    child "house1-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position -0.9 1.668 -11
+        }
+    }
+    child "house2-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position 8.4 3.99 -9.46
+        }
+    }
+    child "house2-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 1 2 4.62
+        }
+        transform {
+            position 6 0 -10
+        }
+    }
+    child "house2-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position 3.6 1.284 -10
+        }
+    }
+    child "house2-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position 8.4 1.284 -10
+        }
+    }
+    child "house3-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position 13.54 4.79 -1.2
+        }
+    }
+    child "house3-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 4.62 2 1
+        }
+        transform {
+            position 13 0 -3
+        }
+    }
+    child "house3-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 4.62 0.8 0.8
+        }
+        transform {
+            position 13 1.668 -4.8
+        }
+    }
+    child "house3-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 4.62 0.8 0.8
+        }
+        transform {
+            position 13 1.668 -1.2
+        }
+    }
+    child "house4-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position -13.46 3.99 4.1
+        }
+    }
+    child "house4-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 4.62 2 1
+        }
+        transform {
+            position -14 0 2
+        }
+    }
+    child "house4-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 4.62 0.8 0.8
+        }
+        transform {
+            position -14 1.284 -0.1
+        }
+    }
+    child "house4-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 4.62 0.8 0.8
+        }
+        transform {
+            position -14 1.284 4.1
+        }
+    }
+    child "house5-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position 13.54 4.79 9.4
+        }
+    }
+    child "house5-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 4.62 2 1
+        }
+        transform {
+            position 13 0 7
+        }
+    }
+    child "house5-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 4.62 0.8 0.8
+        }
+        transform {
+            position 13 1.668 4.6
+        }
+    }
+    child "house5-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 4.62 0.8 0.8
+        }
+        transform {
+            position 13 1.668 9.4
+        }
+    }
+    child "house6-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position -4.2 3.99 11.54
+        }
+    }
+    child "house6-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 1 2 4.62
+        }
+        transform {
+            position -6 0 11
+        }
+    }
+    child "house6-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position -7.8 1.284 11
+        }
+    }
+    child "house6-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position -4.2 1.284 11
+        }
+    }
+    child "house7-chimney" {
+        shape "box" color="#8a7a6c" batch=#true {
+            size 0.7 1.9 0.7
+        }
+        transform {
+            position 6.1 4.79 12.54
+        }
+    }
+    child "house7-door" {
+        shape "box" color="#5a3d28" batch=#true cast-shadow=#false {
+            size 1 2 4.62
+        }
+        transform {
+            position 4 0 12
+        }
+    }
+    child "house7-window-left" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position 1.9 1.668 12
+        }
+    }
+    child "house7-window-right" {
+        shape "box" color="#4a5866" batch=#true cast-shadow=#false {
+            size 0.8 0.8 4.62
+        }
+        transform {
+            position 6.1 1.668 12
+        }
+    }
 }
 
 // A field wall, waist high: cover for men who line it.
@@ -321,11 +642,12 @@ prefab "orchard" {
 
 // A fruit tree: short, round and pale.
 prefab "fruit-tree" {
+    growth size=0.15 lean=0.03
     shape "cylinder" color="#5b4027" batch=#true {
         size 0.25 1.1 0.25
     }
     child "crown" {
-        shape "sphere" color="#5f8a3a" batch=#true {
+        facet "blob" color="#74994a" {
             size 2.2 1.9 2.2
         }
         transform {

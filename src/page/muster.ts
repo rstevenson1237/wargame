@@ -376,7 +376,7 @@ export function musterPanel(options: MusterOptions): Muster {
       geo.setAttribute('position', new BufferAttribute(pos, 3));
       geo.setIndex(index);
       const color = new Color(team === 0 ? rules.blue : rules.red);
-      const mesh = new Mesh(geo, new MeshBasicMaterial({ color, transparent: true, opacity: 0.22, depthWrite: false, side: DoubleSide }));
+      const mesh = new Mesh(geo, new MeshBasicMaterial({ color, transparent: true, opacity: 0.1, depthWrite: false, side: DoubleSide }));
       mesh.renderOrder = 1;
       engine.scene.add(mesh);
       zoneMeshes.push(mesh);

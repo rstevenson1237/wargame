@@ -1,0 +1,15 @@
+// How each kind of soldier moves to the eye: the walk, the blow, the kick of a gun, the fall. The battle does not read any of it
+// (src/page/motion.ts does), so these can be changed without changing who wins. Angles are in degrees.
+
+// A man who fights hand to hand: he rocks from foot to foot, and steps into his blow.
+figure "foot" pace=1.5 full=1.8 bob=0.09 roll=5 lean=5 blow=0.45 lunge=0.4 nod=20 fall=0.45
+// One who shoots: the same walk, and thrown back a little by the shot.
+figure "shooter" pace=1.5 full=1.8 bob=0.09 roll=5 lean=5 blow=0.35 lunge=-0.12 nod=-9 fall=0.45
+// A horse and rider: a gallop from the haunches, and dust behind.
+figure "horse" pace=3.2 full=5 bob=0.28 pitch=7 lean=2 blow=0.5 lunge=0.5 nod=9 fall=0.6 dust=1.6 dust-at=3.5
+figure "horse-shooter" pace=3.2 full=5 bob=0.28 pitch=7 lean=2 blow=0.35 lunge=0 nod=-4 fall=0.6 dust=1.6 dust-at=3.5
+// An elephant: slow and rolling, and it tosses its head.
+figure "elephant" pace=3.6 full=3.5 bob=0.12 roll=5 pitch=3 blow=0.9 lunge=0.7 nod=12 fall=1.1 dust=2 dust-at=1.5
+// Guns kick back on their wheels.
+figure "gun" pace=2 full=1.2 bob=0.02 roll=0.6 blow=0.9 lunge=-0.7 nod=-4 fall=0.3
+figure "tank" pace=2.4 full=3 bob=0.02 pitch=0.8 blow=0.6 lunge=-0.3 nod=-3 fall=0.3 dust=3 dust-at=1.2

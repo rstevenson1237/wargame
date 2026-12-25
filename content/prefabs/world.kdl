@@ -1,36 +1,170 @@
-// The battlefield's furniture.
+// The battlefield's furniture. `growth` makes each tree a little larger or smaller than the next, and lets it lean in the
+// wind; `facet` shapes are the low-poly crowns and stones (src/page/facets.ts).
 
+// A broad-leaved tree in summer.
 prefab "tree" {
+    growth size=0.22 lean=0.03
     shape "cylinder" color="#5b4027" batch=#true {
-        size 0.35 1.4 0.35
+        size 0.36 1.7 0.36
     }
     child "crown" {
-        shape "cone" color="#2f5a2a" batch=#true {
-            size 2.4 4.2 2.4
+        facet "crown" color="#468238" {
+            size 3.1 3.6 3.1
         }
         transform {
-            position 0 1.1 0
+            position 0 1 0
         }
     }
 }
 
+// The same in October: birch and elm, gone gold.
+prefab "tree-gold" {
+    growth size=0.22 lean=0.03
+    shape "cylinder" color="#5b4027" batch=#true {
+        size 0.36 1.7 0.36
+    }
+    child "crown" {
+        facet "crown" color="#c59a38" {
+            size 3.1 3.6 3.1
+        }
+        transform {
+            position 0 1 0
+        }
+    }
+}
+
+// Oak and beech in October, gone russet.
+prefab "tree-russet" {
+    growth size=0.22 lean=0.03
+    shape "cylinder" color="#5b4027" batch=#true {
+        size 0.36 1.7 0.36
+    }
+    child "crown" {
+        facet "crown" color="#ae6229" {
+            size 3.1 3.6 3.1
+        }
+        transform {
+            position 0 1 0
+        }
+    }
+}
+
+// A fir, in three tiers.
 prefab "pine" {
+    growth size=0.25 lean=0.025
     shape "cylinder" color="#4a3420" batch=#true {
         size 0.3 1.2 0.3
     }
-    child "crown" {
-        shape "cone" color="#1f4a2c" batch=#true {
-            size 1.8 5.0 1.8
+    child "boughs" {
+        facet "fir" color="#275935" {
+            size 2.5 4.8 2.5
         }
         transform {
-            position 0 0.9 0
+            position 0 0.7 0
+        }
+    }
+}
+
+// A fir with snow on its upper boughs.
+prefab "pine-snow" {
+    growth size=0.25 lean=0.025
+    shape "cylinder" color="#4a3420" batch=#true {
+        size 0.3 1.2 0.3
+    }
+    child "skirt" {
+        facet "spike" color="#2b5140" {
+            size 2.5 2.7 2.5
+        }
+        transform {
+            position 0 0.7 0
+        }
+    }
+    child "middle" {
+        facet "spike" color="#8fa8a6" {
+            size 1.9 2.4 1.9
+        }
+        transform {
+            position 0 2.1 0
+            rotation 0 25 0
+        }
+    }
+    child "tip" {
+        facet "spike" color="#eef3f6" {
+            size 1.2 2 1.2
+        }
+        transform {
+            position 0 3.5 0
+            rotation 0 50 0
+        }
+    }
+}
+
+// A date palm, for the oases.
+prefab "palm" {
+    growth size=0.2 lean=0.04
+    shape "cylinder" color="#8a6a44" batch=#true {
+        size 0.3 3.7 0.3
+    }
+    child "frond-1" {
+        shape "box" color="#5d7d36" batch=#true {
+            size 0.42 0.06 2
+        }
+        transform {
+            position 0.13 2.965 0.737
+            rotation 38 10 0
+        }
+    }
+    child "frond-2" {
+        shape "box" color="#6f8f3e" batch=#true {
+            size 0.42 0.06 2
+        }
+        transform {
+            position 0.816 3.164 0.297
+            rotation 24 70 0
+        }
+    }
+    child "frond-3" {
+        shape "box" color="#5d7d36" batch=#true {
+            size 0.42 0.06 2
+        }
+        transform {
+            position 0.573 2.965 -0.481
+            rotation 38 130 0
+        }
+    }
+    child "frond-4" {
+        shape "box" color="#6f8f3e" batch=#true {
+            size 0.42 0.06 2
+        }
+        transform {
+            position -0.151 3.164 -0.855
+            rotation 24 190 0
+        }
+    }
+    child "frond-5" {
+        shape "box" color="#5d7d36" batch=#true {
+            size 0.42 0.06 2
+        }
+        transform {
+            position -0.703 2.965 -0.256
+            rotation 38 250 0
+        }
+    }
+    child "frond-6" {
+        shape "box" color="#6f8f3e" batch=#true {
+            size 0.42 0.06 2
+        }
+        transform {
+            position -0.665 3.164 0.558
+            rotation 24 310 0
         }
     }
 }
 
 prefab "rock" {
-    shape "sphere" color="#8a8a84" batch=#true {
-        size 1.6 0.9 1.3
+    growth size=0.4
+    facet "blob" color="#8f8d86" {
+        size 1.8 1.2 1.5
     }
 }
 

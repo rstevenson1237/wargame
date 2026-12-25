@@ -46,7 +46,9 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `audio-approvals.json` | The sounds a person approved on the listening page (`/listen/`), once there are any. Never write an approval yourself |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
 | `src/page/bug-report.ts`, `src/report.ts`, `src/repro.ts` | The "Report a bug" button (a report with a replay code, copied or sent to a new GitHub issue), and `npm run repro -- <file>`, which plays a pasted report or a `.replay.json` again in Node and checks its hashes |
-| `src/page/` | The muster panel, the battle HUD and results, mouse picking; `ground-view.ts` draws the battlefield and its water |
+| `src/page/` | The muster panel, the battle HUD and results, mouse picking; `ground-view.ts` draws the battlefield, its water and the land beyond its edge |
+| `src/page/motion.ts`, `content/figures.kdl` | How soldiers walk, strike and fall, and trees sway, to the eye alone: the battle never reads it |
+| `src/page/dressing.ts`, `src/page/facets.ts` | Grass, crops and stones from the `dress` lines in `content/grounds.kdl`; the low-poly `facet` shapes (tree crowns, firs, stones, faces) |
 | `src/content.gen.*`, `content-reference.md`, `art.gen/` | Generated. Rebuild with `npm run content:build` or `npm run art:sync` |
 | `node_modules/display-engine/docs/reference/` | Every engine entry point: what it exports, with signatures and doc comments |
 | `node_modules/display-engine/docs/content-reference.md` | Every engine KDL record and component; this game's own are in `content-reference.md` |

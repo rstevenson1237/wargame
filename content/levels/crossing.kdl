@@ -1,10 +1,10 @@
 // The ford: a deep river between the armies, crossable at two fords, with water meadow and reeds along its banks.
 level "crossing" {
-    environment background="#aec6d8" {
-        fog "#aec6d8" near=130 far=280
-        ambient "#b4bccc" intensity=1.25
-        sun "#fff2d8" intensity=1.25 {
-            direction -0.45 -1 -0.3
+    environment background="#b4d0e4" {
+        fog "#b4d0e4" near=130 far=280
+        ambient "#a9bfe0" intensity=1.35
+        sun "#fff0d0" intensity=2.4 {
+            direction -0.6 -1 -0.35
         }
     }
     generate "battlefield" seed=201 size=150 cells=100 biome="wetland" height=4 relief=0.3 roughness=0.4 moisture=0.6 feature=45 map-cell=2.5 farmland=0.4 plot=16 valley=18 {

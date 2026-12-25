@@ -1,10 +1,10 @@
 // Waterloo, 1815: the Allied army along the ridge of Mont-Saint-Jean in the north, with Hougoumont, La Haye Sainte and Papelotte held in front; the French come from La Belle Alliance in the south.
 level "waterloo" {
-    environment background="#bcc4cc" {
-        fog "#bcc4cc" near=260 far=700
-        ambient "#b4b8c4" intensity=1.2
-        sun "#ffe6c8" intensity=1.2 {
-            direction 0.4 -0.9 -0.4
+    environment background="#c3ccd4" {
+        fog "#c3ccd4" near=260 far=700
+        ambient "#a8b4cc" intensity=1.4
+        sun "#ffe4c0" intensity=2.2 {
+            direction 0.6 -0.85 -0.45
         }
     }
     generate "battlefield" seed=125 size=340 cells=170 biome="harvest" height=4 relief=0.25 roughness=0.35 moisture=0.5 feature=80 farmland=0.75 plot=30 {

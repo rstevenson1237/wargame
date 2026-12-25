@@ -7,7 +7,7 @@ import { heightAt } from 'display-engine/procgen/gen';
 import { headlessGame } from './headless.ts';
 import {
   Battle, Begin, CaptainFell, CaptainPromoted, ChooseLeader, ClearArmy, Deploy, Fallen, GeneralAdvance, GoalReached, OrdersGiven, Refused,
-  Regiment, SetGoal, SetSpeed, Soldier,
+  Regiment, SetGoal, SetSpeed, Soldier, Tread,
 } from './sim/components.ts';
 import { armyCost, budgetOf, regimentCount, rulesOf } from './sim/muster.ts';
 import { ArmyList, Battlefield, Leader, UnitType } from './sim/kinds.ts';
@@ -17,7 +17,7 @@ import { groundKindOf, groundTypeAt, waterDepthAt } from './sim/terrain.ts';
 import { canSee, groundOf, insideBox, wallCover } from './sim/ground.ts';
 import { fieldIntensity, fieldMusic } from './sim/soundscape.ts';
 import { ENGINE_VERSION, Parent, Recorder, Transform } from 'display-engine/core';
-import { EchoZone, Sounds } from 'display-engine/audio';
+import { EchoZone, SoundRequested, Sounds } from 'display-engine/audio';
 import { decodeReplay, encodeReplay, reportText } from './report.ts';
 import { reproduce } from './repro.ts';
 import { deployProblem, unitOf } from './sim/muster.ts';
@@ -327,6 +327,30 @@ describe('the soundscape', () => {
     expect(fieldMusic(sim.world)).toBe('after');
     sim.tick(2);
     expect(loops()).toEqual(['wind']);
+  });
+});
+
+describe('the tread of the march', () => {
+  it('goes with regiments while they march, by what they march on, and each raises its cry once', () => {
+    const sim = headlessGame();
+    muster(sim, [['hoplites', -14, 22], ['knights', 14, 26]], [['pikemen', 0, 22]]);
+    const cries = new Map<number, number>();
+    sim.on(SoundRequested, (ev) => { if (ev.cue === 'war-cry' || ev.cue === 'horse-cry') cries.set(ev.entity, (cries.get(ev.entity) ?? 0) + 1); });
+    sim.send(Begin, {});
+    const heard = new Set<string>();
+    for (let i = 0; i < 60 * 30 && sim.world.resource(Battle).phase !== 'over'; i++) {
+      sim.tick(1);
+      const seen = new Set<number>();
+      for (const e of sim.world.query(Tread)) {
+        const of = sim.world.get(e, Parent)!.entity;
+        expect(seen.has(of), 'one tread a regiment').toBe(false);
+        seen.add(of);
+        for (const cue of sim.world.get(e, Sounds)!.loop) heard.add(cue);
+      }
+    }
+    expect([...heard].sort()).toEqual(['feet', 'hooves']);
+    expect(cries.size).toBeGreaterThanOrEqual(3);
+    expect([...cries.values()].every((n) => n === 1)).toBe(true);
   });
 });
 
