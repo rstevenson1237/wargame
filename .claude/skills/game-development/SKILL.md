@@ -8,7 +8,7 @@ description: How to build this display-engine game - add a system, prefab, level
 The engine's reference is in `node_modules/display-engine/docs/`: `reference/<entry>.md` for each import path (what
 it exports, with signatures) and `content-reference.md` for every KDL record and component. This game's own records
 are in `content-reference.md` at the repo root. The engine repo's example games show each genre whole:
-<https://github.com/rstevenson1237/display_engine/tree/v0.2.0/examples>.
+<https://github.com/rstevenson1237/display_engine/tree/v0.3.0/examples>.
 
 ## The loop
 
@@ -75,8 +75,7 @@ In this game the music is not started by level rules. `src/page/soundscape.ts` p
 muffled: the header of `content/audio.kdl` says how.
 
 In a level's rules, `play-music "battle"` starts it, and `music-intensity "fight"` brings in the layers that join at `fight`
-(`calm`, `explore` and `fight` are in `content/audio.kdl`: the released 0.2.0 package lacks the `AUDIO_CONTENT` folder that
-should bring them, see `feedback/`). `npm run content:check` finds mistakes. You cannot hear: ask the
+(`calm`, `explore` and `fight` come with `AUDIO_CONTENT`; `content/audio.kdl` replaces them with slower fades). `npm run content:check` finds mistakes. You cannot hear: ask the
 person to listen.
 
 They do that on the listening page, which `npm run dev` serves at `/listen/`: it plays every `sound` and `tune`, compares a changed
@@ -94,13 +93,51 @@ has a `sim` entry for `src/sim/` and a view entry for the page, and a content la
 matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.config.ts`, the plugin list in
 `src/main.ts`, and the player prefab. The kit's reference page lists every component and function.
 
+## Paths on your own grid
+
+A level's agents find their way with `nav-grid` or `nav-mesh` (the `nav` reference page). A game that keeps its own grid, such as a
+tile or hex game, can import `NavGrid`, `FlowField` and `FlowCache` alone from `display-engine/nav/grid`. A cell's cost may be a
+fraction, and an open cell costs at least 1. This game's battles use a pathfinder of their own, `GroundMap` in `src/sim/ground.ts`,
+which has a grid for each kind of mover and a limit on how far a search goes.
+
 ## Art
 
 Without art, things are greybox shapes and the player is a capsule. For art, install artgen (once, from the repo root):
-`npx -y github:rstevenson1237/image_tools#artgen-dist-v0.16.0 init`, commit what it adds, and follow its own skills to
+`npx -y github:rstevenson1237/image_tools#artgen-dist-v0.17.0 init`, commit what it adds, and follow its own skills to
 set an art direction and make assets. `npm run art:sync` then exports into `public/assets` and writes `art.gen/art.kdl`;
 use a model in a prefab with `art-model "<model>"` and animate it with `animator`. Models come from recipes, so nothing
 binary is committed without a way to make it again.
+
+## Pixel-art games
+
+The engine draws artgen's sprites as well as its models, so a 2D game needs no painting code of its own. Make sprites with
+artgen as above, and put one on an entity with `art-sprite "<sprite>"` in place of `art-model`; `animator` plays its states,
+and a tile sprite covers a floor with `art-surface "<tile>" tile-size=<metres>`. `palette` records with `recolor` draw one
+sprite in several colours.
+
+**Whole, even pixels.** Set `profile="pixel"` in `content/game.kdl`. It draws 200 pixels high, enlarged with hard edges; for
+another height, replace its record: `display "pixel" internal-height=240 max-pixel-ratio=1 antialias=#false`. Look
+straight down with a rig that has no perspective, and give it a `view-height` of internal height / the pack's
+`pixels-per-metre`, so that one texel is one pixel. At 200 high and 24 pixels a metre:
+
+```kdl
+top-down-camera "map" height=9 view-height=8.3333
+```
+
+A floor tile's `tile-size` is its width in pixels / `pixels-per-metre`. Half that `view-height` makes each texel two pixels. Values between give uneven pixels, and so does showing the canvas at
+a size that is not a whole multiple of the internal height.
+
+**What covers what.** From straight above, the higher entity covers the lower. Stand sprites above the floor (y 0.1), and
+have a system raise each one a little by its row, `y = 0.1 + z * 0.01`, so that a character lower on the screen covers
+the one behind. Two sprites at one height are drawn in the order they were made.
+
+**Leave out `lit=#true` in this view.** A lit sprite takes the scene's lights, but it stands upright and turns to the camera:
+from straight above it is edge-on and cannot be seen. In views from the side, lit sprites that overlap in one row cut
+through each other: stand one a little nearer the camera. Plain sprites do not have this problem.
+
+**When to paint your own.** Use artgen when the art is a set of sprites and tiles with fixed states. Paint in the game when
+the pictures are made from the game's state (a character built from its equipment, say), and expect to write the drawing,
+its tests and its release of textures yourself. The engine repo's sandbox example has a `pixels` level that shows this set-up.
 
 ## artgen's sound skill
 
@@ -121,7 +158,9 @@ CHANGELOG names, or the tools may write an export the libraries can't read:
 1. Change the display-engine release URL in `package.json` and run `npx npm@11 install` (the new libraries come with it).
 2. With artgen's tools installed: `npx -y github:rstevenson1237/image_tools#artgen-dist-v<new> update` (it keeps files
    the game edited; `--dry-run` shows the plan).
-3. `npm run art:sync`, then the checks. Commit the lockfile, `tools/artgen/` and `art.gen/` together.
+3. If the game has recipes that load in the page (`bake="load"`), run `artgen export --recipes`: a new artgen generation needs its
+   own export, and the page warns when it has an old one.
+4. `npm run art:sync`, then the checks. Commit the lockfile, `tools/artgen/` and `art.gen/` together.
 
 Details: `node_modules/display-engine/docs/artgen-updates.md`.
 
@@ -136,7 +175,8 @@ key presses or the second press is lost. To add Playwright: `npx npm@11 install 
 ## Saves and replays
 
 `?debug=1` shows the replay panel, which downloads a bundle (seed, content hash, commands). The engine repo replays one
-with `npm run session -- replay <file>`. For save slots, see `display-engine/save` (`saveSlots`) and the example games.
+with `npm run session -- replay <file>`. Generated levels are part of the promise: `dungeon` and `terrain-map` give the same level in
+every browser and in Node. For save slots, see `display-engine/save` (`saveSlots`) and the example games.
 
 ## Report engine problems
 

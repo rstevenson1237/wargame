@@ -173,7 +173,7 @@ cue "engines" bus="music" volume=0.8 voices=1 sound="field-engines"
 // `explore` once the armies march, `fight` while enough regiments are in contact (`soundscape` below). The layers keep
 // their place in the tune as they come and go. When the battle ends, `after` takes over.
 
-// How tense the battle is. Coming down takes longer than going up, so a fight ends gently.
+// How tense the battle is: the engine's three intensities, with slower fades. Coming down takes longer than going up, so a fight ends gently.
 intensity "calm" level=0 fade=6
 intensity "explore" level=1 fade=4
 intensity "fight" level=2 fade=2.5

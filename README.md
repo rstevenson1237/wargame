@@ -1,6 +1,6 @@
 # Wargame
 
-A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.2.0.
+A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.3.0.
 
 Two armies of geometric blocks from any age, from slingers and war elephants to machine guns and tanks, meet on a
 terrain map. Press Start, the blocks

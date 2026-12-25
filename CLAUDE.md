@@ -1,6 +1,6 @@
 # Wargame
 
-A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.2.0: three.js drawing,
+A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.3.0: three.js drawing,
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
