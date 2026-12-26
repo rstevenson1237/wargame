@@ -1,7 +1,7 @@
 // The battlefield generator: artgen's terrain map engine shapes the ground, and the level lays its own hills,
 // ridges, rivers, lakes, roads and painted grounds on top, so Cemetery Ridge or Senlac Hill stand where they belong.
 //
-// artgen-mapgen gives the base: elevation and a ground class (grass, scrub, desert, marsh, forest, rock, snow, water)
+// The engine's terrain maps give the base: elevation and a ground class (grass, scrub, desert, marsh, forest, rock, snow, water)
 // from the level's moisture, relief, roughness and sea settings. This file then
 //   1. samples that map at each corner of the height grid and swaps classes the level names (winter: grass to snow),
 //   2. adds farmland, a patchwork of fields and meadows over open grass,
@@ -18,7 +18,7 @@ import { Vector3 } from 'three';
 import { defineComponent, defineGenerator, Origin, t, Transform, type World } from 'display-engine/core';
 import { fbm, Grounds, hash2, sampleTerrain, type TerrainResult } from 'display-engine/procgen/gen';
 import { contentOf, Generated } from 'display-engine/content';
-import { generateMap, newMap, TERRAINS } from 'artgen-mapgen/map/index.js';
+import { generateMap, newMap, TERRAINS } from 'display-engine/maps/terrain';
 import { GroundType } from './kinds.ts';
 
 /**

@@ -8,7 +8,7 @@
 // - The field's `echo` rolls every effect away over the hills. Do not write echoes into the sounds.
 // - Shots are placed in the world. `near` is about the camera's usual height, so a battle seen whole is heard whole.
 // - Leave out the `pluck`, `bell` and `shaker` instruments: they are bright, and this field is not.
-// - A person approves each sound at `/listen/` (`npm run dev`). A changed sound needs approving again.
+// - A person approves each sound at `/review/` (`npm run dev`). A changed sound needs approving again.
 
 // The mixer: a grand battle has many reports ringing at once, and a voice cut short ends a sound abruptly, so allow
 // more than the engine's 24. Every sound here is muffled, so 24 kHz is plenty, and it halves the memory the music takes.

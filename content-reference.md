@@ -37,6 +37,37 @@ A body of `text "<id>" "<text>"` nodes. `{name}` in a text is filled by the call
 | `language` | text | "en" | config | property |
 | `kits` | a list of text | (empty) | config | child node |
 | `profile` | one of "smooth", "pixel" | "smooth" | config | property |
+| `theme` | the id of a theme | "" | config | property |
+
+### `theme`
+
+Written `theme "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `background` | a colour written "#rrggbb" | "#0b0d14" | config | property |
+| `panel` | a colour written "#rrggbb" | "#161a26" | config | property |
+| `text` | a colour written "#rrggbb" | "#e8ecf4" | config | property |
+| `muted` | a colour written "#rrggbb" | "#aab3c5" | config | property |
+| `accent` | a colour written "#rrggbb" | "#f0b84a" | config | property |
+| `accent-text` | a colour written "#rrggbb" | "#14110a" | config | property |
+| `focus` | a colour written "#rrggbb" | "#7fd1ff" | config | property |
+| `font` | text | "system-ui, sans-serif" | config | property |
+| `size` | a number | 16 | config | property |
+| `radius` | a number | 6 | config | property |
+| `line` | a colour written "#rrggbb" | "#1a1420" | config | property |
+| `colors` | a list of a child node | (empty) | config | one `color` child node per item |
+| `color › name` | text | "" | config | property, or argument 1 |
+| `color › value` | a colour written "#rrggbb" | "#ffffff" | config | property, or argument 2 |
+| `shade` | a child node | (see fields) | config | child node |
+| `shade › shadow` | a colour written "#rrggbb" | "#1a1a40" | config | property |
+| `shade › highlight` | a colour written "#rrggbb" | "#fff4d0" | config | property |
+| `shade › shadow-pull` | a number | 0.35 | config | property |
+| `shade › highlight-pull` | a number | 0.25 | config | property |
+| `shade › contrast` | a number | 1 | config | property |
+| `shade › saturation` | a number | 1 | config | property |
+| `light` | a child node or #null | #null | config | child node |
+| `sound` | a child node or #null | #null | config | child node |
 
 ### `model`
 
@@ -134,6 +165,38 @@ Written `budget "<id>"`.
 | `textures` | a whole number | 64 | config | property |
 | `tick-ms` | a number | 8 | config | property |
 | `frame-ms` | a number | 16.7 | config | property |
+
+### `brief`
+
+Written `brief "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `of` | one of "model", "sprite", "picture", "sound", "tune" | "model" | config | property |
+| `asset` | text | "" | config | property |
+| `reads` | text | "" | config | property |
+| `height` | a number | 0 | config | property |
+| `pixels` | a whole number | 0 | config | property |
+| `states` | a list of text | (empty) | config | child node |
+| `triangles` | a whole number | 0 | config | property |
+| `sockets` | a list of text | (empty) | config | child node |
+| `facings` | a whole number | 0 | config | property |
+| `level` | the id of a level | "" | config | property |
+
+### `shape-form`
+
+Written `shape-form "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `size` | 3 numbers | 1 1 1 | config | child node |
+| `parts` | a list of a child node | (empty) | config | one `part` child node per item |
+| `part › kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane", "icosahedron" | "box" | config | property, or argument 1 |
+| `part › at` | 3 numbers | 0 0 0 | config | child node |
+| `part › turn` | 3 angles in degrees | 0 0 0 | config | child node |
+| `part › size` | 3 numbers | 1 1 1 | config | child node |
+| `part › color` | a colour written "#rrggbb" or #null | #null | config | property |
+| `part › detail` | a whole number | 0 | config | property |
 
 ### `first-person-camera`
 
@@ -361,23 +424,6 @@ Written `axis2 "<id>"`.
 | `mouse` | one of "none", "move" | "none" | config | property |
 | `scale` | a number | 1 | config | property |
 | `deadzone` | a number | 0.15 | config | property |
-
-### `theme`
-
-Written `theme "<id>"`.
-
-| Name | Type | Default | Kind | Written as |
-|---|---|---|---|---|
-| `background` | a colour written "#rrggbb" | "#0b0d14" | config | property |
-| `panel` | a colour written "#rrggbb" | "#161a26" | config | property |
-| `text` | a colour written "#rrggbb" | "#e8ecf4" | config | property |
-| `muted` | a colour written "#rrggbb" | "#aab3c5" | config | property |
-| `accent` | a colour written "#rrggbb" | "#f0b84a" | config | property |
-| `accent-text` | a colour written "#rrggbb" | "#14110a" | config | property |
-| `focus` | a colour written "#rrggbb" | "#7fd1ff" | config | property |
-| `font` | text | "system-ui, sans-serif" | config | property |
-| `size` | a number | 16 | config | property |
-| `radius` | a number | 6 | config | property |
 
 ### `setting`
 
@@ -1039,8 +1085,11 @@ No fields.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane" | "box" | config | property, or argument 1 |
+| `kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane", "icosahedron" | "box" | config | property, or argument 1 |
 | `size` | 3 numbers | 1 1 1 | config | child node |
+| `detail` | a whole number | 0 | config | property |
+| `shading` | one of "auto", "flat", "smooth" | "auto" | config | property |
+| `form` | the id of a shape-form | "" | config | property |
 | `color` | a colour written "#rrggbb" | "#a0a0a0" | config | property |
 | `cast-shadow` | #true or #false | #true | config | property |
 | `receive-shadow` | #true or #false | #true | config | property |
@@ -1343,6 +1392,7 @@ No fields.
 | `ambient` | a child node or #null | #null | config | child node |
 | `sky` | a child node or #null | #null | config | child node |
 | `sun` | a child node or #null | #null | config | child node |
+| `theme` | #true or #false | #true | config | property |
 
 ## Generators
 

@@ -13,16 +13,16 @@
     "preview": "vite preview",
     "check": "tsc",
     "test": "vitest run",
-    "content:check": "display-engine content check && display-engine art check",
+    "content:check": "display-engine content check && display-engine art check && display-engine contract check",
     "content:build": "display-engine content build",
     "art:sync": "display-engine art sync && display-engine content build",
-    "audio:review": "display-engine audio review",
+    "review": "display-engine review",
+    "contract": "display-engine contract",
     "feedback": "display-engine feedback",
     "repro": "node src/repro.ts"
   },
   "dependencies": {
-    "artgen-mapgen": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.17.0/artgen-mapgen-0.16.0.tgz",
-    "display-engine": "https://github.com/rstevenson1237/display_engine/releases/download/v0.3.0/display-engine-0.3.0.tgz",
+    "display-engine": "https://github.com/rstevenson1237/display_engine/releases/download/v0.4.0/display-engine-0.4.0.tgz",
     "three": "0.187.0"
   },
   "devDependencies": {

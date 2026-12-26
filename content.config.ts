@@ -13,7 +13,7 @@ export default defineContentConfig({
   title: 'Wargame',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, procgenContent, inputContent, uiContent, effectsContent, audioContent, game],
-  // The page where a person hears and approves every sound, at listen/ on the published site too.
-  listen: true,
+  // The page where a person approves every asset and sound, at review/ on the published site too.
+  review: true,
   art: { exportDir: 'public/assets' },
 });
