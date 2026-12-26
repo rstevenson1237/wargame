@@ -1,5 +1,5 @@
 // The sound of the battle, checked in Node: every sound a battle needs is made before it starts, every age has its
-// music, and nothing clips, clicks or beeps. Whether it sounds good is for a person to say, at /listen/. Run with
+// music, and nothing clips, clicks or beeps. Whether it sounds good is for a person to say, at /review/. Run with
 // `npm test`.
 
 import { describe, expect, it } from 'vitest';

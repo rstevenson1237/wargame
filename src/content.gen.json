@@ -2691,6 +2691,7 @@
         "language": "en",
         "profile": "smooth",
         "startLevel": "meadow",
+        "theme": "",
         "tickRate": 30,
         "title": "Wargame"
       }
@@ -17189,12 +17190,24 @@
         "accent": 8176800,
         "accentText": 793106,
         "background": 1053720,
+        "colors": [],
         "focus": 16765562,
         "font": "system-ui, sans-serif",
+        "light": null,
+        "line": 1709088,
         "muted": 11844806,
         "panel": 1844011,
         "radius": 6,
+        "shade": {
+          "contrast": 1,
+          "highlight": 16774352,
+          "highlightPull": 0.25,
+          "saturation": 1,
+          "shadow": 1710656,
+          "shadowPull": 0.35
+        },
         "size": 16,
+        "sound": null,
         "text": 15659250
       }
     },

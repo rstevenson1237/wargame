@@ -1,6 +1,6 @@
 # Wargame
 
-A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.3.0: three.js drawing,
+A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.4.0: three.js drawing,
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
@@ -11,7 +11,7 @@ Every change ends with all of these green, locally and in CI:
 ```bash
 npm run check           # strict TypeScript
 npm test                # the game played in Node, and its state hash repeats
-npm run content:check   # every KDL file, and the generated files are current
+npm run content:check   # every KDL file, the generated files, and the copies of the engine's contracts are current
 ```
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
@@ -27,7 +27,8 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
   `display-engine/core`, never `Math.sin`, `Math.atan2`, `**` or three.js angle methods. They round differently in Node
   and the browser, and replays would differ.
 - The page (`src/main.ts`, `src/page/`) turns input into commands; it never changes the world itself.
-- No binary asset is committed without a recipe that regenerates it. Music files are the one exception.
+- No binary asset is committed without a recipe that regenerates it. The exceptions are music files, and the approved copies in
+  `approved-art/`, which the review page writes and the game never loads.
 - A missing asset shows a placeholder and a warning. It never stops the game.
 
 ## Where things are
@@ -43,7 +44,7 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `content/battlefields.kdl`, `content/armies.kdl` | Which levels are maps (rules, camera, blurb), and the historic armies |
 | `content/leaders.kdl`, `content/traits.kdl`, `src/sim/command.ts` | The commanders (historic and imagined, and the name pool rolled ones come from), their traits, and how traits fold into a side's aura, bonuses, doctrine and the plan that sends its captains orders |
 | `content/audio.kdl`, `content/prefabs/air.kdl`, `src/sim/soundscape.ts`, `src/page/soundscape.ts` | The generated sounds and tunes and how loud each plays; the wind, echo and battle din set on the field; which music plays, and the intensity that brings its layers in |
-| `audio-approvals.json` | The sounds a person approved on the listening page (`/listen/`), once there are any. Never write an approval yourself |
+| `audio-approvals.json` | The sounds a person approved on the review page (`/review/`), once there are any. Never write an approval yourself |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
 | `src/page/bug-report.ts`, `src/report.ts`, `src/repro.ts` | The "Report a bug" button (a report with a replay code, copied or sent to a new GitHub issue), and `npm run repro -- <file>`, which plays a pasted report or a `.replay.json` again in Node and checks its hashes |
 | `src/page/` | The muster panel, the battle HUD and results, mouse picking; `ground-view.ts` draws the battlefield, its water and the land beyond its edge |
@@ -52,7 +53,18 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/content.gen.*`, `content-reference.md`, `art.gen/` | Generated. Rebuild with `npm run content:build` or `npm run art:sync` |
 | `node_modules/display-engine/docs/reference/` | Every engine entry point: what it exports, with signatures and doc comments |
 | `node_modules/display-engine/docs/content-reference.md` | Every engine KDL record and component; this game's own are in `content-reference.md` |
+| `contracts.json`, `.claude/skills/*-contract/` | The engine's contracts that this game follows (below), once it takes one |
 | `feedback/` | Reports for the engine (below) |
+
+## Contracts
+
+For a large part such as third-person fighting, the engine has a contract: what the part must do, the names it shares with the rest,
+and checks. The game writes the part itself. Before building such a part, run `npm run contract -- list`.
+
+- Never edit a contract's text or its checks. `npm run content:check` reports an edited copy.
+- When a rule is wrong for this game, put it under `exceptions` in `contracts.json` with the reason.
+- **Send what you learn to the engine:** a fault that the checks missed, a rule that is unclear or wrong, or something good that other games
+  may want. `npm run feedback -- "<short title>" --contract <name> --rule <rule>`.
 
 ## Engine problems
 

@@ -8,7 +8,7 @@ description: How to build this display-engine game - add a system, prefab, level
 The engine's reference is in `node_modules/display-engine/docs/`: `reference/<entry>.md` for each import path (what
 it exports, with signatures) and `content-reference.md` for every KDL record and component. This game's own records
 are in `content-reference.md` at the repo root. The engine repo's example games show each genre whole:
-<https://github.com/rstevenson1237/display_engine/tree/v0.3.0/examples>.
+<https://github.com/rstevenson1237/display_engine/tree/v0.4.0/examples>.
 
 ## The loop
 
@@ -42,11 +42,32 @@ reads commands with `world.commands(Type)`, queries entities with `world.query(A
   is multiplied by hundreds of men: prefer one `facet` to several shapes.
 - A troop's `figure` (`content/figures.kdl`) says how it walks, strikes and falls to the eye; its `tread` and `cry-sound` say how it
   sounds on the march and when it first comes to blows.
+- For a low-poly look, `shape` takes `detail=` (sides), `shading=` and the kind `icosahedron`. Build a tree or a figure of several shapes as a
+  `shape-form` record with `part`s, drawn by `shape "<kind>" form="<id>" batch=#true`, not as child entities: it is one drawing.
 - A level in `content/levels/` has `environment`, `spawn`s, `generate "terrain"|"scatter"|"dungeon"` nodes (list
   `procgenContent` in `content.config.ts` and `procgenPlugin()` in the page), anchors and `on` rules.
   `content.game.startLevel` in `content/game.kdl` picks the first one.
 - Cameras are records (`third-person-camera`, `first-person-camera`, `top-down-camera`…) used with
   `engine.cameras.use(id, { target })`.
+
+## One theme for look and sound
+
+The `theme` record in `content/ui/theme.kdl` colours the menus. It can also hold the rest of the game's look and sound:
+
+```kdl
+theme "default" background="#101418" accent="#7cc4a0" line="#14100e" {
+    color "cloth" "#8c2f28"
+    shade shadow="#1c1430" highlight="#ffe8b8"
+    light background="#0c0a0e" {
+        ambient "#8a8098" intensity=1.1
+    }
+    sound key="D" scale="minor"
+}
+```
+
+Levels take from `light` what their `environment` leaves out. Sounds and tunes take `sound` when the game has no `sound-style "default"`. For an
+asset that code draws, give its record `themeColor()` fields and draw it from `lookFor(…)` and `shades(…)` in `display-engine/theme`.
+`game theme="<id>"` picks another theme. `npm run content:check` warns about menu colours with too little contrast.
 
 ## Menus, HUD and text
 
@@ -83,20 +104,81 @@ In a level's rules, `play-music "battle"` starts it, and `music-intensity "fight
 (`calm`, `explore` and `fight` come with `AUDIO_CONTENT`; `content/audio.kdl` replaces them with slower fades). `npm run content:check` finds mistakes. You cannot hear: ask the
 person to listen.
 
-They do that on the listening page, which `npm run dev` serves at `/listen/`: it plays every `sound` and `tune`, compares a changed
-one with the version last approved, and saves approvals and notes to `audio-approvals.json`. Commit that file, never write an
-approval into it yourself, and read the notes that `npm run content:check` prints. A person with no development server can use
-the published site's `listen/` once `content.config.ts` has `listen: true`: they send you lines, which
-`npm run audio:review -- <file>` saves.
+They do that on the review page (below).
 
-## Use a genre kit
+## Let a person review the assets
 
-The kits give a whole genre: `kit-fps` (first person: weapons, enemies, doors), `kit-tps` (third person: melee, target
-lock, dodge), `kit-rts` (strategy: orders, economy, fog, an opponent), all on `kit-common` (health, damage, waves). Each
-has a `sim` entry for `src/sim/` and a view entry for the page, and a content layer of defaults
-(`KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` from `display-engine/content/node`). Copy the set-up from the
-matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.config.ts`, the plugin list in
-`src/main.ts`, and the player prefab. The kit's reference page lists every component and function.
+Whether an asset is good is the person's to say. `npm run dev` serves the review page at `/review/`. It shows every `model`, `sprite`, `sound` and `tune`
+record and every picture the game paints in code, compares a changed one with the version last approved, and saves approvals and notes to
+`art-approvals.json`, `audio-approvals.json` and `approved-art/`. Commit all three, never write an approval yourself, and read the notes that
+`npm run content:check` prints. A person with no development server can use the published site's `review/` once `content.config.ts` has
+`review: true`: they send you lines, which `npm run review -- <file>` saves.
+
+Say what an asset must do before it is made:
+
+```kdl
+brief "guard" of="model" height=1.8 pixels=200 reads="A heavy guard: which way it faces is clear at once" {
+    states "idle" "walk" "attack" "hurt"
+}
+```
+
+`pixels` is how tall it usually is on a screen 1,080 pixels high. The page and `content:check` say what the asset lacks.
+
+To show pictures that the game paints in code, name a module with `pictures: './src/pictures.ts'` in `content.config.ts`. It runs in Node, so it uses no
+canvas:
+
+```ts
+import { definePictures } from 'display-engine/content/node';
+
+export default definePictures((content) => [{ id: 'items/key', views: { default: { width, height, data } } }]);
+```
+
+`data` holds red, green, blue and alpha for each pixel. A picture in several styles has one view for each, under one approval.
+
+## Make models, sprites, portraits and icons in code
+
+Take the contract for what you need: `npm run contract -- add model --example` (or `sprite`, `portrait`, `icon`). Load the skill that it brings. You write a
+maker, which is a function from a KDL record and the theme's colours to plain data, and list it in `content.config.ts`:
+
+```ts
+import { makers } from './src/makers.ts'; // every maker of the game, in one list
+export default defineContentConfig({ /* … */ makers });
+```
+
+Then each asset is a record, with a `brief` that says what it must do. `npm run art:sync` writes models and sprites as files, which
+`art-model` and `art-sprite` draw like any others, and `npm run dev` does it while you edit. Commit the files; never edit them. `npm test` holds every
+asset to the contract, and the person judges how it looks on the review page.
+
+## Build a part from a contract
+
+`npm run contract -- list` shows the engine's contracts and what this game follows. To take one:
+
+1. `npm run contract -- add third-person`. It writes the contract's text as a skill, a test that runs its checks, and an entry in
+   `contracts.json`. Add `--example` to start from the engine's example module, or `--module <file>` to put the module elsewhere.
+2. Load the new skill and write the module it describes. `npm test` fails until the module passes every check. How it works
+   inside is yours to choose, and it may do more than the contract asks.
+3. Plug it in (a maker of assets goes in `makers`, as above): its `content` in `content.config.ts`, its `plugin` in the page and in `src/headless.ts`, and its page half in
+   `src/main.ts`. The rest of the game imports only `display-engine/contracts/<name>` and the module's one file, so that another
+   module can take its place. The engine repo's `examples/arena` shows this for `third-person`.
+4. Ask the person to play it. Passing the checks does not make it feel good.
+
+**A rule that is wrong for this game:** put it in `contracts.json` with the reason, as in `"exceptions": { "E3": "Bosses fight as a pack" }`.
+The test then expects that check to fail, and tells you when it no longer does. Report it too.
+
+**After an engine update:** `npm run contract -- sync` copies the new texts and says which versions rose. `npm test` shows the rules that the
+module no longer meets.
+
+**Report what you learn,** with `npm run feedback -- "<short title>" --contract <name> --rule <rule>`. What is worth a report is in
+`node_modules/display-engine/docs/contracts.md` section 3.
+
+## First-person, third-person and strategy games
+
+First-person, third-person and strategy play each have a contract, with an example module that the game copies and then owns:
+`npm run contract -- add first-person --example` (or `third-person`, or `strategy` and then `strategy-opponent` for a computer side). All of them
+stand on `display-engine/kit-common`, which stays in the engine (health, damage, teams, weapons, doors, waves). Each has a content layer of
+default keys, camera and names (`KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` from `display-engine/content/node`). Copy the set-up from the
+matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.config.ts`, the plugin list in `src/main.ts`, and the player
+prefab. The reference page of `contracts/<name>/sim` lists every component and command.
 
 ## Paths on your own grid
 
@@ -146,8 +228,8 @@ its tests and its release of textures yourself. The engine repo's sandbox exampl
 
 ## artgen's sound skill
 
-artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their `soundgen` library,
-which the engine plays from KDL as above. Use that skill to design sounds and to make WAV files to listen to. Then write its
+artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their sound generator,
+of which the engine has the same (`display-engine/soundgen`) and plays it from KDL as above. Use that skill to design sounds and to make WAV files to listen to. Then write its
 JSON as KDL: each block is a child node named by its `kind`, and every other field keeps its name. A block's details depend on
 its place among the blocks, and the engine puts them in the order `strike`, `scatter`, `scrape`, `flow`, `tone`: keep that
 order in the JSON too, and the ids and style the same, so the game plays what the person heard. Skip the skill's "In the game"
@@ -155,12 +237,12 @@ section: the engine does all of it, and code that calls `soundgen` itself would 
 
 ## Update artgen
 
-artgen comes in two parts, and neither updates by itself. Its libraries (`artgen-runtime`, `artgen-mapgen`,
-`artgen-generate`) are dependencies of display-engine, pinned to an artgen release; its tools (`tools/artgen/`, `art/`,
+artgen comes in two parts, and neither updates by itself. The library that makes its 3D models (`artgen-generate`) is a
+dependency of display-engine, pinned to an artgen release; its tools (`tools/artgen/`, `art/`,
 its skills) are the committed install, if the game has one. Move both together, to the artgen version the engine's
-CHANGELOG names, or the tools may write an export the libraries can't read:
+CHANGELOG names, or the tools may write an export the engine can't read:
 
-1. Change the display-engine release URL in `package.json` and run `npx npm@11 install` (the new libraries come with it).
+1. Change the display-engine release URL in `package.json` and run `npx npm@11 install` (the new library comes with it).
 2. With artgen's tools installed: `npx -y github:rstevenson1237/image_tools#artgen-dist-v<new> update` (it keeps files
    the game edited; `--dry-run` shows the plan).
 3. If the game has recipes that load in the page (`bake="load"`), run `artgen export --recipes`: a new artgen generation needs its
@@ -187,4 +269,4 @@ every browser and in Node. For save slots, see `display-engine/save` (`saveSlots
 
 When the cause is in the engine, not the game: `npm run feedback -- "<short title>"`, fill in the file it writes under
 `feedback/` (what happened, what was expected, how to see it, where the cause is, the work-around), and give the person
-the printed link. Never edit `node_modules/display-engine`.
+the printed link. For a contract, add `--contract <name>`. Never edit `node_modules/display-engine`.
